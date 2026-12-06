@@ -1,0 +1,65 @@
+[
+  {
+    "page": 1,
+    "pages": 1,
+    "per_page": "11",
+    "total": 11
+  },
+  [
+    {
+      "countryiso3code": "WLD",
+      "date": "2024",
+      "value": 21000
+    },
+    {
+      "countryiso3code": "DEU",
+      "date": "2012",
+      "value": 44000
+    },
+    {
+      "countryiso3code": "DEU",
+      "date": "2018",
+      "value": 54000
+    },
+    {
+      "countryiso3code": "DEU",
+      "date": "2022",
+      "value": 66100
+    },
+    {
+      "countryiso3code": "DEU",
+      "date": "2025",
+      "value": 72600
+    },
+    {
+      "countryiso3code": "FRA",
+      "date": "2024",
+      "value": 61200
+    },
+    {
+      "countryiso3code": "NOR",
+      "date": "2024",
+      "value": 99500
+    },
+    {
+      "countryiso3code": "USA",
+      "date": "2024",
+      "value": 85800
+    },
+    {
+      "countryiso3code": "XKX",
+      "date": "2024",
+      "value": 15800
+    },
+    {
+      "countryiso3code": "SLB",
+      "date": "2018",
+      "value": 2500
+    },
+    {
+      "countryiso3code": "SLB",
+      "date": "2024",
+      "value": null
+    }
+  ]
+]

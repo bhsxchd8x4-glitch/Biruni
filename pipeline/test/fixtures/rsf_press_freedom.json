@@ -1,0 +1,59 @@
+{
+  "count": 9,
+  "value": [
+    {
+      "REF_AREA": "NOR",
+      "TIME_PERIOD": "2025",
+      "OBS_VALUE": "1",
+      "UNIT_MEASURE": "RANK"
+    },
+    {
+      "REF_AREA": "NOR",
+      "TIME_PERIOD": "2024",
+      "OBS_VALUE": "91.89",
+      "UNIT_MEASURE": "SCORE"
+    },
+    {
+      "REF_AREA": "NOR",
+      "TIME_PERIOD": "2020",
+      "OBS_VALUE": "92.16",
+      "UNIT_MEASURE": "SCORE"
+    },
+    {
+      "REF_AREA": "DEU",
+      "TIME_PERIOD": "2025",
+      "OBS_VALUE": "11",
+      "UNIT_MEASURE": "RANK"
+    },
+    {
+      "REF_AREA": "DEU",
+      "TIME_PERIOD": "2024",
+      "OBS_VALUE": "83.84",
+      "UNIT_MEASURE": "SCORE"
+    },
+    {
+      "REF_AREA": "FRA",
+      "TIME_PERIOD": "2024",
+      "OBS_VALUE": "78.65",
+      "UNIT_MEASURE": "SCORE"
+    },
+    {
+      "REF_AREA": "USA",
+      "TIME_PERIOD": "2024",
+      "OBS_VALUE": "66.59",
+      "UNIT_MEASURE": "SCORE"
+    },
+    {
+      "REF_AREA": "TWN",
+      "TIME_PERIOD": "2024",
+      "OBS_VALUE": "76.13",
+      "UNIT_MEASURE": "SCORE"
+    },
+    {
+      "REF_AREA": "XKX",
+      "TIME_PERIOD": "2024",
+      "OBS_VALUE": "60.19",
+      "UNIT_MEASURE": "SCORE"
+    }
+  ]
+}

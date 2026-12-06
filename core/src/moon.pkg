@@ -5,8 +5,19 @@ import {
 
 import {
   "moonbitlang/core/double",
+  "moonbitlang/core/json",
 } for "test"
 
 import {
   "moonbitlang/core/double",
 } for "wbtest"
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: {
+    "js": {
+      "format": "esm",
+    },
+  },
+)

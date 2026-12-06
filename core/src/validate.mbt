@@ -32,13 +32,14 @@ pub fn trust_tier_rank(tier : TrustTier) -> Int {
 
 ///|
 /// Validates that a single `VerificationRef` is non-Raw, has a matching tier/payload pair,
-/// and has non-blank required proof fields.
+/// has non-blank required proof fields, and enforces a 64-char lowercase hex SHA-256 on
+/// `SourceUrlHash.payload_sha256` (matching `@biruni/schema`).
 pub fn is_valid_proof(proof : VerificationRef) -> Bool {
   match (proof.tier, proof.payload) {
     (AnchoredSnapshot, SourceUrlHash(p)) =>
       !p.source_url.is_blank() &&
       !p.fetched_at_utc.is_blank() &&
-      !p.payload_sha256.is_blank()
+      is_lowercase_hex(p.payload_sha256, 64)
     (SignedMultiSource, CryptographicSignature(p)) =>
       !p.attester_id.is_blank() &&
       !p.algorithm.is_blank() &&
@@ -523,9 +524,16 @@ pub fn validate_manifest(manifest : Manifest) -> Result[Manifest, CoreError] {
 
   for i, anchor in manifest.anchors {
     let base = "$.anchors[\{i}]"
-    match require_non_blank(anchor.anchor_type, "type", "\{base}.type") {
-      Err(e) => return Err(e)
-      Ok(_) => ()
+    match anchor.anchor_type {
+      "git_commit" | "ipfs_cid" | "midnight_tx" => ()
+      _ =>
+        return Err(
+          make_core_error(
+            "INVALID_ANCHOR_TYPE",
+            "anchor type must be one of 'git_commit', 'ipfs_cid', or 'midnight_tx'",
+            Some("\{base}.type"),
+          ),
+        )
     }
     match require_non_blank(anchor.anchor_ref, "ref", "\{base}.ref") {
       Err(e) => return Err(e)

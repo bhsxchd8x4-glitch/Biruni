@@ -10,7 +10,11 @@ pub fn aggregate_scores(Array[(Double, Double)], AggregationMode, NormalizationM
 
 pub fn classify_trend_delta(Double) -> TrendDirection
 
+pub fn compute_all_scores(String) -> String
+
 pub fn compute_claim_trend(IndicatorSpec, Claim) -> (Double?, Double?, TrendDirection, Double?)
+
+pub fn compute_entity_detail(String, String) -> String
 
 pub fn compute_freshness_factor(Int32, Int32) -> Double
 
@@ -25,6 +29,8 @@ pub fn decode_snapshot_summary(String) -> Result[SnapshotSummary, CoreError]
 pub fn decode_weight_profile(String) -> Result[WeightProfile, CoreError]
 
 pub fn decode_world_snapshot(String) -> Result[WorldSnapshot, CoreError]
+
+pub fn default_presets() -> Array[WeightProfile]
 
 pub fn domain_key(Domain) -> String
 
@@ -48,13 +54,19 @@ pub fn filter_eligible_claims(Array[Claim], TrustTier) -> Array[Claim]
 
 pub fn format_core_error_json(CoreError) -> String
 
+pub fn get_presets() -> String
+
 pub fn highest_valid_trust_tier(Array[VerificationRef]) -> TrustTier?
 
 pub fn is_lowercase_hex(String, Int32) -> Bool
 
 pub fn is_valid_proof(VerificationRef) -> Bool
 
+pub fn load_snapshot(String, String) -> String
+
 pub fn normalize_indicator(IndicatorSpec, Double, NormalizationMode) -> Double
+
+pub fn reset_loaded_snapshot() -> Unit
 
 pub fn score_all_entities(WorldSnapshot, WeightProfile) -> Array[ScoreOutcome]
 

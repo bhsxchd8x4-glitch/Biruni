@@ -1,0 +1,24 @@
+{
+  "value": [
+    {
+      "Code": "DEU",
+      "Title": "Germany",
+      "ParentTitle": "Europe"
+    },
+    {
+      "Code": "FRA",
+      "Title": "France",
+      "ParentTitle": "Europe"
+    },
+    {
+      "Code": "NOR",
+      "Title": "Norway",
+      "ParentTitle": "Europe"
+    },
+    {
+      "Code": "USA",
+      "Title": "United States of America",
+      "ParentTitle": "Americas"
+    }
+  ]
+}

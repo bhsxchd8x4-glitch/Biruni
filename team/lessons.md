@@ -3,12 +3,13 @@
 > Keep this file short (max ~40 lines). Add a lesson only after a real bug, failed gate, or user correction. Prune stale rules regularly.
 
 ## Core (`core/` — MoonBit)
-- MoonBit 1.0 RC1 (`moon 0.1.20261126`) under `--deny-warn`: use `#derive(Eq, Debug)` instead of legacy `derive(Show, Eq)` and explicit `Map([])` instead of ambiguous `{}`.
+- MoonBit 1.0 RC1 (`moon 0.1.20261126`) under `--deny-warn`: use `#derive(Eq, Debug)` (not `derive(Show, Eq)`), `Map([])` (not `{}`), `Ref(x)` (not `Ref::new(x)`), and `pkgtype(kind: "foreign_library")` + `#export_name("...")` + `options(link: { "js": { "format": "esm" } })` (not `link.js.exports`).
 - On Windows, `C:\Users\Faker\.moon\bin\moon.exe` fails inside the standard sandbox (`UnauthorizedAccessException`) — try sandbox first, then re-run with `BypassSandbox: true`.
 
 ## Schema & Pipeline (`packages/schema/`, `pipeline/`, `data/`)
 - Keep strict 64-char lowercase hex SHA-256 validation in `ManifestSchema`; in tests against `data/manifest.example.json`, assert raw placeholder rejection and validate a cloned copy with valid test hashes.
-- WHO GHO OData `WHOSIS_000001` migrated `Dim1` from `'BTSX'` to `'SEX_BTSX'` (`Dim1Type: "SEX"`). Always keep non-empty payload sanity checks in `fetch:fixtures` so upstream schema shifts fail loudly.
+- WHO GHO OData `WHOSIS_000001` migrated `Dim1` from `'BTSX'` to `'SEX_BTSX'` (`Dim1Type: "SEX"`). Keep non-empty payload sanity checks in `fetch:fixtures` so upstream schema shifts fail loudly.
+- World Bank Data360 RSF (`RWB_PFI_OVRL`) returns both `UNIT_MEASURE === "SCORE"` and `"RANK"` rows — always filter strictly to `UNIT_MEASURE === "SCORE"`.
 
 ## Frontend (`web/` — Svelte 5 + MapLibre)
 - _(no entries yet)_

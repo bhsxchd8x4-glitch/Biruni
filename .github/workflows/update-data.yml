@@ -1,0 +1,84 @@
+name: Update Canonical World Data Snapshot
+
+on:
+  schedule:
+    # Run weekly on Mondays at 04:00 UTC
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-world-data
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    name: Fetch, Transform & Verify Snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build and typecheck @biruni/schema
+        run: |
+          pnpm --filter @biruni/schema build
+          pnpm --filter @biruni/schema typecheck
+
+      - name: Fetch raw upstream fixtures (with raw SHA-256 metadata)
+        run: pnpm --filter @biruni/pipeline fetch:fixtures
+
+      - name: Build canonical snapshot, GeoJSON & manifest offline
+        run: pnpm --filter @biruni/pipeline build:offline
+
+      - name: Run offline pipeline verification & tests
+        run: |
+          pnpm --filter @biruni/pipeline typecheck
+          pnpm --filter @biruni/pipeline test:offline
+
+      - name: Check for canonical data artifact changes
+        id: data-diff
+        run: |
+          if git diff --quiet -- data/world_data.json data/countries.geojson data/manifest.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open or update pull request with updated snapshot
+        if: steps.data-diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/update-world-data
+          delete-branch: true
+          commit-message: "data: refresh canonical world snapshot and manifest"
+          title: "data: refresh canonical world snapshot and manifest"
+          body: |
+            Automated weekly snapshot refresh produced by `.github/workflows/update-data.yml`.
+
+            ### Artifacts Updated
+            - `data/world_data.json`
+            - `data/countries.geojson`
+            - `data/manifest.json`
+
+            All outputs passed `@biruni/schema` Zod validation (`WorldSnapshotSchema`, `ManifestSchema`) and `@biruni/pipeline` offline tests (`test:offline`).
+          add-paths: |
+            data/world_data.json
+            data/countries.geojson
+            data/manifest.json

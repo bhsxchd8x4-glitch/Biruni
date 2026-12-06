@@ -1,0 +1,331 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "France",
+        "ISO_A3": "-99",
+        "ISO_A3_EH": "FRA",
+        "ADM0_A3": "FRA",
+        "EXTRA_BLOAT": "strip-me"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2,
+              46
+            ],
+            [
+              3,
+              46
+            ],
+            [
+              3,
+              47
+            ],
+            [
+              2,
+              47
+            ],
+            [
+              2,
+              46
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Norway",
+        "ISO_A3": "-99",
+        "ISO_A3_EH": "NOR",
+        "ADM0_A3": "NOR",
+        "EXTRA_BLOAT": "strip-me"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10,
+              60
+            ],
+            [
+              11,
+              60
+            ],
+            [
+              11,
+              61
+            ],
+            [
+              10,
+              61
+            ],
+            [
+              10,
+              60
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Kosovo",
+        "ISO_A3": "-99",
+        "ISO_A3_EH": "-99",
+        "ADM0_A3": "KOS"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              20,
+              42
+            ],
+            [
+              21,
+              42
+            ],
+            [
+              21,
+              43
+            ],
+            [
+              20,
+              43
+            ],
+            [
+              20,
+              42
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Taiwan",
+        "ISO_A3": "TWN",
+        "ISO_A3_EH": "TWN",
+        "ADM0_A3": "TWN"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121,
+              23
+            ],
+            [
+              122,
+              23
+            ],
+            [
+              122,
+              24
+            ],
+            [
+              121,
+              24
+            ],
+            [
+              121,
+              23
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Germany",
+        "ISO_A3": "DEU",
+        "ISO_A3_EH": "DEU",
+        "ADM0_A3": "DEU"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10,
+              51
+            ],
+            [
+              11,
+              51
+            ],
+            [
+              11,
+              52
+            ],
+            [
+              10,
+              52
+            ],
+            [
+              10,
+              51
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Germany",
+        "ISO_A3": "DEU",
+        "ISO_A3_EH": "DEU",
+        "ADM0_A3": "DEU"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12,
+              52
+            ],
+            [
+              13,
+              52
+            ],
+            [
+              13,
+              53
+            ],
+            [
+              12,
+              53
+            ],
+            [
+              12,
+              52
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "United States",
+        "ISO_A3": "USA",
+        "ISO_A3_EH": "USA",
+        "ADM0_A3": "USA"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -100,
+              40
+            ],
+            [
+              -99,
+              40
+            ],
+            [
+              -99,
+              41
+            ],
+            [
+              -100,
+              41
+            ],
+            [
+              -100,
+              40
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Somaliland",
+        "ISO_A3": "-99",
+        "ISO_A3_EH": "-99",
+        "ADM0_A3": "SOL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              45,
+              9
+            ],
+            [
+              46,
+              9
+            ],
+            [
+              46,
+              10
+            ],
+            [
+              45,
+              10
+            ],
+            [
+              45,
+              9
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Antarctica",
+        "ISO_A3": "ATA",
+        "ISO_A3_EH": "ATA",
+        "ADM0_A3": "ATA"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              -80
+            ],
+            [
+              1,
+              -80
+            ],
+            [
+              1,
+              -79
+            ],
+            [
+              0,
+              -79
+            ],
+            [
+              0,
+              -80
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

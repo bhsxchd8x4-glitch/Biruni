@@ -1,0 +1,565 @@
+// Biruni — Blackbox Wasm/JS Bridge & Perspective Presets Tests (WP-1.1c)
+
+///|
+let bridge_example_world_data_json : String =
+  #|{
+  #|  "schema_version": "1.0.0",
+  #|  "snapshot_id": "2026-12-06T00:00:00Z",
+  #|  "reference_year": 2026,
+  #|  "indicators": [
+  #|    {
+  #|      "id": "rsf_press_freedom",
+  #|      "domain": "RuleOfLawAndMedia",
+  #|      "label": "World Press Freedom Index",
+  #|      "unit": "Score (0-100)",
+  #|      "unit_scope": "Index",
+  #|      "polarity": {
+  #|        "type": "HigherIsBetter"
+  #|      },
+  #|      "transform": "Linear",
+  #|      "reliability": "Medium",
+  #|      "anchor_min": 20.0,
+  #|      "anchor_max": 92.0,
+  #|      "reference_mean": 56.4,
+  #|      "reference_stddev": 19.8,
+  #|      "publisher": "Reporters Without Borders (via World Bank Data360)",
+  #|      "license": "External - Attribution Required",
+  #|      "methodology_url": "https://rsf.org/en/methodology-used-compiling-world-press-freedom-index"
+  #|    },
+  #|    {
+  #|      "id": "wdi_gdp_pcap_ppp",
+  #|      "domain": "Economy",
+  #|      "label": "GDP per capita (PPP)",
+  #|      "unit": "Intl. $",
+  #|      "unit_scope": "PerCapita",
+  #|      "polarity": {
+  #|        "type": "HigherIsBetter"
+  #|      },
+  #|      "transform": "Log10",
+  #|      "reliability": "High",
+  #|      "anchor_min": 1200.0,
+  #|      "anchor_max": 95000.0,
+  #|      "reference_mean": 24800.0,
+  #|      "reference_stddev": 23100.0,
+  #|      "publisher": "World Bank (WDI)",
+  #|      "license": "CC-BY-4.0",
+  #|      "methodology_url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD"
+  #|    }
+  #|  ],
+  #|  "entities": [
+  #|    {
+  #|      "id": "DEU",
+  #|      "kind": "Country",
+  #|      "name": "Germany",
+  #|      "region": "Europe & Central Asia",
+  #|      "claims": [
+  #|        {
+  #|          "claim_id": "DEU:rsf_press_freedom:2025",
+  #|          "indicator_id": "rsf_press_freedom",
+  #|          "value": 83.84,
+  #|          "observed_year": 2025,
+  #|          "history": [
+  #|            {
+  #|              "year": 2020,
+  #|              "value": 87.84
+  #|            },
+  #|            {
+  #|              "year": 2022,
+  #|              "value": 82.04
+  #|            },
+  #|            {
+  #|              "year": 2025,
+  #|              "value": 83.84
+  #|            }
+  #|          ],
+  #|          "proofs": [
+  #|            {
+  #|              "tier": "AnchoredSnapshot",
+  #|              "payload": {
+  #|                "type": "SourceUrlHash",
+  #|                "source_url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=RWB_PFI&INDICATOR=RWB_PFI_OVRL",
+  #|                "fetched_at_utc": "2026-12-06T00:05:12Z",
+  #|                "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  #|              }
+  #|            }
+  #|          ]
+  #|        },
+  #|        {
+  #|          "claim_id": "DEU:wdi_gdp_pcap_ppp:2025",
+  #|          "indicator_id": "wdi_gdp_pcap_ppp",
+  #|          "value": 72599.0,
+  #|          "observed_year": 2025,
+  #|          "history": [
+  #|            {
+  #|              "year": 2020,
+  #|              "value": 56956.0
+  #|            },
+  #|            {
+  #|              "year": 2022,
+  #|              "value": 66132.0
+  #|            },
+  #|            {
+  #|              "year": 2025,
+  #|              "value": 72599.0
+  #|            }
+  #|          ],
+  #|          "proofs": [
+  #|            {
+  #|              "tier": "AnchoredSnapshot",
+  #|              "payload": {
+  #|                "type": "SourceUrlHash",
+  #|                "source_url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.CD?format=json&per_page=20000&date=2016:2026",
+  #|                "fetched_at_utc": "2026-12-06T00:04:50Z",
+  #|                "payload_sha256": "7d865e959b2466918c9863afca942d0fb89d7c9ac0c99bafc3749504ded97730"
+  #|              }
+  #|            }
+  #|          ]
+  #|        }
+  #|      ]
+  #|    }
+  #|  ]
+  #|}
+
+///|
+let bridge_valid_manifest_json : String =
+  #|{
+  #|  "schema_version": "1.0.0",
+  #|  "snapshot_id": "2026-12-06T00:00:00Z",
+  #|  "pipeline_commit_sha": "0000000000000000000000000000000000000000",
+  #|  "artifacts": {
+  #|    "world_data": {
+  #|      "path": "data/world_data.json",
+  #|      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  #|      "byte_size": 2400,
+  #|      "entity_count": 1,
+  #|      "claim_count": 2
+  #|    },
+  #|    "countries_geojson": {
+  #|      "path": "data/countries.geojson",
+  #|      "sha256": "7d865e959b2466918c9863afca942d0fb89d7c9ac0c99bafc3749504ded97730",
+  #|      "source": "Natural Earth 1:110m Admin 0 Countries (Public Domain)"
+  #|    }
+  #|  },
+  #|  "upstream_sources": [
+  #|    {
+  #|      "id": "worldbank_wdi",
+  #|      "endpoint": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.CD?format=json&per_page=20000&date=2016:2026",
+  #|      "fetched_at_utc": "2026-12-06T00:04:50Z",
+  #|      "raw_response_sha256": "7d865e959b2466918c9863afca942d0fb89d7c9ac0c99bafc3749504ded97730",
+  #|      "license": "CC-BY-4.0"
+  #|    }
+  #|  ],
+  #|  "anchors": [
+  #|    {
+  #|      "type": "git_commit",
+  #|      "ref": "main@0000000000000000000000000000000000000000",
+  #|      "anchored_at_utc": "2026-12-06T00:06:00Z"
+  #|    }
+  #|  ]
+  #|}
+
+///|
+let bridge_placeholder_manifest_json : String =
+  #|{
+  #|  "schema_version": "1.0.0",
+  #|  "snapshot_id": "2026-12-06T00:00:00Z",
+  #|  "pipeline_commit_sha": "0000000000000000000000000000000000000000",
+  #|  "artifacts": {
+  #|    "world_data": {
+  #|      "path": "data/world_data.json",
+  #|      "sha256": "REPLACE_WITH_ACTUAL_SHA256",
+  #|      "byte_size": 0,
+  #|      "entity_count": 195,
+  #|      "claim_count": 1720
+  #|    },
+  #|    "countries_geojson": {
+  #|      "path": "data/countries.geojson",
+  #|      "sha256": "REPLACE_WITH_ACTUAL_SHA256",
+  #|      "source": "Natural Earth 1:110m Admin 0 Countries (Public Domain)"
+  #|    }
+  #|  },
+  #|  "upstream_sources": [],
+  #|  "anchors": []
+  #|}
+
+///|
+fn bridge_parse_json(raw : String) -> Json raise {
+  @json.parse(raw)
+}
+
+///|
+fn bridge_near(a : Double, b : Double, eps : Double) -> Bool {
+  (a - b).abs() <= eps
+}
+
+///|
+test "default_presets and get_presets cover all 10 v1 indicators and pass validation" {
+  let expected_ids = [
+    "who_life_expectancy", "wdi_pm25_air_pollution", "wdi_gdp_pcap_ppp",
+    "wdi_gini_index", "wdi_cpi_inflation", "owid_co2_per_capita",
+    "wdi_renewable_energy_share", "rsf_press_freedom", "vdem_accountability",
+    "vdem_access_to_justice",
+  ]
+  let presets = @core.default_presets()
+  assert_eq(presets.length(), 4)
+  assert_eq(presets[0].profile_id, "balanced")
+  assert_eq(presets[1].profile_id, "economy")
+  assert_eq(presets[2].profile_id, "ecology")
+  assert_eq(presets[3].profile_id, "freedom_and_media")
+
+  for preset in presets {
+    assert_eq(preset.normalization, @core.NormalizationMode::AnchoredPercent)
+    assert_eq(preset.aggregation, @core.AggregationMode::Arithmetic)
+    assert_true(bridge_near(preset.min_coverage_ratio, 0.60, 1.0e-12))
+    assert_eq(preset.min_trust_tier, @core.TrustTier::AnchoredSnapshot)
+    assert_eq(preset.indicator_weights.length(), 10)
+    for id in expected_ids {
+      match preset.indicator_weights.get(id) {
+        Some(w) => assert_true(w > 0.0)
+        None => fail("preset \{preset.profile_id} missing indicator \{id}")
+      }
+    }
+    match @core.validate_weight_profile(preset) {
+      Ok(_) => ()
+      Err(e) =>
+        fail("preset \{preset.profile_id} failed validation: \{e.code}")
+    }
+  }
+
+  // Verify Balanced equal-domain sums (each domain = 3.0)
+  let bal = presets[0].indicator_weights
+  let qol_sum = bal.get("who_life_expectancy").unwrap() +
+    bal.get("wdi_pm25_air_pollution").unwrap()
+  let econ_sum = bal.get("wdi_gdp_pcap_ppp").unwrap() +
+    bal.get("wdi_gini_index").unwrap() +
+    bal.get("wdi_cpi_inflation").unwrap()
+  let eco_sum = bal.get("owid_co2_per_capita").unwrap() +
+    bal.get("wdi_renewable_energy_share").unwrap()
+  let rol_sum = bal.get("rsf_press_freedom").unwrap() +
+    bal.get("vdem_accountability").unwrap() +
+    bal.get("vdem_access_to_justice").unwrap()
+  assert_true(bridge_near(qol_sum, 3.0, 1.0e-12))
+  assert_true(bridge_near(econ_sum, 3.0, 1.0e-12))
+  assert_true(bridge_near(eco_sum, 3.0, 1.0e-12))
+  assert_true(bridge_near(rol_sum, 3.0, 1.0e-12))
+
+  // Verify get_presets() JSON round-trip matches default_presets()
+  let presets_json = @core.get_presets()
+  match bridge_parse_json(presets_json) {
+    Array(arr) => {
+      assert_eq(arr.length(), 4)
+      for i, item in arr {
+        match @core.decode_weight_profile(item.stringify()) {
+          Ok(decoded) => assert_eq(decoded, presets[i])
+          Err(e) => fail("failed to decode preset[\{i}]: \{e.code}")
+        }
+      }
+    }
+    _ => fail("expected JSON array from get_presets()")
+  }
+}
+
+///|
+test "bridge returns SNAPSHOT_NOT_LOADED before load_snapshot" {
+  @core.reset_loaded_snapshot()
+  let balanced_json = match @core.encode_weight_profile(@core.default_presets()[0]) {
+    Ok(s) => s
+    Err(e) => fail("encode preset failed: \{e.code}")
+  }
+
+  let all_res = @core.compute_all_scores(balanced_json)
+  match @core.decode_core_error(all_res) {
+    Ok(err) => assert_eq(err.code, "SNAPSHOT_NOT_LOADED")
+    Err(e) => fail("expected CoreError JSON, got decode error: \{e.code}")
+  }
+
+  let detail_res = @core.compute_entity_detail("DEU", balanced_json)
+  match @core.decode_core_error(detail_res) {
+    Ok(err) => assert_eq(err.code, "SNAPSHOT_NOT_LOADED")
+    Err(e) => fail("expected CoreError JSON, got decode error: \{e.code}")
+  }
+}
+
+///|
+test "load_snapshot succeeds on valid example snapshot + valid-SHA manifest" {
+  @core.reset_loaded_snapshot()
+  let res_json = @core.load_snapshot(
+    bridge_example_world_data_json,
+    bridge_valid_manifest_json,
+  )
+  match bridge_parse_json(res_json) {
+    Object(obj) => {
+      assert_eq(obj.get("ok"), Some(Json::boolean(true)))
+      match obj.get("value") {
+        Some(val_json) =>
+          match @core.decode_snapshot_summary(val_json.stringify()) {
+            Ok(summary) => {
+              assert_eq(summary.schema_version, "1.0.0")
+              assert_eq(summary.snapshot_id, "2026-12-06T00:00:00Z")
+              assert_eq(summary.reference_year, 2026)
+              assert_eq(summary.indicator_count, 2)
+              assert_eq(summary.entity_count, 1)
+              assert_eq(summary.claim_count, 2)
+              assert_eq(
+                summary.world_data_sha256,
+                "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              )
+            }
+            Err(e) => fail("decode_snapshot_summary failed: \{e.code}")
+          }
+        None => fail("missing value field in LoadSnapshotResult")
+      }
+    }
+    _ => fail("expected JSON object from load_snapshot")
+  }
+}
+
+///|
+test "load_snapshot rejects mismatched schema_version, snapshot_id, placeholder SHA, and OBL-06 violations" {
+  @core.reset_loaded_snapshot()
+
+  // 1. Placeholder SHA-256 in manifest
+  let placeholder_res = @core.load_snapshot(
+    bridge_example_world_data_json,
+    bridge_placeholder_manifest_json,
+  )
+  match bridge_parse_json(placeholder_res) {
+    Object(obj) => {
+      assert_eq(obj.get("ok"), Some(Json::boolean(false)))
+      match obj.get("error") {
+        Some(err_json) =>
+          match @core.decode_core_error(err_json.stringify()) {
+            Ok(err) => assert_eq(err.code, "INVALID_HASH_FORMAT")
+            Err(e) => fail("decode error failed: \{e.code}")
+          }
+        None => fail("missing error field")
+      }
+    }
+    _ => fail("expected JSON object")
+  }
+
+  // 2. Mismatched schema_version
+  let manifest_v2 = bridge_valid_manifest_json.replace(
+    old="\"schema_version\": \"1.0.0\"",
+    new="\"schema_version\": \"2.0.0\"",
+  )
+  let mismatch_ver_res = @core.load_snapshot(
+    bridge_example_world_data_json,
+    manifest_v2,
+  )
+  match bridge_parse_json(mismatch_ver_res) {
+    Object(obj) => {
+      assert_eq(obj.get("ok"), Some(Json::boolean(false)))
+      match obj.get("error") {
+        Some(err_json) =>
+          match @core.decode_core_error(err_json.stringify()) {
+            Ok(err) => assert_eq(err.code, "SCHEMA_VERSION_MISMATCH")
+            Err(e) => fail("decode error failed: \{e.code}")
+          }
+        None => fail("missing error field")
+      }
+    }
+    _ => fail("expected JSON object")
+  }
+
+  // 3. Mismatched snapshot_id
+  let manifest_other_id = bridge_valid_manifest_json.replace(
+    old="\"snapshot_id\": \"2026-12-06T00:00:00Z\"",
+    new="\"snapshot_id\": \"2026-12-07T00:00:00Z\"",
+  )
+  let mismatch_id_res = @core.load_snapshot(
+    bridge_example_world_data_json,
+    manifest_other_id,
+  )
+  match bridge_parse_json(mismatch_id_res) {
+    Object(obj) => {
+      assert_eq(obj.get("ok"), Some(Json::boolean(false)))
+      match obj.get("error") {
+        Some(err_json) =>
+          match @core.decode_core_error(err_json.stringify()) {
+            Ok(err) => assert_eq(err.code, "SNAPSHOT_ID_MISMATCH")
+            Err(e) => fail("decode error failed: \{e.code}")
+          }
+        None => fail("missing error field")
+      }
+    }
+    _ => fail("expected JSON object")
+  }
+
+  // 4. OBL-06 violation in snapshot (anchor_max <= anchor_min)
+  let bad_anchor_snap = bridge_example_world_data_json.replace(
+    old="\"anchor_max\": 92.0",
+    new="\"anchor_max\": 10.0",
+  )
+  let obl06_res = @core.load_snapshot(
+    bad_anchor_snap,
+    bridge_valid_manifest_json,
+  )
+  match bridge_parse_json(obl06_res) {
+    Object(obj) => {
+      assert_eq(obj.get("ok"), Some(Json::boolean(false)))
+      match obj.get("error") {
+        Some(err_json) =>
+          match @core.decode_core_error(err_json.stringify()) {
+            Ok(err) => assert_eq(err.code, "INVALID_ANCHOR_RANGE")
+            Err(e) => fail("decode error failed: \{e.code}")
+          }
+        None => fail("missing error field")
+      }
+    }
+    _ => fail("expected JSON object")
+  }
+}
+
+///|
+test "compute_all_scores and compute_entity_detail across AnchoredPercent, ZScore, Arithmetic, and Geometric" {
+  @core.reset_loaded_snapshot()
+  let load_res = @core.load_snapshot(
+    bridge_example_world_data_json,
+    bridge_valid_manifest_json,
+  )
+  match bridge_parse_json(load_res) {
+    Object(obj) => assert_eq(obj.get("ok"), Some(Json::boolean(true)))
+    _ => fail("load_snapshot should succeed")
+  }
+
+  let base_weights : Map[String, Double] = Map([
+    ("rsf_press_freedom", 1.0),
+    ("wdi_gdp_pcap_ppp", 1.0),
+  ])
+
+  let profiles : Array[@core.WeightProfile] = [
+    {
+      profile_id: "anchored_arith",
+      normalization: @core.NormalizationMode::AnchoredPercent,
+      aggregation: @core.AggregationMode::Arithmetic,
+      min_coverage_ratio: 0.60,
+      min_trust_tier: @core.TrustTier::AnchoredSnapshot,
+      indicator_weights: base_weights,
+    },
+    {
+      profile_id: "anchored_geom",
+      normalization: @core.NormalizationMode::AnchoredPercent,
+      aggregation: @core.AggregationMode::Geometric,
+      min_coverage_ratio: 0.60,
+      min_trust_tier: @core.TrustTier::AnchoredSnapshot,
+      indicator_weights: base_weights,
+    },
+    {
+      profile_id: "zscore_arith",
+      normalization: @core.NormalizationMode::ZScore,
+      aggregation: @core.AggregationMode::Arithmetic,
+      min_coverage_ratio: 0.60,
+      min_trust_tier: @core.TrustTier::AnchoredSnapshot,
+      indicator_weights: base_weights,
+    },
+  ]
+
+  for profile in profiles {
+    let profile_json = match @core.encode_weight_profile(profile) {
+      Ok(s) => s
+      Err(e) => fail("encode_weight_profile failed: \{e.code}")
+    }
+
+    let all_json = @core.compute_all_scores(profile_json)
+    let detail_json = @core.compute_entity_detail("DEU", profile_json)
+
+    let all_arr = match bridge_parse_json(all_json) {
+      Array(a) => a
+      _ => fail("expected JSON array from compute_all_scores for \{profile.profile_id}")
+    }
+    assert_eq(all_arr.length(), 1)
+
+    let from_all = match @core.decode_score_outcome(all_arr[0].stringify()) {
+      Ok(o) => o
+      Err(e) => fail("decode outcome from compute_all_scores failed: \{e.code}")
+    }
+    let from_detail = match @core.decode_score_outcome(detail_json) {
+      Ok(o) => o
+      Err(e) => fail("decode outcome from compute_entity_detail failed: \{e.code}")
+    }
+    assert_eq(from_all, from_detail)
+
+    match from_detail {
+      @core.ScoreOutcome::Computed(score) => {
+        assert_eq(score.entity_id, "DEU")
+        assert_true(bridge_near(score.coverage_ratio, 1.0, 1.0e-12))
+        assert_eq(score.breakdowns.length(), 2)
+        match profile.normalization {
+          @core.NormalizationMode::AnchoredPercent =>
+            assert_true(score.overall_score >= 0.0 && score.overall_score <= 100.0)
+          @core.NormalizationMode::ZScore =>
+            assert_true(score.overall_score > 1.0)
+        }
+      }
+      @core.ScoreOutcome::InsufficientData(_, _) =>
+        fail("expected Computed outcome for DEU")
+    }
+  }
+}
+
+///|
+test "bridge handles missing entity, blank entity_id, and invalid profile cleanly" {
+  @core.reset_loaded_snapshot()
+  ignore(
+    @core.load_snapshot(
+      bridge_example_world_data_json,
+      bridge_valid_manifest_json,
+    ),
+  )
+
+  let valid_profile_json = match
+    @core.encode_weight_profile(@core.default_presets()[0]) {
+    Ok(s) => s
+    Err(e) => fail("encode preset failed: \{e.code}")
+  }
+
+  // Missing entity returns InsufficientData(entity_id, NoValidClaims)
+  let missing_json = @core.compute_entity_detail("ZZZ", valid_profile_json)
+  match @core.decode_score_outcome(missing_json) {
+    Ok(@core.ScoreOutcome::InsufficientData(eid, reason)) => {
+      assert_eq(eid, "ZZZ")
+      assert_eq(reason, @core.InsufficientReason::NoValidClaims)
+    }
+    Ok(_) => fail("expected InsufficientData for missing entity")
+    Err(e) => fail("decode_score_outcome failed: \{e.code}")
+  }
+
+  // Blank entity_id returns CoreError
+  let blank_json = @core.compute_entity_detail("   ", valid_profile_json)
+  match @core.decode_core_error(blank_json) {
+    Ok(err) => assert_eq(err.code, "INVALID_ENTITY_ID")
+    Err(e) => fail("expected CoreError for blank entity_id, got \{e.code}")
+  }
+
+  // Invalid profile (ZScore + Geometric) returns CoreError
+  let invalid_profile : @core.WeightProfile = {
+    profile_id: "bad_combo",
+    normalization: @core.NormalizationMode::ZScore,
+    aggregation: @core.AggregationMode::Geometric,
+    min_coverage_ratio: 0.60,
+    min_trust_tier: @core.TrustTier::AnchoredSnapshot,
+    indicator_weights: Map([("wdi_gdp_pcap_ppp", 1.0)]),
+  }
+  let bad_profile_json = match @core.encode_weight_profile(invalid_profile) {
+    Ok(s) => s
+    Err(e) => fail("encode failed: \{e.code}")
+  }
+  match @core.decode_core_error(@core.compute_all_scores(bad_profile_json)) {
+    Ok(err) => assert_eq(err.code, "INVALID_MODE_COMBINATION")
+    Err(e) => fail("expected CoreError for ZScore+Geometric, got \{e.code}")
+  }
+  match
+    @core.decode_core_error(
+      @core.compute_entity_detail("DEU", bad_profile_json),
+    ) {
+    Ok(err) => assert_eq(err.code, "INVALID_MODE_COMBINATION")
+    Err(e) => fail("expected CoreError for ZScore+Geometric, got \{e.code}")
+  }
+
+  // Malformed JSON profile returns CoreError
+  match @core.decode_core_error(@core.compute_all_scores("{not-json")) {
+    Ok(err) => assert_eq(err.code, "JSON_PARSE_ERROR")
+    Err(e) => fail("expected JSON_PARSE_ERROR, got \{e.code}")
+  }
+}

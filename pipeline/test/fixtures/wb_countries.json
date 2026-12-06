@@ -1,0 +1,73 @@
+[
+  {
+    "page": 1,
+    "pages": 1,
+    "per_page": "7",
+    "total": 7
+  },
+  [
+    {
+      "id": "DEU",
+      "iso2Code": "DE",
+      "name": "Germany",
+      "region": {
+        "id": "ECS",
+        "value": "Europe & Central Asia"
+      }
+    },
+    {
+      "id": "EUU",
+      "iso2Code": "EU",
+      "name": "European Union",
+      "region": {
+        "id": "NA",
+        "value": "Aggregates"
+      }
+    },
+    {
+      "id": "FRA",
+      "iso2Code": "FR",
+      "name": "France",
+      "region": {
+        "id": "ECS",
+        "value": "Europe & Central Asia "
+      }
+    },
+    {
+      "id": "NOR",
+      "iso2Code": "NO",
+      "name": "Norway",
+      "region": {
+        "id": "ECS",
+        "value": "Europe & Central Asia"
+      }
+    },
+    {
+      "id": "SLB",
+      "iso2Code": "SB",
+      "name": "Solomon Islands",
+      "region": {
+        "id": "EAS",
+        "value": "East Asia & Pacific"
+      }
+    },
+    {
+      "id": "USA",
+      "iso2Code": "US",
+      "name": "United States",
+      "region": {
+        "id": "NAC",
+        "value": "North America"
+      }
+    },
+    {
+      "id": "WLD",
+      "iso2Code": "1W",
+      "name": "World",
+      "region": {
+        "id": "NA",
+        "value": "Aggregates"
+      }
+    }
+  ]
+]

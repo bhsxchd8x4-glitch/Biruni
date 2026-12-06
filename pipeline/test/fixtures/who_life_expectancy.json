@@ -1,0 +1,46 @@
+{
+  "value": [
+    {
+      "SpatialDimType": "GLOBAL",
+      "SpatialDim": "GLOBAL",
+      "TimeDim": 2023,
+      "NumericValue": 73.1
+    },
+    {
+      "SpatialDimType": "REGION",
+      "SpatialDim": "EUR",
+      "TimeDim": 2023,
+      "NumericValue": 78.2
+    },
+    {
+      "SpatialDimType": "COUNTRY",
+      "SpatialDim": "DEU",
+      "TimeDim": 2020,
+      "NumericValue": 81.1
+    },
+    {
+      "SpatialDimType": "COUNTRY",
+      "SpatialDim": "DEU",
+      "TimeDim": 2023,
+      "NumericValue": 81.4
+    },
+    {
+      "SpatialDimType": "COUNTRY",
+      "SpatialDim": "FRA",
+      "TimeDim": 2023,
+      "NumericValue": 82.8
+    },
+    {
+      "SpatialDimType": "COUNTRY",
+      "SpatialDim": "NOR",
+      "TimeDim": 2023,
+      "NumericValue": 83.2
+    },
+    {
+      "SpatialDimType": "COUNTRY",
+      "SpatialDim": "USA",
+      "TimeDim": 2023,
+      "NumericValue": 78.4
+    }
+  ]
+}

@@ -591,3 +591,110 @@ test "OBL-06 trust_tier_rank and filter_eligible_claims" {
   assert_eq(at_t3.length(), 1)
   assert_eq(at_t3[0].indicator_id, "ind_t3")
 }
+
+///|
+test "is_valid_proof enforces 64-char lowercase hex payload_sha256 on SourceUrlHash" {
+  assert_true(is_valid_proof(valid_source_proof()))
+
+  let placeholder_proof : VerificationRef = {
+    tier: AnchoredSnapshot,
+    payload: SourceUrlHash({
+      source_url: "https://example.org/data.json",
+      fetched_at_utc: "2026-12-06T00:00:00Z",
+      payload_sha256: "REPLACE_WITH_ACTUAL_SHA256",
+    }),
+  }
+  assert_false(is_valid_proof(placeholder_proof))
+
+  let uppercase_proof : VerificationRef = {
+    tier: AnchoredSnapshot,
+    payload: SourceUrlHash({
+      source_url: "https://example.org/data.json",
+      fetched_at_utc: "2026-12-06T00:00:00Z",
+      payload_sha256: "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    }),
+  }
+  assert_false(is_valid_proof(uppercase_proof))
+
+  let short_proof : VerificationRef = {
+    tier: AnchoredSnapshot,
+    payload: SourceUrlHash({
+      source_url: "https://example.org/data.json",
+      fetched_at_utc: "2026-12-06T00:00:00Z",
+      payload_sha256: "deadbeef",
+    }),
+  }
+  assert_false(is_valid_proof(short_proof))
+
+  let claim_bad_hash : Claim = {
+    ..make_valid_claim("ind_bad_hash", 50.0),
+    proofs: [placeholder_proof],
+  }
+  assert_eq(filter_eligible_claims([claim_bad_hash], AnchoredSnapshot).length(), 0)
+}
+
+///|
+test "validate_manifest enforces allowed anchor_type values" {
+  let good = make_valid_manifest()
+
+  // All three documented anchor types must pass
+  let multi_anchors : Manifest = {
+    ..good,
+    anchors: [
+      {
+        anchor_type: "git_commit",
+        anchor_ref: "main@\{sample_commit_sha()}",
+        anchored_at_utc: "2026-12-06T00:06:00Z",
+      },
+      {
+        anchor_type: "ipfs_cid",
+        anchor_ref: "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+        anchored_at_utc: "2026-12-06T00:06:10Z",
+      },
+      {
+        anchor_type: "midnight_tx",
+        anchor_ref: "0xmidnight_tx_001",
+        anchored_at_utc: "2026-12-06T00:06:20Z",
+      },
+    ],
+  }
+  match validate_manifest(multi_anchors) {
+    Ok(m) => assert_eq(m.anchors.length(), 3)
+    Err(e) => fail("expected all valid anchor types to pass, got \{e.code}")
+  }
+
+  // Unknown anchor type must be rejected
+  let bad_anchor_type : Manifest = {
+    ..good,
+    anchors: [
+      {
+        anchor_type: "unknown_anchor",
+        anchor_ref: "ref-1",
+        anchored_at_utc: "2026-12-06T00:06:00Z",
+      },
+    ],
+  }
+  match validate_manifest(bad_anchor_type) {
+    Err(e) => {
+      assert_eq(e.code, "INVALID_ANCHOR_TYPE")
+      assert_eq(e.path, Some("$.anchors[0].type"))
+    }
+    Ok(_) => fail("expected unknown anchor_type to be rejected")
+  }
+
+  // Blank anchor type must be rejected
+  let blank_anchor_type : Manifest = {
+    ..good,
+    anchors: [
+      {
+        anchor_type: "   ",
+        anchor_ref: "ref-1",
+        anchored_at_utc: "2026-12-06T00:06:00Z",
+      },
+    ],
+  }
+  match validate_manifest(blank_anchor_type) {
+    Err(e) => assert_eq(e.code, "INVALID_ANCHOR_TYPE")
+    Ok(_) => fail("expected blank anchor_type to be rejected")
+  }
+}

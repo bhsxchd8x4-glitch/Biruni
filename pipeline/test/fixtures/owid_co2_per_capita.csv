@@ -1,0 +1,10 @@
+country,year,iso_code,co2_per_capita
+World,2024,OWID_WRL,4.7
+Asia,2024,,4.5
+Germany,2019,DEU,8.5
+Germany,2024,DEU,7.1
+France,2024,FRA,4.2
+Norway,2024,NOR,7.4
+United States,2024,USA,14.2
+Taiwan,2024,TWN,11.6
+Solomon Islands,2024,SLB,0.0
