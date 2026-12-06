@@ -1,0 +1,353 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "biruni/core"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn aggregate_scores(Array[(Double, Double)], AggregationMode, NormalizationMode) -> Double
+
+pub fn classify_trend_delta(Double) -> TrendDirection
+
+pub fn compute_claim_trend(IndicatorSpec, Claim) -> (Double?, Double?, TrendDirection, Double?)
+
+pub fn compute_freshness_factor(Int32, Int32) -> Double
+
+pub fn decode_core_error(String) -> Result[CoreError, CoreError]
+
+pub fn decode_manifest(String) -> Result[Manifest, CoreError]
+
+pub fn decode_score_outcome(String) -> Result[ScoreOutcome, CoreError]
+
+pub fn decode_snapshot_summary(String) -> Result[SnapshotSummary, CoreError]
+
+pub fn decode_weight_profile(String) -> Result[WeightProfile, CoreError]
+
+pub fn decode_world_snapshot(String) -> Result[WorldSnapshot, CoreError]
+
+pub fn domain_key(Domain) -> String
+
+pub fn encode_core_error(CoreError) -> Result[String, CoreError]
+
+pub fn encode_manifest(Manifest) -> Result[String, CoreError]
+
+pub fn encode_score_outcome(ScoreOutcome) -> Result[String, CoreError]
+
+pub fn encode_score_outcomes(Array[ScoreOutcome]) -> Result[String, CoreError]
+
+pub fn encode_snapshot_summary(SnapshotSummary) -> Result[String, CoreError]
+
+pub fn encode_weight_profile(WeightProfile) -> Result[String, CoreError]
+
+pub fn encode_weight_profiles(Array[WeightProfile]) -> Result[String, CoreError]
+
+pub fn encode_world_snapshot(WorldSnapshot) -> Result[String, CoreError]
+
+pub fn filter_eligible_claims(Array[Claim], TrustTier) -> Array[Claim]
+
+pub fn format_core_error_json(CoreError) -> String
+
+pub fn highest_valid_trust_tier(Array[VerificationRef]) -> TrustTier?
+
+pub fn is_lowercase_hex(String, Int32) -> Bool
+
+pub fn is_valid_proof(VerificationRef) -> Bool
+
+pub fn normalize_indicator(IndicatorSpec, Double, NormalizationMode) -> Double
+
+pub fn score_all_entities(WorldSnapshot, WeightProfile) -> Array[ScoreOutcome]
+
+pub fn score_entity(WorldSnapshot, EntityRecord, WeightProfile) -> ScoreOutcome
+
+pub fn trust_tier_rank(TrustTier) -> Int32
+
+pub fn validate_manifest(Manifest) -> Result[Manifest, CoreError]
+
+pub fn validate_snapshot(WorldSnapshot) -> Result[WorldSnapshot, CoreError]
+
+pub fn validate_weight_profile(WeightProfile) -> Result[WeightProfile, CoreError]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AggregationMode {
+  Arithmetic
+  Geometric
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Claim {
+  claim_id : String
+  indicator_id : String
+  value : Double
+  observed_year : Int32
+  history : Array[HistoricalPoint]
+  proofs : Array[VerificationRef]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CoreError {
+  code : String
+  message : String
+  path : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CountriesGeoJsonArtifact {
+  path : String
+  sha256 : String
+  source : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Domain {
+  QualityOfLife
+  Economy
+  Ecology
+  RuleOfLawAndMedia
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EntityKind {
+  Country
+  Organization
+  MediaOutlet
+  Event
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EntityRecord {
+  id : String
+  kind : EntityKind
+  name : String
+  region : String
+  claims : Array[Claim]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EntityScore {
+  entity_id : String
+  overall_score : Double
+  domain_scores : Map[String, Double]
+  coverage_ratio : Double
+  freshness_score : Double
+  overall_trend : TrendDirection
+  breakdowns : Array[IndicatorBreakdown]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HistoricalPoint {
+  year : Int32
+  value : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IndicatorBreakdown {
+  indicator_id : String
+  raw_value : Double?
+  observed_year : Int32?
+  normalized_score : Double?
+  effective_weight : Double
+  freshness_factor : Double
+  delta_3y : Double?
+  delta_5y : Double?
+  trend : TrendDirection
+  highest_trust_tier : TrustTier?
+  proofs : Array[VerificationRef]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IndicatorSpec {
+  id : String
+  domain : Domain
+  label : String
+  unit : String
+  unit_scope : UnitScope
+  polarity : Polarity
+  transform : ScaleTransform
+  reliability : MethodReliability
+  anchor_min : Double
+  anchor_max : Double
+  reference_mean : Double
+  reference_stddev : Double
+  publisher : String
+  license : String
+  methodology_url : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum InsufficientReason {
+  CoverageBelowThreshold(Double, Double)
+  NoValidClaims
+  AllWeightsZero
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Manifest {
+  schema_version : String
+  snapshot_id : String
+  pipeline_commit_sha : String
+  artifacts : ManifestArtifacts
+  upstream_sources : Array[UpstreamSourceMeta]
+  anchors : Array[ManifestAnchor]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ManifestAnchor {
+  anchor_type : String
+  anchor_ref : String
+  anchored_at_utc : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ManifestArtifacts {
+  world_data : WorldDataArtifact
+  countries_geojson : CountriesGeoJsonArtifact
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MethodReliability {
+  High
+  Medium
+  Experimental
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MidnightZkProof {
+  network : String
+  contract_id : String
+  tx_ref : String
+  nullifier_hash : String
+  verified_rule_id : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum NormalizationMode {
+  AnchoredPercent
+  ZScore
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Polarity {
+  HigherIsBetter
+  LowerIsBetter
+  TargetBand(Double, Double)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ScaleTransform {
+  Linear
+  Log10
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ScoreOutcome {
+  Computed(EntityScore)
+  InsufficientData(String, InsufficientReason)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SignatureProof {
+  attester_id : String
+  algorithm : String
+  signature_hex : String
+  signed_at_utc : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SnapshotSummary {
+  schema_version : String
+  snapshot_id : String
+  reference_year : Int32
+  indicator_count : Int32
+  entity_count : Int32
+  claim_count : Int32
+  world_data_sha256 : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SourceUrlHashProof {
+  source_url : String
+  fetched_at_utc : String
+  payload_sha256 : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TrendDirection {
+  Improving
+  Stable
+  Declining
+  Unknown
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TrustTier {
+  Raw
+  AnchoredSnapshot
+  SignedMultiSource
+  ZkAttested
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum UnitScope {
+  PerCapita
+  Aggregate
+  Ratio
+  Index
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UpstreamSourceMeta {
+  id : String
+  endpoint : String
+  fetched_at_utc : String
+  raw_response_sha256 : String
+  license : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum VerificationPayload {
+  SourceUrlHash(SourceUrlHashProof)
+  CryptographicSignature(SignatureProof)
+  MidnightZk(MidnightZkProof)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct VerificationRef {
+  tier : TrustTier
+  payload : VerificationPayload
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WeightProfile {
+  profile_id : String
+  normalization : NormalizationMode
+  aggregation : AggregationMode
+  min_coverage_ratio : Double
+  min_trust_tier : TrustTier
+  indicator_weights : Map[String, Double]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WorldDataArtifact {
+  path : String
+  sha256 : String
+  byte_size : Int32
+  entity_count : Int32
+  claim_count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WorldSnapshot {
+  schema_version : String
+  snapshot_id : String
+  reference_year : Int32
+  indicators : Array[IndicatorSpec]
+  entities : Array[EntityRecord]
+}
+
+// Type aliases
+
+// Traits

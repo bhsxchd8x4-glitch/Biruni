@@ -1,0 +1,20 @@
+{
+  "name": "@biruni/pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "fetch:fixtures": "tsc -p tsconfig.json && node dist/src/fetch-fixtures.js",
+    "test:offline": "tsc -p tsconfig.test.json && node --test \"dist/test/**/*.test.js\""
+  },
+  "dependencies": {
+    "@biruni/schema": "workspace:*",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

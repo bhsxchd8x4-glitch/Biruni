@@ -9,83 +9,95 @@
 
 /// Trust level of a claim proof.
 /// Claims with `Raw` MUST NEVER enter productive score calculations (OBL-06).
+#derive(Eq, Debug)
 pub(all) enum TrustTier {
   Raw
   AnchoredSnapshot   // MVP (v1): Primary source URL + SHA-256 in Git manifest
   SignedMultiSource  // Phase 2: Cryptographic signature (ed25519 / ECDSA P-256)
   ZkAttested         // Phase 3: Midnight Compact contract + zk-SNARK
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) struct SourceUrlHashProof {
   source_url : String
   fetched_at_utc : String   // ISO-8601 UTC
   payload_sha256 : String   // 64-char lowercase hex
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) struct SignatureProof {
   attester_id : String      // Canonical attester / agent key identifier
   algorithm : String        // "ed25519" | "ecdsa-p256"
   signature_hex : String
   signed_at_utc : String
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) struct MidnightZkProof {
   network : String          // "mainnet" | "testnet"
   contract_id : String
   tx_ref : String
   nullifier_hash : String   // Prevents Sybil / double-voting while preserving privacy
   verified_rule_id : String // e.g. "co2_threshold_v1" | "unique_human_bridging"
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) enum VerificationPayload {
   SourceUrlHash(SourceUrlHashProof)
   CryptographicSignature(SignatureProof)
   MidnightZk(MidnightZkProof)
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) struct VerificationRef {
   tier : TrustTier
   payload : VerificationPayload
-} derive(Show, Eq)
+}
 
 // ============================================================================
 // 2. Indicator Specifications (incl. Dalio-inspired analytical dimensions)
 // ============================================================================
 
+#derive(Eq, Debug)
 pub(all) enum Domain {
   QualityOfLife
   Economy
   Ecology
   RuleOfLawAndMedia
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) enum Polarity {
   HigherIsBetter
   LowerIsBetter
   /// Optimal range (e.g., CPI inflation between 1.0% and 3.0%)
   TargetBand(Double, Double)
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) enum ScaleTransform {
   Linear
   Log10
-} derive(Show, Eq)
+}
 
 /// Separates per-capita performance from aggregate national scale.
+#derive(Eq, Debug)
 pub(all) enum UnitScope {
   PerCapita
   Aggregate
   Ratio
   Index
-} derive(Show, Eq)
+}
 
 /// Methodological confidence of the upstream measurement.
+#derive(Eq, Debug)
 pub(all) enum MethodReliability {
   High
   Medium
   Experimental
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) struct IndicatorSpec {
   id : String
   domain : Domain
@@ -102,24 +114,27 @@ pub(all) struct IndicatorSpec {
   publisher : String
   license : String
   methodology_url : String
-} derive(Show, Eq)
+}
 
 // ============================================================================
 // 3. Entities, Claims & Snapshot Container
 // ============================================================================
 
+#derive(Eq, Debug)
 pub(all) enum EntityKind {
   Country
   Organization
   MediaOutlet
   Event
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) struct HistoricalPoint {
   year : Int
   value : Double
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) struct Claim {
   claim_id : String                 // Canonical: "{entity_id}:{indicator_id}:{observed_year}"
   indicator_id : String
@@ -127,38 +142,43 @@ pub(all) struct Claim {
   observed_year : Int
   history : Array[HistoricalPoint]  // Sorted ascending by year
   proofs : Array[VerificationRef]   // Must be non-empty for productive scores
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) struct EntityRecord {
   id : String                       // Validated ISO-3166-1 Alpha-3 (for Country)
   kind : EntityKind
   name : String
   region : String
   claims : Array[Claim]             // Sorted by indicator_id
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) struct WorldSnapshot {
   schema_version : String           // "1.0.0"
   snapshot_id : String              // ISO-8601 UTC timestamp
   reference_year : Int
   indicators : Array[IndicatorSpec] // Sorted by id
   entities : Array[EntityRecord]    // Sorted by id
-} derive(Show, Eq)
+}
 
 // ============================================================================
 // 4. Weight Profiles & Glass-Box Score Output
 // ============================================================================
 
+#derive(Eq, Debug)
 pub(all) enum NormalizationMode {
   AnchoredPercent // Default: Winsorized [0.0, 100.0]
   ZScore          // Analytical mode: Standard deviations from reference mean
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) enum AggregationMode {
   Arithmetic      // Default: Weighted mean over available claims
   Geometric       // Non-compensatory damped geometric mean (floor = 1.0)
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) struct WeightProfile {
   profile_id : String
   normalization : NormalizationMode
@@ -166,15 +186,17 @@ pub(all) struct WeightProfile {
   min_coverage_ratio : Double       // Default: 0.60
   min_trust_tier : TrustTier        // Default: AnchoredSnapshot
   indicator_weights : Map[String, Double]
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) enum TrendDirection {
   Improving
   Stable
   Declining
   Unknown
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) struct IndicatorBreakdown {
   indicator_id : String
   raw_value : Double?
@@ -187,8 +209,9 @@ pub(all) struct IndicatorBreakdown {
   trend : TrendDirection
   highest_trust_tier : TrustTier?
   proofs : Array[VerificationRef]
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) struct EntityScore {
   entity_id : String
   overall_score : Double
@@ -197,15 +220,17 @@ pub(all) struct EntityScore {
   freshness_score : Double          // [0.0, 1.0]
   overall_trend : TrendDirection
   breakdowns : Array[IndicatorBreakdown]
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) enum InsufficientReason {
   CoverageBelowThreshold(Double, Double) // (actual, required)
   NoValidClaims
   AllWeightsZero
-} derive(Show, Eq)
+}
 
+#derive(Eq, Debug)
 pub(all) enum ScoreOutcome {
   Computed(EntityScore)
   InsufficientData(String, InsufficientReason)
-} derive(Show, Eq)
+}

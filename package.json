@@ -1,0 +1,8 @@
+{
+  "name": "biruni-workspace",
+  "private": true,
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

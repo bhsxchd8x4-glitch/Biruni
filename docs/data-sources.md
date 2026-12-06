@@ -11,7 +11,7 @@ All v1 sources must satisfy four rules:
 
 | Indicator ID | Domain | Label | Publisher | Upstream API / ID | Polarity | Transform | Unit Scope | Reliability |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `who_life_expectancy` | `QualityOfLife` | Life Expectancy at Birth (years) | WHO GHO | `WHOSIS_000001` (`Dim1 eq 'BTSX'`) | `HigherIsBetter` | `Linear` | `PerCapita` | `High` |
+| `who_life_expectancy` | `QualityOfLife` | Life Expectancy at Birth (years) | WHO GHO | `WHOSIS_000001` (`Dim1 eq 'SEX_BTSX'`) | `HigherIsBetter` | `Linear` | `PerCapita` | `High` |
 | `wdi_pm25_air_pollution` | `QualityOfLife` | PM2.5 Air Pollution (µg/m³) | World Bank (WDI) | `EN.ATM.PM25.MC.M3` | `LowerIsBetter` | `Log10` | `Ratio` | `Medium` |
 | `wdi_gdp_pcap_ppp` | `Economy` | GDP per Capita, PPP (Intl. $) | World Bank (WDI) | `NY.GDP.PCAP.PP.CD` | `HigherIsBetter` | `Log10` | `PerCapita` | `High` |
 | `wdi_gini_index` | `Economy` | Income Inequality (Gini Index) | World Bank (WDI) | `SI.POV.GINI` | `LowerIsBetter` | `Linear` | `Index` | `Medium` |
@@ -38,7 +38,7 @@ All v1 sources must satisfy four rules:
 - **Fallback:** Direct CSV exports from `v-dem.net` and `rsf.org` if Data360 schema changes.
 
 ### C. WHO Global Health Observatory (GHO OData API)
-- **URL:** `https://ghoapi.azureedge.net/api/WHOSIS_000001?$filter=Dim1 eq 'BTSX'`
+- **URL:** `https://ghoapi.azureedge.net/api/WHOSIS_000001?$filter=Dim1 eq 'SEX_BTSX'`
 - **Country Dimension:** `https://ghoapi.azureedge.net/api/DIMENSION/COUNTRY/DimensionValues`
 - **Key Field:** `SpatialDim` uses ISO-3166-1 Alpha-3 codes; `TimeDim` gives observation year.
 - **License:** Open WHO public data with attribution (no API key required).
