@@ -1,0 +1,11 @@
+{
+  "no-done-while-red": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node hooks/no_done_while_red.mjs",
+        "timeout": 180
+      }
+    ]
+  }
+}

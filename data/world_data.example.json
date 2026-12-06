@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "2026-12-06T00:00:00Z",
+  "reference_year": 2026,
+  "indicators": [
+    {
+      "id": "rsf_press_freedom",
+      "domain": "RuleOfLawAndMedia",
+      "label": "World Press Freedom Index",
+      "unit": "Score (0-100)",
+      "unit_scope": "Index",
+      "polarity": {
+        "type": "HigherIsBetter"
+      },
+      "transform": "Linear",
+      "reliability": "Medium",
+      "anchor_min": 20.0,
+      "anchor_max": 92.0,
+      "reference_mean": 56.4,
+      "reference_stddev": 19.8,
+      "publisher": "Reporters Without Borders (via World Bank Data360)",
+      "license": "External - Attribution Required",
+      "methodology_url": "https://rsf.org/en/methodology-used-compiling-world-press-freedom-index"
+    },
+    {
+      "id": "wdi_gdp_pcap_ppp",
+      "domain": "Economy",
+      "label": "GDP per capita (PPP)",
+      "unit": "Intl. $",
+      "unit_scope": "PerCapita",
+      "polarity": {
+        "type": "HigherIsBetter"
+      },
+      "transform": "Log10",
+      "reliability": "High",
+      "anchor_min": 1200.0,
+      "anchor_max": 95000.0,
+      "reference_mean": 24800.0,
+      "reference_stddev": 23100.0,
+      "publisher": "World Bank (WDI)",
+      "license": "CC-BY-4.0",
+      "methodology_url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD"
+    }
+  ],
+  "entities": [
+    {
+      "id": "DEU",
+      "kind": "Country",
+      "name": "Germany",
+      "region": "Europe & Central Asia",
+      "claims": [
+        {
+          "claim_id": "DEU:rsf_press_freedom:2025",
+          "indicator_id": "rsf_press_freedom",
+          "value": 83.84,
+          "observed_year": 2025,
+          "history": [
+            {
+              "year": 2020,
+              "value": 87.84
+            },
+            {
+              "year": 2022,
+              "value": 82.04
+            },
+            {
+              "year": 2025,
+              "value": 83.84
+            }
+          ],
+          "proofs": [
+            {
+              "tier": "AnchoredSnapshot",
+              "payload": {
+                "type": "SourceUrlHash",
+                "source_url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=RWB_PFI&INDICATOR=RWB_PFI_OVRL",
+                "fetched_at_utc": "2026-12-06T00:05:12Z",
+                "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            }
+          ]
+        },
+        {
+          "claim_id": "DEU:wdi_gdp_pcap_ppp:2025",
+          "indicator_id": "wdi_gdp_pcap_ppp",
+          "value": 72599.0,
+          "observed_year": 2025,
+          "history": [
+            {
+              "year": 2020,
+              "value": 56956.0
+            },
+            {
+              "year": 2022,
+              "value": 66132.0
+            },
+            {
+              "year": 2025,
+              "value": 72599.0
+            }
+          ],
+          "proofs": [
+            {
+              "tier": "AnchoredSnapshot",
+              "payload": {
+                "type": "SourceUrlHash",
+                "source_url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.CD?format=json&per_page=20000&date=2016:2026",
+                "fetched_at_utc": "2026-12-06T00:04:50Z",
+                "payload_sha256": "7d865e959b2466918c9863afca942d0fb89d7c9ac0c99bafc3749504ded97730"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

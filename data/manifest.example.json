@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "2026-12-06T00:00:00Z",
+  "pipeline_commit_sha": "0000000000000000000000000000000000000000",
+  "artifacts": {
+    "world_data": {
+      "path": "data/world_data.json",
+      "sha256": "REPLACE_WITH_ACTUAL_SHA256",
+      "byte_size": 0,
+      "entity_count": 195,
+      "claim_count": 1720
+    },
+    "countries_geojson": {
+      "path": "data/countries.geojson",
+      "sha256": "REPLACE_WITH_ACTUAL_SHA256",
+      "source": "Natural Earth 1:110m Admin 0 Countries (Public Domain)"
+    }
+  },
+  "upstream_sources": [
+    {
+      "id": "worldbank_wdi",
+      "endpoint": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.CD?format=json&per_page=20000&date=2016:2026",
+      "fetched_at_utc": "2026-12-06T00:04:50Z",
+      "raw_response_sha256": "7d865e959b2466918c9863afca942d0fb89d7c9ac0c99bafc3749504ded97730",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "anchors": [
+    {
+      "type": "git_commit",
+      "ref": "main@0000000000000000000000000000000000000000",
+      "anchored_at_utc": "2026-12-06T00:06:00Z"
+    }
+  ]
+}
