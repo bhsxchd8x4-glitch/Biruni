@@ -121,6 +121,13 @@ function buildChecks(repo, files) {
         shell: false,
       });
       checks.push({
+        label: "moon test --target wasm (core/)",
+        bin: moon,
+        args: ["test", "--frozen", "--deny-warn", "--target", "wasm"],
+        cwd: coreDir,
+        shell: false,
+      });
+      checks.push({
         label: "moon test --target js (core/)",
         bin: moon,
         args: ["test", "--frozen", "--deny-warn", "--target", "js"],
@@ -162,7 +169,27 @@ function buildChecks(repo, files) {
           shell: useShell,
         });
       }
+      if (touchedWeb && hasNpmScript(join(repo, "web", "package.json"), "build")) {
+        checks.push({
+          label: "web vite build",
+          bin: pnpm,
+          args: ["--filter", "@biruni/web", "build"],
+          cwd: repo,
+          shell: useShell,
+        });
+      }
     }
+  }
+
+  const archGuardPath = join(repo, ".agents", "checks", "arch_guard.mjs");
+  if (files.length > 0 && existsSync(archGuardPath)) {
+    checks.push({
+      label: "architecture guard",
+      bin: process.execPath,
+      args: [archGuardPath, repo],
+      cwd: repo,
+      shell: false,
+    });
   }
 
   return checks;

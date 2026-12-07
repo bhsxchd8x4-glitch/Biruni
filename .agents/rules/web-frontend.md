@@ -27,3 +27,9 @@ globs: **/web/**/*
   - Overall score, `TrendDirection` (`delta_3y` / `delta_5y`), `coverage_ratio`, and `freshness_score`.
   - Expandable per-indicator breakdown: raw value + `observed_year`, `unit_scope`, `reliability` badge, anchor range, normalized value, effective weight, `TrustTier` badge, and clickable primary source + methodology URLs.
 - **Neutrality & Attribution Footer:** Explicitly credit Natural Earth (noting its *de facto* boundary policy) and all upstream data publishers with their respective licenses.
+
+## Visual & Performance Gate (Layer 3 — Mandatory Before `@verifier`)
+- A green `svelte-check` / `vite build` is necessary but **not sufficient** for UI work packages (`WP-1.3a`–`WP-1.3c`).
+- Before invoking `@verifier`, verify the built or running app in the `browser` subagent and capture **at least two screenshots**: Desktop (`1440×900`) and Mobile (`390×844`) covering the active WP states (map choropleth + `InsufficientData` styling, preset/Z-score toggle in `WP-1.3b`, open Glass-Box drawer + footer in `WP-1.3c`).
+- Record real timing evidence proving slider recomputation stays `< 16 ms` (`WP-1.3b+`).
+- Pass the host-verified screenshot paths and timing output to `@verifier` so it can perform an independent multimodal inspection via `read_file`.

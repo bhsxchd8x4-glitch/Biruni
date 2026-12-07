@@ -1,0 +1,86 @@
+name: CI — Core, Workspace & Harness Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  moonbit-core:
+    name: MoonBit Core (check + wasm/js tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MoonBit CLI
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+
+      - name: Verify MoonBit Core
+        working-directory: core
+        run: |
+          moon version
+          moon check --frozen --deny-warn
+          moon test --frozen --deny-warn --target wasm
+          moon test --frozen --deny-warn --target js
+
+  typescript-and-harness:
+    name: TypeScript Workspace, Architecture Guard & SCA
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify @biruni/schema
+        run: |
+          pnpm --filter @biruni/schema build
+          pnpm --filter @biruni/schema typecheck
+          pnpm --filter @biruni/schema test
+
+      - name: Verify @biruni/pipeline (offline)
+        run: |
+          pnpm --filter @biruni/pipeline typecheck
+          pnpm --filter @biruni/pipeline test:offline
+
+      - name: Verify @biruni/web (when scaffolded)
+        run: |
+          if [ -f web/package.json ]; then
+            pnpm --filter @biruni/web check
+            pnpm --filter @biruni/web build
+          else
+            echo "web/ not scaffolded yet — skipping web gate"
+          fi
+
+      - name: Run architecture guard & harness self-tests
+        run: |
+          node .agents/checks/arch_guard.mjs
+          node --test .agents/checks/arch_guard.test.mjs .agents/evals/trace_eval.test.mjs
+
+      - name: Dependency vulnerability audit (SCA)
+        run: pnpm audit --audit-level=high

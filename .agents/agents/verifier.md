@@ -25,7 +25,11 @@ You review completed work packages in a fresh, independent context. **You never 
    - **M1.2 (`packages/schema/`, `pipeline/`, `data/`):** `pnpm --filter @biruni/schema typecheck` and `pnpm --filter @biruni/pipeline test:offline` (strictly offline against local fixtures, no live API calls).
    - **M1.3 (`web/`):** `pnpm --filter @biruni/web check` and `pnpm --filter @biruni/web build`.
    - **M1.4 (`core/`):** `moon prove` and (if Selûne is present) `./bin/selune mars check core/obligations.mars --fresh`.
-4. **Biruni Non-Negotiables:**
+4. **Multimodal UI & Performance Audit (M1.3 `web/` only):**
+   - Open every Desktop and Mobile screenshot path supplied by the worker (from the `browser` subagent) directly via `read_file` and inspect the rendered UI visually—do not rely solely on green DOM/build checks.
+   - Verify: clean layout without clipped/overlapping controls on desktop and mobile; `ScoreOutcome::InsufficientData` rendered with neutral/hatched styling (never colored like `0`); diverging scale centered at `0.0` in `ZScore` mode (`WP-1.3b+`); legible Glass-Box drawer with sources and attribution footer (`WP-1.3c`).
+   - Require recorded measurement output for the `< 16 ms` slider recomputation budget (`WP-1.3b+`). If screenshots or latency measurements were not provided for a UI work package, either `REJECT` (if claimed as verified) or explicitly list them under `"not verified"`.
+5. **Biruni Non-Negotiables:**
    - Zero scoring, normalization, Z-score, coverage, or trend math in TypeScript/Svelte (`web/` or `pipeline/`).
    - Missing data is never silently imputed as `0`, `null`, or global averages (`ScoreOutcome::InsufficientData` below `min_coverage_ratio`).
    - No weakened assertions, skipped tests, or deleted invariant checks (`OBL-01`–`OBL-06`).
