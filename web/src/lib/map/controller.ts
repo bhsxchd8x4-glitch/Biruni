@@ -1,6 +1,10 @@
 import type { NormalizationMode, ScoreOutcome } from "@biruni/schema";
-import type { FeatureCollection, LineString } from "geojson";
-import maplibregl, { type Map as MapLibreMap, type StyleSpecification } from "maplibre-gl";
+import type { FeatureCollection, Geometry, LineString } from "geojson";
+import maplibregl, {
+  type LngLatBoundsLike,
+  type Map as MapLibreMap,
+  type StyleSpecification,
+} from "maplibre-gl";
 import type { CountriesGeoJson, CountryFeatureProperties } from "../core/snapshot-loader";
 import {
   buildFillColorExpression,
@@ -166,6 +170,44 @@ function buildObservatoryStyle(
   };
 }
 
+function extendBoundsFromCoords(
+  coords: unknown,
+  acc: { minLon: number; minLat: number; maxLon: number; maxLat: number },
+): void {
+  if (!Array.isArray(coords) || coords.length === 0) return;
+  if (typeof coords[0] === "number" && typeof coords[1] === "number") {
+    const lon = coords[0];
+    const lat = coords[1];
+    if (lon < acc.minLon) acc.minLon = lon;
+    if (lon > acc.maxLon) acc.maxLon = lon;
+    if (lat < acc.minLat) acc.minLat = lat;
+    if (lat > acc.maxLat) acc.maxLat = lat;
+    return;
+  }
+  for (const child of coords) {
+    extendBoundsFromCoords(child, acc);
+  }
+}
+
+function geometryBounds(geometry: Geometry): LngLatBoundsLike | null {
+  const acc = { minLon: Infinity, minLat: Infinity, maxLon: -Infinity, maxLat: -Infinity };
+  if (geometry.type === "GeometryCollection") {
+    for (const g of geometry.geometries) {
+      if ("coordinates" in g) extendBoundsFromCoords(g.coordinates, acc);
+    }
+  } else {
+    extendBoundsFromCoords(geometry.coordinates, acc);
+  }
+  if (!Number.isFinite(acc.minLon) || !Number.isFinite(acc.maxLon)) return null;
+  // Countries spanning the antimeridian (e.g. Russia, Fiji, USA) produce >220° raw lon span;
+  // skip extreme antimeridian zoom jumps so the camera stays centered cleanly.
+  if (acc.maxLon - acc.minLon > 220) return null;
+  return [
+    [acc.minLon, acc.minLat],
+    [acc.maxLon, acc.maxLat],
+  ];
+}
+
 /**
  * Isolated imperative MapLibre GL JS controller.
  * All score/mode updates mutate MapLibre feature-states directly without
@@ -174,6 +216,7 @@ function buildObservatoryStyle(
 export class BiruniMapController {
   private readonly map: MapLibreMap;
   private readonly knownFeatureIds: Set<string>;
+  private readonly featureBoundsById: Map<string, LngLatBoundsLike>;
   private readonly callbacks: MapControllerCallbacks;
   private isLoaded = false;
   private pendingScores: { outcomes: ScoreOutcome[]; mode: NormalizationMode } | null = null;
@@ -195,6 +238,14 @@ export class BiruniMapController {
         .map((f) => f.properties?.id)
         .filter((id): id is string => typeof id === "string" && id.length > 0),
     );
+    this.featureBoundsById = new Map();
+    for (const f of countriesGeoJson.features) {
+      const id = f.properties?.id;
+      if (typeof id === "string" && id.length > 0 && f.geometry) {
+        const bounds = geometryBounds(f.geometry);
+        if (bounds) this.featureBoundsById.set(id, bounds);
+      }
+    }
 
     const compactViewport = container.clientWidth < 640;
 
@@ -324,6 +375,20 @@ export class BiruniMapController {
     if (id !== null && this.knownFeatureIds.has(id)) {
       this.map.setFeatureState({ source: COUNTRIES_SOURCE_ID, id }, { selected: true });
     }
+  }
+
+  public focusCountry(id: string): void {
+    if (!this.isLoaded) return;
+    const bounds = this.featureBoundsById.get(id);
+    if (!bounds) return;
+    const wideViewport = this.map.getContainer().clientWidth > 768;
+    this.map.fitBounds(bounds, {
+      padding: wideViewport
+        ? { top: 140, bottom: 80, left: 60, right: 440 }
+        : { top: 155, bottom: 260, left: 28, right: 28 },
+      maxZoom: 4.2,
+      duration: 650,
+    });
   }
 
   public applyScores(outcomes: ScoreOutcome[], mode: NormalizationMode): void {

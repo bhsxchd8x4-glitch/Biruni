@@ -1,5 +1,5 @@
-// Biruni PWA Service Worker — Offline-First Shell + Verifiable Snapshot Cache
-const CACHE_NAME = "biruni-pwa-v1";
+// Biruni PWA Service Worker — Fresh-Online + Offline-Capable Cache Strategy
+const CACHE_NAME = "biruni-pwa-v2";
 const PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -37,41 +37,41 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for canonical snapshot artifacts so weekly updates arrive when online,
-  // falling back cleanly to the last verified cached snapshot when offline.
-  if (url.pathname.startsWith("/data/")) {
+  // Cache-first ONLY for Vite content-hashed immutable bundles under /assets/
+  if (url.pathname.startsWith("/assets/")) {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((response) => {
           if (response.ok) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
           return response;
-        })
-        .catch(() => caches.match(request)),
+        });
+      }),
     );
     return;
   }
 
-  // Cache-first for Vite-hashed immutable assets & navigation shell
+  // Network-first with offline cache fallback for HTML navigation, manifest, and /data/*
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => {
+    fetch(request)
+      .then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(() =>
+        caches.match(request).then((cached) => {
+          if (cached) return cached;
           if (request.mode === "navigate") {
             return caches.match("/index.html");
           }
           return new Response("Offline", { status: 503, statusText: "Offline" });
-        });
-    }),
+        }),
+      ),
   );
 });

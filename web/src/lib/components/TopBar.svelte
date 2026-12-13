@@ -1,16 +1,36 @@
 <script lang="ts">
-  import type { SnapshotSummary } from "@biruni/schema";
+  import type { NormalizationMode, ScoreOutcome, SnapshotSummary } from "@biruni/schema";
   import type { IntegrityCheck } from "../core/snapshot-loader";
+  import type { SelectedCountry } from "../map/controller";
+  import CountrySearch from "./CountrySearch.svelte";
 
   interface Props {
     summary: SnapshotSummary;
     integrity: IntegrityCheck;
     computedCount: number;
     insufficientCount: number;
+    countries: SelectedCountry[];
+    outcomeById: Map<string, ScoreOutcome>;
+    mode: NormalizationMode;
     isOffline?: boolean;
+    onSelectCountry: (country: SelectedCountry) => void;
+    onOpenGuide: () => void;
+    onOpenAttribution: () => void;
   }
 
-  let { summary, integrity, computedCount, insufficientCount, isOffline = false }: Props = $props();
+  let {
+    summary,
+    integrity,
+    computedCount,
+    insufficientCount,
+    countries,
+    outcomeById,
+    mode,
+    isOffline = false,
+    onSelectCountry,
+    onOpenGuide,
+    onOpenAttribution,
+  }: Props = $props();
 
   const integrityLabel = $derived(
     integrity.status === "verified"
@@ -39,19 +59,35 @@
 
   <div class="divider desktop-only" aria-hidden="true"></div>
 
-  <span
+  <CountrySearch {countries} {outcomeById} {mode} onSelect={onSelectCountry} />
+
+  <button
+    type="button"
     class="pill pill-integrity"
     class:verified={integrity.status === "verified"}
     class:mismatch={integrity.status === "mismatch"}
-    title={`Snapshot ${summary.snapshot_id} (${summary.claim_count} claims across ${summary.indicator_count} indicators)`}
+    onclick={onOpenAttribution}
+    aria-label="Inspect snapshot SHA-256 verification and upstream sources"
+    title={`Snapshot ${summary.snapshot_id} (${summary.claim_count} claims across ${summary.indicator_count} indicators) — click for sources & SHA-256 hashes`}
   >
     <span class="dot" aria-hidden="true"></span>
-    <span class="mono">{integrityLabel}</span>
+    <span class="mono hide-mobile">{integrityLabel}</span>
     <span class="sep desktop-only">·</span>
     <span class="desktop-only tabular">
       {computedCount} scored / {insufficientCount} insufficient
     </span>
-  </span>
+  </button>
+
+  <button
+    type="button"
+    class="guide-btn"
+    onclick={onOpenGuide}
+    aria-label="How Biruni works"
+    title="How Biruni works"
+  >
+    <span class="q-mark" aria-hidden="true">?</span>
+    <span class="guide-label hide-mobile">Guide</span>
+  </button>
 
   {#if isOffline}
     <span class="pill pill-offline" title="Running offline from cached snapshot">Offline</span>
@@ -63,20 +99,20 @@
     position: absolute;
     top: 14px;
     left: 16px;
-    z-index: 20;
+    z-index: 24;
     width: fit-content;
     max-width: calc(100vw - 32px);
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 8px 14px;
+    gap: 10px;
+    padding: 7px 12px;
     border-radius: var(--radius-md);
   }
 
   .brand {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     flex-shrink: 0;
   }
 
@@ -118,16 +154,25 @@
   }
 
   .pill {
+    appearance: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
     border-radius: 999px;
+    font-family: var(--font-sans);
     font-size: 0.72rem;
     color: var(--text-secondary);
     background: rgba(148, 163, 184, 0.08);
     border: 1px solid var(--border-subtle);
     white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .pill:hover {
+    background: rgba(148, 163, 184, 0.15);
+    color: var(--text-primary);
   }
 
   .sep {
@@ -161,11 +206,48 @@
     background: var(--accent-danger);
   }
 
+  .guide-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(217, 171, 86, 0.08);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+
+  .guide-btn:hover {
+    background: rgba(217, 171, 86, 0.18);
+    border-color: var(--border-gold);
+  }
+
+  .q-mark {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+  }
+
   .pill-offline {
     color: var(--accent-gold);
     border-color: var(--border-gold);
     background: rgba(217, 171, 86, 0.12);
     font-weight: 600;
+    cursor: default;
+  }
+
+  @media (max-width: 960px) {
+    .desktop-only {
+      display: none;
+    }
   }
 
   @media (max-width: 640px) {
@@ -175,17 +257,20 @@
       right: 10px;
       width: auto;
       max-width: none;
-      justify-content: space-between;
-      padding: 6px 10px;
-      gap: 8px;
+      padding: 5px 8px;
+      gap: 6px;
     }
 
-    .desktop-only {
+    .hide-mobile {
       display: none;
     }
 
-    .pill {
-      padding: 3px 8px;
+    .pill-integrity {
+      padding: 6px;
+    }
+
+    .guide-btn {
+      padding: 4px 8px;
     }
   }
 </style>

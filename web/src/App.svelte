@@ -21,6 +21,7 @@
   import ControlBar from "./lib/components/ControlBar.svelte";
   import CountryDrawer from "./lib/components/CountryDrawer.svelte";
   import HoverCard from "./lib/components/HoverCard.svelte";
+  import HowItWorksModal from "./lib/components/HowItWorksModal.svelte";
   import MapLegend from "./lib/components/MapLegend.svelte";
   import TopBar from "./lib/components/TopBar.svelte";
   import WeightsPanel from "./lib/components/WeightsPanel.svelte";
@@ -47,6 +48,7 @@
 
   let weightsOpen = $state<boolean>(false);
   let attributionOpen = $state<boolean>(false);
+  let guideOpen = $state<boolean>(false);
   let shareCopied = $state<boolean>(false);
   let isOffline = $state<boolean>(
     typeof navigator !== "undefined" ? !navigator.onLine : false,
@@ -88,6 +90,17 @@
   });
 
   const hoveredOutcome = $derived(hovered ? (outcomeById.get(hovered.id) ?? null) : null);
+
+  const searchableCountries = $derived.by(() => {
+    if (!loadedData) return [] as SelectedCountry[];
+    return loadedData.countriesGeoJson.features
+      .map((f) => ({
+        id: f.properties.id,
+        name: f.properties.name,
+        region: f.properties.region,
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  });
 
   let controllerRef: BiruniMapController | null = null;
   let urlTimer: ReturnType<typeof setTimeout> | null = null;
@@ -364,6 +377,22 @@
     };
   });
 
+  function handleSelectFromSearch(country: SelectedCountry): void {
+    selected = country;
+    controllerRef?.setSelectedCountry(country.id);
+    controllerRef?.focusCountry(country.id);
+    if (activeProfile) {
+      selectedDetail = bridge.compute_entity_detail(
+        country.id,
+        JSON.stringify(activeProfile),
+      );
+    }
+    if (typeof window !== "undefined" && window.innerWidth <= 768) {
+      weightsOpen = false;
+    }
+    syncUrl(true);
+  }
+
   function clearSelection(): void {
     selected = null;
     selectedDetail = null;
@@ -373,7 +402,9 @@
 
   function handleWindowKeydown(e: KeyboardEvent): void {
     if (e.key === "Escape") {
-      if (attributionOpen) {
+      if (guideOpen) {
+        guideOpen = false;
+      } else if (attributionOpen) {
         attributionOpen = false;
       } else if (weightsOpen) {
         weightsOpen = false;
@@ -415,7 +446,17 @@
       integrity={loadedData.integrity}
       computedCount={snapshotCounts.computed}
       insufficientCount={snapshotCounts.insufficient}
+      countries={searchableCountries}
+      {outcomeById}
+      mode={activeProfile.normalization}
       {isOffline}
+      onSelectCountry={handleSelectFromSearch}
+      onOpenGuide={() => {
+        guideOpen = true;
+      }}
+      onOpenAttribution={() => {
+        attributionOpen = true;
+      }}
     />
 
     <ControlBar
@@ -505,6 +546,14 @@
         manifest={loadedData.manifest}
         onClose={() => {
           attributionOpen = false;
+        }}
+      />
+    {/if}
+
+    {#if guideOpen}
+      <HowItWorksModal
+        onClose={() => {
+          guideOpen = false;
         }}
       />
     {/if}
