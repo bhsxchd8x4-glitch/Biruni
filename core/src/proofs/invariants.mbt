@@ -71,7 +71,11 @@ pub fn scaled_coverage_invariant(
 } {
   let base = check_coverage_bps(covered_w, total_w, min_bps)
   let scaled = check_coverage_bps(covered_w * k, total_w * k, min_bps)
-  base == scaled
+  if base {
+    scaled
+  } else {
+    !scaled
+  }
 }
 
 ///|
