@@ -1,0 +1,87 @@
+import {
+  CoreErrorSchema,
+  LoadSnapshotResultSchema,
+  ScoreOutcomeSchema,
+  ScoreOutcomesSchema,
+  WeightProfilesSchema,
+  type CoreBridge,
+  type LoadSnapshotResult,
+  type RawCoreBridge,
+  type ScoreOutcome,
+  type WeightProfile,
+} from "@biruni/schema";
+import * as rawMoonBitCore from "../../../vendor/biruni-core/core.js";
+
+export class CoreBridgeError extends Error {
+  readonly code: string;
+  readonly path: string | null;
+
+  constructor(code: string, message: string, path: string | null = null) {
+    super(path ? `[${code}] ${message} (${path})` : `[${code}] ${message}`);
+    this.name = "CoreBridgeError";
+    this.code = code;
+    this.path = path;
+  }
+}
+
+function parseJsonOrThrow(raw: string, operation: string): unknown {
+  try {
+    return JSON.parse(raw);
+  } catch (err) {
+    throw new CoreBridgeError(
+      "INVALID_BRIDGE_JSON",
+      `MoonBit core returned malformed JSON from ${operation}: ${String(err)}`,
+    );
+  }
+}
+
+function throwIfCoreError(parsed: unknown): void {
+  const maybeErr = CoreErrorSchema.safeParse(parsed);
+  if (maybeErr.success) {
+    throw new CoreBridgeError(
+      maybeErr.data.code,
+      maybeErr.data.message,
+      maybeErr.data.path ?? null,
+    );
+  }
+}
+
+/**
+ * Wraps the compiled MoonBit 1.0 RC1 ESM module (`web/vendor/biruni-core/core.js`)
+ * with strict `@biruni/schema` Zod validation on every boundary call.
+ */
+export function createCoreBridge(raw: RawCoreBridge = rawMoonBitCore): CoreBridge {
+  return {
+    load_snapshot(snapshot_json: string, manifest_json: string): LoadSnapshotResult {
+      const parsed = parseJsonOrThrow(
+        raw.load_snapshot(snapshot_json, manifest_json),
+        "load_snapshot",
+      );
+      return LoadSnapshotResultSchema.parse(parsed);
+    },
+
+    compute_all_scores(profile_json: string): ScoreOutcome[] {
+      const parsed = parseJsonOrThrow(
+        raw.compute_all_scores(profile_json),
+        "compute_all_scores",
+      );
+      throwIfCoreError(parsed);
+      return ScoreOutcomesSchema.parse(parsed);
+    },
+
+    compute_entity_detail(entity_id: string, profile_json: string): ScoreOutcome {
+      const parsed = parseJsonOrThrow(
+        raw.compute_entity_detail(entity_id, profile_json),
+        "compute_entity_detail",
+      );
+      throwIfCoreError(parsed);
+      return ScoreOutcomeSchema.parse(parsed);
+    },
+
+    get_presets(): WeightProfile[] {
+      const parsed = parseJsonOrThrow(raw.get_presets(), "get_presets");
+      throwIfCoreError(parsed);
+      return WeightProfilesSchema.parse(parsed);
+    },
+  };
+}

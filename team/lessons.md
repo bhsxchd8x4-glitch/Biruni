@@ -12,7 +12,9 @@
 - World Bank Data360 RSF (`RWB_PFI_OVRL`) returns both `UNIT_MEASURE === "SCORE"` and `"RANK"` rows — always filter strictly to `UNIT_MEASURE === "SCORE"`.
 
 ## Frontend (`web/` — Svelte 5 + MapLibre)
-- _(no entries yet)_
+- pnpm v12 requires `allowBuilds: { esbuild: true }` (not `onlyBuiltDependencies`) in `pnpm-workspace.yaml` so Vite's `esbuild` postinstall runs cleanly.
+- Sync the compiled MoonBit ESM artifact to `web/vendor/biruni-core/` (outside `web/src/` so `arch_guard.mjs` scans only app source and GitHub CI `typescript-and-harness` builds `web/` without needing MoonBit CLI).
+- Register MapLibre's `styleimagemissing` listener for canvas-generated patterns (`insufficient-data-hatch`) to avoid first-frame missing-image warnings.
 
 ## Orchestrator & Workflow
 - `.agents/agents/verifier.md`: never list both `read_file` and `view_file` under `tools` (both resolve to `read_file` and fail subagent executor init).

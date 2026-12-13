@@ -1,0 +1,369 @@
+import type { NormalizationMode, ScoreOutcome } from "@biruni/schema";
+import type { FeatureCollection, LineString } from "geojson";
+import maplibregl, { type Map as MapLibreMap, type StyleSpecification } from "maplibre-gl";
+import type { CountriesGeoJson, CountryFeatureProperties } from "../core/snapshot-loader";
+import {
+  buildFillColorExpression,
+  createInsufficientHatchImage,
+  OBSERVATORY_COLORS,
+} from "./palette";
+
+const COUNTRIES_SOURCE_ID = "biruni-countries";
+const GRATICULE_SOURCE_ID = "biruni-graticule";
+const HATCH_IMAGE_ID = "insufficient-data-hatch";
+
+export interface HoveredCountry {
+  id: string;
+  name: string;
+  region: string;
+  x: number;
+  y: number;
+}
+
+export interface SelectedCountry {
+  id: string;
+  name: string;
+  region: string;
+}
+
+export interface MapControllerCallbacks {
+  onHover?: (country: HoveredCountry | null) => void;
+  onSelect?: (country: SelectedCountry | null) => void;
+}
+
+/**
+ * Generates a lightweight 30-degree celestial/cartographic graticule for the
+ * Dark Observatory aesthetic with zero external tile dependencies.
+ */
+function buildGraticuleGeoJson(): FeatureCollection<LineString, { kind: "equator" | "grid" }> {
+  const features: FeatureCollection<LineString, { kind: "equator" | "grid" }>["features"] = [];
+
+  for (let lon = -180; lon <= 180; lon += 30) {
+    const coords: [number, number][] = [];
+    for (let lat = -84; lat <= 84; lat += 6) {
+      coords.push([lon, lat]);
+    }
+    features.push({
+      type: "Feature",
+      properties: { kind: "grid" },
+      geometry: { type: "LineString", coordinates: coords },
+    });
+  }
+
+  for (let lat = -60; lat <= 60; lat += 30) {
+    const coords: [number, number][] = [];
+    for (let lon = -180; lon <= 180; lon += 6) {
+      coords.push([lon, lat]);
+    }
+    features.push({
+      type: "Feature",
+      properties: { kind: lat === 0 ? "equator" : "grid" },
+      geometry: { type: "LineString", coordinates: coords },
+    });
+  }
+
+  return { type: "FeatureCollection", features };
+}
+
+function buildObservatoryStyle(
+  countriesGeoJson: CountriesGeoJson,
+  initialMode: NormalizationMode,
+): StyleSpecification {
+  return {
+    version: 8,
+    name: "Biruni Dark Observatory",
+    sources: {
+      [GRATICULE_SOURCE_ID]: {
+        type: "geojson",
+        data: buildGraticuleGeoJson(),
+      },
+      [COUNTRIES_SOURCE_ID]: {
+        type: "geojson",
+        data: countriesGeoJson,
+        promoteId: "id",
+      },
+    },
+    layers: [
+      {
+        id: "observatory-ocean",
+        type: "background",
+        paint: {
+          "background-color": OBSERVATORY_COLORS.ocean,
+        },
+      },
+      {
+        id: "observatory-graticule",
+        type: "line",
+        source: GRATICULE_SOURCE_ID,
+        paint: {
+          "line-color": [
+            "case",
+            ["==", ["get", "kind"], "equator"],
+            OBSERVATORY_COLORS.equator,
+            OBSERVATORY_COLORS.graticule,
+          ],
+          "line-width": ["case", ["==", ["get", "kind"], "equator"], 1.0, 0.6],
+          "line-dasharray": [4, 4],
+        },
+      },
+      {
+        id: "countries-fill",
+        type: "fill",
+        source: COUNTRIES_SOURCE_ID,
+        paint: {
+          "fill-color": buildFillColorExpression(initialMode),
+          "fill-opacity": 0.94,
+        },
+      },
+      {
+        id: "countries-insufficient-hatch",
+        type: "fill",
+        source: COUNTRIES_SOURCE_ID,
+        paint: {
+          "fill-pattern": HATCH_IMAGE_ID,
+          "fill-opacity": [
+            "case",
+            ["==", ["feature-state", "status"], "insufficient"],
+            0.9,
+            0,
+          ],
+        },
+      },
+      {
+        id: "countries-border",
+        type: "line",
+        source: COUNTRIES_SOURCE_ID,
+        paint: {
+          "line-color": OBSERVATORY_COLORS.border,
+          "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.55, 4, 1.0, 7, 1.4],
+          "line-opacity": 0.9,
+        },
+      },
+      {
+        id: "countries-hover-outline",
+        type: "line",
+        source: COUNTRIES_SOURCE_ID,
+        paint: {
+          "line-color": [
+            "case",
+            ["boolean", ["feature-state", "selected"], false],
+            OBSERVATORY_COLORS.selectedBorder,
+            ["boolean", ["feature-state", "hover"], false],
+            OBSERVATORY_COLORS.hoverBorder,
+            "rgba(0,0,0,0)",
+          ],
+          "line-width": [
+            "case",
+            ["boolean", ["feature-state", "selected"], false],
+            2.1,
+            ["boolean", ["feature-state", "hover"], false],
+            1.4,
+            0,
+          ],
+        },
+      },
+    ],
+  };
+}
+
+/**
+ * Isolated imperative MapLibre GL JS controller.
+ * All score/mode updates mutate MapLibre feature-states directly without
+ * re-rendering Svelte component trees or rebuilding GeoJSON sources.
+ */
+export class BiruniMapController {
+  private readonly map: MapLibreMap;
+  private readonly knownFeatureIds: Set<string>;
+  private readonly callbacks: MapControllerCallbacks;
+  private isLoaded = false;
+  private pendingScores: { outcomes: ScoreOutcome[]; mode: NormalizationMode } | null = null;
+  private currentMode: NormalizationMode;
+  private hoveredId: string | null = null;
+  private selectedId: string | null = null;
+  private destroyed = false;
+
+  constructor(
+    container: HTMLElement,
+    countriesGeoJson: CountriesGeoJson,
+    initialMode: NormalizationMode,
+    callbacks: MapControllerCallbacks = {},
+  ) {
+    this.callbacks = callbacks;
+    this.currentMode = initialMode;
+    this.knownFeatureIds = new Set(
+      countriesGeoJson.features
+        .map((f) => f.properties?.id)
+        .filter((id): id is string => typeof id === "string" && id.length > 0),
+    );
+
+    const compactViewport = container.clientWidth < 640;
+
+    this.map = new maplibregl.Map({
+      container,
+      style: buildObservatoryStyle(countriesGeoJson, initialMode),
+      center: compactViewport ? [15, 16] : [12, 18],
+      zoom: compactViewport ? 0.65 : 1.45,
+      minZoom: 0.4,
+      maxZoom: 7.5,
+      renderWorldCopies: false,
+      dragRotate: false,
+      pitchWithRotate: false,
+      touchPitch: false,
+      attributionControl: false,
+    });
+
+    this.map.addControl(
+      new maplibregl.NavigationControl({ showCompass: false, visualizePitch: false }),
+      "bottom-right",
+    );
+
+    this.map.on("styleimagemissing", (e) => {
+      if (this.destroyed || e.id !== HATCH_IMAGE_ID) return;
+      if (!this.map.hasImage(HATCH_IMAGE_ID)) {
+        this.map.addImage(HATCH_IMAGE_ID, createInsufficientHatchImage(16), { pixelRatio: 1 });
+      }
+    });
+
+    this.map.on("load", () => {
+      if (this.destroyed) return;
+      if (!this.map.hasImage(HATCH_IMAGE_ID)) {
+        this.map.addImage(HATCH_IMAGE_ID, createInsufficientHatchImage(16), { pixelRatio: 1 });
+      }
+      this.isLoaded = true;
+      if (this.pendingScores) {
+        const pending = this.pendingScores;
+        this.pendingScores = null;
+        this.applyScores(pending.outcomes, pending.mode);
+      }
+      if (this.selectedId !== null && this.knownFeatureIds.has(this.selectedId)) {
+        this.map.setFeatureState(
+          { source: COUNTRIES_SOURCE_ID, id: this.selectedId },
+          { selected: true },
+        );
+      }
+    });
+
+    this.bindInteractions();
+  }
+
+  private bindInteractions(): void {
+    this.map.on("mousemove", "countries-fill", (e) => {
+      const feature = e.features?.[0];
+      const props = feature?.properties as Partial<CountryFeatureProperties> | undefined;
+      const id = typeof props?.id === "string" ? props.id : null;
+      if (!id) return;
+
+      this.map.getCanvas().style.cursor = "pointer";
+      if (this.hoveredId !== id) {
+        if (this.hoveredId !== null) {
+          this.map.setFeatureState(
+            { source: COUNTRIES_SOURCE_ID, id: this.hoveredId },
+            { hover: false },
+          );
+        }
+        this.hoveredId = id;
+        this.map.setFeatureState({ source: COUNTRIES_SOURCE_ID, id }, { hover: true });
+      }
+
+      this.callbacks.onHover?.({
+        id,
+        name: props?.name ?? id,
+        region: props?.region ?? "",
+        x: e.point.x,
+        y: e.point.y,
+      });
+    });
+
+    this.map.on("mouseleave", "countries-fill", () => {
+      this.map.getCanvas().style.cursor = "";
+      if (this.hoveredId !== null) {
+        this.map.setFeatureState(
+          { source: COUNTRIES_SOURCE_ID, id: this.hoveredId },
+          { hover: false },
+        );
+        this.hoveredId = null;
+      }
+      this.callbacks.onHover?.(null);
+    });
+
+    this.map.on("click", "countries-fill", (e) => {
+      const feature = e.features?.[0];
+      const props = feature?.properties as Partial<CountryFeatureProperties> | undefined;
+      const id = typeof props?.id === "string" ? props.id : null;
+      if (!id) return;
+
+      this.setSelectedCountry(id);
+      this.callbacks.onSelect?.({
+        id,
+        name: props?.name ?? id,
+        region: props?.region ?? "",
+      });
+    });
+
+    this.map.on("click", (e) => {
+      const hits = this.map.queryRenderedFeatures(e.point, { layers: ["countries-fill"] });
+      if (hits.length === 0 && this.selectedId !== null) {
+        this.setSelectedCountry(null);
+        this.callbacks.onSelect?.(null);
+      }
+    });
+  }
+
+  public setSelectedCountry(id: string | null): void {
+    if (!this.isLoaded) {
+      this.selectedId = id;
+      return;
+    }
+    if (this.selectedId !== null && this.knownFeatureIds.has(this.selectedId)) {
+      this.map.setFeatureState(
+        { source: COUNTRIES_SOURCE_ID, id: this.selectedId },
+        { selected: false },
+      );
+    }
+    this.selectedId = id;
+    if (id !== null && this.knownFeatureIds.has(id)) {
+      this.map.setFeatureState({ source: COUNTRIES_SOURCE_ID, id }, { selected: true });
+    }
+  }
+
+  public applyScores(outcomes: ScoreOutcome[], mode: NormalizationMode): void {
+    if (!this.isLoaded) {
+      this.pendingScores = { outcomes, mode };
+      return;
+    }
+
+    if (mode !== this.currentMode) {
+      this.currentMode = mode;
+      this.map.setPaintProperty("countries-fill", "fill-color", buildFillColorExpression(mode));
+    }
+
+    for (const outcome of outcomes) {
+      if (outcome.type === "Computed") {
+        const id = outcome.score.entity_id;
+        if (!this.knownFeatureIds.has(id)) continue;
+        this.map.setFeatureState(
+          { source: COUNTRIES_SOURCE_ID, id },
+          {
+            status: "computed",
+            score: outcome.score.overall_score,
+          },
+        );
+      } else {
+        const id = outcome.entity_id;
+        if (!this.knownFeatureIds.has(id)) continue;
+        this.map.setFeatureState(
+          { source: COUNTRIES_SOURCE_ID, id },
+          {
+            status: "insufficient",
+            score: null,
+          },
+        );
+      }
+    }
+  }
+
+  public destroy(): void {
+    this.destroyed = true;
+    this.map.remove();
+  }
+}
