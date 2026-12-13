@@ -3,13 +3,273 @@
 // and packages/schema/src/bridge.ts (`RawCoreBridge`).
 
 ///|
+priv struct CachedClaimMetrics {
+  indicator_idx : Int
+  domain : Domain
+  anchored_score : Double
+  zscore_value : Double
+  freshness : Double
+  norm_delta : Double?
+  highest_tier : TrustTier
+}
+
+///|
+priv struct CachedEntityMetrics {
+  id : String
+  claims : Array[CachedClaimMetrics]
+}
+
+///|
+priv struct CachedSnapshotIndex {
+  indicator_ids : Array[String]
+  entities : Array[CachedEntityMetrics]
+}
+
+///|
 /// Module-level immutable snapshot cache populated by `load_snapshot`.
 let loaded_snapshot : Ref[WorldSnapshot?] = Ref(None)
+
+///|
+/// Precomputed profile-independent per-claim metrics for `< 16 ms` live map scoring.
+let loaded_snapshot_index : Ref[CachedSnapshotIndex?] = Ref(None)
 
 ///|
 /// Clears the cached snapshot in module memory (primarily for isolated unit tests).
 pub fn reset_loaded_snapshot() -> Unit {
   loaded_snapshot.val = None
+  loaded_snapshot_index.val = None
+}
+
+///|
+fn build_snapshot_index(snapshot : WorldSnapshot) -> CachedSnapshotIndex {
+  let sorted_indicators = snapshot.indicators.copy()
+  sorted_indicators.sort_by(fn(a, b) { a.id.compare(b.id) })
+
+  let indicator_ids : Array[String] = []
+  let indicator_idx_map : Map[String, Int] = Map([])
+  for i, spec in sorted_indicators {
+    indicator_ids.push(spec.id)
+    indicator_idx_map.set(spec.id, i)
+  }
+
+  let sorted_entities = snapshot.entities.copy()
+  sorted_entities.sort_by(fn(a, b) { a.id.compare(b.id) })
+
+  let entities : Array[CachedEntityMetrics] = []
+  for entity in sorted_entities {
+    let sorted_claims = entity.claims.copy()
+    sorted_claims.sort_by(fn(a, b) {
+      let cmp = a.indicator_id.compare(b.indicator_id)
+      if cmp != 0 {
+        cmp
+      } else {
+        a.claim_id.compare(b.claim_id)
+      }
+    })
+    let seen_indicators : Map[String, Bool] = Map([])
+    let cached_claims : Array[CachedClaimMetrics] = []
+    for claim in sorted_claims {
+      if !claim.value.is_finite() {
+        continue
+      }
+      if seen_indicators.contains(claim.indicator_id) {
+        continue
+      }
+      match indicator_idx_map.get(claim.indicator_id) {
+        None => continue
+        Some(idx) =>
+          match highest_valid_trust_tier(claim.proofs) {
+            None => continue
+            Some(tier) => {
+              let spec = sorted_indicators[idx]
+              let anchored_score = normalize_indicator(
+                spec,
+                claim.value,
+                AnchoredPercent,
+              )
+              let zscore_value = normalize_indicator(spec, claim.value, ZScore)
+              let freshness = compute_freshness_factor(
+                snapshot.reference_year,
+                claim.observed_year,
+              )
+              let (_, _, _, norm_delta) = compute_claim_trend(spec, claim)
+              seen_indicators.set(claim.indicator_id, true)
+              cached_claims.push({
+                indicator_idx: idx,
+                domain: spec.domain,
+                anchored_score,
+                zscore_value,
+                freshness,
+                norm_delta,
+                highest_tier: tier,
+              })
+            }
+          }
+      }
+    }
+    entities.push({ id: entity.id, claims: cached_claims })
+  }
+  { indicator_ids, entities }
+}
+
+///|
+fn score_indexed_entities_for_map(
+  index : CachedSnapshotIndex,
+  profile : WeightProfile,
+) -> Array[ScoreOutcome] {
+  let n_ind = index.indicator_ids.length()
+  let active_weights : Array[Double] = []
+  let mut total_active_weight = 0.0
+  for i = 0; i < n_ind; i = i + 1 {
+    let id = index.indicator_ids[i]
+    let w = match profile.indicator_weights.get(id) {
+      Some(v) => if v.is_finite() && v > 0.0 { v } else { 0.0 }
+      None => 0.0
+    }
+    active_weights.push(w)
+    total_active_weight = total_active_weight + w
+  }
+
+  let outcomes : Array[ScoreOutcome] = []
+  if total_active_weight <= 0.0 || !total_active_weight.is_finite() {
+    for entity in index.entities {
+      outcomes.push(InsufficientData(entity.id, AllWeightsZero))
+    }
+    return outcomes
+  }
+
+  let min_tier_rank = trust_tier_rank(profile.min_trust_tier)
+  let min_required_coverage = if profile.min_coverage_ratio < 0.0 {
+    0.0
+  } else if profile.min_coverage_ratio > 1.0 {
+    1.0
+  } else {
+    profile.min_coverage_ratio
+  }
+
+  for entity in index.entities {
+    let mut covered_weight = 0.0
+    let mut active_eligible_count = 0
+    let mut freshness_weighted_sum = 0.0
+    let mut trend_weighted_sum = 0.0
+    let mut trend_weight_sum = 0.0
+    let overall_pairs : Array[(Double, Double)] = []
+    let qol_pairs : Array[(Double, Double)] = []
+    let econ_pairs : Array[(Double, Double)] = []
+    let eco_pairs : Array[(Double, Double)] = []
+    let law_pairs : Array[(Double, Double)] = []
+
+    for claim in entity.claims {
+      if trust_tier_rank(claim.highest_tier) < min_tier_rank {
+        continue
+      }
+      let w = active_weights[claim.indicator_idx]
+      if w <= 0.0 {
+        continue
+      }
+      covered_weight = covered_weight + w
+      active_eligible_count = active_eligible_count + 1
+      let norm_score = match profile.normalization {
+        AnchoredPercent => claim.anchored_score
+        ZScore => claim.zscore_value
+      }
+      overall_pairs.push((w, norm_score))
+      match claim.domain {
+        QualityOfLife => qol_pairs.push((w, norm_score))
+        Economy => econ_pairs.push((w, norm_score))
+        Ecology => eco_pairs.push((w, norm_score))
+        RuleOfLawAndMedia => law_pairs.push((w, norm_score))
+      }
+      freshness_weighted_sum = freshness_weighted_sum + w * claim.freshness
+      match claim.norm_delta {
+        Some(nd) => {
+          trend_weighted_sum = trend_weighted_sum + w * nd
+          trend_weight_sum = trend_weight_sum + w
+        }
+        None => ()
+      }
+    }
+
+    if active_eligible_count == 0 || covered_weight <= 0.0 {
+      outcomes.push(InsufficientData(entity.id, NoValidClaims))
+      continue
+    }
+
+    let raw_cov = covered_weight / total_active_weight
+    let coverage_ratio = if raw_cov < 0.0 {
+      0.0
+    } else if raw_cov > 1.0 {
+      1.0
+    } else {
+      raw_cov
+    }
+    if coverage_ratio < min_required_coverage {
+      outcomes.push(
+        InsufficientData(
+          entity.id,
+          CoverageBelowThreshold(coverage_ratio, min_required_coverage),
+        ),
+      )
+      continue
+    }
+
+    let overall_score = aggregate_scores(
+      overall_pairs,
+      profile.aggregation,
+      profile.normalization,
+    )
+    let domain_scores : Map[String, Double] = Map([])
+    if !eco_pairs.is_empty() {
+      domain_scores.set(
+        domain_key(Ecology),
+        aggregate_scores(eco_pairs, profile.aggregation, profile.normalization),
+      )
+    }
+    if !econ_pairs.is_empty() {
+      domain_scores.set(
+        domain_key(Economy),
+        aggregate_scores(econ_pairs, profile.aggregation, profile.normalization),
+      )
+    }
+    if !qol_pairs.is_empty() {
+      domain_scores.set(
+        domain_key(QualityOfLife),
+        aggregate_scores(qol_pairs, profile.aggregation, profile.normalization),
+      )
+    }
+    if !law_pairs.is_empty() {
+      domain_scores.set(
+        domain_key(RuleOfLawAndMedia),
+        aggregate_scores(law_pairs, profile.aggregation, profile.normalization),
+      )
+    }
+    let raw_fresh = freshness_weighted_sum / covered_weight
+    let freshness_score = if raw_fresh < 0.0 {
+      0.0
+    } else if raw_fresh > 1.0 {
+      1.0
+    } else {
+      raw_fresh
+    }
+    let overall_trend = if trend_weight_sum > 0.0 {
+      classify_trend_delta(trend_weighted_sum / trend_weight_sum)
+    } else {
+      Unknown
+    }
+
+    outcomes.push(
+      Computed({
+        entity_id: entity.id,
+        overall_score,
+        domain_scores,
+        coverage_ratio,
+        freshness_score,
+        overall_trend,
+        breakdowns: [],
+      }),
+    )
+  }
+  outcomes
 }
 
 ///|
@@ -125,6 +385,7 @@ pub fn load_snapshot(
   }
 
   loaded_snapshot.val = Some(canonical_snapshot)
+  loaded_snapshot_index.val = Some(build_snapshot_index(canonical_snapshot))
 
   let summary : SnapshotSummary = {
     schema_version: canonical_snapshot.schema_version,
@@ -167,6 +428,42 @@ pub fn compute_all_scores(profile_json : String) -> String {
     Err(e) => return format_core_error_json(e)
   }
   let outcomes = score_all_entities(snapshot, valid_profile)
+  match encode_score_outcomes(outcomes) {
+    Ok(encoded) => encoded
+    Err(e) => format_core_error_json(e)
+  }
+}
+
+///|
+/// Fast batch map-coloring variant of `compute_all_scores`: produces bit-identical
+/// `overall_score`, `domain_scores`, `coverage_ratio`, `freshness_score`, and `overall_trend`
+/// for every entity while omitting heavy per-indicator `breakdowns`/`proofs` payloads so live
+/// slider recomputation stays well below 16 ms.
+#export_name("compute_map_scores")
+pub fn compute_map_scores(profile_json : String) -> String {
+  let snapshot = match loaded_snapshot.val {
+    Some(s) => s
+    None =>
+      return format_core_error_json(
+        make_core_error(
+          "SNAPSHOT_NOT_LOADED",
+          "no snapshot has been loaded; call load_snapshot first",
+          None,
+        ),
+      )
+  }
+  let raw_profile = match decode_weight_profile(profile_json) {
+    Ok(p) => p
+    Err(e) => return format_core_error_json(e)
+  }
+  let valid_profile = match validate_weight_profile(raw_profile) {
+    Ok(p) => p
+    Err(e) => return format_core_error_json(e)
+  }
+  let outcomes = match loaded_snapshot_index.val {
+    Some(idx) => score_indexed_entities_for_map(idx, valid_profile)
+    None => score_all_entities_for_map(snapshot, valid_profile)
+  }
   match encode_score_outcomes(outcomes) {
     Ok(encoded) => encoded
     Err(e) => format_core_error_json(e)

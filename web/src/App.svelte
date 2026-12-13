@@ -1,5 +1,11 @@
 <script lang="ts">
-  import type { ScoreOutcome } from "@biruni/schema";
+  import { untrack } from "svelte";
+  import type {
+    AggregationMode,
+    NormalizationMode,
+    ScoreOutcome,
+    WeightProfile,
+  } from "@biruni/schema";
   import { createCoreBridge } from "./lib/core/bridge";
   import { bootBiruniSnapshot, type LoadedBiruniData } from "./lib/core/snapshot-loader";
   import {
@@ -7,23 +13,46 @@
     type HoveredCountry,
     type SelectedCountry,
   } from "./lib/map/controller";
+  import {
+    parsePerspectiveFromUrl,
+    serializePerspectiveToSearch,
+  } from "./lib/state/url-sync";
+  import ControlBar from "./lib/components/ControlBar.svelte";
   import HoverCard from "./lib/components/HoverCard.svelte";
   import MapLegend from "./lib/components/MapLegend.svelte";
   import TopBar from "./lib/components/TopBar.svelte";
+  import WeightsPanel from "./lib/components/WeightsPanel.svelte";
+
+  interface BiruniPerfWindow extends Window {
+    __biruniPerf?: {
+      lastMs: number;
+      samples: number[];
+      count: number;
+    };
+  }
 
   const bridge = createCoreBridge();
 
   let mapContainer = $state<HTMLDivElement | null>(null);
   let loadedData = $state<LoadedBiruniData | null>(null);
   let bootError = $state<string | null>(null);
+
+  let basePresetId = $state<string>("balanced");
+  let activeProfile = $state<WeightProfile | null>(null);
+  let hasCustomWeights = $state<boolean>(false);
+  let mapOutcomes = $state<ScoreOutcome[]>([]);
+  let lastComputeMs = $state<number | null>(null);
+
+  let weightsOpen = $state<boolean>(false);
+  let shareCopied = $state<boolean>(false);
+
   let hovered = $state<HoveredCountry | null>(null);
   let selected = $state<SelectedCountry | null>(null);
   let selectedDetail = $state<ScoreOutcome | null>(null);
 
   const outcomeById = $derived.by(() => {
     const map = new Map<string, ScoreOutcome>();
-    if (!loadedData) return map;
-    for (const outcome of loadedData.initialOutcomes) {
+    for (const outcome of mapOutcomes) {
       const id = outcome.type === "Computed" ? outcome.score.entity_id : outcome.entity_id;
       map.set(id, outcome);
     }
@@ -31,10 +60,12 @@
   });
 
   const snapshotCounts = $derived.by(() => {
-    if (!loadedData) return { computed: 0, insufficient: 0, mappedComputed: 0, mappedInsufficient: 0 };
+    if (!loadedData) {
+      return { computed: 0, insufficient: 0, mappedComputed: 0, mappedInsufficient: 0 };
+    }
     let computed = 0;
     let insufficient = 0;
-    for (const outcome of loadedData.initialOutcomes) {
+    for (const outcome of mapOutcomes) {
       if (outcome.type === "Computed") computed++;
       else insufficient++;
     }
@@ -53,15 +84,224 @@
   const hoveredOutcome = $derived(hovered ? (outcomeById.get(hovered.id) ?? null) : null);
 
   let controllerRef: BiruniMapController | null = null;
+  let urlTimer: ReturnType<typeof setTimeout> | null = null;
+  let copyTimer: ReturnType<typeof setTimeout> | null = null;
+
+  function recordTiming(ms: number): void {
+    lastComputeMs = ms;
+    if (typeof window === "undefined") return;
+    const w = window as BiruniPerfWindow;
+    const prev = w.__biruniPerf ?? { lastMs: ms, samples: [], count: 0 };
+    const samples = [...prev.samples.slice(-29), ms];
+    w.__biruniPerf = { lastMs: ms, samples, count: prev.count + 1 };
+  }
+
+  function findCountryById(data: LoadedBiruniData, id: string): SelectedCountry | null {
+    const match = data.countriesGeoJson.features.find((f) => f.properties.id === id);
+    if (!match) return null;
+    return {
+      id: match.properties.id,
+      name: match.properties.name,
+      region: match.properties.region,
+    };
+  }
+
+  function syncUrl(immediate: boolean): void {
+    if (!loadedData || !activeProfile || typeof window === "undefined") return;
+    const targetSearch = serializePerspectiveToSearch(
+      basePresetId,
+      activeProfile,
+      loadedData.presets,
+      selected?.id ?? null,
+    );
+    const apply = () => {
+      if (window.location.search === targetSearch) return;
+      const nextUrl = `${window.location.pathname}${targetSearch}${window.location.hash}`;
+      window.history.replaceState(null, "", nextUrl);
+    };
+    if (urlTimer !== null) {
+      clearTimeout(urlTimer);
+      urlTimer = null;
+    }
+    if (immediate) {
+      apply();
+    } else {
+      urlTimer = setTimeout(() => {
+        urlTimer = null;
+        apply();
+      }, 120);
+    }
+  }
+
+  function applyProfileUpdate(nextProfile: WeightProfile, immediateUrl: boolean): void {
+    activeProfile = nextProfile;
+    const profileJson = JSON.stringify(nextProfile);
+
+    const t0 = performance.now();
+    const outcomes = bridge.compute_map_scores(profileJson);
+    controllerRef?.applyScores(outcomes, nextProfile.normalization);
+    const elapsed = performance.now() - t0;
+
+    mapOutcomes = outcomes;
+    recordTiming(elapsed);
+
+    if (selected) {
+      selectedDetail = bridge.compute_entity_detail(selected.id, profileJson);
+    }
+    syncUrl(immediateUrl);
+  }
+
+  function applyStateFromUrl(data: LoadedBiruniData, search: string): void {
+    const parsed = parsePerspectiveFromUrl(
+      search,
+      data.presets,
+      data.indicators.map((i) => i.id),
+    );
+    basePresetId = parsed.basePresetId;
+    hasCustomWeights = parsed.hasCustomWeights;
+
+    const focusCountry = parsed.focusId ? findCountryById(data, parsed.focusId) : null;
+    selected = focusCountry;
+    controllerRef?.setSelectedCountry(focusCountry?.id ?? null);
+
+    const profileJson = JSON.stringify(parsed.profile);
+    const t0 = performance.now();
+    const outcomes = bridge.compute_map_scores(profileJson);
+    controllerRef?.applyScores(outcomes, parsed.profile.normalization);
+    const elapsed = performance.now() - t0;
+
+    activeProfile = parsed.profile;
+    mapOutcomes = outcomes;
+    recordTiming(elapsed);
+
+    selectedDetail = focusCountry
+      ? bridge.compute_entity_detail(focusCountry.id, profileJson)
+      : null;
+  }
+
+  function handleSelectPreset(presetId: string): void {
+    if (!loadedData || !activeProfile) return;
+    const preset = loadedData.presets.find((p) => p.profile_id === presetId);
+    if (!preset) return;
+    basePresetId = preset.profile_id;
+    hasCustomWeights = false;
+
+    const nextProfile: WeightProfile = {
+      ...preset,
+      normalization: activeProfile.normalization,
+      aggregation:
+        activeProfile.normalization === "ZScore" ? "Arithmetic" : activeProfile.aggregation,
+      indicator_weights: { ...preset.indicator_weights },
+    };
+    applyProfileUpdate(nextProfile, true);
+  }
+
+  function handleChangeNormalization(mode: NormalizationMode): void {
+    if (!activeProfile || activeProfile.normalization === mode) return;
+    const nextAgg: AggregationMode =
+      mode === "ZScore" ? "Arithmetic" : activeProfile.aggregation;
+    applyProfileUpdate(
+      {
+        ...activeProfile,
+        normalization: mode,
+        aggregation: nextAgg,
+      },
+      true,
+    );
+  }
+
+  function handleChangeAggregation(agg: AggregationMode): void {
+    if (!activeProfile || activeProfile.aggregation === agg) return;
+    if (activeProfile.normalization === "ZScore" && agg === "Geometric") return;
+    applyProfileUpdate(
+      {
+        ...activeProfile,
+        aggregation: agg,
+      },
+      true,
+    );
+  }
+
+  function handleWeightChange(indicatorId: string, value: number): void {
+    if (!loadedData || !activeProfile) return;
+    const nextWeights = { ...activeProfile.indicator_weights, [indicatorId]: value };
+    const baseline = loadedData.presets.find((p) => p.profile_id === basePresetId);
+    let custom = false;
+    if (baseline) {
+      for (const [k, v] of Object.entries(nextWeights)) {
+        if (Math.abs(v - (baseline.indicator_weights[k] ?? 0)) > 1e-6) {
+          custom = true;
+          break;
+        }
+      }
+    }
+    hasCustomWeights = custom;
+    applyProfileUpdate(
+      {
+        ...activeProfile,
+        profile_id: custom ? `${basePresetId}_custom` : basePresetId,
+        indicator_weights: nextWeights,
+      },
+      false,
+    );
+  }
+
+  function handleResetPreset(): void {
+    if (!loadedData || !activeProfile) return;
+    const baseline = loadedData.presets.find((p) => p.profile_id === basePresetId);
+    if (!baseline) return;
+    hasCustomWeights = false;
+    applyProfileUpdate(
+      {
+        ...activeProfile,
+        profile_id: baseline.profile_id,
+        indicator_weights: { ...baseline.indicator_weights },
+      },
+      true,
+    );
+  }
+
+  function handleEqualWeights(): void {
+    if (!loadedData || !activeProfile) return;
+    const equalWeights: Record<string, number> = {};
+    for (const ind of loadedData.indicators) {
+      equalWeights[ind.id] = 1.0;
+    }
+    hasCustomWeights = true;
+    applyProfileUpdate(
+      {
+        ...activeProfile,
+        profile_id: `${basePresetId}_custom`,
+        indicator_weights: equalWeights,
+      },
+      true,
+    );
+  }
+
+  function handleShareLink(): void {
+    syncUrl(true);
+    if (typeof window === "undefined") return;
+    const url = window.location.href;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url).catch(() => {});
+    }
+    shareCopied = true;
+    if (copyTimer !== null) clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      shareCopied = false;
+      copyTimer = null;
+    }, 1800);
+  }
 
   // Boot snapshot + MoonBit core once on mount
   $effect(() => {
     let cancelled = false;
     bootBiruniSnapshot(bridge)
       .then((data) => {
-        if (!cancelled) {
-          loadedData = data;
-        }
+        if (cancelled) return;
+        loadedData = data;
+        const initialSearch = typeof window !== "undefined" ? window.location.search : "";
+        applyStateFromUrl(data, initialSearch);
       })
       .catch((err: unknown) => {
         if (!cancelled) {
@@ -73,35 +313,41 @@
     };
   });
 
-  // Mount isolated imperative MapLibre controller once data + container are ready
+  // Mount isolated imperative MapLibre controller ONCE when data + container are ready.
+  // Use `untrack` for mutable perspective state so slider/preset updates never remount MapLibre.
   $effect(() => {
     const container = mapContainer;
     const data = loadedData;
     if (!container || !data) return;
 
-    const controller = new BiruniMapController(
-      container,
-      data.countriesGeoJson,
-      data.initialProfile.normalization,
-      {
-        onHover: (country) => {
-          hovered = country;
-        },
-        onSelect: (country) => {
-          selected = country;
-          if (country) {
-            selectedDetail = bridge.compute_entity_detail(
-              country.id,
-              JSON.stringify(data.initialProfile),
-            );
-          } else {
-            selectedDetail = null;
-          }
-        },
+    const initialNorm = untrack(() => activeProfile?.normalization ?? "AnchoredPercent");
+    const controller = new BiruniMapController(container, data.countriesGeoJson, initialNorm, {
+      onHover: (country) => {
+        hovered = country;
       },
-    );
+      onSelect: (country) => {
+        selected = country;
+        const currentProfile = activeProfile;
+        if (country && currentProfile) {
+          selectedDetail = bridge.compute_entity_detail(
+            country.id,
+            JSON.stringify(currentProfile),
+          );
+        } else {
+          selectedDetail = null;
+        }
+        syncUrl(true);
+      },
+    });
     controllerRef = controller;
-    controller.applyScores(data.initialOutcomes, data.initialProfile.normalization);
+    untrack(() => {
+      if (mapOutcomes.length > 0 && activeProfile) {
+        controller.applyScores(mapOutcomes, activeProfile.normalization);
+      }
+      if (selected) {
+        controller.setSelectedCountry(selected.id);
+      }
+    });
 
     return () => {
       controllerRef = null;
@@ -113,16 +359,26 @@
     selected = null;
     selectedDetail = null;
     controllerRef?.setSelectedCountry(null);
+    syncUrl(true);
   }
 
   function handleWindowKeydown(e: KeyboardEvent): void {
-    if (e.key === "Escape" && selected) {
-      clearSelection();
+    if (e.key === "Escape") {
+      if (weightsOpen) {
+        weightsOpen = false;
+      } else if (selected) {
+        clearSelection();
+      }
     }
+  }
+
+  function handleWindowPopstate(): void {
+    if (!loadedData || typeof window === "undefined") return;
+    applyStateFromUrl(loadedData, window.location.search);
   }
 </script>
 
-<svelte:window onkeydown={handleWindowKeydown} />
+<svelte:window onkeydown={handleWindowKeydown} onpopstate={handleWindowPopstate} />
 
 <main class="viewport">
   <div
@@ -133,28 +389,60 @@
 
   <div class="observatory-vignette" aria-hidden="true"></div>
 
-  {#if loadedData}
+  {#if loadedData && activeProfile}
     <TopBar
       summary={loadedData.summary}
       integrity={loadedData.integrity}
-      activeProfile={loadedData.initialProfile}
       computedCount={snapshotCounts.computed}
       insufficientCount={snapshotCounts.insufficient}
     />
 
+    <ControlBar
+      presets={loadedData.presets}
+      {basePresetId}
+      {hasCustomWeights}
+      normalization={activeProfile.normalization}
+      aggregation={activeProfile.aggregation}
+      {weightsOpen}
+      {lastComputeMs}
+      onSelectPreset={handleSelectPreset}
+      onChangeNormalization={handleChangeNormalization}
+      onChangeAggregation={handleChangeAggregation}
+      onToggleWeights={() => {
+        weightsOpen = !weightsOpen;
+      }}
+      onShareLink={handleShareLink}
+      {shareCopied}
+    />
+
+    {#if weightsOpen}
+      <WeightsPanel
+        indicators={loadedData.indicators}
+        weights={activeProfile.indicator_weights}
+        {hasCustomWeights}
+        {lastComputeMs}
+        onWeightChange={handleWeightChange}
+        onResetPreset={handleResetPreset}
+        onEqualWeights={handleEqualWeights}
+        onClose={() => {
+          weightsOpen = false;
+        }}
+      />
+    {/if}
+
     <MapLegend
-      mode={loadedData.initialProfile.normalization}
+      mode={activeProfile.normalization}
       mappedComputed={snapshotCounts.mappedComputed}
       mappedInsufficient={snapshotCounts.mappedInsufficient}
     />
 
-    {#if hovered && hovered.id !== selected?.id}
+    {#if hovered && hovered.id !== selected?.id && !weightsOpen}
       <HoverCard
         name={hovered.name}
         id={hovered.id}
         region={hovered.region}
         outcome={hoveredOutcome}
-        mode={loadedData.initialProfile.normalization}
+        mode={activeProfile.normalization}
         x={hovered.x}
         y={hovered.y}
       />
@@ -166,7 +454,7 @@
         id={selected.id}
         region={selected.region}
         outcome={selectedDetail}
-        mode={loadedData.initialProfile.normalization}
+        mode={activeProfile.normalization}
         pinned={true}
         onClose={clearSelection}
       />

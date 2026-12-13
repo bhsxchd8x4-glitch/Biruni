@@ -1,0 +1,390 @@
+<script lang="ts">
+  import type { AggregationMode, NormalizationMode, WeightProfile } from "@biruni/schema";
+
+  interface Props {
+    presets: WeightProfile[];
+    basePresetId: string;
+    hasCustomWeights: boolean;
+    normalization: NormalizationMode;
+    aggregation: AggregationMode;
+    weightsOpen: boolean;
+    lastComputeMs: number | null;
+    onSelectPreset: (presetId: string) => void;
+    onChangeNormalization: (mode: NormalizationMode) => void;
+    onChangeAggregation: (agg: AggregationMode) => void;
+    onToggleWeights: () => void;
+    onShareLink: () => void;
+    shareCopied: boolean;
+  }
+
+  let {
+    presets,
+    basePresetId,
+    hasCustomWeights,
+    normalization,
+    aggregation,
+    weightsOpen,
+    lastComputeMs,
+    onSelectPreset,
+    onChangeNormalization,
+    onChangeAggregation,
+    onToggleWeights,
+    onShareLink,
+    shareCopied,
+  }: Props = $props();
+
+  const PRESET_TITLES: Record<string, string> = {
+    balanced: "Balanced",
+    economy: "Economy",
+    ecology: "Ecology",
+    freedom_and_media: "Freedom & Media",
+  };
+
+  function presetTitle(id: string): string {
+    return (
+      PRESET_TITLES[id] ??
+      id
+        .split("_")
+        .map((part) => (part.length > 0 ? part.charAt(0).toUpperCase() + part.slice(1) : part))
+        .join(" ")
+    );
+  }
+
+  const isZScore = $derived(normalization === "ZScore");
+</script>
+
+<nav class="control-bar glass-panel" aria-label="Perspective and scoring controls">
+  <div class="group presets-group" role="group" aria-label="Perspective presets">
+    {#each presets as preset (preset.profile_id)}
+      <button
+        type="button"
+        class="preset-btn"
+        class:active={basePresetId === preset.profile_id}
+        aria-pressed={basePresetId === preset.profile_id}
+        onclick={() => onSelectPreset(preset.profile_id)}
+      >
+        {presetTitle(preset.profile_id)}
+        {#if basePresetId === preset.profile_id && hasCustomWeights}
+          <span class="custom-dot" title="Modified weights" aria-label="modified"></span>
+        {/if}
+      </button>
+    {/each}
+  </div>
+
+  <div class="sep" aria-hidden="true"></div>
+
+  <div class="group modes-group">
+    <div class="segmented" role="group" aria-label="Normalization mode">
+      <button
+        type="button"
+        class="seg-btn"
+        class:active={normalization === "AnchoredPercent"}
+        aria-pressed={normalization === "AnchoredPercent"}
+        onclick={() => onChangeNormalization("AnchoredPercent")}
+      >
+        0–100
+      </button>
+      <button
+        type="button"
+        class="seg-btn"
+        class:active={normalization === "ZScore"}
+        aria-pressed={normalization === "ZScore"}
+        onclick={() => onChangeNormalization("ZScore")}
+      >
+        Z-Score
+      </button>
+    </div>
+
+    <div class="segmented" role="group" aria-label="Aggregation mode">
+      <button
+        type="button"
+        class="seg-btn"
+        class:active={aggregation === "Arithmetic"}
+        aria-pressed={aggregation === "Arithmetic"}
+        onclick={() => onChangeAggregation("Arithmetic")}
+      >
+        Arith
+      </button>
+      <button
+        type="button"
+        class="seg-btn"
+        class:active={aggregation === "Geometric"}
+        aria-pressed={aggregation === "Geometric"}
+        disabled={isZScore}
+        title={isZScore
+          ? "Geometric mean requires 0–100 Anchored scale"
+          : "Non-compensatory geometric mean (floor 1.0)"}
+        onclick={() => onChangeAggregation("Geometric")}
+      >
+        Geom
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="action-btn"
+      class:active={weightsOpen}
+      aria-expanded={weightsOpen}
+      aria-controls="weights-panel"
+      onclick={onToggleWeights}
+    >
+      <span class="sliders-icon" aria-hidden="true">☰</span>
+      <span>Weights</span>
+      {#if hasCustomWeights}
+        <span class="badge-custom">Custom</span>
+      {/if}
+    </button>
+
+    <button
+      type="button"
+      class="action-btn share-btn"
+      class:copied={shareCopied}
+      title="Copy shareable perspective URL"
+      onclick={onShareLink}
+    >
+      {shareCopied ? "Copied" : "Share"}
+    </button>
+
+    {#if lastComputeMs !== null}
+      <span
+        class="perf-pill tabular desktop-only"
+        title="Last MoonBit core + MapLibre recomputation time"
+      >
+        {lastComputeMs.toFixed(1)} ms
+      </span>
+    {/if}
+  </div>
+</nav>
+
+<style>
+  .control-bar {
+    position: absolute;
+    top: 72px;
+    left: 16px;
+    z-index: 20;
+    width: fit-content;
+    max-width: calc(100vw - 32px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: var(--radius-md);
+  }
+
+  .group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .presets-group {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .presets-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sep {
+    width: 1px;
+    height: 22px;
+    background: var(--border-subtle);
+    flex-shrink: 0;
+  }
+
+  .preset-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .preset-btn:hover {
+    color: var(--text-primary);
+    background: rgba(148, 163, 184, 0.1);
+  }
+
+  .preset-btn.active {
+    color: var(--text-primary);
+    background: rgba(217, 171, 86, 0.16);
+    border-color: var(--border-gold);
+    font-weight: 600;
+  }
+
+  .custom-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-teal);
+  }
+
+  .segmented {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 8px;
+    background: rgba(7, 14, 24, 0.65);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .seg-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+
+  .seg-btn:hover:not(:disabled) {
+    color: var(--text-primary);
+  }
+
+  .seg-btn.active {
+    background: rgba(79, 209, 181, 0.18);
+    color: var(--accent-teal);
+    font-weight: 600;
+  }
+
+  .seg-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .action-btn {
+    appearance: none;
+    border: 1px solid var(--border-subtle);
+    background: rgba(148, 163, 184, 0.08);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+
+  .action-btn:hover {
+    background: rgba(148, 163, 184, 0.16);
+  }
+
+  .action-btn.active {
+    border-color: var(--border-gold);
+    background: rgba(217, 171, 86, 0.16);
+    color: var(--accent-gold);
+  }
+
+  .action-btn.copied {
+    border-color: rgba(79, 209, 181, 0.5);
+    color: var(--accent-teal);
+  }
+
+  .sliders-icon {
+    font-size: 0.72rem;
+    opacity: 0.85;
+  }
+
+  .badge-custom {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: rgba(79, 209, 181, 0.16);
+    color: var(--accent-teal);
+  }
+
+  .perf-pill {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--accent-teal);
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(79, 209, 181, 0.08);
+    border: 1px solid rgba(79, 209, 181, 0.22);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 960px) {
+    .control-bar {
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .sep {
+      display: none;
+    }
+
+    .desktop-only {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .control-bar {
+      top: 58px;
+      left: 10px;
+      right: 10px;
+      width: auto;
+      max-width: none;
+      padding: 6px 8px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .presets-group {
+      width: 100%;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .preset-btn {
+      padding: 4px 7px;
+      font-size: 0.71rem;
+    }
+
+    .modes-group {
+      width: 100%;
+      justify-content: space-between;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+
+    .seg-btn {
+      padding: 4px 6px;
+      font-size: 0.68rem;
+    }
+
+    .action-btn {
+      padding: 4px 7px;
+      font-size: 0.7rem;
+    }
+
+    .badge-custom {
+      display: none;
+    }
+  }
+</style>

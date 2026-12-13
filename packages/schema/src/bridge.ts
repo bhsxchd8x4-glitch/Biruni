@@ -61,6 +61,7 @@ export type LoadSnapshotResult = z.infer<typeof LoadSnapshotResultSchema>;
 export interface RawCoreBridge {
   load_snapshot(snapshot_json: string, manifest_json: string): string;
   compute_all_scores(profile_json: string): string;
+  compute_map_scores(profile_json: string): string;
   compute_entity_detail(entity_id: string, profile_json: string): string;
   get_presets(): string;
 }
@@ -72,6 +73,7 @@ export interface RawCoreBridge {
 export interface CoreBridge {
   load_snapshot(snapshot_json: string, manifest_json: string): LoadSnapshotResult;
   compute_all_scores(profile_json: string): ScoreOutcome[];
+  compute_map_scores(profile_json: string): ScoreOutcome[];
   compute_entity_detail(entity_id: string, profile_json: string): ScoreOutcome;
   get_presets(): WeightProfile[];
 }

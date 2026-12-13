@@ -1,8 +1,9 @@
 import {
+  IndicatorSpecSchema,
   ManifestSchema,
   type CoreBridge,
+  type IndicatorSpec,
   type Manifest,
-  type ScoreOutcome,
   type SnapshotSummary,
   type WeightProfile,
 } from "@biruni/schema";
@@ -29,11 +30,9 @@ export interface LoadedBiruniData {
   manifest: Manifest;
   summary: SnapshotSummary;
   integrity: IntegrityCheck;
+  indicators: IndicatorSpec[];
   countriesGeoJson: CountriesGeoJson;
   presets: WeightProfile[];
-  initialProfile: WeightProfile;
-  initialOutcomes: ScoreOutcome[];
-  initialComputeMs: number;
 }
 
 async function fetchText(url: string): Promise<string> {
@@ -66,10 +65,17 @@ function parseCountriesGeoJson(rawText: string): CountriesGeoJson {
   return parsed as CountriesGeoJson;
 }
 
+function extractIndicators(snapshotText: string): IndicatorSpec[] {
+  const parsed: unknown = JSON.parse(snapshotText);
+  if (!parsed || typeof parsed !== "object" || !Array.isArray((parsed as { indicators?: unknown }).indicators)) {
+    throw new Error("Invalid world_data.json: missing indicators array.");
+  }
+  return IndicatorSpecSchema.array().parse((parsed as { indicators: unknown[] }).indicators);
+}
+
 /**
  * Fetches canonical static artifacts once at startup, verifies SHA-256 hashes
- * against `manifest.json`, initializes the MoonBit core via `load_snapshot`,
- * and runs the initial preset evaluation.
+ * against `manifest.json`, and initializes the MoonBit core via `load_snapshot`.
  */
 export async function bootBiruniSnapshot(
   bridge: CoreBridge,
@@ -83,6 +89,7 @@ export async function bootBiruniSnapshot(
 
   const manifest = ManifestSchema.parse(JSON.parse(manifestText));
   const countriesGeoJson = parseCountriesGeoJson(geoJsonText);
+  const indicators = extractIndicators(snapshotText);
 
   const [actualWorldHash, actualGeoHash] = await Promise.all([
     sha256Hex(snapshotText),
@@ -116,23 +123,16 @@ export async function bootBiruniSnapshot(
   }
 
   const presets = bridge.get_presets();
-  const initialProfile = presets.find((p) => p.profile_id === "balanced") ?? presets[0];
-  if (!initialProfile) {
+  if (presets.length === 0) {
     throw new Error("MoonBit core returned zero presets.");
   }
-
-  const t0 = performance.now();
-  const initialOutcomes = bridge.compute_all_scores(JSON.stringify(initialProfile));
-  const initialComputeMs = performance.now() - t0;
 
   return {
     manifest,
     summary: loadResult.value,
     integrity,
+    indicators,
     countriesGeoJson,
     presets,
-    initialProfile,
-    initialOutcomes,
-    initialComputeMs,
   };
 }

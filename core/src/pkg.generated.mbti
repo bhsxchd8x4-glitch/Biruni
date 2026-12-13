@@ -18,6 +18,8 @@ pub fn compute_entity_detail(String, String) -> String
 
 pub fn compute_freshness_factor(Int32, Int32) -> Double
 
+pub fn compute_map_scores(String) -> String
+
 pub fn decode_core_error(String) -> Result[CoreError, CoreError]
 
 pub fn decode_manifest(String) -> Result[Manifest, CoreError]
@@ -69,6 +71,8 @@ pub fn normalize_indicator(IndicatorSpec, Double, NormalizationMode) -> Double
 pub fn reset_loaded_snapshot() -> Unit
 
 pub fn score_all_entities(WorldSnapshot, WeightProfile) -> Array[ScoreOutcome]
+
+pub fn score_all_entities_for_map(WorldSnapshot, WeightProfile) -> Array[ScoreOutcome]
 
 pub fn score_entity(WorldSnapshot, EntityRecord, WeightProfile) -> ScoreOutcome
 

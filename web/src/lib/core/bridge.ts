@@ -69,6 +69,15 @@ export function createCoreBridge(raw: RawCoreBridge = rawMoonBitCore): CoreBridg
       return ScoreOutcomesSchema.parse(parsed);
     },
 
+    compute_map_scores(profile_json: string): ScoreOutcome[] {
+      const parsed = parseJsonOrThrow(
+        raw.compute_map_scores(profile_json),
+        "compute_map_scores",
+      );
+      throwIfCoreError(parsed);
+      return ScoreOutcomesSchema.parse(parsed);
+    },
+
     compute_entity_detail(entity_id: string, profile_json: string): ScoreOutcome {
       const parsed = parseJsonOrThrow(
         raw.compute_entity_detail(entity_id, profile_json),

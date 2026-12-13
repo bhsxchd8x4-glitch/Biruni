@@ -319,6 +319,7 @@ describe("Positive schema validation", () => {
     const mockRawBridge: RawCoreBridge = {
       load_snapshot: (_s, _m) => "{}",
       compute_all_scores: (_p) => "[]",
+      compute_map_scores: (_p) => "[]",
       compute_entity_detail: (_id, _p) => "{}",
       get_presets: () => "[]",
     };
@@ -329,6 +330,7 @@ describe("Positive schema validation", () => {
         error: { code: "SnapshotNotLoaded", message: "mock" },
       }),
       compute_all_scores: () => [],
+      compute_map_scores: () => [],
       compute_entity_detail: (entityId) => ({
         type: "InsufficientData",
         entity_id: entityId,

@@ -425,11 +425,14 @@ pub fn aggregate_scores(
 
 ///|
 /// Internal scoring routine taking pre-sorted canonical `indicators` for reuse across entities.
+/// When `include_breakdowns` is `false`, returns an identical `ScoreOutcome` with empty
+/// `breakdowns` for fast `< 16 ms` interactive map coloring without serializing proof traces.
 fn score_entity_with_sorted_indicators(
   reference_year : Int,
   sorted_indicators : Array[IndicatorSpec],
   entity : EntityRecord,
   profile : WeightProfile,
+  include_breakdowns : Bool,
 ) -> ScoreOutcome {
   // 1. Compute total active weight across snapshot indicators in canonical id order (OBL-02)
   let active_weights : Map[String, Double] = Map([])
@@ -528,7 +531,11 @@ fn score_entity_with_sorted_indicators(
         let (delta_3y, delta_5y, trend, norm_delta_opt) = compute_claim_trend(
           spec, claim,
         )
-        let highest_tier = highest_valid_trust_tier(claim.proofs)
+        let highest_tier = if include_breakdowns {
+          highest_valid_trust_tier(claim.proofs)
+        } else {
+          None
+        }
 
         let effective_weight = match active_w_opt {
           Some(w) => {
@@ -552,34 +559,38 @@ fn score_entity_with_sorted_indicators(
           None => 0.0
         }
 
-        breakdowns.push({
-          indicator_id: spec.id,
-          raw_value: Some(normalize_zero(claim.value)),
-          observed_year: Some(claim.observed_year),
-          normalized_score: Some(norm_score),
-          effective_weight,
-          freshness_factor: freshness,
-          delta_3y,
-          delta_5y,
-          trend,
-          highest_trust_tier: highest_tier,
-          proofs: claim.proofs.copy(),
-        })
+        if include_breakdowns {
+          breakdowns.push({
+            indicator_id: spec.id,
+            raw_value: Some(normalize_zero(claim.value)),
+            observed_year: Some(claim.observed_year),
+            normalized_score: Some(norm_score),
+            effective_weight,
+            freshness_factor: freshness,
+            delta_3y,
+            delta_5y,
+            trend,
+            highest_trust_tier: highest_tier,
+            proofs: claim.proofs.copy(),
+          })
+        }
       }
       None =>
-        breakdowns.push({
-          indicator_id: spec.id,
-          raw_value: None,
-          observed_year: None,
-          normalized_score: None,
-          effective_weight: 0.0,
-          freshness_factor: 0.0,
-          delta_3y: None,
-          delta_5y: None,
-          trend: Unknown,
-          highest_trust_tier: None,
-          proofs: [],
-        })
+        if include_breakdowns {
+          breakdowns.push({
+            indicator_id: spec.id,
+            raw_value: None,
+            observed_year: None,
+            normalized_score: None,
+            effective_weight: 0.0,
+            freshness_factor: 0.0,
+            delta_3y: None,
+            delta_5y: None,
+            trend: Unknown,
+            highest_trust_tier: None,
+            proofs: [],
+          })
+        }
     }
   }
 
@@ -653,6 +664,7 @@ pub fn score_entity(
     sorted_indicators,
     entity,
     profile,
+    true,
   )
 }
 
@@ -677,6 +689,35 @@ pub fn score_all_entities(
         sorted_indicators,
         entity,
         profile,
+        true,
+      ),
+    )
+  }
+  outcomes
+}
+
+///|
+/// Fast batch map-scoring routine: identical math and determinism to `score_all_entities`,
+/// omitting per-indicator `breakdowns`/`proofs` (which `compute_entity_detail` supplies on demand).
+pub fn score_all_entities_for_map(
+  snapshot : WorldSnapshot,
+  profile : WeightProfile,
+) -> Array[ScoreOutcome] {
+  let sorted_indicators = snapshot.indicators.copy()
+  sorted_indicators.sort_by(fn(a, b) { a.id.compare(b.id) })
+
+  let sorted_entities = snapshot.entities.copy()
+  sorted_entities.sort_by(fn(a, b) { a.id.compare(b.id) })
+
+  let outcomes : Array[ScoreOutcome] = []
+  for entity in sorted_entities {
+    outcomes.push(
+      score_entity_with_sorted_indicators(
+        snapshot.reference_year,
+        sorted_indicators,
+        entity,
+        profile,
+        false,
       ),
     )
   }

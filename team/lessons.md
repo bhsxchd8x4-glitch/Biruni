@@ -15,6 +15,8 @@
 - pnpm v12 requires `allowBuilds: { esbuild: true }` (not `onlyBuiltDependencies`) in `pnpm-workspace.yaml` so Vite's `esbuild` postinstall runs cleanly.
 - Sync the compiled MoonBit ESM artifact to `web/vendor/biruni-core/` (outside `web/src/` so `arch_guard.mjs` scans only app source and GitHub CI `typescript-and-harness` builds `web/` without needing MoonBit CLI).
 - Register MapLibre's `styleimagemissing` listener for canvas-generated patterns (`insufficient-data-hatch`) to avoid first-frame missing-image warnings.
+- Wrap initial perspective reads inside `untrack(...)` in the MapLibre mount `$effect` so reactive slider/preset updates never destroy and remount the WebGL map.
+- Use `compute_map_scores` (pre-indexed immutable snapshot metrics, empty `breakdowns`) for live slider drags (`~4.3 ms`) and `compute_entity_detail` on demand for the focused country (`compute_all_scores` serializes 1.1 MB of proofs and takes `~50–84 ms`).
 
 ## Orchestrator & Workflow
 - `.agents/agents/verifier.md`: never list both `read_file` and `view_file` under `tools` (both resolve to `read_file` and fail subagent executor init).

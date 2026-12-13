@@ -563,3 +563,90 @@ test "bridge handles missing entity, blank entity_id, and invalid profile cleanl
     Err(e) => fail("expected JSON_PARSE_ERROR, got \{e.code}")
   }
 }
+
+///|
+test "compute_map_scores matches compute_all_scores numerically with empty breakdowns" {
+  @core.reset_loaded_snapshot()
+  ignore(
+    @core.load_snapshot(
+      bridge_example_world_data_json,
+      bridge_valid_manifest_json,
+    ),
+  )
+
+  let base_weights : Map[String, Double] = Map([
+    ("rsf_press_freedom", 1.5),
+    ("wdi_gdp_pcap_ppp", 2.5),
+  ])
+  let profiles : Array[@core.WeightProfile] = [
+    {
+      profile_id: "map_anchored",
+      normalization: @core.NormalizationMode::AnchoredPercent,
+      aggregation: @core.AggregationMode::Arithmetic,
+      min_coverage_ratio: 0.60,
+      min_trust_tier: @core.TrustTier::AnchoredSnapshot,
+      indicator_weights: base_weights,
+    },
+    {
+      profile_id: "map_geom",
+      normalization: @core.NormalizationMode::AnchoredPercent,
+      aggregation: @core.AggregationMode::Geometric,
+      min_coverage_ratio: 0.60,
+      min_trust_tier: @core.TrustTier::AnchoredSnapshot,
+      indicator_weights: base_weights,
+    },
+    {
+      profile_id: "map_zscore",
+      normalization: @core.NormalizationMode::ZScore,
+      aggregation: @core.AggregationMode::Arithmetic,
+      min_coverage_ratio: 0.60,
+      min_trust_tier: @core.TrustTier::AnchoredSnapshot,
+      indicator_weights: base_weights,
+    },
+  ]
+
+  for profile in profiles {
+    let profile_json = match @core.encode_weight_profile(profile) {
+      Ok(s) => s
+      Err(e) => fail("encode failed: \{e.code}")
+    }
+    let full_arr = match bridge_parse_json(@core.compute_all_scores(profile_json)) {
+      Array(a) => a
+      _ => fail("expected array from compute_all_scores")
+    }
+    let map_arr = match bridge_parse_json(@core.compute_map_scores(profile_json)) {
+      Array(a) => a
+      _ => fail("expected array from compute_map_scores")
+    }
+    assert_eq(map_arr.length(), full_arr.length())
+    for i = 0; i < full_arr.length(); i = i + 1 {
+      let full_out = match @core.decode_score_outcome(full_arr[i].stringify()) {
+        Ok(o) => o
+        Err(e) => fail("decode full failed: \{e.code}")
+      }
+      let map_out = match @core.decode_score_outcome(map_arr[i].stringify()) {
+        Ok(o) => o
+        Err(e) => fail("decode map failed: \{e.code}")
+      }
+      match (full_out, map_out) {
+        (@core.ScoreOutcome::Computed(fs), @core.ScoreOutcome::Computed(ms)) => {
+          assert_eq(ms.entity_id, fs.entity_id)
+          assert_eq(ms.overall_score, fs.overall_score)
+          assert_eq(ms.domain_scores, fs.domain_scores)
+          assert_eq(ms.coverage_ratio, fs.coverage_ratio)
+          assert_eq(ms.freshness_score, fs.freshness_score)
+          assert_eq(ms.overall_trend, fs.overall_trend)
+          assert_eq(ms.breakdowns.length(), 0)
+        }
+        (
+          @core.ScoreOutcome::InsufficientData(fe, fr),
+          @core.ScoreOutcome::InsufficientData(me, mr),
+        ) => {
+          assert_eq(me, fe)
+          assert_eq(mr, fr)
+        }
+        _ => fail("outcome variant mismatch between compute_all_scores and compute_map_scores")
+      }
+    }
+  }
+}

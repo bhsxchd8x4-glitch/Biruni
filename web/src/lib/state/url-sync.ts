@@ -1,0 +1,149 @@
+import type { AggregationMode, NormalizationMode, WeightProfile } from "@biruni/schema";
+
+export interface PerspectiveUrlState {
+  basePresetId: string;
+  profile: WeightProfile;
+  focusId: string | null;
+  hasCustomWeights: boolean;
+}
+
+const DEFAULT_PRESET_ID = "balanced";
+const MAX_WEIGHT = 5;
+
+function roundWeight(value: number): number {
+  const clamped = Math.min(MAX_WEIGHT, Math.max(0, value));
+  return Math.round(clamped * 100) / 100;
+}
+
+function weightsMatchPreset(
+  weights: Record<string, number>,
+  presetWeights: Record<string, number>,
+): boolean {
+  const keys = new Set([...Object.keys(weights), ...Object.keys(presetWeights)]);
+  for (const key of keys) {
+    const a = weights[key] ?? 0;
+    const b = presetWeights[key] ?? 0;
+    if (Math.abs(a - b) > 1e-6) return false;
+  }
+  return true;
+}
+
+/**
+ * Parses URL query parameters (`preset`, `mode`, `agg`, `focus`, `w`) into a valid
+ * MoonBit `WeightProfile` + optional focused ISO-3 country code.
+ */
+export function parsePerspectiveFromUrl(
+  search: string,
+  presets: WeightProfile[],
+  validIndicatorIds: readonly string[],
+): PerspectiveUrlState {
+  const params = new URLSearchParams(search);
+  const requestedPreset = params.get("preset")?.trim().toLowerCase() ?? DEFAULT_PRESET_ID;
+  const basePreset =
+    presets.find((p) => p.profile_id === requestedPreset) ??
+    presets.find((p) => p.profile_id === DEFAULT_PRESET_ID) ??
+    presets[0];
+
+  if (!basePreset) {
+    throw new Error("Cannot parse URL state without at least one preset.");
+  }
+
+  const modeParam = params.get("mode")?.trim().toLowerCase();
+  const normalization: NormalizationMode =
+    modeParam === "zscore" ? "ZScore" : modeParam === "anchored" ? "AnchoredPercent" : basePreset.normalization;
+
+  const aggParam = params.get("agg")?.trim().toLowerCase();
+  let aggregation: AggregationMode =
+    aggParam === "geom" ? "Geometric" : aggParam === "arith" ? "Arithmetic" : basePreset.aggregation;
+
+  // Enforce core rule: ZScore + Geometric is invalid (`INVALID_MODE_COMBINATION`).
+  if (normalization === "ZScore" && aggregation === "Geometric") {
+    aggregation = "Arithmetic";
+  }
+
+  const weights: Record<string, number> = { ...basePreset.indicator_weights };
+  const validSet = new Set(validIndicatorIds);
+  const rawWeights = params.get("w");
+  if (rawWeights) {
+    for (const pair of rawWeights.split(",")) {
+      const sepIdx = pair.indexOf(":");
+      if (sepIdx <= 0) continue;
+      const id = pair.slice(0, sepIdx).trim();
+      const val = Number(pair.slice(sepIdx + 1).trim());
+      if (!validSet.has(id) || !Number.isFinite(val)) continue;
+      weights[id] = roundWeight(val);
+    }
+  }
+
+  const hasCustomWeights = !weightsMatchPreset(weights, basePreset.indicator_weights);
+
+  const rawFocus = params.get("focus")?.trim().toUpperCase() ?? "";
+  const focusId = /^[A-Z]{3}$/.test(rawFocus) ? rawFocus : null;
+
+  return {
+    basePresetId: basePreset.profile_id,
+    profile: {
+      profile_id: hasCustomWeights ? `${basePreset.profile_id}_custom` : basePreset.profile_id,
+      normalization,
+      aggregation,
+      min_coverage_ratio: basePreset.min_coverage_ratio,
+      min_trust_tier: basePreset.min_trust_tier,
+      indicator_weights: weights,
+    },
+    focusId,
+    hasCustomWeights,
+  };
+}
+
+/**
+ * Serializes the active perspective into a compact, shareable query string.
+ * Pure default (`balanced`, `AnchoredPercent`, `Arithmetic`, no custom weights, no focus)
+ * produces an empty string so the root URL stays clean.
+ */
+export function serializePerspectiveToSearch(
+  basePresetId: string,
+  profile: WeightProfile,
+  presets: WeightProfile[],
+  focusId: string | null,
+): string {
+  const params = new URLSearchParams();
+  const basePreset =
+    presets.find((p) => p.profile_id === basePresetId) ??
+    presets.find((p) => p.profile_id === DEFAULT_PRESET_ID) ??
+    presets[0];
+
+  if (basePresetId !== DEFAULT_PRESET_ID) {
+    params.set("preset", basePresetId);
+  }
+
+  if (profile.normalization === "ZScore") {
+    params.set("mode", "zscore");
+  }
+
+  if (profile.aggregation === "Geometric" && profile.normalization !== "ZScore") {
+    params.set("agg", "geom");
+  }
+
+  if (basePreset) {
+    const diffs: string[] = [];
+    const sortedIds = Object.keys(profile.indicator_weights).sort();
+    for (const id of sortedIds) {
+      const current = profile.indicator_weights[id] ?? 0;
+      const baseline = basePreset.indicator_weights[id] ?? 0;
+      if (Math.abs(current - baseline) > 1e-6) {
+        const formatted = Number.isInteger(current) ? String(current) : String(roundWeight(current));
+        diffs.push(`${id}:${formatted}`);
+      }
+    }
+    if (diffs.length > 0) {
+      params.set("w", diffs.join(","));
+    }
+  }
+
+  if (focusId) {
+    params.set("focus", focusId);
+  }
+
+  const query = params.toString();
+  return query ? `?${query}` : "";
+}
