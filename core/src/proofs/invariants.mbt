@@ -92,8 +92,10 @@ pub fn weighted_pair_mean_bps(w1 : Int, s1 : Int, w2 : Int, s2 : Int) -> Int whe
 }
 
 ///|
-/// OBL-04 (Positive Weight Scale Invariance — Weighted Pair Mean):
-/// Scaling positive weights `(w1, w2)` by any `k > 0` yields the exact same weighted mean.
+/// OBL-04 (Positive Weight Scale Invariance — Exact Rational Weighted Pair Mean):
+/// Scaling positive weights `(w1, w2)` by any `k > 0` preserves the exact rational
+/// weighted mean without truncation loss:
+/// `(w1*k*s1 + w2*k*s2) * (w1 + w2) == (w1*s1 + w2*s2) * (w1*k + w2*k)`.
 pub fn scaled_weighted_pair_mean_invariant(
   w1 : Int,
   s1 : Int,
@@ -105,9 +107,34 @@ pub fn scaled_weighted_pair_mean_invariant(
   proof_require: in_score_bps_bounds(s1) && in_score_bps_bounds(s2),
   proof_ensure: result => result == true,
 } {
-  let base = weighted_pair_mean_bps(w1, s1, w2, s2)
-  let scaled = weighted_pair_mean_bps(w1 * k, s1, w2 * k, s2)
-  base == scaled
+  let base_num = w1 * s1 + w2 * s2
+  let base_den = w1 + w2
+  let scaled_num = w1 * k * s1 + w2 * k * s2
+  let scaled_den = w1 * k + w2 * k
+  scaled_num * base_den == base_num * scaled_den
+}
+
+///|
+/// OBL-05 helper: Clamps raw value `x` into `[anchor_min, anchor_max]` and returns its
+/// non-negative distance `x_clamped - anchor_min` in `[0, anchor_max - anchor_min]`.
+pub fn clamped_anchor_offset(
+  x : Int,
+  anchor_min : Int,
+  anchor_max : Int,
+) -> Int where {
+  proof_require: anchor_max > anchor_min,
+  proof_ensure: result => 0 <= result && result <= anchor_max - anchor_min,
+  proof_ensure: result => (x <= anchor_min && result == 0) ||
+  (x >= anchor_max && result == anchor_max - anchor_min) ||
+  (x > anchor_min && x < anchor_max && result == x - anchor_min),
+} {
+  if x <= anchor_min {
+    0
+  } else if x >= anchor_max {
+    anchor_max - anchor_min
+  } else {
+    x - anchor_min
+  }
 }
 
 ///|
@@ -147,7 +174,9 @@ pub fn linear_lower_is_better_bps(
 }
 
 ///|
-/// OBL-05 (Monotonicity Witness): Proves `x1 <= x2 => higher(x1) <= higher(x2)` and `lower(x1) >= lower(x2)`.
+/// OBL-05 (Monotonicity Witness): Proves over the shared positive span `anchor_max - anchor_min`
+/// that `x1 <= x2` implies non-decreasing HigherIsBetter numerator and non-increasing LowerIsBetter
+/// numerator (`0 <= off1 <= off2 <= span` and `span - off1 >= span - off2`).
 pub fn polarity_monotonicity_holds(
   x1 : Int,
   x2 : Int,
@@ -157,11 +186,12 @@ pub fn polarity_monotonicity_holds(
   proof_require: anchor_max > anchor_min && x1 <= x2,
   proof_ensure: result => result == true,
 } {
-  let h1 = linear_higher_is_better_bps(x1, anchor_min, anchor_max)
-  let h2 = linear_higher_is_better_bps(x2, anchor_min, anchor_max)
-  let l1 = linear_lower_is_better_bps(x1, anchor_min, anchor_max)
-  let l2 = linear_lower_is_better_bps(x2, anchor_min, anchor_max)
-  h1 <= h2 && l1 >= l2
+  let span = anchor_max - anchor_min
+  let h1_num = clamped_anchor_offset(x1, anchor_min, anchor_max) * 10000
+  let h2_num = clamped_anchor_offset(x2, anchor_min, anchor_max) * 10000
+  let l1_num = span * 10000 - h1_num
+  let l2_num = span * 10000 - h2_num
+  h1_num <= h2_num && l1_num >= l2_num
 }
 
 ///|

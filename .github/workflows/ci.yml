@@ -41,7 +41,7 @@ jobs:
           moon check --frozen --deny-warn
           moon test --frozen --deny-warn --target wasm
           moon test --frozen --deny-warn --target js
-          moon prove --frozen --deny-warn
+          moon prove --frozen --deny-warn --verbose
 
   typescript-and-harness:
     name: TypeScript Workspace, Architecture Guard & SCA
