@@ -1,0 +1,54 @@
+// Biruni — Formal Logic Specifications for OBL-01 through OBL-06 (MoonBit 1.0 RC1)
+// Verified by `moon prove` (Why3 + Z3) on the pure integer/basis-point kernel in `core/src/proofs/`.
+
+///|
+/// OBL-01: Basis-point score bounds (`0..10000` corresponds to `[0.00, 100.00]`).
+predicate in_score_bps_bounds(x : Int) {
+  0 <= x && x <= 10000
+}
+
+///|
+/// OBL-03: Coverage ratio meets minimum basis-point threshold without silent imputation.
+predicate meets_coverage_bps(covered_w : Int, total_w : Int, min_bps : Int) {
+  total_w > 0 && covered_w > 0 && covered_w * 10000 >= total_w * min_bps
+}
+
+///|
+/// OBL-05: Exact piecewise linear HigherIsBetter basis-point relation (`anchor_max > anchor_min`).
+predicate linear_higher_spec(
+  x : Int,
+  anchor_min : Int,
+  anchor_max : Int,
+  res : Int,
+) {
+  (x <= anchor_min && res == 0) ||
+  (x >= anchor_max && res == 10000) ||
+  (
+    x > anchor_min &&
+    x < anchor_max &&
+    res == (x - anchor_min) * 10000 / (anchor_max - anchor_min)
+  )
+}
+
+///|
+/// OBL-05: Exact LowerIsBetter mirror relation (`10000 - higher`).
+predicate linear_lower_spec(
+  x : Int,
+  anchor_min : Int,
+  anchor_max : Int,
+  res : Int,
+) {
+  linear_higher_spec(x, anchor_min, anchor_max, 10000 - res)
+}
+
+///|
+/// OBL-06: Trust-tier gate strictly rejects `Raw` (`rank <= 0`) and empty proofs (`proof_count <= 0`).
+predicate valid_trust_claim(tier_rank : Int, min_tier_rank : Int, proof_count : Int) {
+  tier_rank >= 1 && min_tier_rank >= 1 && tier_rank >= min_tier_rank && proof_count >= 1
+}
+
+///|
+/// OBL-06: Anchor & Z-score metadata sanity (`anchor_max > anchor_min` and `stddev > 0`).
+predicate valid_indicator_anchors(anchor_min : Int, anchor_max : Int, stddev : Int) {
+  anchor_max > anchor_min && stddev > 0
+}

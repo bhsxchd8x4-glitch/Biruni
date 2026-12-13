@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "biruni/core/proofs"
+
+// Values
+pub fn are_anchors_valid(Int32, Int32, Int32) -> Bool
+
+pub fn canonical_max(Int32, Int32) -> Int32
+
+pub fn canonical_min(Int32, Int32) -> Int32
+
+pub fn check_coverage_bps(Int32, Int32, Int32) -> Bool
+
+pub fn clamp_score_bps(Int32) -> Int32
+
+pub fn is_claim_tier_eligible(Int32, Int32, Int32) -> Bool
+
+pub fn linear_higher_is_better_bps(Int32, Int32, Int32) -> Int32
+
+pub fn linear_lower_is_better_bps(Int32, Int32, Int32) -> Int32
+
+pub fn polarity_monotonicity_holds(Int32, Int32, Int32, Int32) -> Bool
+
+pub fn scaled_coverage_invariant(Int32, Int32, Int32, Int32) -> Bool
+
+pub fn scaled_weighted_pair_mean_invariant(Int32, Int32, Int32, Int32, Int32) -> Bool
+
+pub fn weighted_pair_mean_bps(Int32, Int32, Int32, Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

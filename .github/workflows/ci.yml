@@ -28,13 +28,20 @@ jobs:
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
 
-      - name: Verify MoonBit Core
+      - name: Install Z3 SMT solver for moon prove
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y z3
+          z3 --version
+
+      - name: Verify MoonBit Core (check + wasm/js tests + formal moon prove)
         working-directory: core
         run: |
           moon version
           moon check --frozen --deny-warn
           moon test --frozen --deny-warn --target wasm
           moon test --frozen --deny-warn --target js
+          moon prove --frozen --deny-warn
 
   typescript-and-harness:
     name: TypeScript Workspace, Architecture Guard & SCA

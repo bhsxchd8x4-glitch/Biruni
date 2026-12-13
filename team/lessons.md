@@ -5,6 +5,7 @@
 ## Core (`core/` — MoonBit)
 - MoonBit 1.0 RC1 (`moon 0.1.20261126`) under `--deny-warn`: use `#derive(Eq, Debug)` (not `derive(Show, Eq)`), `Map([])` (not `{}`), `Ref(x)` (not `Ref::new(x)`), and `pkgtype(kind: "foreign_library")` + `#export_name("...")` + `options(link: { "js": { "format": "esm" } })` (not `link.js.exports`).
 - On Windows, `C:\Users\Faker\.moon\bin\moon.exe` fails inside the standard sandbox (`UnauthorizedAccessException`) — try sandbox first, then re-run with `BypassSandbox: true`.
+- `moon prove` (`0.1.20261126`) prelude supports `Int`/`UInt`/`Int64`/`FixedArray` (not `Double`/`Map`/`Json`), and the Windows package omits `share/why3/`. In `proof_ensure` on `Bool` functions, write `result == false || pred(...)` + `result == true || !pred(...)` (never `result == pred(...)`, which emits Why3 `bool = prop`).
 
 ## Schema & Pipeline (`packages/schema/`, `pipeline/`, `data/`)
 - Keep strict 64-char lowercase hex SHA-256 validation in `ManifestSchema`; in tests against `data/manifest.example.json`, assert raw placeholder rejection and validate a cloned copy with valid test hashes.
