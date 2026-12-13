@@ -1,0 +1,20 @@
+{
+  "name": "Biruni — Verifiable World Atlas",
+  "short_name": "Biruni",
+  "description": "Open-source, verifiable Glass-Box world map built on public primary-source indicators and a deterministic MoonBit core.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070e18",
+  "theme_color": "#070e18",
+  "categories": ["education", "news", "reference"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

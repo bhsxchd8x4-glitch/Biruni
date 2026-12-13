@@ -17,7 +17,9 @@
     parsePerspectiveFromUrl,
     serializePerspectiveToSearch,
   } from "./lib/state/url-sync";
+  import AttributionModal from "./lib/components/AttributionModal.svelte";
   import ControlBar from "./lib/components/ControlBar.svelte";
+  import CountryDrawer from "./lib/components/CountryDrawer.svelte";
   import HoverCard from "./lib/components/HoverCard.svelte";
   import MapLegend from "./lib/components/MapLegend.svelte";
   import TopBar from "./lib/components/TopBar.svelte";
@@ -44,7 +46,11 @@
   let lastComputeMs = $state<number | null>(null);
 
   let weightsOpen = $state<boolean>(false);
+  let attributionOpen = $state<boolean>(false);
   let shareCopied = $state<boolean>(false);
+  let isOffline = $state<boolean>(
+    typeof navigator !== "undefined" ? !navigator.onLine : false,
+  );
 
   let hovered = $state<HoveredCountry | null>(null);
   let selected = $state<SelectedCountry | null>(null);
@@ -333,6 +339,9 @@
             country.id,
             JSON.stringify(currentProfile),
           );
+          if (typeof window !== "undefined" && window.innerWidth <= 768) {
+            weightsOpen = false;
+          }
         } else {
           selectedDetail = null;
         }
@@ -364,7 +373,9 @@
 
   function handleWindowKeydown(e: KeyboardEvent): void {
     if (e.key === "Escape") {
-      if (weightsOpen) {
+      if (attributionOpen) {
+        attributionOpen = false;
+      } else if (weightsOpen) {
         weightsOpen = false;
       } else if (selected) {
         clearSelection();
@@ -378,9 +389,18 @@
   }
 </script>
 
-<svelte:window onkeydown={handleWindowKeydown} onpopstate={handleWindowPopstate} />
+<svelte:window
+  onkeydown={handleWindowKeydown}
+  onpopstate={handleWindowPopstate}
+  ononline={() => {
+    isOffline = false;
+  }}
+  onoffline={() => {
+    isOffline = true;
+  }}
+/>
 
-<main class="viewport">
+<main class="viewport" class:drawer-open={selected !== null}>
   <div
     class="map-canvas"
     bind:this={mapContainer}
@@ -395,6 +415,7 @@
       integrity={loadedData.integrity}
       computedCount={snapshotCounts.computed}
       insufficientCount={snapshotCounts.insufficient}
+      {isOffline}
     />
 
     <ControlBar
@@ -449,20 +470,44 @@
     {/if}
 
     {#if selected}
-      <HoverCard
+      <CountryDrawer
         name={selected.name}
         id={selected.id}
         region={selected.region}
         outcome={selectedDetail}
-        mode={activeProfile.normalization}
-        pinned={true}
+        indicators={loadedData.indicators}
+        normalization={activeProfile.normalization}
+        aggregation={activeProfile.aggregation}
         onClose={clearSelection}
+        onShareFocus={handleShareLink}
+        {shareCopied}
       />
     {/if}
 
-    <footer class="attribution" aria-label="Cartographic attribution">
-      Boundaries: Natural Earth (de facto, Public Domain) · Data: World Bank, WHO, V-Dem, RSF, OWID
+    <footer class="attribution" aria-label="Cartographic and data attribution">
+      <span>
+        Boundaries: Natural Earth (<em>de facto</em>, Public Domain) · Data: World Bank, WHO,
+        V-Dem, RSF, OWID
+      </span>
+      <button
+        type="button"
+        class="sources-btn"
+        onclick={() => {
+          attributionOpen = true;
+        }}
+      >
+        Sources &amp; Licenses
+      </button>
     </footer>
+
+    {#if attributionOpen}
+      <AttributionModal
+        manifest={loadedData.manifest}
+        onClose={() => {
+          attributionOpen = false;
+        }}
+      />
+    {/if}
   {:else if bootError}
     <section class="status-overlay" role="alert">
       <div class="status-card glass-panel">
@@ -510,19 +555,37 @@
 
   .attribution {
     position: absolute;
-    right: 16px;
+    right: 14px;
     bottom: 8px;
     z-index: 15;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 0.66rem;
     color: var(--text-muted);
-    background: rgba(7, 14, 24, 0.72);
-    padding: 3px 8px;
+    background: rgba(7, 14, 24, 0.8);
+    padding: 3px 9px;
     border-radius: 6px;
-    border: 1px solid rgba(148, 163, 184, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.14);
     max-width: calc(100vw - 32px);
-    overflow: hidden;
-    text-overflow: ellipsis;
+  }
+
+  .sources-btn {
+    appearance: none;
+    border: none;
+    border-left: 1px solid rgba(148, 163, 184, 0.22);
+    background: transparent;
+    color: var(--accent-teal);
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 600;
+    padding: 0 0 0 8px;
+    cursor: pointer;
     white-space: nowrap;
+  }
+
+  .sources-btn:hover {
+    text-decoration: underline;
   }
 
   .status-overlay {
@@ -580,11 +643,19 @@
       right: 10px;
       bottom: 4px;
       max-width: none;
-      white-space: normal;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 8px;
       line-height: 1.25;
       text-align: center;
       font-size: 0.58rem;
       padding: 3px 6px;
+    }
+
+    .sources-btn {
+      font-size: 0.6rem;
+      border-left: none;
+      padding: 0;
     }
   }
 </style>

@@ -56,10 +56,51 @@ body,
   font-variant-numeric: tabular-nums;
 }
 
+/* Subtle observatory scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 171, 86, 0.45);
+}
+
 /* Restyle MapLibre navigation control to match Dark Observatory */
 .maplibregl-ctrl-bottom-right {
-  bottom: 36px !important;
+  bottom: 38px !important;
   right: 14px !important;
+  transition: right 0.18s ease;
+}
+
+.viewport.drawer-open .maplibregl-ctrl-bottom-right {
+  right: 432px !important;
+}
+
+@media (max-width: 1180px) {
+  .viewport.drawer-open .maplibregl-ctrl-bottom-right {
+    right: 396px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .viewport.drawer-open .maplibregl-ctrl-bottom-right {
+    right: 10px !important;
+  }
 }
 
 .maplibregl-ctrl-group {

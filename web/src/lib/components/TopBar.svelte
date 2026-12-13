@@ -7,9 +7,10 @@
     integrity: IntegrityCheck;
     computedCount: number;
     insufficientCount: number;
+    isOffline?: boolean;
   }
 
-  let { summary, integrity, computedCount, insufficientCount }: Props = $props();
+  let { summary, integrity, computedCount, insufficientCount, isOffline = false }: Props = $props();
 
   const integrityLabel = $derived(
     integrity.status === "verified"
@@ -51,6 +52,10 @@
       {computedCount} scored / {insufficientCount} insufficient
     </span>
   </span>
+
+  {#if isOffline}
+    <span class="pill pill-offline" title="Running offline from cached snapshot">Offline</span>
+  {/if}
 </header>
 
 <style>
@@ -154,6 +159,13 @@
 
   .pill-integrity.mismatch .dot {
     background: var(--accent-danger);
+  }
+
+  .pill-offline {
+    color: var(--accent-gold);
+    border-color: var(--border-gold);
+    background: rgba(217, 171, 86, 0.12);
+    font-weight: 600;
   }
 
   @media (max-width: 640px) {
