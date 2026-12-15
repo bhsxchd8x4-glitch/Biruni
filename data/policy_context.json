@@ -1,0 +1,3542 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-15T19:43:14.958Z",
+  "source_license": "CC0 1.0 (Wikidata SPARQL) & primary official government / UN registries",
+  "contexts": [
+    {
+      "entity_id": "ABW",
+      "wikidata_qid": "Q21203",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q21203",
+      "government_form": "Monarchy",
+      "head_of_state": "William Alexander of the Netherlands",
+      "head_of_government": "Evelyn Wever-Croes",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "AFG",
+      "wikidata_qid": "Q889",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q889",
+      "government_form": "Emirate",
+      "head_of_state": "Hibatullah Akhundzada",
+      "head_of_government": "Mohammad Hasan Akhund",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "AGO",
+      "wikidata_qid": "Q916",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q916",
+      "government_form": "Presidential system",
+      "head_of_state": "João Lourenço",
+      "head_of_government": "João Lourenço",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ALB",
+      "wikidata_qid": "Q222",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q222",
+      "government_form": "Parliamentary system",
+      "head_of_state": "Bajram Begaj",
+      "head_of_government": "Edi Rama",
+      "memberships": [
+        "NATO",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "AND",
+      "wikidata_qid": "Q228",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q228",
+      "government_form": "Parliamentary coprincipality",
+      "head_of_state": "Josep-Lluís Serrano Pentinat",
+      "head_of_government": "Xavier Espot Zamora",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ARE",
+      "wikidata_qid": "Q878",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q878",
+      "government_form": "Absolute monarchy",
+      "head_of_state": "Mohammed Bin Zayed Al Nahyan",
+      "head_of_government": "Mohammed bin Rashid Al Maktoum",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ARG",
+      "wikidata_qid": "Q414",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q414",
+      "government_form": "Federal republic",
+      "head_of_state": "Javier Milei",
+      "head_of_government": "Javier Milei",
+      "memberships": [
+        "G20",
+        "Mercosur",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ARM",
+      "wikidata_qid": "Q399",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q399",
+      "government_form": "Parliamentary system",
+      "head_of_state": "Vahagn Khachatryan",
+      "head_of_government": "Nikol Pashinyan",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ASM",
+      "wikidata_qid": "Q16641",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q16641",
+      "government_form": null,
+      "head_of_state": null,
+      "head_of_government": "Pula Nikolao Pula",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ATG",
+      "wikidata_qid": "Q781",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q781",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Charles III",
+      "head_of_government": "Gaston Browne",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "AUS",
+      "wikidata_qid": "Q408",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q408",
+      "government_form": "Federation",
+      "head_of_state": "Charles III",
+      "head_of_government": "Anthony Albanese",
+      "memberships": [
+        "ASEAN",
+        "Commonwealth",
+        "G20",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "AUT",
+      "wikidata_qid": "Q40",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q40",
+      "government_form": "Federal parliamentary republic",
+      "head_of_state": "Alexander Van der Bellen",
+      "head_of_government": "Christian Stocker",
+      "memberships": [
+        "EU",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "AZE",
+      "wikidata_qid": "Q227",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q227",
+      "government_form": "Republic",
+      "head_of_state": "Ilham Aliyev",
+      "head_of_government": "Ali Asadov",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BDI",
+      "wikidata_qid": "Q967",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q967",
+      "government_form": "Presidential system",
+      "head_of_state": "Évariste Ndayishimiye",
+      "head_of_government": "Gervais Ndirakobuca",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BEL",
+      "wikidata_qid": "Q31",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q31",
+      "government_form": "Federation",
+      "head_of_state": "Philippe of Belgium",
+      "head_of_government": "Bart De Wever",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BEN",
+      "wikidata_qid": "Q962",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q962",
+      "government_form": "Republic",
+      "head_of_state": "Romuald Wadagni",
+      "head_of_government": "Patrice Talon",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BFA",
+      "wikidata_qid": "Q965",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q965",
+      "government_form": "Military junta",
+      "head_of_state": "Ibrahim Traoré",
+      "head_of_government": "Apollinaire Joachim Kyélem de Tambèla",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BGD",
+      "wikidata_qid": "Q902",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q902",
+      "government_form": "Parliamentary republic",
+      "head_of_state": null,
+      "head_of_government": "Tarique Rahman",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BGR",
+      "wikidata_qid": "Q219",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q219",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Iliana Iotova",
+      "head_of_government": "Rumen Radev",
+      "memberships": [
+        "EU",
+        "NATO",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BHR",
+      "wikidata_qid": "Q398",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q398",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Hamad II of Bahrain",
+      "head_of_government": "Salman bin Hamad, Crown Prince of Bahrain",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BHS",
+      "wikidata_qid": "Q778",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q778",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Charles III",
+      "head_of_government": "Philip \"Brave\" Davis",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BIH",
+      "wikidata_qid": "Q225",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q225",
+      "government_form": "Federal parliamentary republic",
+      "head_of_state": "Denis Bećirović",
+      "head_of_government": "Borjana Krišto",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BLR",
+      "wikidata_qid": "Q184",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q184",
+      "government_form": "Presidential system",
+      "head_of_state": "Alexander Lukashenka",
+      "head_of_government": "Alexander Turchyn",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BLZ",
+      "wikidata_qid": "Q242",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q242",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Charles III",
+      "head_of_government": "Johnny Briceño",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BMU",
+      "wikidata_qid": "Q23635",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q23635",
+      "government_form": "British Overseas Territories",
+      "head_of_state": "John Rankin",
+      "head_of_government": "E. David Burt",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BOL",
+      "wikidata_qid": "Q750",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q750",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Rodrigo Paz",
+      "head_of_government": "Rodrigo Paz",
+      "memberships": [
+        "Mercosur",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BRA",
+      "wikidata_qid": "Q155",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q155",
+      "government_form": "Federal republic",
+      "head_of_state": "Luiz Inácio Lula da Silva",
+      "head_of_government": "Luiz Inácio Lula da Silva",
+      "memberships": [
+        "G20",
+        "Mercosur",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BRB",
+      "wikidata_qid": "Q244",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q244",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Sandra Mason",
+      "head_of_government": "Mia Mottley",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BRN",
+      "wikidata_qid": "Q921",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q921",
+      "government_form": "Absolute monarchy",
+      "head_of_state": "Hassanal Bolkiah I of Brunei",
+      "head_of_government": "Hassanal Bolkiah I of Brunei",
+      "memberships": [
+        "ASEAN",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BTN",
+      "wikidata_qid": "Q917",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q917",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Jigme Khesar Namgyel Wangchuck",
+      "head_of_government": "Tshering Tobgay",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "BWA",
+      "wikidata_qid": "Q963",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q963",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Duma Boko",
+      "head_of_government": null,
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "CAF",
+      "wikidata_qid": "Q929",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q929",
+      "government_form": null,
+      "head_of_state": "Faustin-Archange Touadéra",
+      "head_of_government": "Félix Moloua",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "CAN",
+      "wikidata_qid": "Q16",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q16",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Charles III",
+      "head_of_government": "Mark Carney",
+      "memberships": [
+        "Commonwealth",
+        "G20",
+        "G7",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "CHE",
+      "wikidata_qid": "Q39",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q39",
+      "government_form": "Federal republic",
+      "head_of_state": "Swiss Federal Council",
+      "head_of_government": "Swiss Federal Council",
+      "memberships": [
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "CHL",
+      "wikidata_qid": "Q298",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q298",
+      "government_form": "Democratic republic",
+      "head_of_state": "José Antonio Kast",
+      "head_of_government": "José Antonio Kast",
+      "memberships": [
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "CHN",
+      "wikidata_qid": "Q148",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q148",
+      "government_form": "People's republic",
+      "head_of_state": "Xi Jinping",
+      "head_of_government": "Li Qiang",
+      "memberships": [
+        "G20",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "CIV",
+      "wikidata_qid": "Q1008",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1008",
+      "government_form": "Republic",
+      "head_of_state": "Alassane Ouattara",
+      "head_of_government": "Robert Beugré Mambé",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "CMR",
+      "wikidata_qid": "Q1009",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1009",
+      "government_form": "Republic",
+      "head_of_state": "Paul Biya",
+      "head_of_government": "Joseph Ngute",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "COD",
+      "wikidata_qid": "Q974",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q974",
+      "government_form": "Republic",
+      "head_of_state": "Félix Tshisekedi",
+      "head_of_government": "Ilunga Ilunkamba Sylvestre",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "COG",
+      "wikidata_qid": "Q971",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q971",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Denis Sassou-Nguesso",
+      "head_of_government": "Anatole Collinet Makosso",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "COL",
+      "wikidata_qid": "Q739",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q739",
+      "government_form": "Republic",
+      "head_of_state": "Abelardo de la Espriella",
+      "head_of_government": "Abelardo de la Espriella",
+      "memberships": [
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "COM",
+      "wikidata_qid": "Q970",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q970",
+      "government_form": "Federal republic",
+      "head_of_state": "Azali Assoumani",
+      "head_of_government": "Azali Assoumani",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "CPV",
+      "wikidata_qid": "Q1011",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1011",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "José Maria Neves",
+      "head_of_government": "Francisco Carvalho",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "CRI",
+      "wikidata_qid": "Q800",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q800",
+      "government_form": null,
+      "head_of_state": "Laura Fernández Delgado",
+      "head_of_government": "Laura Fernández Delgado",
+      "memberships": [
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "CUB",
+      "wikidata_qid": "Q241",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q241",
+      "government_form": "Unitary state",
+      "head_of_state": "Miguel Díaz-Canel",
+      "head_of_government": "Manuel Marrero Cruz",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "CUW",
+      "wikidata_qid": "Q25279",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q25279",
+      "government_form": "Parliamentary democracy",
+      "head_of_state": "William Alexander of the Netherlands",
+      "head_of_government": "Gilmar Pisas",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "CYM",
+      "wikidata_qid": "Q5785",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q5785",
+      "government_form": "British Overseas Territories",
+      "head_of_state": "Charles III",
+      "head_of_government": "Andre M. Ebanks",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "CYP",
+      "wikidata_qid": "Q229",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q229",
+      "government_form": "Presidential system",
+      "head_of_state": "Nicos Christodoulides",
+      "head_of_government": "Nicos Christodoulides",
+      "memberships": [
+        "Commonwealth",
+        "EU",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "CZE",
+      "wikidata_qid": "Q213",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q213",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Petr Pavel",
+      "head_of_government": "Andrej Babiš",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "DEU",
+      "wikidata_qid": "Q183",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q183",
+      "government_form": "Federal parliamentary republic",
+      "head_of_state": "Frank-Walter Steinmeier",
+      "head_of_government": "Friedrich Merz",
+      "memberships": [
+        "EU",
+        "G20",
+        "G7",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "DJI",
+      "wikidata_qid": "Q977",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q977",
+      "government_form": null,
+      "head_of_state": "Ismail Omar Guelleh",
+      "head_of_government": "Abdoulkader Kamil Mohamed",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "DMA",
+      "wikidata_qid": "Q784",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q784",
+      "government_form": null,
+      "head_of_state": "Sylvanie Burton",
+      "head_of_government": "Roosevelt Skerrit",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "DNK",
+      "wikidata_qid": "Q35",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q35",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Frederik X of Denmark",
+      "head_of_government": "Mette Frederiksen",
+      "memberships": [
+        "EU"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "DOM",
+      "wikidata_qid": "Q786",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q786",
+      "government_form": null,
+      "head_of_state": "Luis Abinader",
+      "head_of_government": "Luis Abinader",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "DZA",
+      "wikidata_qid": "Q262",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q262",
+      "government_form": "People's republic",
+      "head_of_state": "Abdelmadjid Tebboune",
+      "head_of_government": "Sifi Ghrieb",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ECU",
+      "wikidata_qid": "Q736",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q736",
+      "government_form": "Presidential system",
+      "head_of_state": "Daniel Noboa",
+      "head_of_government": "Daniel Noboa",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "EGY",
+      "wikidata_qid": "Q79",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q79",
+      "government_form": "Republic",
+      "head_of_state": "Abdel Fattah el-Sisi",
+      "head_of_government": "Mostafa Madbouly",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ERI",
+      "wikidata_qid": "Q986",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q986",
+      "government_form": null,
+      "head_of_state": "Isaias Afwerki",
+      "head_of_government": "Isaias Afwerki",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ESP",
+      "wikidata_qid": "Q29",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q29",
+      "government_form": "Parliamentary monarchy",
+      "head_of_state": "Felipe VI of Spain",
+      "head_of_government": "Pedro Sánchez",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "EST",
+      "wikidata_qid": "Q191",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q191",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Ülle Madise",
+      "head_of_government": "Kristen Michal",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ETH",
+      "wikidata_qid": "Q115",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q115",
+      "government_form": "Federal republic",
+      "head_of_state": "Taye Atske Selassie",
+      "head_of_government": "Abiy Ahmed",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "FIN",
+      "wikidata_qid": "Q33",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q33",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Alexander Stubb",
+      "head_of_government": "Petteri Orpo",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "FJI",
+      "wikidata_qid": "Q712",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q712",
+      "government_form": null,
+      "head_of_state": "Wiliame Katonivere",
+      "head_of_government": "Sitiveni Rabuka",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "FRA",
+      "wikidata_qid": "Q142",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q142",
+      "government_form": "Semi-presidential system",
+      "head_of_state": "Emmanuel Macron",
+      "head_of_government": "Sébastien Lecornu",
+      "memberships": [
+        "EU",
+        "G20",
+        "G7",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "FRO",
+      "wikidata_qid": "Q4628",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q4628",
+      "government_form": null,
+      "head_of_state": "Frederik X of Denmark",
+      "head_of_government": "Aksel V. Johannesen",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "FSM",
+      "wikidata_qid": "Q702",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q702",
+      "government_form": "Federal republic",
+      "head_of_state": "Wesley Simina",
+      "head_of_government": "Wesley Simina",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GAB",
+      "wikidata_qid": "Q1000",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1000",
+      "government_form": "Presidential system",
+      "head_of_state": "Brice Clotaire Oligui Nguema",
+      "head_of_government": "Raymond Ndong Sima",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GBR",
+      "wikidata_qid": "Q145",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q145",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Charles III",
+      "head_of_government": "Andy Burnham",
+      "memberships": [
+        "G20",
+        "G7",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GEO",
+      "wikidata_qid": "Q230",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q230",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Mikheil Kavelashvili",
+      "head_of_government": "Irakli Kobakhidze",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GHA",
+      "wikidata_qid": "Q117",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q117",
+      "government_form": "Democracy",
+      "head_of_state": "John Mahama",
+      "head_of_government": "Nana Akufo-Addo",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GIB",
+      "wikidata_qid": "Q1410",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1410",
+      "government_form": null,
+      "head_of_state": "Charles III",
+      "head_of_government": "Fabian Picardo",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GIN",
+      "wikidata_qid": "Q1006",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1006",
+      "government_form": "Republic",
+      "head_of_state": "Mamadi Doumbouya",
+      "head_of_government": "Bah Oury",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GMB",
+      "wikidata_qid": "Q1005",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1005",
+      "government_form": "Republic",
+      "head_of_state": "Adama Barrow",
+      "head_of_government": "Adama Barrow",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GNB",
+      "wikidata_qid": "Q1007",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1007",
+      "government_form": null,
+      "head_of_state": null,
+      "head_of_government": "Rui Duarte de Barros",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GNQ",
+      "wikidata_qid": "Q983",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q983",
+      "government_form": null,
+      "head_of_state": "Teodoro Obiang",
+      "head_of_government": "Manuel Osa Nsue Nsua",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GRC",
+      "wikidata_qid": "Q41",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q41",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Konstantinos Tasoulas",
+      "head_of_government": "Kyriakos Mitsotakis",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GRD",
+      "wikidata_qid": "Q769",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q769",
+      "government_form": null,
+      "head_of_state": "Charles III",
+      "head_of_government": "Dickon Mitchell",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GRL",
+      "wikidata_qid": "Q223",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q223",
+      "government_form": "Parliamentary monarchy",
+      "head_of_state": "Frederik X of Denmark",
+      "head_of_government": "Jens-Frederik Nielsen",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GTM",
+      "wikidata_qid": "Q774",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q774",
+      "government_form": "Presidential system",
+      "head_of_state": "Bernardo Arévalo de León",
+      "head_of_government": "Bernardo Arévalo de León",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GUM",
+      "wikidata_qid": "Q16635",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q16635",
+      "government_form": null,
+      "head_of_state": null,
+      "head_of_government": "Lou Leon Guerrero",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "GUY",
+      "wikidata_qid": "Q734",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q734",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Irfaan Ali",
+      "head_of_government": "Hugo Chávez",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "HKG",
+      "wikidata_qid": "Q8646",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q8646",
+      "government_form": null,
+      "head_of_state": null,
+      "head_of_government": "John Lee",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "HND",
+      "wikidata_qid": "Q783",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q783",
+      "government_form": "Republic",
+      "head_of_state": "Nasry Asfura",
+      "head_of_government": "Nasry Asfura",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "HRV",
+      "wikidata_qid": "Q224",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q224",
+      "government_form": "Republic",
+      "head_of_state": "Zoran Milanović",
+      "head_of_government": "Andrej Plenković",
+      "memberships": [
+        "EU",
+        "NATO",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "HTI",
+      "wikidata_qid": "Q790",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q790",
+      "government_form": null,
+      "head_of_state": "Transitional Presidential Council",
+      "head_of_government": "Alix Didier Fils-Aimé",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "HUN",
+      "wikidata_qid": "Q28",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q28",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "András Baka",
+      "head_of_government": "Péter Magyar",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "IDN",
+      "wikidata_qid": "Q252",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q252",
+      "government_form": "Presidential system",
+      "head_of_state": "Prabowo Subianto",
+      "head_of_government": "Prabowo Subianto",
+      "memberships": [
+        "ASEAN",
+        "G20",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "IMN",
+      "wikidata_qid": "Q9676",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q9676",
+      "government_form": null,
+      "head_of_state": "Charles III",
+      "head_of_government": "Alfred Cannan",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "IND",
+      "wikidata_qid": "Q668",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q668",
+      "government_form": "Constitutional republic",
+      "head_of_state": "Droupadi Murmu",
+      "head_of_government": "Narendra Modi",
+      "memberships": [
+        "Commonwealth",
+        "G20",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "IRL",
+      "wikidata_qid": "Q27",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q27",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Catherine Connolly",
+      "head_of_government": "Micheál Martin",
+      "memberships": [
+        "EU",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "IRN",
+      "wikidata_qid": "Q794",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q794",
+      "government_form": "Islamic Republic",
+      "head_of_state": "Mojtaba Khamenei",
+      "head_of_government": "Masoud Pezeshkian",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "IRQ",
+      "wikidata_qid": "Q796",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q796",
+      "government_form": "Federal republic",
+      "head_of_state": "Nizar Amidi",
+      "head_of_government": "Muhammad Shia' al-Sudani",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ISL",
+      "wikidata_qid": "Q189",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q189",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Halla Tómasdóttir",
+      "head_of_government": "Kristrún Mjöll Frostadóttir",
+      "memberships": [
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ISR",
+      "wikidata_qid": "Q801",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q801",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Isaac Herzog",
+      "head_of_government": "Gadi Eisenkot",
+      "memberships": [
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ITA",
+      "wikidata_qid": "Q38",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q38",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Sergio Mattarella",
+      "head_of_government": "Giorgia Meloni",
+      "memberships": [
+        "EU",
+        "G20",
+        "G7",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "JAM",
+      "wikidata_qid": "Q766",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q766",
+      "government_form": null,
+      "head_of_state": "Charles III",
+      "head_of_government": "Andrew Holness",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "JOR",
+      "wikidata_qid": "Q810",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q810",
+      "government_form": null,
+      "head_of_state": "Abdullah II of Jordan",
+      "head_of_government": "Jafar Hassan",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "JPN",
+      "wikidata_qid": "Q17",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q17",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Naruhito",
+      "head_of_government": "Sanae Takaichi",
+      "memberships": [
+        "G20",
+        "G7",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "KAZ",
+      "wikidata_qid": "Q232",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q232",
+      "government_form": "Presidential system",
+      "head_of_state": "Kassym-Jomart Tokayev",
+      "head_of_government": "Olzhas Bektenov",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "KEN",
+      "wikidata_qid": "Q114",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q114",
+      "government_form": null,
+      "head_of_state": "William Ruto",
+      "head_of_government": "William Ruto",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "KGZ",
+      "wikidata_qid": "Q813",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q813",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Sadyr Japarov",
+      "head_of_government": "Adylbek Kasymaliev",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "KHM",
+      "wikidata_qid": "Q424",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q424",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Norodom Sihamoni",
+      "head_of_government": "Hun Manet",
+      "memberships": [
+        "ASEAN",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "KIR",
+      "wikidata_qid": "Q710",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q710",
+      "government_form": null,
+      "head_of_state": "Taneti Maamau",
+      "head_of_government": "Taneti Maamau",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "KNA",
+      "wikidata_qid": "Q763",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q763",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Charles III",
+      "head_of_government": "Terrance Drew",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "KOR",
+      "wikidata_qid": "Q884",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q884",
+      "government_form": "Presidential system",
+      "head_of_state": "Lee Jae Myung",
+      "head_of_government": "Han Seong-sook",
+      "memberships": [
+        "G20",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "KWT",
+      "wikidata_qid": "Q817",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q817",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Mishal Al-Ahmad Al-Jaber Al-Sabah",
+      "head_of_government": "Sabah Al-Khalid Al-Sabah",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "LAO",
+      "wikidata_qid": "Q819",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q819",
+      "government_form": "Communist dictatorship",
+      "head_of_state": "Thongloun Sisoulith",
+      "head_of_government": "Sonexay Siphandone",
+      "memberships": [
+        "ASEAN",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "LBN",
+      "wikidata_qid": "Q822",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q822",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Joseph Aoun",
+      "head_of_government": "Nawaf Salam",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "LBR",
+      "wikidata_qid": "Q1014",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1014",
+      "government_form": "Constitutional republic",
+      "head_of_state": "Joseph Boakai",
+      "head_of_government": "Joseph Boakai",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "LBY",
+      "wikidata_qid": "Q1016",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1016",
+      "government_form": "Republic",
+      "head_of_state": "Mohamed al-Menfi",
+      "head_of_government": "Abd al-Hamid Al-Dabiba",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "LCA",
+      "wikidata_qid": "Q760",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q760",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Charles III",
+      "head_of_government": "Philip J. Pierre",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "LIE",
+      "wikidata_qid": "Q347",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q347",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Hans-Adam II, Prince of Liechtenstein",
+      "head_of_government": "Brigitte Haas",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "LKA",
+      "wikidata_qid": "Q854",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q854",
+      "government_form": "Republic",
+      "head_of_state": "Anura Kurankan Dissanayake",
+      "head_of_government": "Harini Amarasuriya",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "LSO",
+      "wikidata_qid": "Q1013",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1013",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Letsie III of Lesotho",
+      "head_of_government": "Sam Matekane",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "LTU",
+      "wikidata_qid": "Q37",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q37",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Gitanas Nausėda",
+      "head_of_government": "Mindaugas Sinkevičius",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "LUX",
+      "wikidata_qid": "Q32",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q32",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Guillaume V, Grand Duke of Luxembourg",
+      "head_of_government": "Luc Frieden",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "LVA",
+      "wikidata_qid": "Q211",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q211",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Edgars Rinkēvičs",
+      "head_of_government": "Andris Kulbergs",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MAC",
+      "wikidata_qid": "Q14773",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q14773",
+      "government_form": null,
+      "head_of_state": null,
+      "head_of_government": "Sam Hou Fai",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MAF",
+      "wikidata_qid": "Q126125",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q126125",
+      "government_form": null,
+      "head_of_state": null,
+      "head_of_government": null,
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MAR",
+      "wikidata_qid": "Q1028",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1028",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Mohammed VI of Morocco",
+      "head_of_government": "Fatima Ezzahra El Mansouri",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MCO",
+      "wikidata_qid": "Q235",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q235",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Albert II, Prince of Monaco",
+      "head_of_government": "Christophe Mirmand",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MDA",
+      "wikidata_qid": "Q217",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q217",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Maia Sandu",
+      "head_of_government": "Vasile Tofan",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MDG",
+      "wikidata_qid": "Q1019",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1019",
+      "government_form": "Republic",
+      "head_of_state": "Michael Randrianirina",
+      "head_of_government": "Mamitiana Rajaonarison",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MDV",
+      "wikidata_qid": "Q826",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q826",
+      "government_form": null,
+      "head_of_state": "Mohamed Muizzu",
+      "head_of_government": "Mohamed Muizzu",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MEX",
+      "wikidata_qid": "Q96",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q96",
+      "government_form": "Constitutional republic",
+      "head_of_state": "Claudia Sheinbaum",
+      "head_of_government": "Claudia Sheinbaum",
+      "memberships": [
+        "G20",
+        "Mercosur",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MHL",
+      "wikidata_qid": "Q709",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q709",
+      "government_form": null,
+      "head_of_state": "Hilda Heine",
+      "head_of_government": "Hilda Heine",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MKD",
+      "wikidata_qid": "Q221",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q221",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Gordana Siljanovska-Davkova",
+      "head_of_government": "Hristijan Mickoski",
+      "memberships": [
+        "NATO",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MLI",
+      "wikidata_qid": "Q912",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q912",
+      "government_form": null,
+      "head_of_state": "Assimi Goïta",
+      "head_of_government": "Abdoulaye Maïga",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MLT",
+      "wikidata_qid": "Q233",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q233",
+      "government_form": "Parliamentary democracy",
+      "head_of_state": "Myriam Spiteri Debono",
+      "head_of_government": "Robert Abela",
+      "memberships": [
+        "Commonwealth",
+        "EU",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MMR",
+      "wikidata_qid": "Q836",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q836",
+      "government_form": "Republic",
+      "head_of_state": null,
+      "head_of_government": "Min Aung Hlaing",
+      "memberships": [
+        "ASEAN",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MNE",
+      "wikidata_qid": "Q236",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q236",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Jakov Milatović",
+      "head_of_government": "Milojko Spajić",
+      "memberships": [
+        "NATO",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MNG",
+      "wikidata_qid": "Q711",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q711",
+      "government_form": "Parliamentary system",
+      "head_of_state": "Khurelsukh Ukhnaa",
+      "head_of_government": "Uchral Nyam-Osor",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MNP",
+      "wikidata_qid": "Q16644",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q16644",
+      "government_form": null,
+      "head_of_state": null,
+      "head_of_government": "David M. Apatang",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MOZ",
+      "wikidata_qid": "Q1029",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1029",
+      "government_form": null,
+      "head_of_state": "Daniel Chapo",
+      "head_of_government": "Maria Benvinda Levy",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MRT",
+      "wikidata_qid": "Q1025",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1025",
+      "government_form": "Presidential system",
+      "head_of_state": "Mohamed Ould Ghazouani",
+      "head_of_government": "Moctar Ould Djay",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MUS",
+      "wikidata_qid": "Q1027",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1027",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Dharam Gokhool",
+      "head_of_government": "Pravind Jugnauth",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MWI",
+      "wikidata_qid": "Q1020",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1020",
+      "government_form": null,
+      "head_of_state": "Peter Mutharika",
+      "head_of_government": "Lazarus Chakwera",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "MYS",
+      "wikidata_qid": "Q833",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q833",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Ibrahim Iskandar of Johor",
+      "head_of_government": "Anwar Ibrahim",
+      "memberships": [
+        "ASEAN",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "NAM",
+      "wikidata_qid": "Q1030",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1030",
+      "government_form": null,
+      "head_of_state": "Netumbo Nandi-Ndaitwah",
+      "head_of_government": "Elijah Ngurare",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "NCL",
+      "wikidata_qid": "Q33788",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q33788",
+      "government_form": null,
+      "head_of_state": null,
+      "head_of_government": "Milakulo Tukumuli",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "NER",
+      "wikidata_qid": "Q1032",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1032",
+      "government_form": null,
+      "head_of_state": "Abdourahamane Tiani",
+      "head_of_government": "Ali Lamine Zeine",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "NGA",
+      "wikidata_qid": "Q1033",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1033",
+      "government_form": "Federal republic",
+      "head_of_state": "Bola Tinubu",
+      "head_of_government": "Bola Tinubu",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "NIC",
+      "wikidata_qid": "Q811",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q811",
+      "government_form": "Republic",
+      "head_of_state": "Daniel Ortega",
+      "head_of_government": "Daniel Ortega",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "NLD",
+      "wikidata_qid": "Q29999",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q29999",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "William Alexander of the Netherlands",
+      "head_of_government": "Rob Jetten",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "NOR",
+      "wikidata_qid": "Q20",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q20",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Haakon VIII of Norway",
+      "head_of_government": "Jonas Gahr Støre",
+      "memberships": [
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "NPL",
+      "wikidata_qid": "Q837",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q837",
+      "government_form": "Federal republic",
+      "head_of_state": "Ram Chandra Poudel",
+      "head_of_government": "Pushpa Kamal Dahal",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "NRU",
+      "wikidata_qid": "Q697",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q697",
+      "government_form": null,
+      "head_of_state": "David Adeang",
+      "head_of_government": "David Adeang",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "NZL",
+      "wikidata_qid": "Q664",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q664",
+      "government_form": "Parliamentary monarchy",
+      "head_of_state": "Charles III",
+      "head_of_government": "Christopher Luxon",
+      "memberships": [
+        "Commonwealth",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "OMN",
+      "wikidata_qid": "Q842",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q842",
+      "government_form": "Absolute monarchy",
+      "head_of_state": "Haitham bin Tarik Al Said",
+      "head_of_government": "Haitham bin Tarik Al Said",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "PAK",
+      "wikidata_qid": "Q843",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q843",
+      "government_form": "Federal republic",
+      "head_of_state": "Asif Ali Zardari",
+      "head_of_government": "Shehbaz Sharif",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "PAN",
+      "wikidata_qid": "Q804",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q804",
+      "government_form": "Presidential system",
+      "head_of_state": "José Raúl Mulino",
+      "head_of_government": "José Raúl Mulino",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "PER",
+      "wikidata_qid": "Q419",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q419",
+      "government_form": "Presidential system",
+      "head_of_state": "Keiko Fujimori",
+      "head_of_government": null,
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "PHL",
+      "wikidata_qid": "Q928",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q928",
+      "government_form": "Republic",
+      "head_of_state": "Bongbong Marcos",
+      "head_of_government": "Bongbong Marcos",
+      "memberships": [
+        "ASEAN",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "PLW",
+      "wikidata_qid": "Q695",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q695",
+      "government_form": null,
+      "head_of_state": "Surangel Whipps Jr.",
+      "head_of_government": "Surangel Whipps Jr.",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "PNG",
+      "wikidata_qid": "Q691",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q691",
+      "government_form": null,
+      "head_of_state": "Charles III",
+      "head_of_government": "James Marape",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "POL",
+      "wikidata_qid": "Q36",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q36",
+      "government_form": "Parliamentary system",
+      "head_of_state": "Karol Nawrocki",
+      "head_of_government": "Donald Tusk",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "PRI",
+      "wikidata_qid": "Q1183",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1183",
+      "government_form": null,
+      "head_of_state": null,
+      "head_of_government": "Jenniffer González",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "PRK",
+      "wikidata_qid": "Q423",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q423",
+      "government_form": "Communist dictatorship",
+      "head_of_state": "Kim Jong-un",
+      "head_of_government": "Pak Thae-song",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "PRT",
+      "wikidata_qid": "Q45",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q45",
+      "government_form": "Republic",
+      "head_of_state": "António José Seguro",
+      "head_of_government": "Luís Montenegro",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "PRY",
+      "wikidata_qid": "Q733",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q733",
+      "government_form": null,
+      "head_of_state": "Pedro Alliana",
+      "head_of_government": "Pedro Alliana",
+      "memberships": [
+        "Mercosur",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "PSE",
+      "wikidata_qid": "Q219060",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q219060",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Mahmoud Abbas",
+      "head_of_government": "Mohammad Mustafa",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "PYF",
+      "wikidata_qid": "Q30971",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q30971",
+      "government_form": null,
+      "head_of_state": null,
+      "head_of_government": "Édouard Fritch",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "QAT",
+      "wikidata_qid": "Q846",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q846",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Tamim bin Hamad Al Thani",
+      "head_of_government": "Mohammed bin Abdulrahman Al Thani",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ROU",
+      "wikidata_qid": "Q218",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q218",
+      "government_form": "Semi-presidential system",
+      "head_of_state": "Nicușor Dan",
+      "head_of_government": "Luca Niculescu",
+      "memberships": [
+        "EU",
+        "NATO",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "RUS",
+      "wikidata_qid": "Q159",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q159",
+      "government_form": "Super-presidential republic",
+      "head_of_state": "Vladimir Putin",
+      "head_of_government": "Mikhail Mishustin",
+      "memberships": [
+        "G20",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "RWA",
+      "wikidata_qid": "Q1037",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1037",
+      "government_form": "Semi-presidential system",
+      "head_of_state": "Paul Kagame",
+      "head_of_government": "Justin Nsengiyumva",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SAU",
+      "wikidata_qid": "Q851",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q851",
+      "government_form": "Absolute monarchy",
+      "head_of_state": "Salman bin Abdulaziz Al Saud",
+      "head_of_government": "Salman bin Abdulaziz Al Saud",
+      "memberships": [
+        "G20",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SDN",
+      "wikidata_qid": "Q1049",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1049",
+      "government_form": "Federal republic",
+      "head_of_state": "Abdel Fattah al-Burhan",
+      "head_of_government": "Abdalla Hamdok",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SEN",
+      "wikidata_qid": "Q1041",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1041",
+      "government_form": "Presidential system",
+      "head_of_state": "Bassirou Diomaye Faye",
+      "head_of_government": "Bassirou Diomaye Faye",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SGP",
+      "wikidata_qid": "Q334",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q334",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Tharman Shanmugaratnam",
+      "head_of_government": "Lawrence Wong",
+      "memberships": [
+        "ASEAN",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SLB",
+      "wikidata_qid": "Q685",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q685",
+      "government_form": null,
+      "head_of_state": "Charles III",
+      "head_of_government": "Jeremiah Manele",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SLE",
+      "wikidata_qid": "Q1044",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1044",
+      "government_form": "Presidential system",
+      "head_of_state": "Julius Maada Bio",
+      "head_of_government": "David Sengeh",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SLV",
+      "wikidata_qid": "Q792",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q792",
+      "government_form": "Presidential system",
+      "head_of_state": "Nayib Bukele",
+      "head_of_government": "Nayib Bukele",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SMR",
+      "wikidata_qid": "Q238",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q238",
+      "government_form": "Diarchy",
+      "head_of_state": "Denise Bronzetti",
+      "head_of_government": null,
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SOM",
+      "wikidata_qid": "Q1045",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1045",
+      "government_form": "Federal republic",
+      "head_of_state": "Hassan Sheikh Mohamud",
+      "head_of_government": "Hamza Abdi Barre",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SRB",
+      "wikidata_qid": "Q403",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q403",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Aleksandar Čupić",
+      "head_of_government": "Đuro Macut",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SSD",
+      "wikidata_qid": "Q958",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q958",
+      "government_form": "Federal republic",
+      "head_of_state": "Salva Kiir Mayardit",
+      "head_of_government": "Salva Kiir Mayardit",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "STP",
+      "wikidata_qid": "Q1039",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1039",
+      "government_form": null,
+      "head_of_state": "Carlos Vila Nova",
+      "head_of_government": "Américo Ramos",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SUR",
+      "wikidata_qid": "Q730",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q730",
+      "government_form": "Republic",
+      "head_of_state": "Jennifer Geerlings-Simons",
+      "head_of_government": "Jennifer Geerlings-Simons",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SVK",
+      "wikidata_qid": "Q214",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q214",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Peter Pellegrini",
+      "head_of_government": "Robert Fico",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SVN",
+      "wikidata_qid": "Q215",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q215",
+      "government_form": "Democratic republic",
+      "head_of_state": "Nataša Pirc Musar",
+      "head_of_government": "Janez Janša",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SWE",
+      "wikidata_qid": "Q34",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q34",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Carl XVI Gustaf of Sweden",
+      "head_of_government": "Ulf Kristersson",
+      "memberships": [
+        "EU",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SWZ",
+      "wikidata_qid": "Q1050",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1050",
+      "government_form": "Absolute monarchy",
+      "head_of_state": "Mswati III",
+      "head_of_government": "Edeupa Yerimin",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SXM",
+      "wikidata_qid": "Q26273",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q26273",
+      "government_form": null,
+      "head_of_state": "Eugene Holiday",
+      "head_of_government": "Leona Marlin-Romeo",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SYC",
+      "wikidata_qid": "Q1042",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1042",
+      "government_form": null,
+      "head_of_state": "Patrick Herminie",
+      "head_of_government": "Patrick Herminie",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "SYR",
+      "wikidata_qid": "Q858",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q858",
+      "government_form": "Provisional government",
+      "head_of_state": "Ahmed al-Sharaa",
+      "head_of_government": null,
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "TCA",
+      "wikidata_qid": "Q18221",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q18221",
+      "government_form": null,
+      "head_of_state": "Charles III",
+      "head_of_government": "Washington Misick",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "TCD",
+      "wikidata_qid": "Q657",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q657",
+      "government_form": null,
+      "head_of_state": "Mahamat Déby",
+      "head_of_government": null,
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "TGO",
+      "wikidata_qid": "Q945",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q945",
+      "government_form": null,
+      "head_of_state": "Jean-Lucien Savi de Tové",
+      "head_of_government": "Faure Essozimna Gnassingbé",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "THA",
+      "wikidata_qid": "Q869",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q869",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Rama X of Thailand",
+      "head_of_government": "Paetongtarn Shinawatra",
+      "memberships": [
+        "ASEAN",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "TJK",
+      "wikidata_qid": "Q863",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q863",
+      "government_form": "Presidential system",
+      "head_of_state": "Emomali Rahmon",
+      "head_of_government": "Kokhir Rasulzoda",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "TKM",
+      "wikidata_qid": "Q874",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q874",
+      "government_form": "Presidential system",
+      "head_of_state": "Serdar Berdimuhamedow",
+      "head_of_government": "Serdar Berdimuhamedow",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "TLS",
+      "wikidata_qid": "Q574",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q574",
+      "government_form": "Republic",
+      "head_of_state": "José Ramos-Horta",
+      "head_of_government": "Xanana Gusmão",
+      "memberships": [
+        "ASEAN",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "TON",
+      "wikidata_qid": "Q678",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q678",
+      "government_form": null,
+      "head_of_state": "Tupou VI of Tonga",
+      "head_of_government": "Fatafehi Fakafānua, 8th Lord Fakafānua",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "TTO",
+      "wikidata_qid": "Q754",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q754",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Christine Kangaloo",
+      "head_of_government": "Kamla Persad-Bissessar",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "TUN",
+      "wikidata_qid": "Q948",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q948",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Kais Saied",
+      "head_of_government": "Sarra Zaafrani",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "TUR",
+      "wikidata_qid": "Q43",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q43",
+      "government_form": "Presidential system",
+      "head_of_state": "Recep Tayyip Erdoğan",
+      "head_of_government": "Recep Tayyip Erdoğan",
+      "memberships": [
+        "G20",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "TUV",
+      "wikidata_qid": "Q672",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q672",
+      "government_form": null,
+      "head_of_state": "Charles III",
+      "head_of_government": "Ben Do",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "TWN",
+      "wikidata_qid": "Q865",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q865",
+      "government_form": "Democracy",
+      "head_of_state": "Lai Ching-te",
+      "head_of_government": "Cho Jung-tai",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "TZA",
+      "wikidata_qid": "Q924",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q924",
+      "government_form": null,
+      "head_of_state": "Samia Suluhu Hassan",
+      "head_of_government": "Samia Suluhu Hassan",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "UGA",
+      "wikidata_qid": "Q1036",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1036",
+      "government_form": "Presidential system",
+      "head_of_state": "Yoweri Museveni",
+      "head_of_government": "Nabbanja Robinah",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "UKR",
+      "wikidata_qid": "Q212",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q212",
+      "government_form": "Semi-presidential system",
+      "head_of_state": "Volodymyr Zelenskyy",
+      "head_of_government": "Serhii Koretskyi",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "URY",
+      "wikidata_qid": "Q77",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q77",
+      "government_form": "Participatory democracy",
+      "head_of_state": "Yamandú Orsi",
+      "head_of_government": "Yamandú Orsi",
+      "memberships": [
+        "Mercosur",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "USA",
+      "wikidata_qid": "Q30",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q30",
+      "government_form": "Constitutional republic",
+      "head_of_state": "Donald Trump",
+      "head_of_government": "Donald Trump",
+      "memberships": [
+        "G20",
+        "G7",
+        "NATO",
+        "OECD",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "UZB",
+      "wikidata_qid": "Q265",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q265",
+      "government_form": "Presidential system",
+      "head_of_state": "Shavkat Mirziyoyev",
+      "head_of_government": "Shavkat Mirziyoyev",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "VCT",
+      "wikidata_qid": "Q757",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q757",
+      "government_form": "Constitutional monarchy",
+      "head_of_state": "Charles III",
+      "head_of_government": "Godwin Friday",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "VEN",
+      "wikidata_qid": "Q717",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q717",
+      "government_form": "Federal republic",
+      "head_of_state": "Delcy Rodriguez",
+      "head_of_government": null,
+      "memberships": [
+        "Mercosur",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "VGB",
+      "wikidata_qid": "Q25305",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q25305",
+      "government_form": null,
+      "head_of_state": null,
+      "head_of_government": "Andrew Fahie",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "VIR",
+      "wikidata_qid": "Q11703",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q11703",
+      "government_form": null,
+      "head_of_state": null,
+      "head_of_government": "Albert Bryan Jr.",
+      "memberships": [],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "VNM",
+      "wikidata_qid": "Q881",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q881",
+      "government_form": "One-party state",
+      "head_of_state": "Tô Lâm",
+      "head_of_government": "Phạm Minh Chính",
+      "memberships": [
+        "ASEAN",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "VUT",
+      "wikidata_qid": "Q686",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q686",
+      "government_form": null,
+      "head_of_state": "Nikenike Vurobaravu",
+      "head_of_government": "Bob Loughman",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "WSM",
+      "wikidata_qid": "Q683",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q683",
+      "government_form": null,
+      "head_of_state": "Va'aletoa Sualauvi II",
+      "head_of_government": "Fiamē Naomi Mataʻafa",
+      "memberships": [
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "YEM",
+      "wikidata_qid": "Q805",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q805",
+      "government_form": "Presidential system",
+      "head_of_state": "Rashad al-Alimi",
+      "head_of_government": "Salem Saleh bin Braik",
+      "memberships": [
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ZAF",
+      "wikidata_qid": "Q258",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q258",
+      "government_form": "Parliamentary republic",
+      "head_of_state": "Cyril Ramaphosa",
+      "head_of_government": "Cyril Ramaphosa",
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "G20",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ZMB",
+      "wikidata_qid": "Q953",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q953",
+      "government_form": "Presidential system",
+      "head_of_state": "Hakainde Hichilema",
+      "head_of_government": null,
+      "memberships": [
+        "African Union",
+        "Commonwealth",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    },
+    {
+      "entity_id": "ZWE",
+      "wikidata_qid": "Q954",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q954",
+      "government_form": null,
+      "head_of_state": "Emmerson Mnangagwa",
+      "head_of_government": "Emmerson Mnangagwa",
+      "memberships": [
+        "African Union",
+        "UN"
+      ],
+      "last_election_year": null,
+      "next_election_year": null,
+      "fetched_at_utc": "2026-12-15T19:43:14.958Z"
+    }
+  ],
+  "goals": [
+    {
+      "goal_id": "bra.ndc.deforestation-2030",
+      "entity_id": "BRA",
+      "entity_kind": "Event",
+      "title": "Zero Illegal Deforestation & 53% GHG Reduction by 2030 vs. 2005",
+      "domain": "Ecology",
+      "status": "InProgress",
+      "declared_year": 2023,
+      "target_year": 2030,
+      "target_metric_label": "Amazon deforestation rate & net GHG emissions",
+      "target_value_display": "Zero illegal deforestation & -53% GHG by 2030",
+      "measured_value_display": "Amazon deforestation -30.6% YoY (PRODES 2024)",
+      "linked_indicator_id": "owid_co2_per_capita",
+      "official_source_url": "https://unfccc.int/NDCREG",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "INPE (PRODES Satellite Monitoring)",
+          "published_year": 2024,
+          "summary": "Satellite monitoring confirmed a 30.6% decline in Amazon deforestation in 2023-2024 to a 9-year low.",
+          "source_url": "https://www.gov.br/inpe/pt-br"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Observatório do Clima (SEEG)",
+          "published_year": 2024,
+          "summary": "Elevated Cerrado clearing and severe 2024 wildfires offset part of the Amazon conservation gains.",
+          "source_url": "https://seeg.eco.br/"
+        }
+      ]
+    },
+    {
+      "goal_id": "che.klg.netzero-2050",
+      "entity_id": "CHE",
+      "entity_kind": "Event",
+      "title": "Climate and Innovation Act — Net-Zero Emissions by 2050 (Referendum Approved)",
+      "domain": "Ecology",
+      "status": "Legislated",
+      "declared_year": 2023,
+      "target_year": 2050,
+      "target_metric_label": "Domestic GHG emissions vs. 1990 baseline",
+      "target_value_display": "-50% by 2030, -75% by 2040, net-zero 2050",
+      "measured_value_display": "-24% vs. 1990 (2022, FOEN/BAFU)",
+      "linked_indicator_id": "owid_co2_per_capita",
+      "official_source_url": "https://www.fedlex.admin.ch/eli/cc/2023/655/en",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Swiss Federal Office for the Environment (FOEN)",
+          "published_year": 2024,
+          "summary": "Voters approved the statutory 2050 net-zero framework by 59.1%, unlocking heating-replacement and industrial innovation funds.",
+          "source_url": "https://www.bafu.admin.ch/bafu/en/home/topics/climate.html"
+        },
+        {
+          "stance": "critical",
+          "publisher": "FOEN Greenhouse Gas Inventory",
+          "published_year": 2024,
+          "summary": "Domestic emissions fell below interim targets in transport and aviation, increasing reliance on international offsets.",
+          "source_url": "https://www.bafu.admin.ch/bafu/en/home/topics/climate.html"
+        }
+      ]
+    },
+    {
+      "goal_id": "deu.eeg.renewables-2030",
+      "entity_id": "DEU",
+      "entity_kind": "Event",
+      "title": "80% Renewable Electricity Share by 2030 (EEG 2023)",
+      "domain": "Ecology",
+      "status": "Legislated",
+      "declared_year": 2022,
+      "target_year": 2030,
+      "target_metric_label": "Share of renewables in gross electricity consumption",
+      "target_value_display": "80% by 2030",
+      "measured_value_display": "54.4% (2024, UBA provisional)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://www.gesetze-im-internet.de/eeg_2014/__1.html",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Umweltbundesamt (UBA)",
+          "published_year": 2025,
+          "summary": "Record solar PV expansion pushed renewable electricity past 54% of gross consumption in 2024.",
+          "source_url": "https://www.umweltbundesamt.de/themen/klima-energie/erneuerbare-energien/erneuerbare-energien-in-zahlen"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Bundesrechnungshof",
+          "published_year": 2024,
+          "summary": "Audit warned that North-South grid expansion and dispatchable backup capacity lag behind the 2030 trajectory.",
+          "source_url": "https://www.bundesrechnungshof.de/SharedDocs/Downloads/DE/Berichte/2024/energiewende-volltext.html"
+        }
+      ]
+    },
+    {
+      "goal_id": "deu.ksg.ghg-2030",
+      "entity_id": "DEU",
+      "entity_kind": "Event",
+      "title": "65% Greenhouse Gas Reduction vs. 1990 (Klimaschutzgesetz)",
+      "domain": "Ecology",
+      "status": "InProgress",
+      "declared_year": 2021,
+      "target_year": 2030,
+      "target_metric_label": "National GHG emissions vs. 1990 baseline",
+      "target_value_display": "-65% by 2030 (net-zero 2045)",
+      "measured_value_display": "-48% vs. 1990 (2024, UBA)",
+      "linked_indicator_id": "owid_co2_per_capita",
+      "official_source_url": "https://www.gesetze-im-internet.de/ksg/",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Umweltbundesamt (UBA)",
+          "published_year": 2025,
+          "summary": "Power-sector coal reduction put cumulative 2021-2030 projections close to the statutory corridor.",
+          "source_url": "https://www.umweltbundesamt.de/daten/klima/treibhausgas-emissionen-in-deutschland"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Expertenrat für Klimafragen",
+          "published_year": 2024,
+          "summary": "Independent Climate Council noted persistent misses in transport and building sectors requiring structural measures.",
+          "source_url": "https://expertenrat-klima.de/"
+        }
+      ]
+    },
+    {
+      "goal_id": "fra.snbs.netzero-2050",
+      "entity_id": "FRA",
+      "entity_kind": "Event",
+      "title": "Net-Zero Greenhouse Gas Emissions by 2050 (Loi Énergie-Climat)",
+      "domain": "Ecology",
+      "status": "Legislated",
+      "declared_year": 2019,
+      "target_year": 2050,
+      "target_metric_label": "National GHG emissions reduction & carbon neutrality",
+      "target_value_display": "Net-zero by 2050 (-50% gross by 2030 vs. 1990)",
+      "measured_value_display": "-31% vs. 1990 (2023, CITEPA)",
+      "linked_indicator_id": "owid_co2_per_capita",
+      "official_source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000039355955",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Haut Conseil pour le Climat",
+          "published_year": 2024,
+          "summary": "Low-carbon nuclear generation and a 5.8% emissions drop in 2023 accelerated the annual pace of reductions.",
+          "source_url": "https://www.hautconseilclimat.fr/"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Haut Conseil pour le Climat",
+          "published_year": 2024,
+          "summary": "Forest carbon sinks declined due to drought and transport decarbonization remains behind schedule.",
+          "source_url": "https://www.hautconseilclimat.fr/"
+        }
+      ]
+    },
+    {
+      "goal_id": "gbr.cca.carbon-budget-2030",
+      "entity_id": "GBR",
+      "entity_kind": "Event",
+      "title": "68% GHG Emissions Reduction by 2030 vs. 1990 (Climate Change Act / NDC)",
+      "domain": "Ecology",
+      "status": "Legislated",
+      "declared_year": 2020,
+      "target_year": 2030,
+      "target_metric_label": "Territorial GHG emissions vs. 1990 baseline",
+      "target_value_display": "-68% by 2030 (net-zero 2050)",
+      "measured_value_display": "-53% vs. 1990 (2023, DESNZ)",
+      "linked_indicator_id": "owid_co2_per_capita",
+      "official_source_url": "https://www.legislation.gov.uk/ukpga/2008/27/contents",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Climate Change Committee (CCC)",
+          "published_year": 2024,
+          "summary": "Complete phase-out of coal power in 2024 and rapid offshore wind growth cut territorial emissions by over half since 1990.",
+          "source_url": "https://www.theccc.org.uk/"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Climate Change Committee (CCC)",
+          "published_year": 2024,
+          "summary": "Only about one-third of the remaining reductions required for 2030 are covered by credible, funded delivery plans.",
+          "source_url": "https://www.theccc.org.uk/"
+        }
+      ]
+    },
+    {
+      "goal_id": "ind.ndc.nonfossil-2030",
+      "entity_id": "IND",
+      "entity_kind": "Event",
+      "title": "50% Cumulative Electric Power Capacity from Non-Fossil Sources by 2030",
+      "domain": "Ecology",
+      "status": "InProgress",
+      "declared_year": 2022,
+      "target_year": 2030,
+      "target_metric_label": "Share of installed electric capacity from non-fossil sources",
+      "target_value_display": "50% capacity by 2030 (500 GW target)",
+      "measured_value_display": "46.3% installed capacity (2024, CEA India)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://unfccc.int/NDCREG",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Central Electricity Authority (India)",
+          "published_year": 2024,
+          "summary": "Utility-scale solar and wind additions pushed non-fossil installed capacity past 200 GW ahead of the NDC schedule.",
+          "source_url": "https://cea.nic.in/"
+        },
+        {
+          "stance": "critical",
+          "publisher": "IEA World Energy Outlook",
+          "published_year": 2024,
+          "summary": "Rapid electricity demand growth still relies heavily on coal generation for peak load balancing.",
+          "source_url": "https://www.iea.org/countries/india"
+        }
+      ]
+    },
+    {
+      "goal_id": "jpn.gx.ghg-2030",
+      "entity_id": "JPN",
+      "entity_kind": "Event",
+      "title": "46% GHG Emissions Reduction by FY2030 vs. FY2013 (GX Promotion Act)",
+      "domain": "Ecology",
+      "status": "Legislated",
+      "declared_year": 2021,
+      "target_year": 2030,
+      "target_metric_label": "National GHG emissions vs. FY2013",
+      "target_value_display": "-46% by FY2030 (net-zero 2050)",
+      "measured_value_display": "-23% vs. FY2013 (FY2022, MOE Japan)",
+      "linked_indicator_id": "owid_co2_per_capita",
+      "official_source_url": "https://www.env.go.jp/en/earth/cc/index.html",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Ministry of the Environment Japan",
+          "published_year": 2024,
+          "summary": "Industrial efficiency gains and solar additions reduced emissions to a record low since FY2013.",
+          "source_url": "https://www.env.go.jp/en/earth/cc/index.html"
+        },
+        {
+          "stance": "critical",
+          "publisher": "IEA Japan Energy Policy Review",
+          "published_year": 2024,
+          "summary": "Continued reliance on thermal coal and LNG co-firing creates risk of slower power-sector decarbonization.",
+          "source_url": "https://www.iea.org/countries/japan"
+        }
+      ]
+    },
+    {
+      "goal_id": "nor.climate-act-2030",
+      "entity_id": "NOR",
+      "entity_kind": "Event",
+      "title": "55% GHG Reduction by 2030 vs. 1990 (Climate Change Act)",
+      "domain": "Ecology",
+      "status": "Legislated",
+      "declared_year": 2022,
+      "target_year": 2030,
+      "target_metric_label": "National GHG emissions vs. 1990",
+      "target_value_display": "-55% by 2030",
+      "measured_value_display": "-9.1% vs. 1990 (2023, SSB)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://lovdata.no/dokument/NLE/lov/2017-06-16-60",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Statistics Norway (SSB)",
+          "published_year": 2024,
+          "summary": "Hydropower dominance and world-leading EV adoption drove steady declines in road-transport emissions.",
+          "source_url": "https://www.ssb.no/en/natur-og-miljo/forurensning-og-klima"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Norwegian Environment Agency",
+          "published_year": 2024,
+          "summary": "Offshore oil and gas extraction keeps domestic emissions cuts well behind the 2030 statutory target.",
+          "source_url": "https://www.miljodirektoratet.no/"
+        }
+      ]
+    },
+    {
+      "goal_id": "usa.ndc.ghg-2030",
+      "entity_id": "USA",
+      "entity_kind": "Event",
+      "title": "50–52% Economy-Wide GHG Reduction by 2030 vs. 2005 (UNFCCC NDC)",
+      "domain": "Ecology",
+      "status": "Declared",
+      "declared_year": 2021,
+      "target_year": 2030,
+      "target_metric_label": "Net economy-wide GHG emissions vs. 2005",
+      "target_value_display": "-50% to -52% by 2030",
+      "measured_value_display": "-18% vs. 2005 (2023, EPA/Rhodium)",
+      "linked_indicator_id": "owid_co2_per_capita",
+      "official_source_url": "https://unfccc.int/NDCREG",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "U.S. Department of Energy",
+          "published_year": 2024,
+          "summary": "Inflation Reduction Act tax credits accelerated domestic clean-energy and battery manufacturing investments.",
+          "source_url": "https://www.energy.gov/"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Rhodium Group",
+          "published_year": 2024,
+          "summary": "Current enacted policies project a 32-43% reduction by 2030, short of the 50-52% NDC commitment without further action.",
+          "source_url": "https://rhg.com/research/taking-stock-2024/"
+        }
+      ]
+    }
+  ]
+}

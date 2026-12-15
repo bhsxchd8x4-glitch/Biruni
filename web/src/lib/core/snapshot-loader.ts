@@ -1,9 +1,11 @@
 import {
   IndicatorSpecSchema,
   ManifestSchema,
+  PolicyContextSnapshotSchema,
   type CoreBridge,
   type IndicatorSpec,
   type Manifest,
+  type PolicyContextSnapshot,
   type SnapshotSummary,
   type WeightProfile,
 } from "@biruni/schema";
@@ -31,6 +33,7 @@ export interface LoadedBiruniData {
   summary: SnapshotSummary;
   integrity: IntegrityCheck;
   verification: VerificationReport;
+  policyContext: PolicyContextSnapshot | null;
   indicators: IndicatorSpec[];
   countriesGeoJson: CountriesGeoJson;
   presets: WeightProfile[];
@@ -90,18 +93,28 @@ export async function bootBiruniSnapshot(
   basePath = defaultDataBasePath(),
   verifier: VerifierPort = defaultVerifierPort,
 ): Promise<LoadedBiruniData> {
-  const [snapshotText, manifestText, geoJsonText, attestersText, attestationsText] =
-    await Promise.all([
-      fetchText(`${basePath}/world_data.json`),
-      fetchText(`${basePath}/manifest.json`),
-      fetchText(`${basePath}/countries.geojson`),
-      fetchOptionalText(`${basePath}/attesters.json`),
-      fetchOptionalText(`${basePath}/attestations.json`),
-    ]);
+  const [
+    snapshotText,
+    manifestText,
+    geoJsonText,
+    attestersText,
+    attestationsText,
+    policyContextText,
+  ] = await Promise.all([
+    fetchText(`${basePath}/world_data.json`),
+    fetchText(`${basePath}/manifest.json`),
+    fetchText(`${basePath}/countries.geojson`),
+    fetchOptionalText(`${basePath}/attesters.json`),
+    fetchOptionalText(`${basePath}/attestations.json`),
+    fetchOptionalText(`${basePath}/policy_context.json`),
+  ]);
 
   const manifest = ManifestSchema.parse(JSON.parse(manifestText));
   const countriesGeoJson = parseCountriesGeoJson(geoJsonText);
   const indicators = extractIndicators(snapshotText);
+  const policyContext = policyContextText
+    ? PolicyContextSnapshotSchema.parse(JSON.parse(policyContextText))
+    : null;
 
   const verification = await verifier.verifySnapshot({
     manifest,
@@ -128,6 +141,7 @@ export async function bootBiruniSnapshot(
     summary: loadResult.value,
     integrity: verification.tier1,
     verification,
+    policyContext,
     indicators,
     countriesGeoJson,
     presets,

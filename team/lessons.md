@@ -11,6 +11,7 @@
 - Keep strict 64-char lowercase hex SHA-256 validation in `ManifestSchema`; in tests against `data/manifest.example.json`, assert raw placeholder rejection and validate a cloned copy with valid test hashes.
 - WHO GHO OData `WHOSIS_000001` migrated `Dim1` from `'BTSX'` to `'SEX_BTSX'` (`Dim1Type: "SEX"`). Keep non-empty payload sanity checks in `fetch:fixtures` so upstream schema shifts fail loudly.
 - World Bank Data360 RSF (`RWB_PFI_OVRL`) returns both `UNIT_MEASURE === "SCORE"` and `"RANK"` rows — always filter strictly to `UNIT_MEASURE === "SCORE"`.
+- Wikidata SPARQL (`P122`/`P35`/`P6`): always enforce `wikibase:BestRank`, exclude `wikibase:DeprecatedRank`, reject statements with `pq:P582` end time, prioritize `PreferredRank` + latest `pq:P580` start time (never alphabetical tie-break first), and use `"en,mul"` in the label service.
 
 ## Frontend (`web/` — Svelte 5 + MapLibre)
 - pnpm v12 requires `allowBuilds: { esbuild: true }` (not `onlyBuiltDependencies`) in `pnpm-workspace.yaml` so Vite's `esbuild` postinstall runs cleanly.

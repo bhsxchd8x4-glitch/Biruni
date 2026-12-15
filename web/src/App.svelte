@@ -91,6 +91,18 @@
 
   const hoveredOutcome = $derived(hovered ? (outcomeById.get(hovered.id) ?? null) : null);
 
+  const selectedPoliticalContext = $derived.by(() => {
+    if (!selected || !loadedData?.policyContext) return null;
+    return (
+      loadedData.policyContext.contexts.find((c) => c.entity_id === selected?.id) ?? null
+    );
+  });
+
+  const selectedPolicyGoals = $derived.by(() => {
+    if (!selected || !loadedData?.policyContext) return [];
+    return loadedData.policyContext.goals.filter((g) => g.entity_id === selected?.id);
+  });
+
   const searchableCountries = $derived.by(() => {
     if (!loadedData) return [] as SelectedCountry[];
     return loadedData.countriesGeoJson.features
@@ -518,6 +530,8 @@
         region={selected.region}
         outcome={selectedDetail}
         indicators={loadedData.indicators}
+        politicalContext={selectedPoliticalContext}
+        policyGoals={selectedPolicyGoals}
         normalization={activeProfile.normalization}
         aggregation={activeProfile.aggregation}
         onClose={clearSelection}

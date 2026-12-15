@@ -6,11 +6,14 @@
     IndicatorSpec,
     MethodReliability,
     NormalizationMode,
+    PolicyGoal,
+    PoliticalContext,
     ScoreOutcome,
     TrendDirection,
     TrustTier,
   } from "@biruni/schema";
   import { fly, slide } from "svelte/transition";
+  import PolicyContextTab from "./PolicyContextTab.svelte";
 
   interface Props {
     name: string;
@@ -18,6 +21,8 @@
     region: string;
     outcome: ScoreOutcome | null;
     indicators: IndicatorSpec[];
+    politicalContext?: PoliticalContext | null;
+    policyGoals?: PolicyGoal[];
     normalization: NormalizationMode;
     aggregation: AggregationMode;
     onClose: () => void;
@@ -31,6 +36,8 @@
     region,
     outcome,
     indicators,
+    politicalContext = null,
+    policyGoals = [],
     normalization,
     aggregation,
     onClose,
@@ -38,6 +45,8 @@
     shareCopied,
   }: Props = $props();
 
+  type DrawerTab = "indicators" | "policy";
+  let activeTab = $state<DrawerTab>("indicators");
   let expandedIds = $state<Record<string, boolean>>({});
 
   const DOMAIN_ORDER: readonly Domain[] = [
@@ -260,8 +269,40 @@
     </div>
   </header>
 
+  <div class="drawer-tabs" role="tablist" aria-label="Country inspection sections">
+    <button
+      type="button"
+      role="tab"
+      aria-selected={activeTab === "indicators"}
+      class="drawer-tab-btn"
+      class:active={activeTab === "indicators"}
+      onclick={() => {
+        activeTab = "indicators";
+      }}
+    >
+      Indicators
+    </button>
+    <button
+      type="button"
+      role="tab"
+      aria-selected={activeTab === "policy"}
+      class="drawer-tab-btn"
+      class:active={activeTab === "policy"}
+      onclick={() => {
+        activeTab = "policy";
+      }}
+    >
+      Policy &amp; Context
+      {#if policyGoals.length > 0}
+        <span class="tab-count">{policyGoals.length}</span>
+      {/if}
+    </button>
+  </div>
+
   <div class="drawer-scroll">
-    {#if outcome?.type === "Computed"}
+    {#if activeTab === "policy"}
+      <PolicyContextTab countryName={name} context={politicalContext} goals={policyGoals} />
+    {:else if outcome?.type === "Computed"}
       {@const coveredCount = outcome.score.breakdowns.filter((b) => b.raw_value !== null).length}
 
       <section class="summary-block">
@@ -1081,6 +1122,51 @@
   .anti-bias-note code {
     font-family: var(--font-mono);
     color: var(--accent-gold);
+  }
+
+  .drawer-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(5, 11, 20, 0.5);
+    flex-shrink: 0;
+  }
+
+  .drawer-tab-btn {
+    appearance: none;
+    border: 1px solid var(--border-subtle);
+    background: rgba(148, 163, 184, 0.06);
+    color: var(--text-secondary);
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 0.73rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  .drawer-tab-btn:hover {
+    color: var(--text-primary);
+    border-color: rgba(217, 171, 86, 0.4);
+  }
+
+  .drawer-tab-btn.active {
+    background: rgba(217, 171, 86, 0.15);
+    border-color: var(--border-gold);
+    color: var(--text-primary);
+  }
+
+  .tab-count {
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: rgba(79, 209, 181, 0.16);
+    color: var(--accent-teal);
   }
 
   @media (max-width: 1180px) {

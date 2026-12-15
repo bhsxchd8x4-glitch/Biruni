@@ -1,0 +1,55 @@
+{
+  "results": {
+    "bindings": [
+      {
+        "iso3": { "type": "literal", "value": "DEU" },
+        "country": { "type": "uri", "value": "http://www.wikidata.org/entity/Q183" },
+        "govFormLabel": { "type": "literal", "value": "federal parliamentary republic" },
+        "govRank": { "type": "uri", "value": "http://wikiba.se/ontology#PreferredRank" },
+        "headOfStateLabel": { "type": "literal", "value": "Frank-Walter Steinmeier" },
+        "hosRank": { "type": "uri", "value": "http://wikiba.se/ontology#PreferredRank" },
+        "hosStart": { "type": "literal", "value": "2017-03-19T00:00:00Z" },
+        "headOfGovLabel": { "type": "literal", "value": "Friedrich Merz" },
+        "hogRank": { "type": "uri", "value": "http://wikiba.se/ontology#PreferredRank" },
+        "hogStart": { "type": "literal", "value": "2025-05-06T00:00:00Z" },
+        "org": { "type": "uri", "value": "http://www.wikidata.org/entity/Q458" }
+      },
+      {
+        "iso3": { "type": "literal", "value": "DEU" },
+        "country": { "type": "uri", "value": "http://www.wikidata.org/entity/Q183" },
+        "govFormLabel": { "type": "literal", "value": "authoritarian vandalism" },
+        "govRank": { "type": "uri", "value": "http://wikiba.se/ontology#DeprecatedRank" },
+        "headOfStateLabel": { "type": "literal", "value": "Q9999999" },
+        "headOfGovLabel": { "type": "literal", "value": "Angela Merkel" },
+        "hogRank": { "type": "uri", "value": "http://wikiba.se/ontology#NormalRank" },
+        "hogStart": { "type": "literal", "value": "2005-11-22T00:00:00Z" },
+        "org": { "type": "uri", "value": "http://www.wikidata.org/entity/Q1065" }
+      },
+      {
+        "iso3": { "type": "literal", "value": "ZAF" },
+        "country": { "type": "uri", "value": "http://www.wikidata.org/entity/Q258" },
+        "govFormLabel": { "type": "literal", "value": "apartheid" },
+        "govRank": { "type": "uri", "value": "http://wikiba.se/ontology#NormalRank" },
+        "govStart": { "type": "literal", "value": "1948-01-01T00:00:00Z" },
+        "headOfGovLabel": { "type": "literal", "value": "Bülent Older" },
+        "hogRank": { "type": "uri", "value": "http://wikiba.se/ontology#NormalRank" },
+        "hogStart": { "type": "literal", "value": "1980-09-21T00:00:00Z" }
+      },
+      {
+        "iso3": { "type": "literal", "value": "ZAF" },
+        "country": { "type": "uri", "value": "http://www.wikidata.org/entity/Q258" },
+        "govFormLabel": { "type": "literal", "value": "parliamentary republic" },
+        "govRank": { "type": "uri", "value": "http://wikiba.se/ontology#PreferredRank" },
+        "govStart": { "type": "literal", "value": "1994-04-27T00:00:00Z" },
+        "headOfGovLabel": { "type": "literal", "value": "Cyril Ramaphosa" },
+        "hogRank": { "type": "uri", "value": "http://wikiba.se/ontology#NormalRank" },
+        "hogStart": { "type": "literal", "value": "2018-02-15T00:00:00Z" }
+      },
+      {
+        "iso3": { "type": "literal", "value": "XXX" },
+        "country": { "type": "uri", "value": "http://www.wikidata.org/entity/Q1" },
+        "govFormLabel": { "type": "literal", "value": "unknown aggregate" }
+      }
+    ]
+  }
+}

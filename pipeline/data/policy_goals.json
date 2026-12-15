@@ -1,0 +1,312 @@
+[
+  {
+    "goal_id": "deu.eeg.renewables-2030",
+    "entity_id": "DEU",
+    "entity_kind": "Event",
+    "title": "80% Renewable Electricity Share by 2030 (EEG 2023)",
+    "domain": "Ecology",
+    "status": "Legislated",
+    "declared_year": 2022,
+    "target_year": 2030,
+    "target_metric_label": "Share of renewables in gross electricity consumption",
+    "target_value_display": "80% by 2030",
+    "measured_value_display": "54.4% (2024, UBA provisional)",
+    "linked_indicator_id": "wdi_renewable_energy_share",
+    "official_source_url": "https://www.gesetze-im-internet.de/eeg_2014/__1.html",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "Umweltbundesamt (UBA)",
+        "published_year": 2025,
+        "summary": "Record solar PV expansion pushed renewable electricity past 54% of gross consumption in 2024.",
+        "source_url": "https://www.umweltbundesamt.de/themen/klima-energie/erneuerbare-energien/erneuerbare-energien-in-zahlen"
+      },
+      {
+        "stance": "critical",
+        "publisher": "Bundesrechnungshof",
+        "published_year": 2024,
+        "summary": "Audit warned that North-South grid expansion and dispatchable backup capacity lag behind the 2030 trajectory.",
+        "source_url": "https://www.bundesrechnungshof.de/SharedDocs/Downloads/DE/Berichte/2024/energiewende-volltext.html"
+      }
+    ]
+  },
+  {
+    "goal_id": "deu.ksg.ghg-2030",
+    "entity_id": "DEU",
+    "entity_kind": "Event",
+    "title": "65% Greenhouse Gas Reduction vs. 1990 (Klimaschutzgesetz)",
+    "domain": "Ecology",
+    "status": "InProgress",
+    "declared_year": 2021,
+    "target_year": 2030,
+    "target_metric_label": "National GHG emissions vs. 1990 baseline",
+    "target_value_display": "-65% by 2030 (net-zero 2045)",
+    "measured_value_display": "-48% vs. 1990 (2024, UBA)",
+    "linked_indicator_id": "owid_co2_per_capita",
+    "official_source_url": "https://www.gesetze-im-internet.de/ksg/",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "Umweltbundesamt (UBA)",
+        "published_year": 2025,
+        "summary": "Power-sector coal reduction put cumulative 2021-2030 projections close to the statutory corridor.",
+        "source_url": "https://www.umweltbundesamt.de/daten/klima/treibhausgas-emissionen-in-deutschland"
+      },
+      {
+        "stance": "critical",
+        "publisher": "Expertenrat für Klimafragen",
+        "published_year": 2024,
+        "summary": "Independent Climate Council noted persistent misses in transport and building sectors requiring structural measures.",
+        "source_url": "https://expertenrat-klima.de/"
+      }
+    ]
+  },
+  {
+    "goal_id": "fra.snbs.netzero-2050",
+    "entity_id": "FRA",
+    "entity_kind": "Event",
+    "title": "Net-Zero Greenhouse Gas Emissions by 2050 (Loi Énergie-Climat)",
+    "domain": "Ecology",
+    "status": "Legislated",
+    "declared_year": 2019,
+    "target_year": 2050,
+    "target_metric_label": "National GHG emissions reduction & carbon neutrality",
+    "target_value_display": "Net-zero by 2050 (-50% gross by 2030 vs. 1990)",
+    "measured_value_display": "-31% vs. 1990 (2023, CITEPA)",
+    "linked_indicator_id": "owid_co2_per_capita",
+    "official_source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000039355955",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "Haut Conseil pour le Climat",
+        "published_year": 2024,
+        "summary": "Low-carbon nuclear generation and a 5.8% emissions drop in 2023 accelerated the annual pace of reductions.",
+        "source_url": "https://www.hautconseilclimat.fr/"
+      },
+      {
+        "stance": "critical",
+        "publisher": "Haut Conseil pour le Climat",
+        "published_year": 2024,
+        "summary": "Forest carbon sinks declined due to drought and transport decarbonization remains behind schedule.",
+        "source_url": "https://www.hautconseilclimat.fr/"
+      }
+    ]
+  },
+  {
+    "goal_id": "usa.ndc.ghg-2030",
+    "entity_id": "USA",
+    "entity_kind": "Event",
+    "title": "50–52% Economy-Wide GHG Reduction by 2030 vs. 2005 (UNFCCC NDC)",
+    "domain": "Ecology",
+    "status": "Declared",
+    "declared_year": 2021,
+    "target_year": 2030,
+    "target_metric_label": "Net economy-wide GHG emissions vs. 2005",
+    "target_value_display": "-50% to -52% by 2030",
+    "measured_value_display": "-18% vs. 2005 (2023, EPA/Rhodium)",
+    "linked_indicator_id": "owid_co2_per_capita",
+    "official_source_url": "https://unfccc.int/NDCREG",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "U.S. Department of Energy",
+        "published_year": 2024,
+        "summary": "Inflation Reduction Act tax credits accelerated domestic clean-energy and battery manufacturing investments.",
+        "source_url": "https://www.energy.gov/"
+      },
+      {
+        "stance": "critical",
+        "publisher": "Rhodium Group",
+        "published_year": 2024,
+        "summary": "Current enacted policies project a 32-43% reduction by 2030, short of the 50-52% NDC commitment without further action.",
+        "source_url": "https://rhg.com/research/taking-stock-2024/"
+      }
+    ]
+  },
+  {
+    "goal_id": "gbr.cca.carbon-budget-2030",
+    "entity_id": "GBR",
+    "entity_kind": "Event",
+    "title": "68% GHG Emissions Reduction by 2030 vs. 1990 (Climate Change Act / NDC)",
+    "domain": "Ecology",
+    "status": "Legislated",
+    "declared_year": 2020,
+    "target_year": 2030,
+    "target_metric_label": "Territorial GHG emissions vs. 1990 baseline",
+    "target_value_display": "-68% by 2030 (net-zero 2050)",
+    "measured_value_display": "-53% vs. 1990 (2023, DESNZ)",
+    "linked_indicator_id": "owid_co2_per_capita",
+    "official_source_url": "https://www.legislation.gov.uk/ukpga/2008/27/contents",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "Climate Change Committee (CCC)",
+        "published_year": 2024,
+        "summary": "Complete phase-out of coal power in 2024 and rapid offshore wind growth cut territorial emissions by over half since 1990.",
+        "source_url": "https://www.theccc.org.uk/"
+      },
+      {
+        "stance": "critical",
+        "publisher": "Climate Change Committee (CCC)",
+        "published_year": 2024,
+        "summary": "Only about one-third of the remaining reductions required for 2030 are covered by credible, funded delivery plans.",
+        "source_url": "https://www.theccc.org.uk/"
+      }
+    ]
+  },
+  {
+    "goal_id": "nor.climate-act-2030",
+    "entity_id": "NOR",
+    "entity_kind": "Event",
+    "title": "55% GHG Reduction by 2030 vs. 1990 (Climate Change Act)",
+    "domain": "Ecology",
+    "status": "Legislated",
+    "declared_year": 2022,
+    "target_year": 2030,
+    "target_metric_label": "National GHG emissions vs. 1990",
+    "target_value_display": "-55% by 2030",
+    "measured_value_display": "-9.1% vs. 1990 (2023, SSB)",
+    "linked_indicator_id": "wdi_renewable_energy_share",
+    "official_source_url": "https://lovdata.no/dokument/NLE/lov/2017-06-16-60",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "Statistics Norway (SSB)",
+        "published_year": 2024,
+        "summary": "Hydropower dominance and world-leading EV adoption drove steady declines in road-transport emissions.",
+        "source_url": "https://www.ssb.no/en/natur-og-miljo/forurensning-og-klima"
+      },
+      {
+        "stance": "critical",
+        "publisher": "Norwegian Environment Agency",
+        "published_year": 2024,
+        "summary": "Offshore oil and gas extraction keeps domestic emissions cuts well behind the 2030 statutory target.",
+        "source_url": "https://www.miljodirektoratet.no/"
+      }
+    ]
+  },
+  {
+    "goal_id": "jpn.gx.ghg-2030",
+    "entity_id": "JPN",
+    "entity_kind": "Event",
+    "title": "46% GHG Emissions Reduction by FY2030 vs. FY2013 (GX Promotion Act)",
+    "domain": "Ecology",
+    "status": "Legislated",
+    "declared_year": 2021,
+    "target_year": 2030,
+    "target_metric_label": "National GHG emissions vs. FY2013",
+    "target_value_display": "-46% by FY2030 (net-zero 2050)",
+    "measured_value_display": "-23% vs. FY2013 (FY2022, MOE Japan)",
+    "linked_indicator_id": "owid_co2_per_capita",
+    "official_source_url": "https://www.env.go.jp/en/earth/cc/index.html",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "Ministry of the Environment Japan",
+        "published_year": 2024,
+        "summary": "Industrial efficiency gains and solar additions reduced emissions to a record low since FY2013.",
+        "source_url": "https://www.env.go.jp/en/earth/cc/index.html"
+      },
+      {
+        "stance": "critical",
+        "publisher": "IEA Japan Energy Policy Review",
+        "published_year": 2024,
+        "summary": "Continued reliance on thermal coal and LNG co-firing creates risk of slower power-sector decarbonization.",
+        "source_url": "https://www.iea.org/countries/japan"
+      }
+    ]
+  },
+  {
+    "goal_id": "ind.ndc.nonfossil-2030",
+    "entity_id": "IND",
+    "entity_kind": "Event",
+    "title": "50% Cumulative Electric Power Capacity from Non-Fossil Sources by 2030",
+    "domain": "Ecology",
+    "status": "InProgress",
+    "declared_year": 2022,
+    "target_year": 2030,
+    "target_metric_label": "Share of installed electric capacity from non-fossil sources",
+    "target_value_display": "50% capacity by 2030 (500 GW target)",
+    "measured_value_display": "46.3% installed capacity (2024, CEA India)",
+    "linked_indicator_id": "wdi_renewable_energy_share",
+    "official_source_url": "https://unfccc.int/NDCREG",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "Central Electricity Authority (India)",
+        "published_year": 2024,
+        "summary": "Utility-scale solar and wind additions pushed non-fossil installed capacity past 200 GW ahead of the NDC schedule.",
+        "source_url": "https://cea.nic.in/"
+      },
+      {
+        "stance": "critical",
+        "publisher": "IEA World Energy Outlook",
+        "published_year": 2024,
+        "summary": "Rapid electricity demand growth still relies heavily on coal generation for peak load balancing.",
+        "source_url": "https://www.iea.org/countries/india"
+      }
+    ]
+  },
+  {
+    "goal_id": "bra.ndc.deforestation-2030",
+    "entity_id": "BRA",
+    "entity_kind": "Event",
+    "title": "Zero Illegal Deforestation & 53% GHG Reduction by 2030 vs. 2005",
+    "domain": "Ecology",
+    "status": "InProgress",
+    "declared_year": 2023,
+    "target_year": 2030,
+    "target_metric_label": "Amazon deforestation rate & net GHG emissions",
+    "target_value_display": "Zero illegal deforestation & -53% GHG by 2030",
+    "measured_value_display": "Amazon deforestation -30.6% YoY (PRODES 2024)",
+    "linked_indicator_id": "owid_co2_per_capita",
+    "official_source_url": "https://unfccc.int/NDCREG",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "INPE (PRODES Satellite Monitoring)",
+        "published_year": 2024,
+        "summary": "Satellite monitoring confirmed a 30.6% decline in Amazon deforestation in 2023-2024 to a 9-year low.",
+        "source_url": "https://www.gov.br/inpe/pt-br"
+      },
+      {
+        "stance": "critical",
+        "publisher": "Observatório do Clima (SEEG)",
+        "published_year": 2024,
+        "summary": "Elevated Cerrado clearing and severe 2024 wildfires offset part of the Amazon conservation gains.",
+        "source_url": "https://seeg.eco.br/"
+      }
+    ]
+  },
+  {
+    "goal_id": "che.klg.netzero-2050",
+    "entity_id": "CHE",
+    "entity_kind": "Event",
+    "title": "Climate and Innovation Act — Net-Zero Emissions by 2050 (Referendum Approved)",
+    "domain": "Ecology",
+    "status": "Legislated",
+    "declared_year": 2023,
+    "target_year": 2050,
+    "target_metric_label": "Domestic GHG emissions vs. 1990 baseline",
+    "target_value_display": "-50% by 2030, -75% by 2040, net-zero 2050",
+    "measured_value_display": "-24% vs. 1990 (2022, FOEN/BAFU)",
+    "linked_indicator_id": "owid_co2_per_capita",
+    "official_source_url": "https://www.fedlex.admin.ch/eli/cc/2023/655/en",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "Swiss Federal Office for the Environment (FOEN)",
+        "published_year": 2024,
+        "summary": "Voters approved the statutory 2050 net-zero framework by 59.1%, unlocking heating-replacement and industrial innovation funds.",
+        "source_url": "https://www.bafu.admin.ch/bafu/en/home/topics/climate.html"
+      },
+      {
+        "stance": "critical",
+        "publisher": "FOEN Greenhouse Gas Inventory",
+        "published_year": 2024,
+        "summary": "Domestic emissions fell below interim targets in transport and aviation, increasing reliance on international offsets.",
+        "source_url": "https://www.bafu.admin.ch/bafu/en/home/topics/climate.html"
+      }
+    ]
+  }
+]
