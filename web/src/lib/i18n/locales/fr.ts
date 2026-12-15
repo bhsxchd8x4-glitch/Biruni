@@ -372,9 +372,11 @@ export const fr: Messages = {
     "Index (0-100)": "Indice (0–100)",
     "% p.a.": "% / an",
     "t CO₂/capita": "t CO₂/hab.",
+    "t/yr": "t/an",
     "% final energy": "% énergie finale",
     "Score (0-100)": "Score (0–100)",
     "Index (0-1)": "Indice (0–1)",
+    Index: "Indice",
   },
   regions: {
     "Europe & Central Asia": "Europe & Asie centrale",

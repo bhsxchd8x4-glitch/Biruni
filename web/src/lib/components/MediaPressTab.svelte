@@ -201,6 +201,7 @@
             <div class="outlet-top">
               <a
                 class="outlet-name"
+                dir="auto"
                 href={outlet.website_url}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -227,7 +228,7 @@
                       {statusLabel(row.item.status)}
                     </span>
                   </div>
-                  <p class="crit-note">{row.item.note}</p>
+                  <p class="crit-note" dir="auto">{row.item.note}</p>
                   {#if row.item.evidence_url}
                     <a
                       class="crit-link"

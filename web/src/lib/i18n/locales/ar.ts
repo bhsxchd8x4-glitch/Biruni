@@ -372,9 +372,11 @@ export const ar: Messages = {
     "Index (0-100)": "مؤشر (0–100)",
     "% p.a.": "% سنوياً",
     "t CO₂/capita": "طن CO₂/فرد",
+    "t/yr": "طن/سنة",
     "% final energy": "% طاقة نهائية",
     "Score (0-100)": "نقطة (0–100)",
     "Index (0-1)": "مؤشر (0–1)",
+    Index: "مؤشر",
   },
   regions: {
     "Europe & Central Asia": "أوروبا وآسيا الوسطى",

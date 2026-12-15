@@ -61,15 +61,15 @@
       <dl class="meta-grid">
         <div>
           <dt>{i18n.m.policy.system}</dt>
-          <dd>{context.government_form ?? i18n.m.policy.systemFallback}</dd>
+          <dd dir="auto">{context.government_form ?? i18n.m.policy.systemFallback}</dd>
         </div>
         <div>
           <dt>{i18n.m.policy.headOfState}</dt>
-          <dd>{context.head_of_state ?? "—"}</dd>
+          <dd dir="auto">{context.head_of_state ?? "—"}</dd>
         </div>
         <div>
           <dt>{i18n.m.policy.headOfGovernment}</dt>
-          <dd>{context.head_of_government ?? "—"}</dd>
+          <dd dir="auto">{context.head_of_government ?? "—"}</dd>
         </div>
       </dl>
 
@@ -130,16 +130,16 @@
               </span>
             </div>
 
-            <h4 class="goal-title">{goal.title}</h4>
+            <h4 class="goal-title" dir="auto">{goal.title}</h4>
 
             <dl class="metric-compare">
               <div>
                 <dt>{i18n.m.policy.targetLabel(goal.target_metric_label)}</dt>
-                <dd>{goal.target_value_display}</dd>
+                <dd dir="auto">{goal.target_value_display}</dd>
               </div>
               <div>
                 <dt>{i18n.m.policy.measuredLabel}</dt>
-                <dd class="measured">{goal.measured_value_display ?? i18n.m.policy.noMeasurement}</dd>
+                <dd class="measured" dir="auto">{goal.measured_value_display ?? i18n.m.policy.noMeasurement}</dd>
               </div>
             </dl>
 
@@ -159,7 +159,7 @@
                     <span class="ev-heading mono">{i18n.m.policy.supportingHeading}</span>
                     {#each supporting as item, idx (`pro-${idx}`)}
                       <div class="ev-item">
-                        <p>{item.summary}</p>
+                        <p dir="auto">{item.summary}</p>
                         <a
                           href={item.source_url}
                           target="_blank"
@@ -178,7 +178,7 @@
                     <span class="ev-heading mono">{i18n.m.policy.criticalHeading}</span>
                     {#each critical as item, idx (`con-${idx}`)}
                       <div class="ev-item">
-                        <p>{item.summary}</p>
+                        <p dir="auto">{item.summary}</p>
                         <a
                           href={item.source_url}
                           target="_blank"
@@ -198,7 +198,7 @@
                   <span class="ev-heading mono">{i18n.m.policy.contextualHeading}</span>
                   {#each contextual as item, idx (`ctx-${idx}`)}
                     <div class="ev-item">
-                      <p>{item.summary}</p>
+                      <p dir="auto">{item.summary}</p>
                       <a
                         href={item.source_url}
                         target="_blank"

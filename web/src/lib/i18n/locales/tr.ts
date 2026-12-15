@@ -371,9 +371,11 @@ export const tr: Messages = {
     "Index (0-100)": "Endeks (0–100)",
     "% p.a.": "% yıllık",
     "t CO₂/capita": "t CO₂/kişi",
+    "t/yr": "t/yıl",
     "% final energy": "% nihai enerji",
     "Score (0-100)": "Puan (0–100)",
     "Index (0-1)": "Endeks (0–1)",
+    Index: "Endeks",
   },
   regions: {
     "Europe & Central Asia": "Avrupa ve Orta Asya",

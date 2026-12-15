@@ -129,7 +129,7 @@
     position: absolute;
     top: 14px;
     inset-inline-start: 16px;
-    z-index: 24;
+    z-index: 30;
     width: fit-content;
     max-width: calc(100vw - 32px);
     display: flex;
