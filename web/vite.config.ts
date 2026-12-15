@@ -18,6 +18,8 @@ const SNAPSHOT_FILES = [
   "world_data.json",
   "manifest.json",
   "countries.geojson",
+  "attesters.json",
+  "attestations.json",
 ] as const;
 
 function contentTypeFor(fileName: string): string {

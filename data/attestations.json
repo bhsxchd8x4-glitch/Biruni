@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "2026-12-06T16:43:48.320Z",
+  "manifest_schema_version": "1.0.0",
+  "world_data_sha256": "a6b611dd647e449720e2be7b7950c9abefb7978ecb6698afda0856fb1a06a5ee",
+  "countries_geojson_sha256": "07a5cb0d4da3074898044fc908b33b4f97c7d74910c24199cb5e5b7b2fef2590",
+  "attestations": [
+    {
+      "attestation_id": "att-reference-2026-12-15",
+      "attester_id": "biruni.reference.ed25519-check",
+      "algorithm": "ed25519",
+      "signature_hex": "a19e3b0979aeed555705958d7725add9eb2fb77be507770b82b8b0422400336fc4e4dbcee0ec59597e65d79d9ca23708723bb13e49e2994a7905ec9cdf6ec90d",
+      "signed_at_utc": "2026-12-15T19:15:00Z",
+      "scope": "full_snapshot",
+      "note": "Reference Ed25519 signature verifying live browser Web Crypto verification (key_class=reference_test; does not claim production Tier 2)."
+    }
+  ]
+}

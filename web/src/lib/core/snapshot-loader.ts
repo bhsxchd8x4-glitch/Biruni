@@ -8,6 +8,15 @@ import {
   type WeightProfile,
 } from "@biruni/schema";
 import type { FeatureCollection, Geometry } from "geojson";
+import {
+  defaultVerifierPort,
+  type IntegrityCheck,
+  type IntegrityStatus,
+  type VerificationReport,
+  type VerifierPort,
+} from "./verifier-port";
+
+export type { IntegrityCheck, IntegrityStatus, VerificationReport };
 
 export interface CountryFeatureProperties {
   id: string;
@@ -17,19 +26,11 @@ export interface CountryFeatureProperties {
 
 export type CountriesGeoJson = FeatureCollection<Geometry, CountryFeatureProperties>;
 
-export type IntegrityStatus = "verified" | "mismatch" | "unavailable";
-
-export interface IntegrityCheck {
-  status: IntegrityStatus;
-  worldDataMatch: boolean | null;
-  geoJsonMatch: boolean | null;
-  shortHash: string;
-}
-
 export interface LoadedBiruniData {
   manifest: Manifest;
   summary: SnapshotSummary;
   integrity: IntegrityCheck;
+  verification: VerificationReport;
   indicators: IndicatorSpec[];
   countriesGeoJson: CountriesGeoJson;
   presets: WeightProfile[];
@@ -43,13 +44,14 @@ async function fetchText(url: string): Promise<string> {
   return response.text();
 }
 
-async function sha256Hex(text: string): Promise<string | null> {
-  if (typeof globalThis.crypto === "undefined" || !globalThis.crypto.subtle) {
+async function fetchOptionalText(url: string): Promise<string | null> {
+  try {
+    const response = await fetch(url, { cache: "no-cache" });
+    if (!response.ok) return null;
+    return response.text();
+  } catch {
     return null;
   }
-  const bytes = new TextEncoder().encode(text);
-  const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 function parseCountriesGeoJson(rawText: string): CountriesGeoJson {
@@ -86,40 +88,28 @@ function defaultDataBasePath(): string {
 export async function bootBiruniSnapshot(
   bridge: CoreBridge,
   basePath = defaultDataBasePath(),
+  verifier: VerifierPort = defaultVerifierPort,
 ): Promise<LoadedBiruniData> {
-  const [snapshotText, manifestText, geoJsonText] = await Promise.all([
-    fetchText(`${basePath}/world_data.json`),
-    fetchText(`${basePath}/manifest.json`),
-    fetchText(`${basePath}/countries.geojson`),
-  ]);
+  const [snapshotText, manifestText, geoJsonText, attestersText, attestationsText] =
+    await Promise.all([
+      fetchText(`${basePath}/world_data.json`),
+      fetchText(`${basePath}/manifest.json`),
+      fetchText(`${basePath}/countries.geojson`),
+      fetchOptionalText(`${basePath}/attesters.json`),
+      fetchOptionalText(`${basePath}/attestations.json`),
+    ]);
 
   const manifest = ManifestSchema.parse(JSON.parse(manifestText));
   const countriesGeoJson = parseCountriesGeoJson(geoJsonText);
   const indicators = extractIndicators(snapshotText);
 
-  const [actualWorldHash, actualGeoHash] = await Promise.all([
-    sha256Hex(snapshotText),
-    sha256Hex(geoJsonText),
-  ]);
-
-  let integrity: IntegrityCheck;
-  if (actualWorldHash === null || actualGeoHash === null) {
-    integrity = {
-      status: "unavailable",
-      worldDataMatch: null,
-      geoJsonMatch: null,
-      shortHash: manifest.artifacts.world_data.sha256.slice(0, 10),
-    };
-  } else {
-    const worldDataMatch = actualWorldHash === manifest.artifacts.world_data.sha256;
-    const geoJsonMatch = actualGeoHash === manifest.artifacts.countries_geojson.sha256;
-    integrity = {
-      status: worldDataMatch && geoJsonMatch ? "verified" : "mismatch",
-      worldDataMatch,
-      geoJsonMatch,
-      shortHash: manifest.artifacts.world_data.sha256.slice(0, 10),
-    };
-  }
+  const verification = await verifier.verifySnapshot({
+    manifest,
+    snapshotText,
+    geoJsonText,
+    attestersText,
+    attestationsText,
+  });
 
   const loadResult = bridge.load_snapshot(snapshotText, manifestText);
   if (!loadResult.ok) {
@@ -136,7 +126,8 @@ export async function bootBiruniSnapshot(
   return {
     manifest,
     summary: loadResult.value,
-    integrity,
+    integrity: verification.tier1,
+    verification,
     indicators,
     countriesGeoJson,
     presets,

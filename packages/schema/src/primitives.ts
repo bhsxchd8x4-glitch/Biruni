@@ -24,6 +24,19 @@ export const IsoUtcTimestampSchema = z.string().datetime();
 /** Non-empty UTF-8 string. */
 export const NonEmptyStringSchema = z.string().min(1);
 
+/** Strict HTTP(S) URL (blocks javascript:, data:, file: schemes). */
+export const HttpUrlSchema = z
+  .string()
+  .url()
+  .refine((val) => {
+    try {
+      const protocol = new URL(val).protocol;
+      return protocol === "https:" || protocol === "http:";
+    } catch {
+      return false;
+    }
+  }, "Expected an http:// or https:// URL");
+
 export type Sha256Hex = z.infer<typeof Sha256HexSchema>;
 export type GitSha40 = z.infer<typeof GitSha40Schema>;
 export type IsoUtcTimestamp = z.infer<typeof IsoUtcTimestampSchema>;

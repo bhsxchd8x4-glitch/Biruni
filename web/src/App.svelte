@@ -444,6 +444,7 @@
     <TopBar
       summary={loadedData.summary}
       integrity={loadedData.integrity}
+      verification={loadedData.verification}
       computedCount={snapshotCounts.computed}
       insufficientCount={snapshotCounts.insufficient}
       countries={searchableCountries}
@@ -544,6 +545,7 @@
     {#if attributionOpen}
       <AttributionModal
         manifest={loadedData.manifest}
+        verification={loadedData.verification}
         onClose={() => {
           attributionOpen = false;
         }}

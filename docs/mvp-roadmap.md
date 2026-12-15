@@ -66,11 +66,19 @@
 
 ---
 
-## Phase 2: Policy Tracking & Signed Multi-Source Feeds
-- Introduce `EntityKind::Event` and `EntityKind::Organization` records.
-- Add structured political context (Wikidata SPARQL + national open-data portals + milestone-based government goal trackers separating measured status from pro/contra causal evidence).
-- Enable **Trust Tier 2 (`SignedMultiSource`)** using `ed25519` / `ECDSA P-256` signatures for accredited NGOs, auditors, and automated verification agents.
-- Add public attester accuracy/correction logs and structural transparency scoring for media outlets.
+## Phase 2: Policy Tracking, Media Transparency & Signed Multi-Source Feeds
+*Authoritative detail plan: [docs/phase2-spec.md](phase2-spec.md). All v1 artifacts (`world_data.json`, `manifest.json`) stay 100% backward-compatible with `core/`.*
+
+- **Milestone 2.1 — Trust Tier 2 (`SignedMultiSource`), Attester Registry & Correction Log:**
+  - **WP-2.1a (`packages/schema/`):** Add `AttesterRegistrySchema`, `AttestationBundleSchema`, public Accuracy/Correction Ledger types, and shared `buildCanonicalAttestationMessage()`.
+  - **WP-2.1b (`pipeline/`, `data/`):** Implement offline-testable `ed25519` & `ecdsa-p256` signing/verification (`node:crypto`), seed `data/attesters.json` (public keys only) and `data/attestations.json`.
+  - **WP-2.1c (`web/`):** Implement `VerifierPort` (Tier 1 SHA-256 + Tier 2 Web Crypto `Ed25519`/`ECDSA P-256` + Phase 3 hook) and upgrade TopBar / Verification Modal with signature checks, attester registry, and correction ledger.
+- **Milestone 2.2 — Structured Political Context & Milestone Policy Tracker:**
+  - **WP-2.2a–c (`packages/schema/`, `pipeline/`, `data/`, `web/`):** Fixture-first Wikidata SPARQL political context + verifiable government goal milestones (`Declared | Legislated | InProgress | MetricMet | MetricMissed`) separating measured status from neutral side-by-side pro/contra citations (`data/policy_context.json`).
+- **Milestone 2.3 — Media Transparency & RSF 5-Context Depth:**
+  - **WP-2.3a–c (`packages/schema/`, `pipeline/`, `data/`, `web/`):** Fixture-first Data360 RSF sub-indices (`PLC`, `ECC`, `LGC`, `SLC`, `SFTY`) + `MediaOutlet` structural transparency registry (`data/media_context.json`) rendered in the Country Drawer.
+- **Milestone 2.4 — Phase 2 CI Automation, Hardening & Live Deploy:**
+  - Integrate Phase 2 sidecars + optional CI Ed25519 signing into `.github/workflows/ci.yml` and `update-data.yml`, run full `@verifier` review, and verify live GitHub Pages deployment.
 
 ## Phase 3: Midnight ZK Attestations & Bridging Media Trust
 - Add `contracts/` workspace using Midnight **Compact** smart contracts and `Midnight.js`.

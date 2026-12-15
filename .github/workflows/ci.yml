@@ -74,6 +74,7 @@ jobs:
         run: |
           pnpm --filter @biruni/pipeline typecheck
           pnpm --filter @biruni/pipeline test:offline
+          pnpm --filter @biruni/pipeline verify:attestations
 
       - name: Verify @biruni/web (when scaffolded)
         run: |

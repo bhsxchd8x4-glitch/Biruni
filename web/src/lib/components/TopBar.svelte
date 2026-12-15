@@ -1,12 +1,13 @@
 <script lang="ts">
   import type { NormalizationMode, ScoreOutcome, SnapshotSummary } from "@biruni/schema";
-  import type { IntegrityCheck } from "../core/snapshot-loader";
+  import type { IntegrityCheck, VerificationReport } from "../core/snapshot-loader";
   import type { SelectedCountry } from "../map/controller";
   import CountrySearch from "./CountrySearch.svelte";
 
   interface Props {
     summary: SnapshotSummary;
     integrity: IntegrityCheck;
+    verification: VerificationReport;
     computedCount: number;
     insufficientCount: number;
     countries: SelectedCountry[];
@@ -21,6 +22,7 @@
   let {
     summary,
     integrity,
+    verification,
     computedCount,
     insufficientCount,
     countries,
@@ -32,12 +34,30 @@
     onOpenAttribution,
   }: Props = $props();
 
+  const hasVerificationAlert = $derived(
+    integrity.status === "mismatch" || verification.tier2.invalidCount > 0,
+  );
+
+  const isVerifiedClean = $derived(
+    integrity.status === "verified" && verification.tier2.invalidCount === 0,
+  );
+
   const integrityLabel = $derived(
-    integrity.status === "verified"
-      ? `SHA-256 ${integrity.shortHash}`
-      : integrity.status === "mismatch"
-        ? "Hash mismatch"
-        : `Snapshot ${integrity.shortHash}`,
+    hasVerificationAlert
+      ? "Verification alert"
+      : verification.effectiveTrustTier === "SignedMultiSource"
+        ? `Tier 2 · Signed (${verification.tier2.tier2VerifiedCount}) · ${integrity.shortHash}`
+        : integrity.status === "verified"
+          ? `Tier 1 · SHA-256 ${integrity.shortHash}`
+          : `Snapshot ${integrity.shortHash}`,
+  );
+
+  const integrityTitle = $derived(
+    verification.effectiveTrustTier === "SignedMultiSource"
+      ? `Tier 2 SignedMultiSource (${verification.tier2.tier2VerifiedCount} verified signatures) · Snapshot ${summary.snapshot_id} — click to inspect cryptographic proofs & attester ledger`
+      : verification.tier2.referenceVerifiedCount > 0
+        ? `Tier 1 AnchoredSnapshot (SHA-256 verified · Web Crypto Ed25519 self-check passed) · Snapshot ${summary.snapshot_id} — click to inspect proofs & attester ledger`
+        : `Snapshot ${summary.snapshot_id} (${summary.claim_count} claims across ${summary.indicator_count} indicators) — click for verification & upstream sources`,
   );
 </script>
 
@@ -64,11 +84,11 @@
   <button
     type="button"
     class="pill pill-integrity"
-    class:verified={integrity.status === "verified"}
-    class:mismatch={integrity.status === "mismatch"}
+    class:verified={isVerifiedClean}
+    class:mismatch={hasVerificationAlert}
     onclick={onOpenAttribution}
-    aria-label="Inspect snapshot SHA-256 verification and upstream sources"
-    title={`Snapshot ${summary.snapshot_id} (${summary.claim_count} claims across ${summary.indicator_count} indicators) — click for sources & SHA-256 hashes`}
+    aria-label="Inspect snapshot verification, attester registry, and upstream sources"
+    title={integrityTitle}
   >
     <span class="dot" aria-hidden="true"></span>
     <span class="mono hide-mobile">{integrityLabel}</span>

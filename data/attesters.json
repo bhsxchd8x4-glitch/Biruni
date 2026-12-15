@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at_utc": "2026-12-15T19:15:00Z",
+  "attesters": [
+    {
+      "attester_id": "biruni.reference.ed25519-check",
+      "name": "Biruni Ed25519 Browser Verifier Reference",
+      "organization": "Biruni Open Data Initiative",
+      "role": "pipeline_builder",
+      "key_class": "reference_test",
+      "status": "active",
+      "algorithm": "ed25519",
+      "public_key_spki_b64": "MCowBQYDK2VwAyEA6SHllY9zLf/vukVs0+zLXqn2i15y+tlbNIemcUEV5Uo=",
+      "key_fingerprint_sha256": "a0901c79f36b3e2436604c1c67578aca010bb7c3641b79131d4a3ffe5f77a79c",
+      "valid_from_utc": "2026-12-15T00:00:00Z",
+      "revoked_at_utc": null,
+      "revocation_reason": null,
+      "website_url": "https://github.com/bhsxchd8x4-glitch/Biruni",
+      "accuracy_stats": {
+        "total_attestations": 2,
+        "verified_clean": 0,
+        "upheld_corrections": 2,
+        "open_challenges": 0
+      }
+    }
+  ],
+  "corrections": [
+    {
+      "correction_id": "corr-2026-001",
+      "attester_id": "biruni.reference.ed25519-check",
+      "target_claim_or_snapshot": "who_life_expectancy (WHOSIS_000001)",
+      "reported_at_utc": "2026-12-06T16:10:00Z",
+      "resolved_at_utc": "2026-12-06T16:40:00Z",
+      "outcome": "upheld_corrected",
+      "summary": "WHO GHO OData migrated Dim1 from BTSX to SEX_BTSX; ETL filter updated and empty-payload guard added.",
+      "evidence_url": "https://ghoapi.azureedge.net/api/WHOSIS_000001"
+    },
+    {
+      "correction_id": "corr-2026-002",
+      "attester_id": "biruni.reference.ed25519-check",
+      "target_claim_or_snapshot": "rsf_press_freedom (Data360 RWB_PFI_OVRL)",
+      "reported_at_utc": "2026-12-06T16:15:00Z",
+      "resolved_at_utc": "2026-12-06T16:40:00Z",
+      "outcome": "upheld_corrected",
+      "summary": "World Bank Data360 returns both SCORE and RANK rows for RWB_PFI_OVRL; ETL locked strictly to UNIT_MEASURE === SCORE.",
+      "evidence_url": "https://data360api.worldbank.org"
+    }
+  ]
+}
