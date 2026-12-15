@@ -31,12 +31,38 @@ function main(): void {
   const manifest = ManifestSchema.parse(readJson(path.join(dataDir, "manifest.json")));
   const registry = AttesterRegistrySchema.parse(readJson(path.join(dataDir, "attesters.json")));
 
+  const syncIfUnsigned = process.argv.includes("--sync-if-unsigned");
   const privateKeyPem = process.env.BIRUNI_ATTESTER_PRIVATE_KEY_PEM?.trim();
   const attesterId = process.env.BIRUNI_ATTESTER_ID?.trim();
   const scope = (process.env.BIRUNI_ATTESTATION_SCOPE?.trim() || "full_snapshot") as AttestationScope;
   const note = process.env.BIRUNI_ATTESTATION_NOTE?.trim();
 
+  const existingPath = path.join(dataDir, "attestations.json");
+
   if (!privateKeyPem || !attesterId) {
+    if (syncIfUnsigned) {
+      let alreadyMatches = false;
+      try {
+        const existing = AttestationBundleSchema.parse(readJson(existingPath));
+        alreadyMatches =
+          existing.snapshot_id === manifest.snapshot_id &&
+          existing.manifest_schema_version === manifest.schema_version &&
+          existing.world_data_sha256 === manifest.artifacts.world_data.sha256 &&
+          existing.countries_geojson_sha256 === manifest.artifacts.countries_geojson.sha256;
+      } catch {
+        alreadyMatches = false;
+      }
+      if (!alreadyMatches) {
+        const emptyBundle = buildEmptyAttestationBundle(manifest);
+        writeFileSync(existingPath, `${JSON.stringify(emptyBundle, null, 2)}\n`, "utf8");
+        console.log(
+          `Synced unsigned empty attestation bundle for snapshot ${manifest.snapshot_id} (no CI signing key configured).`,
+        );
+      } else {
+        console.log("Attestation bundle already matches current manifest (no signing key configured).");
+      }
+      return;
+    }
     console.error(
       "Missing runtime signing env vars: set BIRUNI_ATTESTER_PRIVATE_KEY_PEM and BIRUNI_ATTESTER_ID.",
     );
@@ -76,7 +102,6 @@ function main(): void {
   });
 
   const baseBundle = buildEmptyAttestationBundle(manifest);
-  const existingPath = path.join(dataDir, "attestations.json");
   let existingAttestations = baseBundle.attestations;
   try {
     const existing = AttestationBundleSchema.parse(readJson(existingPath));

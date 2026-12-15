@@ -1,0 +1,312 @@
+[
+  {
+    "outlet_id": "deu.tagesschau",
+    "entity_id": "DEU",
+    "entity_kind": "MediaOutlet",
+    "name": "ARD / tagesschau",
+    "ownership_model": "public_service",
+    "website_url": "https://www.tagesschau.de/",
+    "criteria": {
+      "ownership_disclosure": {
+        "status": "verified",
+        "evidence_url": "https://www.ard.de/die-ard/organisation-der-ard/Finanzen-der-ARD-100/",
+        "note": "Publicly funded via statutory Rundfunkbeitrag with published annual financial reports."
+      },
+      "corrections_policy": {
+        "status": "verified",
+        "evidence_url": "https://www.tagesschau.de/korrekturen",
+        "note": "Maintains a dedicated public corrections log with timestamps."
+      },
+      "editorial_charter": {
+        "status": "verified",
+        "evidence_url": "https://www.ard.de/die-ard/wie-wir-funktionieren/Publizistische-Leitlinien-100/",
+        "note": "Publishes ARD editorial guidelines and statutory public-service remit."
+      },
+      "primary_source_linking": {
+        "status": "partial",
+        "evidence_url": "https://www.tagesschau.de/faktenfinder",
+        "note": "Fact-check pieces link primary documents; short breaking news summaries link selectively."
+      }
+    },
+    "audited_at_utc": "2026-12-15T19:50:00Z"
+  },
+  {
+    "outlet_id": "deu.correctiv",
+    "entity_id": "DEU",
+    "entity_kind": "MediaOutlet",
+    "name": "CORRECTIV",
+    "ownership_model": "nonprofit_foundation",
+    "website_url": "https://correctiv.org/",
+    "criteria": {
+      "ownership_disclosure": {
+        "status": "verified",
+        "evidence_url": "https://correctiv.org/ueber-uns/finanzen/",
+        "note": "Non-profit gGmbH publishing annual funding reports and institutional donors above threshold."
+      },
+      "corrections_policy": {
+        "status": "verified",
+        "evidence_url": "https://correctiv.org/ueber-uns/transparenz/",
+        "note": "Public corrections standard and IFCN-audited fact-checking error process."
+      },
+      "editorial_charter": {
+        "status": "verified",
+        "evidence_url": "https://correctiv.org/ueber-uns/ethik-und-unabhaengigkeit/",
+        "note": "Published ethics code and donor-independence firewall."
+      },
+      "primary_source_linking": {
+        "status": "verified",
+        "evidence_url": "https://correctiv.org/faktencheck/",
+        "note": "Investigations and fact-checks systematically link underlying registries and primary studies."
+      }
+    },
+    "audited_at_utc": "2026-12-15T19:50:00Z"
+  },
+  {
+    "outlet_id": "deu.taz",
+    "entity_id": "DEU",
+    "entity_kind": "MediaOutlet",
+    "name": "taz — die tageszeitung",
+    "ownership_model": "cooperative_reader_funded",
+    "website_url": "https://taz.de/",
+    "criteria": {
+      "ownership_disclosure": {
+        "status": "verified",
+        "evidence_url": "https://taz.de/Genossenschaft/!p4624/",
+        "note": "Owned by a reader-member cooperative (taz Verlags- und Vertriebsgenossenschaft eG)."
+      },
+      "corrections_policy": {
+        "status": "verified",
+        "evidence_url": "https://taz.de/Redaktionsstatut/!109755/",
+        "note": "Follows German Press Council (Pressekodex) correction and right-of-reply standards."
+      },
+      "editorial_charter": {
+        "status": "verified",
+        "evidence_url": "https://taz.de/Redaktionsstatut/!109755/",
+        "note": "Published editorial statute defining newsroom self-governance."
+      },
+      "primary_source_linking": {
+        "status": "partial",
+        "evidence_url": "https://taz.de/",
+        "note": "Links primary reports in long-form digital coverage; print-origin pieces vary."
+      }
+    },
+    "audited_at_utc": "2026-12-15T19:50:00Z"
+  },
+  {
+    "outlet_id": "gbr.bbc",
+    "entity_id": "GBR",
+    "entity_kind": "MediaOutlet",
+    "name": "BBC News",
+    "ownership_model": "public_service",
+    "website_url": "https://www.bbc.com/news",
+    "criteria": {
+      "ownership_disclosure": {
+        "status": "verified",
+        "evidence_url": "https://www.bbc.co.uk/aboutthebbc/reports/annualreport",
+        "note": "Public corporation funded primarily via UK licence fee with audited annual reports."
+      },
+      "corrections_policy": {
+        "status": "verified",
+        "evidence_url": "https://www.bbc.co.uk/helpandfeedback/corrections_clarifications/",
+        "note": "Dedicated public Corrections & Clarifications ledger."
+      },
+      "editorial_charter": {
+        "status": "verified",
+        "evidence_url": "https://www.bbc.co.uk/editorialguidelines/",
+        "note": "Comprehensive public Editorial Guidelines and Royal Charter."
+      },
+      "primary_source_linking": {
+        "status": "partial",
+        "evidence_url": "https://www.bbc.com/news/reality_check",
+        "note": "BBC Verify cites source documents directly; standard news articles link intermittently."
+      }
+    },
+    "audited_at_utc": "2026-12-15T19:50:00Z"
+  },
+  {
+    "outlet_id": "gbr.guardian",
+    "entity_id": "GBR",
+    "entity_kind": "MediaOutlet",
+    "name": "The Guardian",
+    "ownership_model": "nonprofit_foundation",
+    "website_url": "https://www.theguardian.com/",
+    "criteria": {
+      "ownership_disclosure": {
+        "status": "verified",
+        "evidence_url": "https://www.theguardian.com/the-scott-trust",
+        "note": "Owned by The Scott Trust Limited with no controlling commercial shareholder."
+      },
+      "corrections_policy": {
+        "status": "verified",
+        "evidence_url": "https://www.theguardian.com/theguardian/series/correctionsandclarifications",
+        "note": "Publishes an indexed public Corrections & Clarifications archive and Readers' Editor office."
+      },
+      "editorial_charter": {
+        "status": "verified",
+        "evidence_url": "https://www.theguardian.com/info/guardian-editorial-code",
+        "note": "Published Editorial Code and independent Scott Trust governance remit."
+      },
+      "primary_source_linking": {
+        "status": "partial",
+        "evidence_url": "https://www.theguardian.com/",
+        "note": "Regularly links studies and court filings; commentary pieces vary."
+      }
+    },
+    "audited_at_utc": "2026-12-15T19:50:00Z"
+  },
+  {
+    "outlet_id": "fra.lemonde",
+    "entity_id": "FRA",
+    "entity_kind": "MediaOutlet",
+    "name": "Le Monde",
+    "ownership_model": "commercial_private",
+    "website_url": "https://www.lemonde.fr/",
+    "criteria": {
+      "ownership_disclosure": {
+        "status": "verified",
+        "evidence_url": "https://www.lemonde.fr/qui-sommes-nous/",
+        "note": "Publishes ownership structure including Le Monde Libre and the Fonds pour l'Indépendance de la Presse."
+      },
+      "corrections_policy": {
+        "status": "verified",
+        "evidence_url": "https://www.lemonde.fr/le-mediateur/",
+        "note": "Independent newsroom ombudsman (Le Médiateur) and public article correction notices."
+      },
+      "editorial_charter": {
+        "status": "verified",
+        "evidence_url": "https://www.lemonde.fr/charte-ethique-et-deontologie/",
+        "note": "Published ethics and deontology charter with newsroom veto rights."
+      },
+      "primary_source_linking": {
+        "status": "partial",
+        "evidence_url": "https://www.lemonde.fr/les-decodeurs/",
+        "note": "Les Décodeurs links primary datasets; general daily coverage links selectively."
+      }
+    },
+    "audited_at_utc": "2026-12-15T19:50:00Z"
+  },
+  {
+    "outlet_id": "usa.ap",
+    "entity_id": "USA",
+    "entity_kind": "MediaOutlet",
+    "name": "Associated Press (AP)",
+    "ownership_model": "cooperative_reader_funded",
+    "website_url": "https://apnews.com/",
+    "criteria": {
+      "ownership_disclosure": {
+        "status": "verified",
+        "evidence_url": "https://www.ap.org/about/",
+        "note": "Independent not-for-profit global news cooperative owned by member news organizations."
+      },
+      "corrections_policy": {
+        "status": "verified",
+        "evidence_url": "https://www.ap.org/about/news-values-and-principles/telling-the-story/corrections/",
+        "note": "Documented mandatory correction policy across wire and web dispatches."
+      },
+      "editorial_charter": {
+        "status": "verified",
+        "evidence_url": "https://www.ap.org/about/news-values-and-principles/",
+        "note": "Public News Values & Principles covering sourcing, verification, and conflicts of interest."
+      },
+      "primary_source_linking": {
+        "status": "partial",
+        "evidence_url": "https://apnews.com/hub/ap-fact-check",
+        "note": "Fact-checks link primary records directly; wire summaries often attribute without outbound URLs."
+      }
+    },
+    "audited_at_utc": "2026-12-15T19:50:00Z"
+  },
+  {
+    "outlet_id": "usa.propublica",
+    "entity_id": "USA",
+    "entity_kind": "MediaOutlet",
+    "name": "ProPublica",
+    "ownership_model": "nonprofit_foundation",
+    "website_url": "https://www.propublica.org/",
+    "criteria": {
+      "ownership_disclosure": {
+        "status": "verified",
+        "evidence_url": "https://www.propublica.org/about/supporters/",
+        "note": "501(c)(3) non-profit publishing IRS Form 990 filings and major institutional donors."
+      },
+      "corrections_policy": {
+        "status": "verified",
+        "evidence_url": "https://www.propublica.org/code-of-ethics",
+        "note": "Prompt, transparent inline correction notices documented in ethics code."
+      },
+      "editorial_charter": {
+        "status": "verified",
+        "evidence_url": "https://www.propublica.org/code-of-ethics",
+        "note": "Public Code of Ethics separating editorial decisions from donor funding."
+      },
+      "primary_source_linking": {
+        "status": "verified",
+        "evidence_url": "https://www.propublica.org/datastore/",
+        "note": "Publishes underlying datasets, methodology notes, and primary filings alongside investigations."
+      }
+    },
+    "audited_at_utc": "2026-12-15T19:50:00Z"
+  },
+  {
+    "outlet_id": "che.srf",
+    "entity_id": "CHE",
+    "entity_kind": "MediaOutlet",
+    "name": "SRF / SRG SSR",
+    "ownership_model": "public_service",
+    "website_url": "https://www.srf.ch/",
+    "criteria": {
+      "ownership_disclosure": {
+        "status": "verified",
+        "evidence_url": "https://www.srgssr.ch/de/was-wir-tun/finanzen",
+        "note": "Public-service association funded by household media fee with audited annual reports."
+      },
+      "corrections_policy": {
+        "status": "verified",
+        "evidence_url": "https://www.srgd.ch/ueber-uns/ombudsstelle/",
+        "note": "Independent statutory ombudsman (Ombudsstelle) and published corrections."
+      },
+      "editorial_charter": {
+        "status": "verified",
+        "evidence_url": "https://www.srf.ch/unternehmen/unternehmen/publizistische-leitlinien-von-srf",
+        "note": "Published SRF editorial guidelines under Swiss RTVG legislation."
+      },
+      "primary_source_linking": {
+        "status": "partial",
+        "evidence_url": "https://www.srf.ch/news/data",
+        "note": "SRF Data publishes open notebooks and datasets; general news varies."
+      }
+    },
+    "audited_at_utc": "2026-12-15T19:50:00Z"
+  },
+  {
+    "outlet_id": "nor.nrk",
+    "entity_id": "NOR",
+    "entity_kind": "MediaOutlet",
+    "name": "NRK (Norsk rikskringkasting)",
+    "ownership_model": "public_service",
+    "website_url": "https://www.nrk.no/",
+    "criteria": {
+      "ownership_disclosure": {
+        "status": "verified",
+        "evidence_url": "https://www.nrk.no/about/",
+        "note": "Public-service broadcaster funded via earmarked tax under Norwegian Broadcasting Act."
+      },
+      "corrections_policy": {
+        "status": "verified",
+        "evidence_url": "https://www.nrk.no/etikk/",
+        "note": "Bound by the Norwegian Press Code (Vær Varsom-plakaten) and PFU complaints council."
+      },
+      "editorial_charter": {
+        "status": "verified",
+        "evidence_url": "https://www.nrk.no/about/nrk-statutes-1.12041016",
+        "note": "Published NRK statutes guaranteeing editorial independence."
+      },
+      "primary_source_linking": {
+        "status": "partial",
+        "evidence_url": "https://www.nrk.no/",
+        "note": "Investigative features cite primary public records; short briefs link selectively."
+      }
+    },
+    "audited_at_utc": "2026-12-15T19:50:00Z"
+  }
+]

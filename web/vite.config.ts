@@ -21,6 +21,7 @@ const SNAPSHOT_FILES = [
   "attesters.json",
   "attestations.json",
   "policy_context.json",
+  "media_context.json",
 ] as const;
 
 function contentTypeFor(fileName: string): string {

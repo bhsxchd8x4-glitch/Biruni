@@ -1,9 +1,11 @@
 <script lang="ts">
   import type {
     AggregationMode,
+    CountryMediaContext,
     Domain,
     IndicatorBreakdown,
     IndicatorSpec,
+    MediaOutletRecord,
     MethodReliability,
     NormalizationMode,
     PolicyGoal,
@@ -13,6 +15,7 @@
     TrustTier,
   } from "@biruni/schema";
   import { fly, slide } from "svelte/transition";
+  import MediaPressTab from "./MediaPressTab.svelte";
   import PolicyContextTab from "./PolicyContextTab.svelte";
 
   interface Props {
@@ -23,6 +26,8 @@
     indicators: IndicatorSpec[];
     politicalContext?: PoliticalContext | null;
     policyGoals?: PolicyGoal[];
+    mediaContext?: CountryMediaContext | null;
+    mediaOutlets?: MediaOutletRecord[];
     normalization: NormalizationMode;
     aggregation: AggregationMode;
     onClose: () => void;
@@ -38,6 +43,8 @@
     indicators,
     politicalContext = null,
     policyGoals = [],
+    mediaContext = null,
+    mediaOutlets = [],
     normalization,
     aggregation,
     onClose,
@@ -45,7 +52,7 @@
     shareCopied,
   }: Props = $props();
 
-  type DrawerTab = "indicators" | "policy";
+  type DrawerTab = "indicators" | "policy" | "media";
   let activeTab = $state<DrawerTab>("indicators");
   let expandedIds = $state<Record<string, boolean>>({});
 
@@ -297,11 +304,28 @@
         <span class="tab-count">{policyGoals.length}</span>
       {/if}
     </button>
+    <button
+      type="button"
+      role="tab"
+      aria-selected={activeTab === "media"}
+      class="drawer-tab-btn"
+      class:active={activeTab === "media"}
+      onclick={() => {
+        activeTab = "media";
+      }}
+    >
+      Media &amp; Press
+      {#if mediaOutlets.length > 0}
+        <span class="tab-count">{mediaOutlets.length}</span>
+      {/if}
+    </button>
   </div>
 
   <div class="drawer-scroll">
     {#if activeTab === "policy"}
       <PolicyContextTab countryName={name} context={politicalContext} goals={policyGoals} />
+    {:else if activeTab === "media"}
+      <MediaPressTab countryName={name} {mediaContext} outlets={mediaOutlets} />
     {:else if outcome?.type === "Computed"}
       {@const coveredCount = outcome.score.breakdowns.filter((b) => b.raw_value !== null).length}
 
@@ -1126,6 +1150,7 @@
 
   .drawer-tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
     padding: 8px 14px;
     border-bottom: 1px solid var(--border-subtle);

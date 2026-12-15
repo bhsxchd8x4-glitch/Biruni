@@ -103,6 +103,18 @@
     return loadedData.policyContext.goals.filter((g) => g.entity_id === selected?.id);
   });
 
+  const selectedMediaContext = $derived.by(() => {
+    if (!selected || !loadedData?.mediaContext) return null;
+    return (
+      loadedData.mediaContext.countries.find((c) => c.entity_id === selected?.id) ?? null
+    );
+  });
+
+  const selectedMediaOutlets = $derived.by(() => {
+    if (!selected || !loadedData?.mediaContext) return [];
+    return loadedData.mediaContext.outlets.filter((o) => o.entity_id === selected?.id);
+  });
+
   const searchableCountries = $derived.by(() => {
     if (!loadedData) return [] as SelectedCountry[];
     return loadedData.countriesGeoJson.features
@@ -532,6 +544,8 @@
         indicators={loadedData.indicators}
         politicalContext={selectedPoliticalContext}
         policyGoals={selectedPolicyGoals}
+        mediaContext={selectedMediaContext}
+        mediaOutlets={selectedMediaOutlets}
         normalization={activeProfile.normalization}
         aggregation={activeProfile.aggregation}
         onClose={clearSelection}

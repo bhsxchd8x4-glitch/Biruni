@@ -1,0 +1,4769 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-15T19:52:02.860Z",
+  "source_license": "RSF World Press Freedom Index via World Bank Data360 (CC-BY 4.0 wrapper) & primary outlet disclosures",
+  "countries": [
+    {
+      "entity_id": "AFG",
+      "rsf_year": 2025,
+      "political": {
+        "score": 17.78,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 25.1,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 11.43,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 18.92,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 16.16,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "AGO",
+      "rsf_year": 2025,
+      "political": {
+        "score": 38.68,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 30.25,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 56.94,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 63.82,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 73.66,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ALB",
+      "rsf_year": 2025,
+      "political": {
+        "score": 38.62,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 31.69,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 69.51,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 65.85,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 85.21,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "AND",
+      "rsf_year": 2025,
+      "political": {
+        "score": 56.13,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 39.1,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 67.39,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 61.48,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 92.41,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ARE",
+      "rsf_year": 2025,
+      "political": {
+        "score": 17.23,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 35.05,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 21.2,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 21.76,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 39.3,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ARG",
+      "rsf_year": 2025,
+      "political": {
+        "score": 38.91,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 35.49,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 71.81,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 55.85,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 78.64,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ARM",
+      "rsf_year": 2025,
+      "political": {
+        "score": 65.21,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 52.02,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 84.13,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 76.76,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 91.67,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "AUS",
+      "rsf_year": 2025,
+      "political": {
+        "score": 77.97,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 63.25,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 68.78,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 74.52,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 91.21,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "AUT",
+      "rsf_year": 2025,
+      "political": {
+        "score": 72.59,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 64.73,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 81.97,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 78.77,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 92.55,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "AZE",
+      "rsf_year": 2025,
+      "political": {
+        "score": 17.44,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 16.15,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 35.02,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 30.2,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 28.57,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BDI",
+      "rsf_year": 2025,
+      "political": {
+        "score": 41.98,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 38.61,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 47.86,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 50.35,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 48.39,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BEL",
+      "rsf_year": 2025,
+      "political": {
+        "score": 79.16,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 69.15,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 79.9,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 81.8,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 90.58,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BEN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 40.69,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 35.99,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 55.21,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 65.55,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 75.58,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BFA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 41.9,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 50.38,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 59.41,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 62.75,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 46.82,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BGD",
+      "rsf_year": 2025,
+      "political": {
+        "score": 29.03,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 33.79,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 36.71,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 39.87,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 29.17,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BGR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 50.62,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 40.26,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 67.71,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 59.1,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 86.22,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BHR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 25.38,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 24.74,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 26.65,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 30.34,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 44.1,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BIH",
+      "rsf_year": 2025,
+      "political": {
+        "score": 45.74,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 37.91,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 67.46,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 61.4,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 69.16,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BLR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 13.27,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 36.14,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 19.04,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 36.65,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 23.52,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BLZ",
+      "rsf_year": 2025,
+      "political": {
+        "score": 53.15,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 48.25,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 63.99,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 81.36,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 94.83,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BOL",
+      "rsf_year": 2025,
+      "political": {
+        "score": 34.87,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 37.3,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 62.41,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 63.06,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 72.8,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BRA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 61.52,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 47.29,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 66.81,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 61.3,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 82.11,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BRN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 46.03,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 48.19,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 43.58,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 43.7,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 85.85,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BTN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 20.63,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 22.34,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 20.95,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 19.16,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 80,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "BWA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 50.93,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 39.18,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 54.05,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 68.18,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 75.87,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "CAF",
+      "rsf_year": 2025,
+      "political": {
+        "score": 50.68,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 40.79,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 65.16,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 67.3,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 76.82,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "CAN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 82.97,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 63.27,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 81.73,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 78.11,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 87.66,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "CHE",
+      "rsf_year": 2025,
+      "political": {
+        "score": 85.7,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 73.21,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 83.73,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 83.4,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 93.86,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "CHL",
+      "rsf_year": 2025,
+      "political": {
+        "score": 65.01,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 41.94,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 64.1,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 57.77,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 82.41,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "CHN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 9.78,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 20.53,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 11.23,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 15.73,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 16.74,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "CIV",
+      "rsf_year": 2025,
+      "political": {
+        "score": 57.47,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 49.99,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 70.7,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 70.29,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 70.02,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "CMR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 41.11,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 32.84,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 49.36,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 57.39,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 33.04,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "COD",
+      "rsf_year": 2025,
+      "political": {
+        "score": 40.47,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 34.77,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 48.08,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 56.28,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 31.94,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "COG",
+      "rsf_year": 2025,
+      "political": {
+        "score": 51.68,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 40.76,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 62.31,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 62.44,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 85.72,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "COL",
+      "rsf_year": 2025,
+      "political": {
+        "score": 48.5,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 35.43,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 69.16,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 45.8,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 50.12,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "COM",
+      "rsf_year": 2025,
+      "political": {
+        "score": 50.25,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 47.13,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 62.07,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 60.84,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 76.08,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "CPV",
+      "rsf_year": 2025,
+      "political": {
+        "score": 72.56,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 54.34,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 77.47,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 76.47,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 94.06,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "CRI",
+      "rsf_year": 2025,
+      "political": {
+        "score": 49.96,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 61.69,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 85,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 76.68,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 92.13,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "CUB",
+      "rsf_year": 2025,
+      "political": {
+        "score": 13.75,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 19.07,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 18.24,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 35.46,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 43.64,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "CYP",
+      "rsf_year": 2025,
+      "political": {
+        "score": 51.97,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 41.78,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 64.5,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 48.67,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 88.3,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "CZE",
+      "rsf_year": 2025,
+      "political": {
+        "score": 84.64,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 65.41,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 88.22,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 87.66,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 93.87,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "DEU",
+      "rsf_year": 2025,
+      "political": {
+        "score": 84.87,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 77.9,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 84.72,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 80.93,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 90.82,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "DJI",
+      "rsf_year": 2025,
+      "political": {
+        "score": 15.78,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 15.08,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 24.94,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 24.44,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 46.58,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "DNK",
+      "rsf_year": 2025,
+      "political": {
+        "score": 91.13,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 78.46,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 86.78,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 83.85,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 94.43,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "DOM",
+      "rsf_year": 2025,
+      "political": {
+        "score": 68.62,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 51.5,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 84.42,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 77.71,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 67.13,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "DZA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 38.9,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 32.29,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 48.03,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 46.3,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 57.68,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ECU",
+      "rsf_year": 2025,
+      "political": {
+        "score": 41.27,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 43.93,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 58.75,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 53.18,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 71.68,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "EGY",
+      "rsf_year": 2025,
+      "political": {
+        "score": 13.63,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 23.26,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 32.65,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 25.67,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 28.49,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ERI",
+      "rsf_year": 2025,
+      "political": {
+        "score": 10.81,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 15.46,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 8.35,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 11.69,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 10.29,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ESP",
+      "rsf_year": 2025,
+      "political": {
+        "score": 72.46,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 58.06,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 83.24,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 81.51,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 91.5,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "EST",
+      "rsf_year": 2025,
+      "political": {
+        "score": 90.87,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 79.4,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 90,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 91.61,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 95.41,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ETH",
+      "rsf_year": 2025,
+      "political": {
+        "score": 31.46,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 34.73,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 51.07,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 37.87,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 29.48,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "FIN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 89.93,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 80.54,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 87.93,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 83.87,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 93.65,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "FJI",
+      "rsf_year": 2025,
+      "political": {
+        "score": 68.32,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 60.99,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 67.72,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 71.21,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 87.74,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "FRA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 75.42,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 63.13,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 80.92,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 77.8,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 85.8,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "GAB",
+      "rsf_year": 2025,
+      "political": {
+        "score": 61.17,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 51.8,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 70.58,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 79.62,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 90.09,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "GBR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 81.54,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 68.43,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 75.6,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 78.46,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 90.42,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "GEO",
+      "rsf_year": 2025,
+      "political": {
+        "score": 34.25,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 37.44,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 57.8,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 56.88,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 66.31,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "GHA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 64.44,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 44.93,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 75.4,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 71.97,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 78.93,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "GIN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 41.33,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 47.01,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 62.44,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 65.65,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 46.22,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "GMB",
+      "rsf_year": 2025,
+      "political": {
+        "score": 59.1,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 46.47,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 62.95,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 72.8,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 86.12,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "GNB",
+      "rsf_year": 2025,
+      "political": {
+        "score": 41.27,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 36.25,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 55.5,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 51.54,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 72.26,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "GNQ",
+      "rsf_year": 2025,
+      "political": {
+        "score": 32.07,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 27.74,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 49.57,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 50.41,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 83.63,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "GRC",
+      "rsf_year": 2025,
+      "political": {
+        "score": 44.48,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 35,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 63.22,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 49.41,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 84.73,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "GTM",
+      "rsf_year": 2025,
+      "political": {
+        "score": 39.36,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 33.39,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 54.12,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 37.16,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 37.56,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "GUY",
+      "rsf_year": 2025,
+      "political": {
+        "score": 40.27,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 48.23,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 61.8,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 65.97,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 84.31,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "HKG",
+      "rsf_year": 2025,
+      "political": {
+        "score": 27.4,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 44.76,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 36.76,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 46.67,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 43.72,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "HND",
+      "rsf_year": 2025,
+      "political": {
+        "score": 30.22,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 31.38,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 46.3,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 41.01,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 43.62,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "HRV",
+      "rsf_year": 2025,
+      "political": {
+        "score": 54.15,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 44.08,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 73.52,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 60.22,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 89.04,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "HTI",
+      "rsf_year": 2025,
+      "political": {
+        "score": 48.58,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 37.03,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 60.68,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 67.21,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 41.8,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "HUN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 37.14,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 48.07,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 67.96,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 74.88,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 86.05,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "IDN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 36.59,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 32.57,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 54.79,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 49.66,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 47.04,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "IND",
+      "rsf_year": 2025,
+      "political": {
+        "score": 24.3,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 34.17,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 42.64,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 32.38,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 31.3,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "IRL",
+      "rsf_year": 2025,
+      "political": {
+        "score": 91.3,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 78.77,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 81.49,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 87.25,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 95.8,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "IRN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 12.86,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 19.26,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 16.78,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 14.55,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 17.66,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "IRQ",
+      "rsf_year": 2025,
+      "political": {
+        "score": 25.82,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 25.72,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 37.79,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 34.81,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 29.31,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ISL",
+      "rsf_year": 2025,
+      "political": {
+        "score": 82.24,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 65.71,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 81.12,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 82.93,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 94.82,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ISR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 51.88,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 56.37,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 48.7,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 60.92,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 37.41,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ITA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 58.69,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 50.32,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 74.4,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 67.22,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 89.41,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "JAM",
+      "rsf_year": 2025,
+      "political": {
+        "score": 64.24,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 66.67,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 76.19,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 80.88,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 91.15,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "JOR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 30.9,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 30.95,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 29.89,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 32.65,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 51.85,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "JPN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 55.21,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 53.45,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 67.19,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 54.44,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 85.43,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "KAZ",
+      "rsf_year": 2025,
+      "political": {
+        "score": 29.21,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 33.17,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 36.3,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 46.08,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 51.91,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "KEN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 35.91,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 31.83,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 59.8,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 53.12,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 66.39,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "KGZ",
+      "rsf_year": 2025,
+      "political": {
+        "score": 26,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 40.1,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 44.05,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 43.37,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 33.75,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "KHM",
+      "rsf_year": 2025,
+      "political": {
+        "score": 17.42,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 23.79,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 35.47,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 29.3,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 34.92,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "KOR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 48.77,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 55.11,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 69.23,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 59.12,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 88.05,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "KWT",
+      "rsf_year": 2025,
+      "political": {
+        "score": 33.04,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 31.5,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 43.5,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 29.08,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 83.18,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "LAO",
+      "rsf_year": 2025,
+      "political": {
+        "score": 25.33,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 33.98,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 25.05,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 42.47,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 39.28,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "LBN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 46.74,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 30.31,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 48.64,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 43.41,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 43.99,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "LBR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 56.43,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 41.48,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 75.08,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 79.61,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 80.46,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "LBY",
+      "rsf_year": 2025,
+      "political": {
+        "score": 38.87,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 37.81,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 43.85,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 41.96,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 39.63,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "LIE",
+      "rsf_year": 2025,
+      "political": {
+        "score": 80.23,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 67.33,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 89.16,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 84.51,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 95.87,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "LKA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 36.96,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 32.18,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 46.61,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 38.45,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 45.46,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "LSO",
+      "rsf_year": 2025,
+      "political": {
+        "score": 40.55,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 33.14,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 44.15,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 56.55,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 85.94,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "LTU",
+      "rsf_year": 2025,
+      "political": {
+        "score": 80.76,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 68.84,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 83.23,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 85.39,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 93.12,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "LUX",
+      "rsf_year": 2025,
+      "political": {
+        "score": 83.34,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 67.99,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 80.87,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 86.36,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 96.62,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "LVA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 83.07,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 70.35,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 81.7,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 81.95,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 92.05,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MAR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 44.25,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 36.21,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 51.36,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 52.72,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 55.66,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MDA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 63.7,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 56.9,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 78.18,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 81.1,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 86.9,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MDG",
+      "rsf_year": 2025,
+      "political": {
+        "score": 37.99,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 30.7,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 55.35,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 52.48,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 77.5,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MDV",
+      "rsf_year": 2025,
+      "political": {
+        "score": 37.73,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 36.03,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 55.52,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 45.51,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 87.53,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MEX",
+      "rsf_year": 2025,
+      "political": {
+        "score": 47.86,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 36.59,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 60.88,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 54.72,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 27.7,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MKD",
+      "rsf_year": 2025,
+      "political": {
+        "score": 57.91,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 50.48,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 83.42,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 70.96,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 89.44,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MLI",
+      "rsf_year": 2025,
+      "political": {
+        "score": 42.91,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 44.08,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 55.33,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 59.06,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 39.75,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MLT",
+      "rsf_year": 2025,
+      "political": {
+        "score": 44.29,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 51.25,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 65.06,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 65.02,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 89.18,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MMR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 23.99,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 32.38,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 18.55,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 36.04,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 15.64,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MNE",
+      "rsf_year": 2025,
+      "political": {
+        "score": 63.37,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 53.72,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 80.98,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 75.54,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 90.52,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MNG",
+      "rsf_year": 2025,
+      "political": {
+        "score": 41.26,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 36.15,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 59.57,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 64.98,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 60.89,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MOZ",
+      "rsf_year": 2025,
+      "political": {
+        "score": 39.65,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 40.97,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 63.73,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 65.09,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 53.69,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MRT",
+      "rsf_year": 2025,
+      "political": {
+        "score": 57.75,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 49.19,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 73.77,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 67.79,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 89.08,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MUS",
+      "rsf_year": 2025,
+      "political": {
+        "score": 51.35,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 49.55,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 68.35,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 79.58,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 87.71,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MWI",
+      "rsf_year": 2025,
+      "political": {
+        "score": 47.08,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 40.74,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 62.61,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 66.13,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 79.45,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "MYS",
+      "rsf_year": 2025,
+      "political": {
+        "score": 44.66,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 48.67,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 46.26,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 62.72,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 78.16,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "NAM",
+      "rsf_year": 2025,
+      "political": {
+        "score": 66.12,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 59.19,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 84.41,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 75.71,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 91.32,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "NER",
+      "rsf_year": 2025,
+      "political": {
+        "score": 49.71,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 43.14,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 63.56,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 63.95,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 64.91,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "NGA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 42.34,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 42.54,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 52.76,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 63.02,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 33.38,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "NIC",
+      "rsf_year": 2025,
+      "political": {
+        "score": 14.76,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 24.84,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 19.88,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 30.08,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 24.6,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "NLD",
+      "rsf_year": 2025,
+      "political": {
+        "score": 89.95,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 83.85,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 89.69,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 88.05,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 91.64,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "NOR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 96.22,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 87.32,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 91.96,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 90.03,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 96.03,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "NPL",
+      "rsf_year": 2025,
+      "political": {
+        "score": 51.86,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 43.11,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 68.63,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 60.88,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 51.52,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "NZL",
+      "rsf_year": 2025,
+      "political": {
+        "score": 78.27,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 72.15,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 80.76,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 83.53,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 92.15,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "OMN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 33.1,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 40.19,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 26.65,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 31.62,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 79.87,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "PAK",
+      "rsf_year": 2025,
+      "political": {
+        "score": 25.06,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 26.68,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 37.66,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 33.37,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 25.32,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "PAN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 54.14,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 55.07,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 63.15,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 71.36,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 90,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "PER",
+      "rsf_year": 2025,
+      "political": {
+        "score": 31.86,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 35.42,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 53.21,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 44.72,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 49.19,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "PHL",
+      "rsf_year": 2025,
+      "political": {
+        "score": 39.62,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 39.58,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 52.4,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 54.69,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 61.57,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "PNG",
+      "rsf_year": 2025,
+      "political": {
+        "score": 50.27,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 42.32,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 56.76,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 57.01,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 85.39,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "POL",
+      "rsf_year": 2025,
+      "political": {
+        "score": 64.68,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 62.89,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 74.55,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 80.82,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 91.03,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "PRK",
+      "rsf_year": 2025,
+      "political": {
+        "score": 12.18,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 11.05,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 16.67,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 9.46,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 13.86,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "PRT",
+      "rsf_year": 2025,
+      "political": {
+        "score": 88.77,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 65.83,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 86.16,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 86.74,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 93.81,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "PRY",
+      "rsf_year": 2025,
+      "political": {
+        "score": 43.26,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 40.09,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 66.85,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 55.24,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 78.77,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "PSE",
+      "rsf_year": 2025,
+      "political": {
+        "score": 24.71,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 30.75,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 32.78,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 33.32,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 15.51,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "QAT",
+      "rsf_year": 2025,
+      "political": {
+        "score": 49.73,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 50.82,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 41.84,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 57.99,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 90.87,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ROU",
+      "rsf_year": 2025,
+      "political": {
+        "score": 57.44,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 45.17,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 70.79,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 71.36,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 87.34,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "RUS",
+      "rsf_year": 2025,
+      "political": {
+        "score": 12.05,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 32.96,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 23.41,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 30.83,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 23.57,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "RWA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 25.89,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 27.16,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 47.47,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 47.91,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 30.77,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SAU",
+      "rsf_year": 2025,
+      "political": {
+        "score": 23.83,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 42.28,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 21.35,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 28.47,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 23.74,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SDN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 29.34,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 30.15,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 33.52,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 40.64,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 18.05,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SEN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 53.46,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 42.45,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 58.05,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 67.29,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 75.93,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SGP",
+      "rsf_year": 2025,
+      "political": {
+        "score": 33.16,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 35.99,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 27.66,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 48.77,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 83.3,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SLE",
+      "rsf_year": 2025,
+      "political": {
+        "score": 56.48,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 46.03,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 68.96,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 75.15,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 85.17,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SLV",
+      "rsf_year": 2025,
+      "political": {
+        "score": 23.95,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 41.11,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 47.2,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 46.26,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 47.4,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SOM",
+      "rsf_year": 2025,
+      "political": {
+        "score": 36.53,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 39.15,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 42.4,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 44.83,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 39.53,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SRB",
+      "rsf_year": 2025,
+      "political": {
+        "score": 30.52,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 35.16,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 68.09,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 53.95,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 80.06,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SSD",
+      "rsf_year": 2025,
+      "political": {
+        "score": 36.1,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 41.82,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 55.31,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 54.98,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 69.93,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SUR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 62.37,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 69.66,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 73.13,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 76.59,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 90.71,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SVK",
+      "rsf_year": 2025,
+      "political": {
+        "score": 55.14,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 59.6,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 78.49,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 78.27,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 88.14,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SVN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 71.63,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 52.49,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 82.54,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 73.85,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 89.78,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SWE",
+      "rsf_year": 2025,
+      "political": {
+        "score": 90.07,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 82.71,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 90.02,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 84.99,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 92.86,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SWZ",
+      "rsf_year": 2025,
+      "political": {
+        "score": 44.89,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 34.92,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 43.39,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 59.58,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 81.52,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SYC",
+      "rsf_year": 2025,
+      "political": {
+        "score": 59.01,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 56.11,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 71.01,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 69.82,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 86.84,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "SYR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 14,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 14.39,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 16.01,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 19.64,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 15.08,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "TCD",
+      "rsf_year": 2025,
+      "political": {
+        "score": 48.67,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 43.75,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 59.1,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 64.5,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 43.4,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "TGO",
+      "rsf_year": 2025,
+      "political": {
+        "score": 38.18,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 36.01,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 46.85,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 58.25,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 60.87,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "THA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 51.87,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 45.94,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 49.61,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 55.36,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 80.79,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "TJK",
+      "rsf_year": 2025,
+      "political": {
+        "score": 23.06,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 28.91,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 37.64,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 32.83,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 38.6,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "TKM",
+      "rsf_year": 2025,
+      "political": {
+        "score": 7.63,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 15.9,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 31.94,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 13,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 27.24,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "TLS",
+      "rsf_year": 2025,
+      "political": {
+        "score": 61.44,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 50.61,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 78.51,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 75.85,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 92.54,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "TON",
+      "rsf_year": 2025,
+      "political": {
+        "score": 59.19,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 53.1,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 62.45,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 74.26,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 92.96,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "TTO",
+      "rsf_year": 2025,
+      "political": {
+        "score": 71.48,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 69.97,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 78.64,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 84.12,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 94.34,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "TUN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 38.42,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 32.97,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 47.21,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 54.88,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 43.93,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "TUR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 19.69,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 26.09,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 32.42,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 33.44,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 35.37,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "TWN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 72.91,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 58.16,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 80.29,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 80.51,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 93.32,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "TZA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 46.72,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 42.04,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 54.02,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 59.19,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 66.46,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "UGA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 23.7,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 30.9,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 44.85,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 44.86,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 43.72,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "UKR",
+      "rsf_year": 2025,
+      "political": {
+        "score": 64.43,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 58.77,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 75.85,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 73.77,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 46.82,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "URY",
+      "rsf_year": 2025,
+      "political": {
+        "score": 48.64,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 42.52,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 76.72,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 67.15,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 90.89,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "USA",
+      "rsf_year": 2025,
+      "political": {
+        "score": 62.38,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 55.65,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 68.81,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 62.56,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 78.03,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "UZB",
+      "rsf_year": 2025,
+      "political": {
+        "score": 25.55,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 32.99,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 41.97,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 35.88,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 39.83,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "VEN",
+      "rsf_year": 2025,
+      "political": {
+        "score": 14.5,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 29.6,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 36.49,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 37.25,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 28.19,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "VNM",
+      "rsf_year": 2025,
+      "political": {
+        "score": 13.81,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 19.15,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 19.16,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 20.97,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 25.62,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "WSM",
+      "rsf_year": 2025,
+      "political": {
+        "score": 57.39,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 57.47,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 66.44,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 76.36,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 88.75,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "XKX",
+      "rsf_year": 2025,
+      "political": {
+        "score": 44.61,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 39.88,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 68.54,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 57.28,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 53.35,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "YEM",
+      "rsf_year": 2025,
+      "political": {
+        "score": 32.01,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 29.16,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 36.87,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 33.07,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 26.15,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ZAF",
+      "rsf_year": 2025,
+      "political": {
+        "score": 69.85,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 56.35,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 81.8,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 81.75,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 88.77,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ZMB",
+      "rsf_year": 2025,
+      "political": {
+        "score": 44.94,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 42.5,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 63.88,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 63.64,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 71.69,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    },
+    {
+      "entity_id": "ZWE",
+      "rsf_year": 2025,
+      "political": {
+        "score": 36.71,
+        "observed_year": 2025
+      },
+      "economic": {
+        "score": 38.46,
+        "observed_year": 2025
+      },
+      "legislative": {
+        "score": 54.2,
+        "observed_year": 2025
+      },
+      "social": {
+        "score": 52.35,
+        "observed_year": 2025
+      },
+      "safety": {
+        "score": 78.8,
+        "observed_year": 2025
+      },
+      "source_url": "https://rsf.org/en/index"
+    }
+  ],
+  "outlets": [
+    {
+      "outlet_id": "che.srf",
+      "entity_id": "CHE",
+      "entity_kind": "MediaOutlet",
+      "name": "SRF / SRG SSR",
+      "ownership_model": "public_service",
+      "website_url": "https://www.srf.ch/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.srgssr.ch/de/was-wir-tun/finanzen",
+          "note": "Public-service association funded by household media fee with audited annual reports."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.srgd.ch/ueber-uns/ombudsstelle/",
+          "note": "Independent statutory ombudsman (Ombudsstelle) and published corrections."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.srf.ch/unternehmen/unternehmen/publizistische-leitlinien-von-srf",
+          "note": "Published SRF editorial guidelines under Swiss RTVG legislation."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.srf.ch/news/data",
+          "note": "SRF Data publishes open notebooks and datasets; general news varies."
+        }
+      },
+      "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "deu.correctiv",
+      "entity_id": "DEU",
+      "entity_kind": "MediaOutlet",
+      "name": "CORRECTIV",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://correctiv.org/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://correctiv.org/ueber-uns/finanzen/",
+          "note": "Non-profit gGmbH publishing annual funding reports and institutional donors above threshold."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://correctiv.org/ueber-uns/transparenz/",
+          "note": "Public corrections standard and IFCN-audited fact-checking error process."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://correctiv.org/ueber-uns/ethik-und-unabhaengigkeit/",
+          "note": "Published ethics code and donor-independence firewall."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://correctiv.org/faktencheck/",
+          "note": "Investigations and fact-checks systematically link underlying registries and primary studies."
+        }
+      },
+      "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "deu.tagesschau",
+      "entity_id": "DEU",
+      "entity_kind": "MediaOutlet",
+      "name": "ARD / tagesschau",
+      "ownership_model": "public_service",
+      "website_url": "https://www.tagesschau.de/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.ard.de/die-ard/organisation-der-ard/Finanzen-der-ARD-100/",
+          "note": "Publicly funded via statutory Rundfunkbeitrag with published annual financial reports."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.tagesschau.de/korrekturen",
+          "note": "Maintains a dedicated public corrections log with timestamps."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.ard.de/die-ard/wie-wir-funktionieren/Publizistische-Leitlinien-100/",
+          "note": "Publishes ARD editorial guidelines and statutory public-service remit."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.tagesschau.de/faktenfinder",
+          "note": "Fact-check pieces link primary documents; short breaking news summaries link selectively."
+        }
+      },
+      "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "deu.taz",
+      "entity_id": "DEU",
+      "entity_kind": "MediaOutlet",
+      "name": "taz — die tageszeitung",
+      "ownership_model": "cooperative_reader_funded",
+      "website_url": "https://taz.de/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://taz.de/Genossenschaft/!p4624/",
+          "note": "Owned by a reader-member cooperative (taz Verlags- und Vertriebsgenossenschaft eG)."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://taz.de/Redaktionsstatut/!109755/",
+          "note": "Follows German Press Council (Pressekodex) correction and right-of-reply standards."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://taz.de/Redaktionsstatut/!109755/",
+          "note": "Published editorial statute defining newsroom self-governance."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://taz.de/",
+          "note": "Links primary reports in long-form digital coverage; print-origin pieces vary."
+        }
+      },
+      "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "fra.lemonde",
+      "entity_id": "FRA",
+      "entity_kind": "MediaOutlet",
+      "name": "Le Monde",
+      "ownership_model": "commercial_private",
+      "website_url": "https://www.lemonde.fr/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.lemonde.fr/qui-sommes-nous/",
+          "note": "Publishes ownership structure including Le Monde Libre and the Fonds pour l'Indépendance de la Presse."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.lemonde.fr/le-mediateur/",
+          "note": "Independent newsroom ombudsman (Le Médiateur) and public article correction notices."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.lemonde.fr/charte-ethique-et-deontologie/",
+          "note": "Published ethics and deontology charter with newsroom veto rights."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.lemonde.fr/les-decodeurs/",
+          "note": "Les Décodeurs links primary datasets; general daily coverage links selectively."
+        }
+      },
+      "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "gbr.bbc",
+      "entity_id": "GBR",
+      "entity_kind": "MediaOutlet",
+      "name": "BBC News",
+      "ownership_model": "public_service",
+      "website_url": "https://www.bbc.com/news",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.bbc.co.uk/aboutthebbc/reports/annualreport",
+          "note": "Public corporation funded primarily via UK licence fee with audited annual reports."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.bbc.co.uk/helpandfeedback/corrections_clarifications/",
+          "note": "Dedicated public Corrections & Clarifications ledger."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.bbc.co.uk/editorialguidelines/",
+          "note": "Comprehensive public Editorial Guidelines and Royal Charter."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.bbc.com/news/reality_check",
+          "note": "BBC Verify cites source documents directly; standard news articles link intermittently."
+        }
+      },
+      "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "gbr.guardian",
+      "entity_id": "GBR",
+      "entity_kind": "MediaOutlet",
+      "name": "The Guardian",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://www.theguardian.com/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.theguardian.com/the-scott-trust",
+          "note": "Owned by The Scott Trust Limited with no controlling commercial shareholder."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.theguardian.com/theguardian/series/correctionsandclarifications",
+          "note": "Publishes an indexed public Corrections & Clarifications archive and Readers' Editor office."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.theguardian.com/info/guardian-editorial-code",
+          "note": "Published Editorial Code and independent Scott Trust governance remit."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.theguardian.com/",
+          "note": "Regularly links studies and court filings; commentary pieces vary."
+        }
+      },
+      "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "nor.nrk",
+      "entity_id": "NOR",
+      "entity_kind": "MediaOutlet",
+      "name": "NRK (Norsk rikskringkasting)",
+      "ownership_model": "public_service",
+      "website_url": "https://www.nrk.no/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.nrk.no/about/",
+          "note": "Public-service broadcaster funded via earmarked tax under Norwegian Broadcasting Act."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.nrk.no/etikk/",
+          "note": "Bound by the Norwegian Press Code (Vær Varsom-plakaten) and PFU complaints council."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.nrk.no/about/nrk-statutes-1.12041016",
+          "note": "Published NRK statutes guaranteeing editorial independence."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.nrk.no/",
+          "note": "Investigative features cite primary public records; short briefs link selectively."
+        }
+      },
+      "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "usa.ap",
+      "entity_id": "USA",
+      "entity_kind": "MediaOutlet",
+      "name": "Associated Press (AP)",
+      "ownership_model": "cooperative_reader_funded",
+      "website_url": "https://apnews.com/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.ap.org/about/",
+          "note": "Independent not-for-profit global news cooperative owned by member news organizations."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.ap.org/about/news-values-and-principles/telling-the-story/corrections/",
+          "note": "Documented mandatory correction policy across wire and web dispatches."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.ap.org/about/news-values-and-principles/",
+          "note": "Public News Values & Principles covering sourcing, verification, and conflicts of interest."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://apnews.com/hub/ap-fact-check",
+          "note": "Fact-checks link primary records directly; wire summaries often attribute without outbound URLs."
+        }
+      },
+      "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "usa.propublica",
+      "entity_id": "USA",
+      "entity_kind": "MediaOutlet",
+      "name": "ProPublica",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://www.propublica.org/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.propublica.org/about/supporters/",
+          "note": "501(c)(3) non-profit publishing IRS Form 990 filings and major institutional donors."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.propublica.org/code-of-ethics",
+          "note": "Prompt, transparent inline correction notices documented in ethics code."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.propublica.org/code-of-ethics",
+          "note": "Public Code of Ethics separating editorial decisions from donor funding."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://www.propublica.org/datastore/",
+          "note": "Publishes underlying datasets, methodology notes, and primary filings alongside investigations."
+        }
+      },
+      "audited_at_utc": "2026-12-15T19:50:00Z"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ export * from "./verification.js";
 export * from "./attestation.js";
 export * from "./domain.js";
 export * from "./policy.js";
+export * from "./media.js";
 export * from "./scoring.js";
 export * from "./manifest.js";
 export * from "./bridge.js";

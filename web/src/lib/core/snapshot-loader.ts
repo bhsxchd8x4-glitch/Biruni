@@ -1,10 +1,12 @@
 import {
   IndicatorSpecSchema,
   ManifestSchema,
+  MediaContextSnapshotSchema,
   PolicyContextSnapshotSchema,
   type CoreBridge,
   type IndicatorSpec,
   type Manifest,
+  type MediaContextSnapshot,
   type PolicyContextSnapshot,
   type SnapshotSummary,
   type WeightProfile,
@@ -34,6 +36,7 @@ export interface LoadedBiruniData {
   integrity: IntegrityCheck;
   verification: VerificationReport;
   policyContext: PolicyContextSnapshot | null;
+  mediaContext: MediaContextSnapshot | null;
   indicators: IndicatorSpec[];
   countriesGeoJson: CountriesGeoJson;
   presets: WeightProfile[];
@@ -100,6 +103,7 @@ export async function bootBiruniSnapshot(
     attestersText,
     attestationsText,
     policyContextText,
+    mediaContextText,
   ] = await Promise.all([
     fetchText(`${basePath}/world_data.json`),
     fetchText(`${basePath}/manifest.json`),
@@ -107,6 +111,7 @@ export async function bootBiruniSnapshot(
     fetchOptionalText(`${basePath}/attesters.json`),
     fetchOptionalText(`${basePath}/attestations.json`),
     fetchOptionalText(`${basePath}/policy_context.json`),
+    fetchOptionalText(`${basePath}/media_context.json`),
   ]);
 
   const manifest = ManifestSchema.parse(JSON.parse(manifestText));
@@ -114,6 +119,9 @@ export async function bootBiruniSnapshot(
   const indicators = extractIndicators(snapshotText);
   const policyContext = policyContextText
     ? PolicyContextSnapshotSchema.parse(JSON.parse(policyContextText))
+    : null;
+  const mediaContext = mediaContextText
+    ? MediaContextSnapshotSchema.parse(JSON.parse(mediaContextText))
     : null;
 
   const verification = await verifier.verifySnapshot({
@@ -142,6 +150,7 @@ export async function bootBiruniSnapshot(
     integrity: verification.tier1,
     verification,
     policyContext,
+    mediaContext,
     indicators,
     countriesGeoJson,
     presets,

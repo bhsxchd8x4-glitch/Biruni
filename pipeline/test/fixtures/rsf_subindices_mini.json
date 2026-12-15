@@ -1,0 +1,7 @@
+{
+  "political": "{\"count\":3,\"value\":[{\"REF_AREA\":\"DEU\",\"TIME_PERIOD\":\"2024\",\"OBS_VALUE\":\"82.1\",\"UNIT_MEASURE\":\"SCORE\"},{\"REF_AREA\":\"DEU\",\"TIME_PERIOD\":\"2025\",\"OBS_VALUE\":\"85.4\",\"UNIT_MEASURE\":\"SCORE\"},{\"REF_AREA\":\"DEU\",\"TIME_PERIOD\":\"2025\",\"OBS_VALUE\":\"10\",\"UNIT_MEASURE\":\"RANK\"}]}",
+  "economic": "{\"count\":1,\"value\":[{\"REF_AREA\":\"DEU\",\"TIME_PERIOD\":\"2025\",\"OBS_VALUE\":\"79.2\",\"UNIT_MEASURE\":\"SCORE\"}]}",
+  "legislative": "{\"count\":1,\"value\":[{\"REF_AREA\":\"DEU\",\"TIME_PERIOD\":\"2025\",\"OBS_VALUE\":\"90.1\",\"UNIT_MEASURE\":\"SCORE\"}]}",
+  "social": "{\"count\":1,\"value\":[{\"REF_AREA\":\"DEU\",\"TIME_PERIOD\":\"2025\",\"OBS_VALUE\":\"84.5\",\"UNIT_MEASURE\":\"SCORE\"}]}",
+  "safety": "{\"count\":1,\"value\":[{\"REF_AREA\":\"DEU\",\"TIME_PERIOD\":\"2025\",\"OBS_VALUE\":\"82.0\",\"UNIT_MEASURE\":\"SCORE\"}]}"
+}

@@ -42,20 +42,34 @@ jobs:
           pnpm --filter @biruni/schema typecheck
 
       - name: Fetch raw upstream fixtures (with raw SHA-256 metadata)
-        run: pnpm --filter @biruni/pipeline fetch:fixtures
+        run: |
+          pnpm --filter @biruni/pipeline fetch:fixtures
+          pnpm --filter @biruni/pipeline fetch:policy-fixtures
+          pnpm --filter @biruni/pipeline fetch:media-fixtures
 
-      - name: Build canonical snapshot, GeoJSON & manifest offline
-        run: pnpm --filter @biruni/pipeline build:offline
+      - name: Build canonical snapshot, GeoJSON, manifest & Phase 2 sidecars offline
+        run: |
+          pnpm --filter @biruni/pipeline build:offline
+          pnpm --filter @biruni/pipeline build:policy-offline
+          pnpm --filter @biruni/pipeline build:media-offline
+
+      - name: Sign or sync snapshot attestation bundle
+        env:
+          BIRUNI_ATTESTER_PRIVATE_KEY_PEM: ${{ secrets.BIRUNI_ATTESTER_PRIVATE_KEY_PEM }}
+          BIRUNI_ATTESTER_ID: ${{ secrets.BIRUNI_ATTESTER_ID }}
+          BIRUNI_ATTESTATION_NOTE: "Automated weekly GitHub Actions snapshot signature"
+        run: pnpm --filter @biruni/pipeline sign:attestations -- --sync-if-unsigned
 
       - name: Run offline pipeline verification & tests
         run: |
           pnpm --filter @biruni/pipeline typecheck
           pnpm --filter @biruni/pipeline test:offline
+          pnpm --filter @biruni/pipeline verify:attestations
 
       - name: Check for canonical data artifact changes
         id: data-diff
         run: |
-          if git diff --quiet -- data/world_data.json data/countries.geojson data/manifest.json; then
+          if git diff --quiet -- data/world_data.json data/countries.geojson data/manifest.json data/policy_context.json data/media_context.json data/attestations.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -67,8 +81,8 @@ jobs:
         with:
           branch: chore/update-world-data
           delete-branch: true
-          commit-message: "data: refresh canonical world snapshot and manifest"
-          title: "data: refresh canonical world snapshot and manifest"
+          commit-message: "data: refresh canonical world snapshot, manifest & Phase 2 sidecars"
+          title: "data: refresh canonical world snapshot, manifest & Phase 2 sidecars"
           body: |
             Automated weekly snapshot refresh produced by `.github/workflows/update-data.yml`.
 
@@ -76,9 +90,15 @@ jobs:
             - `data/world_data.json`
             - `data/countries.geojson`
             - `data/manifest.json`
+            - `data/policy_context.json`
+            - `data/media_context.json`
+            - `data/attestations.json` (when CI signing key is configured)
 
-            All outputs passed `@biruni/schema` Zod validation (`WorldSnapshotSchema`, `ManifestSchema`) and `@biruni/pipeline` offline tests (`test:offline`).
+            All outputs passed `@biruni/schema` Zod validation and `@biruni/pipeline` offline tests (`test:offline`).
           add-paths: |
             data/world_data.json
             data/countries.geojson
             data/manifest.json
+            data/policy_context.json
+            data/media_context.json
+            data/attestations.json
