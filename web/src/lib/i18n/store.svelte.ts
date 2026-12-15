@@ -1,6 +1,11 @@
 import { ISO3_TO_ISO2 } from "./iso3-to-iso2";
+import { ar } from "./locales/ar";
 import { de } from "./locales/de";
 import { en } from "./locales/en";
+import { es } from "./locales/es";
+import { fr } from "./locales/fr";
+import { pt } from "./locales/pt";
+import { tr } from "./locales/tr";
 import { LOCALES, type LocaleMeta, type Messages, type SupportedLocale } from "./types";
 
 export { LOCALES, type LocaleMeta, type Messages, type SupportedLocale };
@@ -10,25 +15,27 @@ const STORAGE_KEY = "biruni.lang";
 const DICTIONARIES: Readonly<Record<SupportedLocale, Messages>> = {
   en,
   de,
+  fr,
+  es,
+  ar,
+  pt,
+  tr,
 };
 
+function findMeta(code: SupportedLocale): LocaleMeta {
+  const found = LOCALES.find((entry) => entry.code === code);
+  if (!found) throw new Error(`Missing LocaleMeta for ${code}`);
+  return found;
+}
+
 const META_BY_LOCALE: Readonly<Record<SupportedLocale, LocaleMeta>> = {
-  en: {
-    code: "en",
-    nativeLabel: "English",
-    englishName: "English",
-    shortCode: "EN",
-    intlLocale: "en-US",
-    dir: "ltr",
-  },
-  de: {
-    code: "de",
-    nativeLabel: "Deutsch",
-    englishName: "German",
-    shortCode: "DE",
-    intlLocale: "de-DE",
-    dir: "ltr",
-  },
+  en: findMeta("en"),
+  de: findMeta("de"),
+  fr: findMeta("fr"),
+  es: findMeta("es"),
+  ar: findMeta("ar"),
+  pt: findMeta("pt"),
+  tr: findMeta("tr"),
 };
 
 export function normalizeLocale(raw: string | null | undefined): SupportedLocale | null {

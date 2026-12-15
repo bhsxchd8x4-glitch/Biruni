@@ -118,7 +118,7 @@
 
           <article class="goal-card">
             <div class="goal-top">
-              <span class="goal-domain mono">{i18n.m.domains[goal.domain]} · {goal.declared_year} → {goal.target_year}</span>
+              <span class="goal-domain mono">{i18n.m.domains[goal.domain]} · <span dir="ltr">{goal.declared_year} → {goal.target_year}</span></span>
               <span
                 class="milestone-badge mono"
                 class:tone-ok={tone === "ok"}
@@ -474,17 +474,17 @@
   }
 
   .ev-pro {
-    border-left: 2px solid rgba(79, 209, 181, 0.65);
+    border-inline-start: 2px solid rgba(79, 209, 181, 0.65);
     background: rgba(79, 209, 181, 0.05);
   }
 
   .ev-con {
-    border-left: 2px solid rgba(248, 113, 113, 0.65);
+    border-inline-start: 2px solid rgba(248, 113, 113, 0.65);
     background: rgba(248, 113, 113, 0.05);
   }
 
   .ev-ctx {
-    border-left: 2px solid rgba(148, 163, 184, 0.55);
+    border-inline-start: 2px solid rgba(148, 163, 184, 0.55);
     background: rgba(148, 163, 184, 0.05);
   }
 

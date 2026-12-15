@@ -238,7 +238,7 @@
   class="drawer glass-panel"
   role="region"
   aria-label={i18n.m.drawer.ariaLabel(displayName)}
-  transition:fly={{ x: isCompact ? 0 : 28, y: isCompact ? 32 : 0, duration: 180 }}
+  transition:fly={{ x: isCompact ? 0 : i18n.meta.dir === "rtl" ? -28 : 28, y: isCompact ? 32 : 0, duration: 180 }}
 >
   <div class="sheet-handle mobile-only" aria-hidden="true"></div>
 
@@ -246,7 +246,7 @@
     <div class="identity">
       <div class="name-row">
         <h2>{displayName}</h2>
-        <span class="iso-tag">{id}</span>
+        <span class="iso-tag" dir="ltr">{id}</span>
       </div>
       {#if displayRegion}
         <p class="region">{displayRegion}</p>
@@ -335,7 +335,7 @@
                 ? i18n.m.drawer.compositeZScore
                 : i18n.m.drawer.compositeScore}
             </span>
-            <span class="score-big tabular">
+            <span class="score-big tabular" dir="ltr">
               {formatScore(outcome.score.overall_score, normalization)}
             </span>
           </div>
@@ -351,15 +351,15 @@
         <div class="meta-badges tabular">
           <div class="badge-box">
             <span class="badge-k">{i18n.m.drawer.coverage}</span>
-            <span class="badge-v">{formatPct(outcome.score.coverage_ratio)}</span>
+            <span class="badge-v" dir="ltr">{formatPct(outcome.score.coverage_ratio)}</span>
           </div>
           <div class="badge-box">
             <span class="badge-k">{i18n.m.drawer.freshness}</span>
-            <span class="badge-v">{formatPct(outcome.score.freshness_score)}</span>
+            <span class="badge-v" dir="ltr">{formatPct(outcome.score.freshness_score)}</span>
           </div>
           <div class="badge-box">
             <span class="badge-k">{i18n.m.drawer.indicators}</span>
-            <span class="badge-v">{coveredCount}/{outcome.score.breakdowns.length}</span>
+            <span class="badge-v" dir="ltr">{coveredCount}/{outcome.score.breakdowns.length}</span>
           </div>
         </div>
 
@@ -375,7 +375,7 @@
           {#each groupedBreakdowns as group (group.domain)}
             <div class="domain-card">
               <span class="domain-name">{group.label}</span>
-              <span class="domain-val">
+              <span class="domain-val" dir="ltr">
                 {group.domainScore !== null ? formatScore(group.domainScore, normalization) : "n/a"}
               </span>
             </div>
@@ -426,7 +426,7 @@
                   </div>
 
                   <div class="ind-right tabular">
-                    <span class="norm-score">
+                    <span class="norm-score" dir="ltr">
                       {breakdown.normalized_score !== null
                         ? formatScore(breakdown.normalized_score, normalization)
                         : "—"}
@@ -559,7 +559,7 @@
   .drawer {
     position: absolute;
     top: 14px;
-    right: 14px;
+    inset-inline-end: 14px;
     bottom: 42px;
     z-index: 26;
     width: 404px;
@@ -885,7 +885,7 @@
     border: none;
     background: transparent;
     color: inherit;
-    text-align: left;
+    text-align: start;
     padding: 9px 10px;
     cursor: pointer;
     display: flex;
@@ -1056,7 +1056,7 @@
   .trace-kv dd {
     margin: 0;
     color: var(--text-secondary);
-    text-align: right;
+    text-align: end;
   }
 
   .proof-links {
@@ -1208,15 +1208,13 @@
 
     .drawer {
       top: auto;
-      left: 0;
-      right: 0;
+      inset-inline: 0;
       bottom: 0;
       width: 100%;
       max-width: none;
       max-height: 72vh;
       border-radius: 18px 18px 0 0;
-      border-left: none;
-      border-right: none;
+      border-inline: none;
       border-bottom: none;
       z-index: 35;
     }

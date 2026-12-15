@@ -641,7 +641,7 @@
 
   .attribution {
     position: absolute;
-    right: 14px;
+    inset-inline-end: 14px;
     bottom: 8px;
     z-index: 15;
     display: inline-flex;
@@ -659,13 +659,14 @@
   .sources-btn {
     appearance: none;
     border: none;
-    border-left: 1px solid rgba(148, 163, 184, 0.22);
+    border-inline-start: 1px solid rgba(148, 163, 184, 0.22);
     background: transparent;
     color: var(--accent-teal);
     font-family: var(--font-sans);
     font-size: 0.66rem;
     font-weight: 600;
-    padding: 0 0 0 8px;
+    padding: 0;
+    padding-inline-start: 8px;
     cursor: pointer;
     white-space: nowrap;
   }
@@ -725,8 +726,7 @@
 
   @media (max-width: 640px) {
     .attribution {
-      left: 10px;
-      right: 10px;
+      inset-inline: 10px;
       bottom: 4px;
       max-width: none;
       justify-content: center;
@@ -740,8 +740,8 @@
 
     .sources-btn {
       font-size: 0.6rem;
-      border-left: none;
-      padding: 0;
+      border-inline-start: none;
+      padding-inline-start: 0;
     }
   }
 </style>

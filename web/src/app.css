@@ -80,26 +80,55 @@ body,
   background: rgba(217, 171, 86, 0.45);
 }
 
+/* RTL typography & layout support (Arabic) */
+html[dir="rtl"] {
+  --font-sans: "Noto Sans Arabic", "Segoe UI", "Tahoma", system-ui, -apple-system, sans-serif;
+}
+
+html[dir="rtl"] :is(h1, h2, h3, h4, p, span:not(.wordmark):not(.mono):not(.lang-code), dt, dd, button, a) {
+  letter-spacing: 0 !important;
+}
+
 /* Restyle MapLibre navigation control to match Dark Observatory */
 .maplibregl-ctrl-bottom-right {
   bottom: 38px !important;
   right: 14px !important;
-  transition: right 0.18s ease;
+  transition: right 0.18s ease, left 0.18s ease;
 }
 
 .viewport.drawer-open .maplibregl-ctrl-bottom-right {
   right: 432px !important;
 }
 
+html[dir="rtl"] .maplibregl-ctrl-bottom-right {
+  right: auto !important;
+  left: 14px !important;
+}
+
+html[dir="rtl"] .viewport.drawer-open .maplibregl-ctrl-bottom-right {
+  right: auto !important;
+  left: 432px !important;
+}
+
 @media (max-width: 1180px) {
   .viewport.drawer-open .maplibregl-ctrl-bottom-right {
     right: 396px !important;
+  }
+
+  html[dir="rtl"] .viewport.drawer-open .maplibregl-ctrl-bottom-right {
+    right: auto !important;
+    left: 396px !important;
   }
 }
 
 @media (max-width: 768px) {
   .viewport.drawer-open .maplibregl-ctrl-bottom-right {
     right: 10px !important;
+  }
+
+  html[dir="rtl"] .viewport.drawer-open .maplibregl-ctrl-bottom-right {
+    right: auto !important;
+    left: 10px !important;
   }
 }
 
@@ -131,5 +160,12 @@ body,
     top: 146px !important;
     bottom: auto !important;
     right: 10px !important;
+  }
+
+  html[dir="rtl"] .maplibregl-ctrl-bottom-right {
+    top: 146px !important;
+    bottom: auto !important;
+    right: auto !important;
+    left: 10px !important;
   }
 }

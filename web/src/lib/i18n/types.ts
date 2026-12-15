@@ -1,6 +1,6 @@
 import type { Domain } from "@biruni/schema";
 
-export type SupportedLocale = "en" | "de";
+export type SupportedLocale = "en" | "de" | "fr" | "es" | "ar" | "pt" | "tr";
 
 export interface LocaleMeta {
   readonly code: SupportedLocale;
@@ -26,6 +26,46 @@ export const LOCALES: readonly LocaleMeta[] = [
     englishName: "German",
     shortCode: "DE",
     intlLocale: "de-DE",
+    dir: "ltr",
+  },
+  {
+    code: "fr",
+    nativeLabel: "Français",
+    englishName: "French",
+    shortCode: "FR",
+    intlLocale: "fr-FR",
+    dir: "ltr",
+  },
+  {
+    code: "es",
+    nativeLabel: "Español",
+    englishName: "Spanish",
+    shortCode: "ES",
+    intlLocale: "es-ES",
+    dir: "ltr",
+  },
+  {
+    code: "ar",
+    nativeLabel: "العربية",
+    englishName: "Arabic",
+    shortCode: "AR",
+    intlLocale: "ar",
+    dir: "rtl",
+  },
+  {
+    code: "pt",
+    nativeLabel: "Português",
+    englishName: "Portuguese",
+    shortCode: "PT",
+    intlLocale: "pt-BR",
+    dir: "ltr",
+  },
+  {
+    code: "tr",
+    nativeLabel: "Türkçe",
+    englishName: "Turkish",
+    shortCode: "TR",
+    intlLocale: "tr-TR",
     dir: "ltr",
   },
 ] as const;

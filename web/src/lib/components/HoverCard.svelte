@@ -90,7 +90,7 @@
     <div class="title-block">
       <div class="country-row">
         <span class="country-name">{displayName}</span>
-        <span class="iso-tag">{id}</span>
+        <span class="iso-tag" dir="ltr">{id}</span>
       </div>
       {#if displayRegion}
         <span class="region">{displayRegion}</span>
@@ -106,7 +106,7 @@
   {#if outcome?.type === "Computed"}
     <div class="score-body">
       <div class="score-main">
-        <span class="score-value tabular">{formatScore(outcome.score.overall_score, mode)}</span>
+        <span class="score-value tabular" dir="ltr">{formatScore(outcome.score.overall_score, mode)}</span>
         <span
           class="trend-badge"
           class:improving={outcome.score.overall_trend === "Improving"}
@@ -164,7 +164,7 @@
   .card.pinned {
     pointer-events: auto;
     top: 16px;
-    right: 16px;
+    inset-inline-end: 16px;
     width: 272px;
     border-color: var(--border-gold);
   }
@@ -342,15 +342,14 @@
   @media (max-width: 1160px) {
     .card.pinned {
       top: 132px;
-      right: 16px;
+      inset-inline-end: 16px;
     }
   }
 
   @media (max-width: 640px) {
     .card.pinned {
       top: auto;
-      left: 10px;
-      right: 10px;
+      inset-inline: 10px;
       bottom: 116px;
       width: auto;
     }

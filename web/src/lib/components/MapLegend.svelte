@@ -29,7 +29,7 @@
       <div class="gradient-bar" style:background={gradient}></div>
       <div class="ticks tabular">
         {#each ticks as tick}
-          <span>{tick}</span>
+          <span dir="ltr">{tick}</span>
         {/each}
       </div>
     </div>
@@ -44,7 +44,7 @@
 <style>
   .legend {
     position: absolute;
-    left: 16px;
+    inset-inline-start: 16px;
     bottom: 16px;
     z-index: 15;
     padding: 10px 14px;
@@ -91,6 +91,10 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
+  :global([dir="rtl"]) .gradient-bar {
+    transform: scaleX(-1);
+  }
+
   .ticks {
     display: flex;
     justify-content: space-between;
@@ -130,8 +134,7 @@
 
   @media (max-width: 640px) {
     .legend {
-      left: 10px;
-      right: 10px;
+      inset-inline: 10px;
       bottom: 40px;
       min-width: 0;
       max-width: none;

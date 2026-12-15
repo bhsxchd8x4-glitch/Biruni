@@ -74,7 +74,7 @@
     <div class="head-left">
       <h2>{i18n.m.weights.title}</h2>
       {#if lastComputeMs !== null}
-        <span class="compute-tag tabular">MoonBit {lastComputeMs.toFixed(1)} ms</span>
+        <span class="compute-tag tabular" dir="ltr">MoonBit {lastComputeMs.toFixed(1)} ms</span>
       {/if}
     </div>
     <div class="head-actions">
@@ -114,7 +114,7 @@
               <span class="ind-label" title={`${label} (${spec.publisher})`}>
                 {label}
               </span>
-              <span class="ind-value tabular" class:muted={currentWeight === 0}>
+              <span class="ind-value tabular" class:muted={currentWeight === 0} dir="ltr">
                 {currentWeight.toFixed(1)}×
               </span>
             </div>
@@ -143,7 +143,7 @@
   .weights-panel {
     position: absolute;
     top: 126px;
-    left: 16px;
+    inset-inline-start: 16px;
     z-index: 22;
     width: 344px;
     max-height: calc(100vh - 230px);
@@ -332,8 +332,7 @@
   @media (max-width: 640px) {
     .weights-panel {
       top: 142px;
-      left: 10px;
-      right: 10px;
+      inset-inline: 10px;
       bottom: 112px;
       width: auto;
       max-height: none;

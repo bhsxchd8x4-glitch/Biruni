@@ -64,6 +64,7 @@
         class="seg-btn"
         class:active={normalization === "AnchoredPercent"}
         aria-pressed={normalization === "AnchoredPercent"}
+        dir="ltr"
         onclick={() => onChangeNormalization("AnchoredPercent")}
       >
         0–100
@@ -132,6 +133,7 @@
     {#if lastComputeMs !== null}
       <span
         class="perf-pill tabular desktop-only"
+        dir="ltr"
         title={i18n.m.controls.perfTitle}
       >
         {lastComputeMs.toFixed(1)} ms
@@ -144,7 +146,7 @@
   .control-bar {
     position: absolute;
     top: 72px;
-    left: 16px;
+    inset-inline-start: 16px;
     z-index: 20;
     width: fit-content;
     max-width: calc(100vw - 32px);
@@ -329,8 +331,7 @@
   @media (max-width: 640px) {
     .control-bar {
       top: 58px;
-      left: 10px;
-      right: 10px;
+      inset-inline: 10px;
       width: auto;
       max-width: none;
       padding: 6px 8px;

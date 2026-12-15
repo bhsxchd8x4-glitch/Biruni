@@ -176,9 +176,9 @@
             >
               <span class="res-left">
                 <span class="res-name">{item.displayName}</span>
-                <span class="res-iso">{item.country.id}</span>
+                <span class="res-iso" dir="ltr">{item.country.id}</span>
               </span>
-              <span class="res-score tabular" class:muted={pill.muted}>{pill.text}</span>
+              <span class="res-score tabular" class:muted={pill.muted} dir="ltr">{pill.text}</span>
             </button>
           </li>
         {/each}
@@ -263,9 +263,10 @@
   .dropdown {
     position: absolute;
     top: calc(100% + 6px);
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
     min-width: 248px;
+    width: 256px;
     z-index: 45;
     list-style: none;
     margin: 0;
@@ -289,7 +290,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    text-align: left;
+    text-align: start;
   }
 
   .result-btn.active,
@@ -351,8 +352,8 @@
     }
 
     .dropdown {
-      left: auto;
-      right: 0;
+      inset-inline-start: auto;
+      inset-inline-end: 0;
       width: 240px;
       min-width: 0;
     }

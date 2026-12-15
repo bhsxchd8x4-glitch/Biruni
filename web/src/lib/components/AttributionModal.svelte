@@ -775,4 +775,12 @@
   .src-url:hover {
     text-decoration: underline;
   }
+
+  :global([dir="rtl"]) .hash-list dd,
+  :global([dir="rtl"]) .fp-row,
+  :global([dir="rtl"]) .src-url {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: right;
+  }
 </style>

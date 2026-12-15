@@ -65,8 +65,8 @@
             class:active
             onclick={() => selectLocale(entry.code)}
           >
-            <span class="opt-native">{entry.nativeLabel}</span>
-            <span class="opt-code">{entry.shortCode}</span>
+            <span class="opt-native" dir={entry.dir}>{entry.nativeLabel}</span>
+            <span class="opt-code" dir="ltr">{entry.shortCode}</span>
           </button>
         </li>
       {/each}
@@ -112,12 +112,14 @@
   .lang-menu {
     position: absolute;
     top: calc(100% + 6px);
-    right: 0;
+    inset-inline-end: 0;
     z-index: 40;
     list-style: none;
     margin: 0;
     padding: 4px;
-    min-width: 136px;
+    min-width: 152px;
+    max-height: 280px;
+    overflow-y: auto;
     border-radius: var(--radius-sm);
     border-color: var(--border-gold);
     display: flex;
@@ -139,7 +141,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    text-align: left;
+    text-align: start;
   }
 
   .lang-option:hover {

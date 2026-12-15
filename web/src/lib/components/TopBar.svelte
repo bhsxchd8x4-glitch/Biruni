@@ -80,7 +80,7 @@
       </svg>
     </span>
     <div class="brand-text">
-      <span class="wordmark">BIRUNI</span>
+      <span class="wordmark" dir="ltr">BIRUNI</span>
       <span class="tagline desktop-only">{i18n.m.topbar.tagline}</span>
     </div>
   </div>
@@ -128,7 +128,7 @@
   .topbar {
     position: absolute;
     top: 14px;
-    left: 16px;
+    inset-inline-start: 16px;
     z-index: 24;
     width: fit-content;
     max-width: calc(100vw - 32px);
@@ -283,8 +283,7 @@
   @media (max-width: 640px) {
     .topbar {
       top: 10px;
-      left: 10px;
-      right: 10px;
+      inset-inline: 10px;
       width: auto;
       max-width: none;
       padding: 5px 8px;

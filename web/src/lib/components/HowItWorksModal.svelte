@@ -70,7 +70,7 @@
             <dt>{i18n.m.guide.modeScaleTerm}</dt>
             <dd>
               <strong>{i18n.m.guide.modeScaleAnchored}</strong>{i18n.m.guide.modeScaleAnchoredDesc}
-              <strong>{i18n.m.guide.modeScaleZScore}</strong>{i18n.m.guide.modeScaleZScoreAbove}<span class="pos">+σ</span>{i18n.m.guide.modeScaleZScoreBelow}<span class="neg">−σ</span>{i18n.m.guide.modeScaleZScoreEnd}
+              <strong>{i18n.m.guide.modeScaleZScore}</strong>{i18n.m.guide.modeScaleZScoreAbove}<span class="pos" dir="ltr">+σ</span>{i18n.m.guide.modeScaleZScoreBelow}<span class="neg" dir="ltr">−σ</span>{i18n.m.guide.modeScaleZScoreEnd}
             </dd>
           </div>
           <div>

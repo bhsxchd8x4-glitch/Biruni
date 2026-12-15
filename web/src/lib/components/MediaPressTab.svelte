@@ -153,7 +153,7 @@
                 <span class="dim-label">{dim.label}</span>
                 <span class="dim-hint">{dim.hint}</span>
               </div>
-              <span class="dim-val mono">
+              <span class="dim-val mono" dir="ltr">
                 {dim.data ? dim.data.score.toFixed(1) : "n/a"}
               </span>
             </div>
@@ -387,6 +387,18 @@
 
   .bar-fill.tone-low {
     background: linear-gradient(90deg, #b94a48, #f87171);
+  }
+
+  :global([dir="rtl"]) .bar-fill.tone-high {
+    background: linear-gradient(270deg, #2ca58d, #4fd1b5);
+  }
+
+  :global([dir="rtl"]) .bar-fill.tone-mid {
+    background: linear-gradient(270deg, #b88b3a, #d9ab56);
+  }
+
+  :global([dir="rtl"]) .bar-fill.tone-low {
+    background: linear-gradient(270deg, #b94a48, #f87171);
   }
 
   .outlet-list {
