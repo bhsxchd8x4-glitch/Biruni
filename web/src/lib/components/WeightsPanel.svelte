@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Domain, IndicatorSpec } from "@biruni/schema";
   import { fly } from "svelte/transition";
+  import { i18n } from "../i18n/store.svelte";
 
   interface Props {
     indicators: IndicatorSpec[];
@@ -31,17 +32,10 @@
     "RuleOfLawAndMedia",
   ];
 
-  const DOMAIN_LABELS: Record<Domain, string> = {
-    QualityOfLife: "Quality of Life",
-    Economy: "Economy",
-    Ecology: "Ecology",
-    RuleOfLawAndMedia: "Rule of Law & Media",
-  };
-
   const groupedIndicators = $derived.by(() => {
     return DOMAIN_ORDER.map((domain) => ({
       domain,
-      label: DOMAIN_LABELS[domain],
+      label: i18n.m.domains[domain],
       items: indicators.filter((ind) => ind.domain === domain),
     })).filter((group) => group.items.length > 0);
   });
@@ -53,9 +47,9 @@
   function polarityTag(spec: IndicatorSpec): string {
     switch (spec.polarity.type) {
       case "HigherIsBetter":
-        return "↑ higher";
+        return i18n.m.weights.higher;
       case "LowerIsBetter":
-        return "↓ lower";
+        return i18n.m.weights.lower;
       case "TargetBand":
         return `◎ ${spec.polarity.low}–${spec.polarity.high}`;
     }
@@ -73,30 +67,30 @@
 <aside
   id="weights-panel"
   class="weights-panel glass-panel"
-  aria-label="Indicator weights"
+  aria-label={i18n.m.weights.panelAria}
   transition:fly={{ y: -8, duration: 160 }}
 >
   <header class="panel-head">
     <div class="head-left">
-      <h2>Indicator Weights</h2>
+      <h2>{i18n.m.weights.title}</h2>
       {#if lastComputeMs !== null}
         <span class="compute-tag tabular">MoonBit {lastComputeMs.toFixed(1)} ms</span>
       {/if}
     </div>
     <div class="head-actions">
-      <button type="button" class="mini-btn" onclick={onEqualWeights} title="Set all indicators to 1.0x">
-        Equal
+      <button type="button" class="mini-btn" onclick={onEqualWeights} title={i18n.m.weights.equalTitle}>
+        {i18n.m.weights.equal}
       </button>
       <button
         type="button"
         class="mini-btn"
         disabled={!hasCustomWeights}
         onclick={onResetPreset}
-        title="Restore active preset weights"
+        title={i18n.m.weights.resetTitle}
       >
-        Reset
+        {i18n.m.weights.reset}
       </button>
-      <button type="button" class="close-btn" onclick={onClose} aria-label="Close weights panel">
+      <button type="button" class="close-btn" onclick={onClose} aria-label={i18n.m.weights.closeAria}>
         ×
       </button>
     </div>
@@ -104,7 +98,7 @@
 
   {#if allZero}
     <p class="zero-warning" role="status">
-      All indicator weights are 0 — MoonBit returns InsufficientData (AllWeightsZero).
+      {i18n.m.weights.allZeroWarning}
     </p>
   {/if}
 
@@ -114,17 +108,18 @@
         <h3>{group.label}</h3>
         {#each group.items as spec (spec.id)}
           {@const currentWeight = weights[spec.id] ?? 0}
+          {@const label = i18n.indicatorLabel(spec.id, spec.label)}
           <label class="slider-row" for={`weight-${spec.id}`}>
             <div class="row-top">
-              <span class="ind-label" title={`${spec.label} (${spec.publisher})`}>
-                {spec.label}
+              <span class="ind-label" title={`${label} (${spec.publisher})`}>
+                {label}
               </span>
               <span class="ind-value tabular" class:muted={currentWeight === 0}>
                 {currentWeight.toFixed(1)}×
               </span>
             </div>
             <div class="row-meta">
-              <span class="meta-unit">{spec.unit}</span>
+              <span class="meta-unit">{i18n.indicatorUnit(spec.unit)}</span>
               <span class="meta-pol">{polarityTag(spec)}</span>
             </div>
             <input

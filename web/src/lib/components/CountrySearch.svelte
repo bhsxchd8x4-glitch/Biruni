@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { NormalizationMode, ScoreOutcome } from "@biruni/schema";
+  import { i18n } from "../i18n/store.svelte";
   import type { SelectedCountry } from "../map/controller";
 
   interface Props {
@@ -17,18 +18,29 @@
   let inputEl = $state<HTMLInputElement | null>(null);
   let rootEl = $state<HTMLDivElement | null>(null);
 
+  const localizedCountries = $derived.by(() => {
+    const loc = i18n.locale;
+    return countries
+      .map((c) => ({
+        country: c,
+        displayName: i18n.countryName(c.id, c.name),
+      }))
+      .sort((a, b) => a.displayName.localeCompare(b.displayName, loc));
+  });
+
   const matches = $derived.by(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return countries.slice(0, 8);
-    const starts: SelectedCountry[] = [];
-    const contains: SelectedCountry[] = [];
-    for (const c of countries) {
-      const nameL = c.name.toLowerCase();
-      const idL = c.id.toLowerCase();
-      if (idL === q || nameL.startsWith(q)) {
-        starts.push(c);
-      } else if (nameL.includes(q) || idL.includes(q)) {
-        contains.push(c);
+    if (!q) return localizedCountries.slice(0, 8);
+    const starts: typeof localizedCountries = [];
+    const contains: typeof localizedCountries = [];
+    for (const item of localizedCountries) {
+      const dispL = item.displayName.toLowerCase();
+      const origL = item.country.name.toLowerCase();
+      const idL = item.country.id.toLowerCase();
+      if (idL === q || dispL.startsWith(q) || origL.startsWith(q)) {
+        starts.push(item);
+      } else if (dispL.includes(q) || origL.includes(q) || idL.includes(q)) {
+        contains.push(item);
       }
     }
     return [...starts, ...contains].slice(0, 8);
@@ -37,7 +49,9 @@
   function formatOutcomePill(id: string): { text: string; muted: boolean } {
     const outcome = outcomeById.get(id);
     if (!outcome) return { text: "—", muted: true };
-    if (outcome.type === "InsufficientData") return { text: "Insuf.", muted: true };
+    if (outcome.type === "InsufficientData") {
+      return { text: i18n.m.search.insufPill, muted: true };
+    }
     const v = outcome.score.overall_score;
     const text = mode === "ZScore" ? `${v >= 0 ? "+" : ""}${v.toFixed(2)}σ` : v.toFixed(1);
     return { text, muted: false };
@@ -63,7 +77,7 @@
     } else if (e.key === "Enter" && open && matches.length > 0) {
       e.preventDefault();
       const chosen = matches[activeIndex] ?? matches[0];
-      if (chosen) pick(chosen);
+      if (chosen) pick(chosen.country);
     } else if (e.key === "Escape") {
       if (open || query) {
         e.stopPropagation();
@@ -107,8 +121,8 @@
       type="search"
       role="combobox"
       class="search-input"
-      placeholder="Search country…"
-      aria-label="Search country by name or ISO-3 code"
+      placeholder={i18n.m.search.placeholder}
+      aria-label={i18n.m.search.ariaLabel}
       aria-expanded={open}
       aria-controls="country-search-listbox"
       aria-autocomplete="list"
@@ -129,7 +143,7 @@
       <button
         type="button"
         class="clear-btn"
-        aria-label="Clear search"
+        aria-label={i18n.m.search.clearAria}
         onclick={() => {
           query = "";
           activeIndex = 0;
@@ -144,12 +158,12 @@
   </div>
 
   {#if open}
-    <ul id="country-search-listbox" class="dropdown glass-panel" role="listbox" aria-label="Matching countries">
+    <ul id="country-search-listbox" class="dropdown glass-panel" role="listbox" aria-label={i18n.m.search.listboxAria}>
       {#if matches.length === 0}
-        <li class="empty">No matching country</li>
+        <li class="empty">{i18n.m.search.empty}</li>
       {:else}
-        {#each matches as country, idx (country.id)}
-          {@const pill = formatOutcomePill(country.id)}
+        {#each matches as item, idx (item.country.id)}
+          {@const pill = formatOutcomePill(item.country.id)}
           <li role="option" aria-selected={idx === activeIndex}>
             <button
               type="button"
@@ -158,11 +172,11 @@
               onmouseenter={() => {
                 activeIndex = idx;
               }}
-              onclick={() => pick(country)}
+              onclick={() => pick(item.country)}
             >
               <span class="res-left">
-                <span class="res-name">{country.name}</span>
-                <span class="res-iso">{country.id}</span>
+                <span class="res-name">{item.displayName}</span>
+                <span class="res-iso">{item.country.id}</span>
               </span>
               <span class="res-score tabular" class:muted={pill.muted}>{pill.text}</span>
             </button>

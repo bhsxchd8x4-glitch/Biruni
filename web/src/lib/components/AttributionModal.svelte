@@ -5,6 +5,7 @@
     BrowserAttestationStatus,
     VerificationReport,
   } from "../core/verifier-port";
+  import { i18n } from "../i18n/store.svelte";
 
   interface Props {
     manifest: Manifest;
@@ -23,25 +24,25 @@
   function statusBadgeLabel(status: BrowserAttestationStatus): string {
     switch (status) {
       case "verified_tier2":
-        return "Verified · Tier 2";
+        return i18n.m.attribution.statusVerifiedTier2;
       case "verified_reference":
-        return "Verified · Reference";
+        return i18n.m.attribution.statusVerifiedRef;
       case "revoked_attester":
-        return "Revoked Key";
+        return i18n.m.attribution.statusRevoked;
       case "rotated_attester":
-        return "Rotated Key";
+        return i18n.m.attribution.statusRotated;
       case "invalid_signature":
-        return "Invalid Signature";
+        return i18n.m.attribution.statusInvalidSig;
       case "unknown_attester":
-        return "Unknown Attester";
+        return i18n.m.attribution.statusUnknownAttester;
       case "algorithm_mismatch":
-        return "Algorithm Mismatch";
+        return i18n.m.attribution.statusAlgoMismatch;
       case "fingerprint_mismatch":
-        return "Fingerprint Mismatch";
+        return i18n.m.attribution.statusFpMismatch;
       case "manifest_mismatch":
-        return "Manifest Mismatch";
+        return i18n.m.attribution.statusManifestMismatch;
       case "crypto_unavailable":
-        return "Web Crypto Unavailable";
+        return i18n.m.attribution.statusCryptoUnavailable;
     }
   }
 
@@ -57,13 +58,13 @@
   function outcomeLabel(outcome: string): string {
     switch (outcome) {
       case "upheld_corrected":
-        return "Upheld & Corrected";
+        return i18n.m.attribution.outcomeUpheld;
       case "open_challenge":
-        return "Open Challenge";
+        return i18n.m.attribution.outcomeOpen;
       case "dismissed":
-        return "Dismissed";
+        return i18n.m.attribution.outcomeDismissed;
       case "retracted":
-        return "Retracted";
+        return i18n.m.attribution.outcomeRetracted;
       default:
         return outcome;
     }
@@ -75,7 +76,7 @@
     type="button"
     class="backdrop-hit"
     onclick={onClose}
-    aria-label="Close verification, attesters and sources modal"
+    aria-label={i18n.m.attribution.closeAria}
   ></button>
   <div
     class="modal glass-panel"
@@ -86,22 +87,22 @@
   >
     <header class="modal-head">
       <div>
-        <h2 id="attribution-modal-title">Verification, Attesters &amp; Sources</h2>
+        <h2 id="attribution-modal-title">{i18n.m.attribution.title}</h2>
         <p class="subtitle">
-          Snapshot <span class="mono">{manifest.snapshot_id}</span> · Schema v{manifest.schema_version}
+          {i18n.m.attribution.snapshotLabel} <span class="mono">{manifest.snapshot_id}</span> · {i18n.m.attribution.schemaLabel} v{manifest.schema_version}
         </p>
       </div>
       <button
         type="button"
         class="close-btn"
         onclick={onClose}
-        aria-label="Close verification, attesters and sources modal"
+        aria-label={i18n.m.attribution.closeAria}
       >
         ×
       </button>
     </header>
 
-    <div class="tab-bar" role="tablist" aria-label="Verification sections">
+    <div class="tab-bar" role="tablist" aria-label={i18n.m.attribution.tabsAria}>
       <button
         type="button"
         role="tab"
@@ -112,7 +113,7 @@
           activeTab = "verification";
         }}
       >
-        Verification
+        {i18n.m.attribution.tabVerification}
         <span class="tab-pill mono">
           {verification.effectiveTrustTier === "SignedMultiSource" ? "T2" : "T1"}
         </span>
@@ -127,7 +128,7 @@
           activeTab = "attesters";
         }}
       >
-        Attesters &amp; Ledger
+        {i18n.m.attribution.tabAttesters}
         <span class="tab-pill mono">{attesters.length} / {corrections.length}</span>
       </button>
       <button
@@ -140,27 +141,27 @@
           activeTab = "sources";
         }}
       >
-        Sources &amp; Boundaries
+        {i18n.m.attribution.tabSources}
         <span class="tab-pill mono">{manifest.upstream_sources.length}</span>
       </button>
     </div>
 
     <div class="modal-body">
       {#if activeTab === "verification"}
-        <section class="tier-grid" aria-label="Verification tier summary">
+        <section class="tier-grid" aria-label={i18n.m.attribution.tabVerification}>
           <div class="tier-card" class:tier-ok={verification.tier1.status === "verified"} class:tier-bad={verification.tier1.status === "mismatch"}>
             <div class="tier-head">
               <span class="tier-tag mono">Tier 1</span>
               <span class="tier-state">
                 {verification.tier1.status === "verified"
-                  ? "Verified"
+                  ? i18n.m.attribution.tier1StateVerified
                   : verification.tier1.status === "mismatch"
-                    ? "Mismatch"
-                    : "Unavailable"}
+                    ? i18n.m.attribution.tier1StateMismatch
+                    : i18n.m.attribution.tier1StateUnavailable}
               </span>
             </div>
             <strong>AnchoredSnapshot</strong>
-            <p>Browser-computed SHA-256 of snapshot &amp; GeoJSON matched against manifest.</p>
+            <p>{i18n.m.attribution.tier1Desc}</p>
           </div>
 
           <div
@@ -173,21 +174,21 @@
               <span class="tier-tag mono">Tier 2</span>
               <span class="tier-state">
                 {#if verification.tier2.invalidCount > 0}
-                  {verification.tier2.invalidCount} Invalid
+                  {i18n.m.attribution.tier2Invalid(verification.tier2.invalidCount)}
                 {:else if verification.tier2.tier2VerifiedCount > 0}
-                  {verification.tier2.tier2VerifiedCount} Signed
+                  {i18n.m.attribution.tier2Signed(verification.tier2.tier2VerifiedCount)}
                 {:else if verification.tier2.referenceVerifiedCount > 0}
-                  Self-Check OK
+                  {i18n.m.attribution.tier2SelfCheckOk}
                 {:else}
-                  Ready (0)
+                  {i18n.m.attribution.tier2ReadyZero}
                 {/if}
               </span>
             </div>
             <strong>SignedMultiSource</strong>
             <p>
-              Live Web Crypto Ed25519 / ECDSA P-256 verification via <code>VerifierPort</code>.
+              {i18n.m.attribution.tier2DescPrefix}<code>VerifierPort</code>{i18n.m.attribution.tier2DescSuffix}
               {#if verification.tier2.tier2VerifiedCount === 0 && verification.tier2.referenceVerifiedCount > 0}
-                Reference check passed; awaiting accredited production signer.
+                {i18n.m.attribution.tier2RefNote}
               {/if}
             </p>
           </div>
@@ -195,20 +196,17 @@
           <div class="tier-card tier-planned">
             <div class="tier-head">
               <span class="tier-tag mono">Tier 3</span>
-              <span class="tier-state">Phase 3</span>
+              <span class="tier-state">{i18n.m.attribution.tier3State}</span>
             </div>
             <strong>ZkAttested (Midnight)</strong>
-            <p>Zero-knowledge bridging &amp; threshold attestations prepared via VerifierPort.</p>
+            <p>{i18n.m.attribution.tier3Desc}</p>
           </div>
         </section>
 
         <section class="info-box">
-          <h3>Live Browser Signature Checks ({verification.tier2.details.length})</h3>
+          <h3>{i18n.m.attribution.liveChecksTitle(verification.tier2.details.length)}</h3>
           {#if verification.tier2.details.length === 0}
-            <p>
-              No signed attestations attached to this snapshot yet. Tier 1 SHA-256 manifest
-              anchoring remains active.
-            </p>
+            <p>{i18n.m.attribution.noAttestations}</p>
           {:else}
             <ul class="att-list">
               {#each verification.tier2.details as item (item.attestationId)}
@@ -243,32 +241,30 @@
         </section>
 
         <section class="info-box">
-          <h3>Cryptographic Snapshot Integrity (SHA-256)</h3>
+          <h3>{i18n.m.attribution.integrityTitle}</h3>
           <dl class="hash-list mono">
             <div>
-              <dt>world_data.json ({verification.tier1.worldDataMatch === true ? "match" : verification.tier1.worldDataMatch === false ? "MISMATCH" : "unverified"})</dt>
+              <dt>world_data.json ({verification.tier1.worldDataMatch === true ? i18n.m.attribution.matchWord : verification.tier1.worldDataMatch === false ? i18n.m.attribution.mismatchWord : i18n.m.attribution.unverifiedWord})</dt>
               <dd>{manifest.artifacts.world_data.sha256}</dd>
             </div>
             <div>
-              <dt>countries.geojson ({verification.tier1.geoJsonMatch === true ? "match" : verification.tier1.geoJsonMatch === false ? "MISMATCH" : "unverified"})</dt>
+              <dt>countries.geojson ({verification.tier1.geoJsonMatch === true ? i18n.m.attribution.matchWord : verification.tier1.geoJsonMatch === false ? i18n.m.attribution.mismatchWord : i18n.m.attribution.unverifiedWord})</dt>
               <dd>{manifest.artifacts.countries_geojson.sha256}</dd>
             </div>
             <div>
-              <dt>pipeline commit</dt>
+              <dt>{i18n.m.attribution.pipelineCommit}</dt>
               <dd>{manifest.pipeline_commit_sha}</dd>
             </div>
           </dl>
         </section>
       {:else if activeTab === "attesters"}
         <section class="info-box">
-          <h3>Public Attester Registry ({attesters.length})</h3>
+          <h3>{i18n.m.attribution.registryTitle(attesters.length)}</h3>
           <p class="section-intro">
-            Only public keys (SPKI DER) and SHA-256 fingerprints are published here. Private
-            signing keys never enter the repository; <code>reference_test</code> keys verify
-            browser crypto health without granting Tier 2 status.
+            {i18n.m.attribution.registryIntroBefore}<code>reference_test</code>{i18n.m.attribution.registryIntroAfter}
           </p>
           {#if attesters.length === 0}
-            <p>No attesters registered yet.</p>
+            <p>{i18n.m.attribution.noAttesters}</p>
           {:else}
             <ul class="att-list">
               {#each attesters as att (att.attester_id)}
@@ -296,10 +292,10 @@
                     <span>{att.key_fingerprint_sha256}</span>
                   </div>
                   <div class="stats-row mono">
-                    <span>Attestations: {att.accuracy_stats.total_attestations}</span>
-                    <span>Clean: {att.accuracy_stats.verified_clean}</span>
-                    <span>Corrections: {att.accuracy_stats.upheld_corrections}</span>
-                    <span>Open Challenges: {att.accuracy_stats.open_challenges}</span>
+                    <span>{i18n.m.attribution.statsAttestations}: {att.accuracy_stats.total_attestations}</span>
+                    <span>{i18n.m.attribution.statsClean}: {att.accuracy_stats.verified_clean}</span>
+                    <span>{i18n.m.attribution.statsCorrections}: {att.accuracy_stats.upheld_corrections}</span>
+                    <span>{i18n.m.attribution.statsOpenChallenges}: {att.accuracy_stats.open_challenges}</span>
                   </div>
                 </li>
               {/each}
@@ -308,13 +304,10 @@
         </section>
 
         <section class="info-box">
-          <h3>Public Accuracy &amp; Correction Ledger ({corrections.length})</h3>
-          <p class="section-intro">
-            Every upstream schema shift, pipeline fix, or challenged claim is logged publicly so
-            issuer reliability stays auditable over time.
-          </p>
+          <h3>{i18n.m.attribution.ledgerTitle(corrections.length)}</h3>
+          <p class="section-intro">{i18n.m.attribution.ledgerIntro}</p>
           {#if corrections.length === 0}
-            <p>No corrections recorded yet.</p>
+            <p>{i18n.m.attribution.noCorrections}</p>
           {:else}
             <ul class="att-list">
               {#each corrections as entry (entry.correction_id)}
@@ -331,12 +324,12 @@
                     </span>
                   </div>
                   <div class="att-meta mono">
-                    <span>Attester: {entry.attester_id}</span>
+                    <span>{i18n.m.attribution.attesterLabel}: {entry.attester_id}</span>
                     <span>·</span>
-                    <span>Reported {entry.reported_at_utc.slice(0, 10)}</span>
+                    <span>{i18n.m.attribution.reportedLabel} {entry.reported_at_utc.slice(0, 10)}</span>
                     {#if entry.resolved_at_utc}
                       <span>·</span>
-                      <span>Resolved {entry.resolved_at_utc.slice(0, 10)}</span>
+                      <span>{i18n.m.attribution.resolvedLabel} {entry.resolved_at_utc.slice(0, 10)}</span>
                     {/if}
                   </div>
                   <p class="att-reason">{entry.summary}</p>
@@ -346,7 +339,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Primary evidence: {entry.evidence_url} ↗
+                    {i18n.m.attribution.primaryEvidence}: {entry.evidence_url} ↗
                   </a>
                 </li>
               {/each}
@@ -355,16 +348,14 @@
         </section>
       {:else}
         <section class="info-box">
-          <h3>Cartographic Neutrality (Natural Earth)</h3>
+          <h3>{i18n.m.attribution.neutralityTitle}</h3>
           <p>
-            Country geometries come from <strong>{manifest.artifacts.countries_geojson.source}</strong>.
-            Biruni follows Natural Earth’s <em>de facto</em> boundary policy strictly as a neutral,
-            public-domain geographic reference and takes no political stance on territorial disputes.
+            {i18n.m.attribution.neutralityBodyBefore}<strong>{manifest.artifacts.countries_geojson.source}</strong>{i18n.m.attribution.neutralityBodyMid}<em>{i18n.m.app.footerDeFacto}</em>{i18n.m.attribution.neutralityBodyAfter}
           </p>
         </section>
 
         <section class="sources-section">
-          <h3>Primary Upstream Publishers ({manifest.upstream_sources.length})</h3>
+          <h3>{i18n.m.attribution.publishersTitle(manifest.upstream_sources.length)}</h3>
           <ul class="source-list">
             {#each manifest.upstream_sources as src (src.id)}
               <li class="source-item">
@@ -373,7 +364,7 @@
                   <span class="src-license">{src.license}</span>
                 </div>
                 <div class="src-meta mono">
-                  <span>Fetched {src.fetched_at_utc.slice(0, 10)}</span>
+                  <span>{i18n.m.attribution.fetchedLabel} {src.fetched_at_utc.slice(0, 10)}</span>
                   <span>·</span>
                   <span>SHA-256 {src.raw_response_sha256.slice(0, 12)}</span>
                 </div>
@@ -391,12 +382,10 @@
         </section>
 
         <section class="info-box license-box">
-          <h3>Open-Source Licensing</h3>
+          <h3>{i18n.m.attribution.licensingTitle}</h3>
           <p>
-            <strong>Deterministic Core, Schema &amp; ETL Pipeline:</strong> MIT / Apache-2.0 (fully
-            auditable by researchers &amp; journalists).
-            <strong>Web PWA Frontend:</strong> AGPL-3.0. All public indicators remain free without
-            paywalls or user tracking.
+            <strong>{i18n.m.attribution.licensingCoreLabel}</strong> {i18n.m.attribution.licensingCoreDesc}
+            <strong>{i18n.m.attribution.licensingWebLabel}</strong> {i18n.m.attribution.licensingWebDesc}
           </p>
         </section>
       {/if}

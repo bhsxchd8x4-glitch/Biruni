@@ -1,5 +1,6 @@
 <script lang="ts">
   import { fade, fly } from "svelte/transition";
+  import { i18n } from "../i18n/store.svelte";
 
   interface Props {
     onClose: () => void;
@@ -13,7 +14,7 @@
     type="button"
     class="backdrop-hit"
     onclick={onClose}
-    aria-label="Close How Biruni works guide"
+    aria-label={i18n.m.guide.closeAria}
   ></button>
   <div
     class="modal glass-panel"
@@ -24,83 +25,74 @@
   >
     <header class="modal-head">
       <div>
-        <h2 id="guide-modal-title">How Biruni Works</h2>
-        <p class="subtitle">A Glass-Box world atlas — no hidden rankings, no server, no tracking</p>
+        <h2 id="guide-modal-title">{i18n.m.guide.title}</h2>
+        <p class="subtitle">{i18n.m.guide.subtitle}</p>
       </div>
       <button
         type="button"
         class="close-btn"
         onclick={onClose}
-        aria-label="Close How Biruni works guide"
+        aria-label={i18n.m.guide.closeAria}
       >
         ×
       </button>
     </header>
 
     <div class="modal-body">
-      <section class="steps-grid" aria-label="Quick start">
+      <section class="steps-grid" aria-label={i18n.m.guide.title}>
         <div class="step-card">
           <span class="step-num">1</span>
-          <h3>Choose Your Lens</h3>
+          <h3>{i18n.m.guide.step1Title}</h3>
           <p>
-            Switch between 4 presets or open <strong>Weights</strong> to set your own priorities
-            across 10 public indicators. The map recalculates locally in milliseconds.
+            {i18n.m.guide.step1BodyPrefix}<strong>{i18n.m.guide.step1Weights}</strong>{i18n.m.guide.step1BodySuffix}
           </p>
         </div>
         <div class="step-card">
           <span class="step-num">2</span>
-          <h3>Inspect Any Country</h3>
+          <h3>{i18n.m.guide.step2Title}</h3>
           <p>
-            Click a country (or press <kbd>/</kbd> to search) to open the <strong>Glass-Box
-            Drawer</strong> with raw values, 3y/5y trends, and clickable primary-source links.
+            {i18n.m.guide.step2BodyPrefix}<kbd>/</kbd>{i18n.m.guide.step2BodyMid}<strong>{i18n.m.guide.step2Drawer}</strong>{i18n.m.guide.step2BodySuffix}
           </p>
         </div>
         <div class="step-card">
           <span class="step-num">3</span>
-          <h3>Share or Use Offline</h3>
+          <h3>{i18n.m.guide.step3Title}</h3>
           <p>
-            Every weight, mode, and focused country lives in the URL. Click <strong>Share</strong>
-            to link your exact viewpoint — or install as an offline PWA.
+            {i18n.m.guide.step3BodyPrefix}<strong>{i18n.m.guide.step3Share}</strong>{i18n.m.guide.step3BodySuffix}
           </p>
         </div>
       </section>
 
       <section class="glossary">
-        <h3>Reading the Modes</h3>
+        <h3>{i18n.m.guide.modesTitle}</h3>
         <dl class="term-list">
           <div>
-            <dt>0–100 vs. Z-Score (σ)</dt>
+            <dt>{i18n.m.guide.modeScaleTerm}</dt>
             <dd>
-              <strong>0–100</strong> maps each indicator onto documented global anchors.
-              <strong>Z-Score</strong> shows standard deviations above (<span class="pos">+σ</span>)
-              or below (<span class="neg">−σ</span>) the global average.
+              <strong>{i18n.m.guide.modeScaleAnchored}</strong>{i18n.m.guide.modeScaleAnchoredDesc}
+              <strong>{i18n.m.guide.modeScaleZScore}</strong>{i18n.m.guide.modeScaleZScoreAbove}<span class="pos">+σ</span>{i18n.m.guide.modeScaleZScoreBelow}<span class="neg">−σ</span>{i18n.m.guide.modeScaleZScoreEnd}
             </dd>
           </div>
           <div>
-            <dt>Arithmetic vs. Geometric Mean</dt>
+            <dt>{i18n.m.guide.modeAggTerm}</dt>
             <dd>
-              <strong>Arithmetic</strong> averages all weighted indicators linearly.
-              <strong>Geometric</strong> (0–100 mode) penalizes severe weaknesses so a high score in
-              one domain cannot easily mask a collapse in another.
+              <strong>{i18n.m.guide.modeAggArith}</strong>{i18n.m.guide.modeAggArithDesc}
+              <strong>{i18n.m.guide.modeAggGeom}</strong>{i18n.m.guide.modeAggGeomDesc}
             </dd>
           </div>
           <div>
-            <dt>Hatched / Insufficient Data</dt>
+            <dt>{i18n.m.guide.modeHatchTerm}</dt>
             <dd>
-              Missing indicators are <strong>never</strong> imputed as <code>0</code> or global
-              averages. Countries below the 60% weighted coverage threshold remain neutrally hatched.
+              {i18n.m.guide.modeHatchBefore}<strong>{i18n.m.guide.modeHatchNever}</strong>{i18n.m.guide.modeHatchMid}<code>0</code>{i18n.m.guide.modeHatchAfter}
             </dd>
           </div>
         </dl>
       </section>
 
       <section class="trust-box">
-        <h3>Why You Can Verify Every Number</h3>
+        <h3>{i18n.m.guide.trustTitle}</h3>
         <p>
-          All scoring runs deterministically inside your browser via a formally verified
-          <strong>MoonBit</strong> core. On load, Biruni checks cryptographic
-          <strong>SHA-256</strong> hashes against the public snapshot manifest so nobody can
-          silently alter the data.
+          {i18n.m.guide.trustBodyBefore}<strong>MoonBit</strong>{i18n.m.guide.trustBodyMid}<strong>SHA-256</strong>{i18n.m.guide.trustBodyAfter}
         </p>
       </section>
     </div>

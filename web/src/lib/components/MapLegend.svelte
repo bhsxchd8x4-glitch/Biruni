@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { NormalizationMode } from "@biruni/schema";
+  import { i18n } from "../i18n/store.svelte";
   import { buildLegendGradient } from "../map/palette";
 
   interface Props {
@@ -13,14 +14,14 @@
   const gradient = $derived(buildLegendGradient(mode));
   const ticks = $derived(mode === "ZScore" ? ["-2.0σ", "0.0", "+2.0σ"] : ["0", "50", "100"]);
   const scaleTitle = $derived(
-    mode === "ZScore" ? "Z-Score (σ from global mean)" : "Composite Score (0–100)",
+    mode === "ZScore" ? i18n.m.legend.zscoreTitle : i18n.m.legend.anchoredTitle,
   );
 </script>
 
-<aside class="legend glass-panel" aria-label="Map color scale legend">
+<aside class="legend glass-panel" aria-label={i18n.m.legend.ariaLabel}>
   <div class="legend-header">
     <span class="title">{scaleTitle}</span>
-    <span class="counts tabular">{mappedComputed} mapped · {mappedInsufficient} insufficient</span>
+    <span class="counts tabular">{i18n.m.legend.counts(mappedComputed, mappedInsufficient)}</span>
   </div>
 
   <div class="scale-row">
@@ -33,9 +34,9 @@
       </div>
     </div>
 
-    <div class="hatch-item" title="Coverage below threshold or no valid claims (never imputed as 0)">
+    <div class="hatch-item" title={i18n.m.legend.hatchTitle}>
       <span class="hatch-swatch" aria-hidden="true"></span>
-      <span class="hatch-label">Insufficient data</span>
+      <span class="hatch-label">{i18n.m.legend.insufficientLabel}</span>
     </div>
   </div>
 </aside>

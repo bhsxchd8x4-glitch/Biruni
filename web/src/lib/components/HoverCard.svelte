@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { NormalizationMode, ScoreOutcome, TrendDirection } from "@biruni/schema";
+  import { i18n } from "../i18n/store.svelte";
 
   interface Props {
     name: string;
@@ -25,16 +26,19 @@
     onClose,
   }: Props = $props();
 
+  const displayName = $derived(i18n.countryName(id, name));
+  const displayRegion = $derived(region ? i18n.regionName(region) : "");
+
   function trendSymbol(trend: TrendDirection): string {
     switch (trend) {
       case "Improving":
-        return "↗ Improving";
+        return i18n.m.drawer.trendImproving;
       case "Declining":
-        return "↘ Declining";
+        return i18n.m.drawer.trendDeclining;
       case "Stable":
-        return "→ Stable";
+        return i18n.m.drawer.trendStable;
       case "Unknown":
-        return "· Trend n/a";
+        return i18n.m.drawer.trendUnknown;
     }
   }
 
@@ -52,11 +56,14 @@
   function formatReason(outcomeVal: Extract<ScoreOutcome, { type: "InsufficientData" }>): string {
     switch (outcomeVal.reason.type) {
       case "CoverageBelowThreshold":
-        return `Coverage ${formatPct(outcomeVal.reason.actual)} below required ${formatPct(outcomeVal.reason.required)}`;
+        return i18n.m.hover.reasonCoverage(
+          formatPct(outcomeVal.reason.actual),
+          formatPct(outcomeVal.reason.required),
+        );
       case "NoValidClaims":
-        return "No valid primary-source claims in snapshot";
+        return i18n.m.hover.reasonNoClaims;
       case "AllWeightsZero":
-        return "All indicator weights are set to zero";
+        return i18n.m.hover.reasonAllZero;
     }
   }
 
@@ -77,20 +84,20 @@
   class:pinned
   style={clampedStyle}
   role={pinned ? "region" : "status"}
-  aria-label={pinned ? `Selected country ${name}` : `Hovered country ${name}`}
+  aria-label={displayName}
 >
   <div class="card-head">
     <div class="title-block">
       <div class="country-row">
-        <span class="country-name">{name}</span>
+        <span class="country-name">{displayName}</span>
         <span class="iso-tag">{id}</span>
       </div>
-      {#if region}
-        <span class="region">{region}</span>
+      {#if displayRegion}
+        <span class="region">{displayRegion}</span>
       {/if}
     </div>
     {#if pinned && onClose}
-      <button type="button" class="close-btn" onclick={onClose} aria-label="Close country summary">
+      <button type="button" class="close-btn" onclick={onClose} aria-label={i18n.m.hover.closeAria}>
         ×
       </button>
     {/if}
@@ -111,16 +118,16 @@
 
       <div class="metrics tabular" class:two-col={outcome.score.breakdowns.length === 0}>
         <div class="metric">
-          <span class="metric-label">Coverage</span>
+          <span class="metric-label">{i18n.m.hover.coverage}</span>
           <span class="metric-val">{formatPct(outcome.score.coverage_ratio)}</span>
         </div>
         <div class="metric">
-          <span class="metric-label">Freshness</span>
+          <span class="metric-label">{i18n.m.hover.freshness}</span>
           <span class="metric-val">{formatPct(outcome.score.freshness_score)}</span>
         </div>
         {#if outcome.score.breakdowns.length > 0}
           <div class="metric">
-            <span class="metric-label">Indicators</span>
+            <span class="metric-label">{i18n.m.hover.indicators}</span>
             <span class="metric-val">
               {outcome.score.breakdowns.filter((b) => b.raw_value !== null).length}/{outcome.score
                 .breakdowns.length}
@@ -133,13 +140,13 @@
     <div class="insuf-body">
       <span class="insuf-badge">
         <span class="mini-hatch" aria-hidden="true"></span>
-        Insufficient data
+        {i18n.m.hover.insufficient}
       </span>
       <p class="insuf-reason">{formatReason(outcome)}</p>
     </div>
   {:else}
     <div class="insuf-body">
-      <span class="insuf-badge">No snapshot entry</span>
+      <span class="insuf-badge">{i18n.m.hover.noEntry}</span>
     </div>
   {/if}
 </div>

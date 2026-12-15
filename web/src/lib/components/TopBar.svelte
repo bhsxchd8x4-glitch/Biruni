@@ -1,8 +1,10 @@
 <script lang="ts">
   import type { NormalizationMode, ScoreOutcome, SnapshotSummary } from "@biruni/schema";
   import type { IntegrityCheck, VerificationReport } from "../core/snapshot-loader";
+  import { i18n, type SupportedLocale } from "../i18n/store.svelte";
   import type { SelectedCountry } from "../map/controller";
   import CountrySearch from "./CountrySearch.svelte";
+  import LanguageSwitcher from "./LanguageSwitcher.svelte";
 
   interface Props {
     summary: SnapshotSummary;
@@ -15,6 +17,7 @@
     mode: NormalizationMode;
     isOffline?: boolean;
     onSelectCountry: (country: SelectedCountry) => void;
+    onChangeLocale: (locale: SupportedLocale) => void;
     onOpenGuide: () => void;
     onOpenAttribution: () => void;
   }
@@ -30,6 +33,7 @@
     mode,
     isOffline = false,
     onSelectCountry,
+    onChangeLocale,
     onOpenGuide,
     onOpenAttribution,
   }: Props = $props();
@@ -44,20 +48,24 @@
 
   const integrityLabel = $derived(
     hasVerificationAlert
-      ? "Verification alert"
+      ? i18n.m.topbar.verificationAlert
       : verification.effectiveTrustTier === "SignedMultiSource"
-        ? `Tier 2 · Signed (${verification.tier2.tier2VerifiedCount}) · ${integrity.shortHash}`
+        ? `${i18n.m.topbar.tier2Prefix} (${verification.tier2.tier2VerifiedCount}) · ${integrity.shortHash}`
         : integrity.status === "verified"
-          ? `Tier 1 · SHA-256 ${integrity.shortHash}`
-          : `Snapshot ${integrity.shortHash}`,
+          ? `${i18n.m.topbar.tier1Prefix} ${integrity.shortHash}`
+          : `${i18n.m.topbar.snapshotPrefix} ${integrity.shortHash}`,
   );
 
   const integrityTitle = $derived(
     verification.effectiveTrustTier === "SignedMultiSource"
-      ? `Tier 2 SignedMultiSource (${verification.tier2.tier2VerifiedCount} verified signatures) · Snapshot ${summary.snapshot_id} — click to inspect cryptographic proofs & attester ledger`
+      ? i18n.m.topbar.tooltipTier2(verification.tier2.tier2VerifiedCount, summary.snapshot_id)
       : verification.tier2.referenceVerifiedCount > 0
-        ? `Tier 1 AnchoredSnapshot (SHA-256 verified · Web Crypto Ed25519 self-check passed) · Snapshot ${summary.snapshot_id} — click to inspect proofs & attester ledger`
-        : `Snapshot ${summary.snapshot_id} (${summary.claim_count} claims across ${summary.indicator_count} indicators) — click for verification & upstream sources`,
+        ? i18n.m.topbar.tooltipTier1Ref(summary.snapshot_id)
+        : i18n.m.topbar.tooltipDefault(
+            summary.snapshot_id,
+            summary.claim_count,
+            summary.indicator_count,
+          ),
   );
 </script>
 
@@ -73,7 +81,7 @@
     </span>
     <div class="brand-text">
       <span class="wordmark">BIRUNI</span>
-      <span class="tagline desktop-only">Verifiable World Atlas</span>
+      <span class="tagline desktop-only">{i18n.m.topbar.tagline}</span>
     </div>
   </div>
 
@@ -87,30 +95,32 @@
     class:verified={isVerifiedClean}
     class:mismatch={hasVerificationAlert}
     onclick={onOpenAttribution}
-    aria-label="Inspect snapshot verification, attester registry, and upstream sources"
+    aria-label={i18n.m.topbar.integrityAria}
     title={integrityTitle}
   >
     <span class="dot" aria-hidden="true"></span>
     <span class="mono hide-mobile">{integrityLabel}</span>
     <span class="sep desktop-only">·</span>
     <span class="desktop-only tabular">
-      {computedCount} scored / {insufficientCount} insufficient
+      {computedCount} {i18n.m.topbar.scoredSuffix} / {insufficientCount} {i18n.m.topbar.insufficientSuffix}
     </span>
   </button>
+
+  <LanguageSwitcher {onChangeLocale} />
 
   <button
     type="button"
     class="guide-btn"
     onclick={onOpenGuide}
-    aria-label="How Biruni works"
-    title="How Biruni works"
+    aria-label={i18n.m.topbar.guideAria}
+    title={i18n.m.topbar.guideAria}
   >
     <span class="q-mark" aria-hidden="true">?</span>
-    <span class="guide-label hide-mobile">Guide</span>
+    <span class="guide-label hide-mobile">{i18n.m.topbar.guideLabel}</span>
   </button>
 
   {#if isOffline}
-    <span class="pill pill-offline" title="Running offline from cached snapshot">Offline</span>
+    <span class="pill pill-offline" title={i18n.m.topbar.offlineTitle}>{i18n.m.topbar.offlineBadge}</span>
   {/if}
 </header>
 

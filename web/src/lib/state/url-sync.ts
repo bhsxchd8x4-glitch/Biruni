@@ -105,6 +105,7 @@ export function serializePerspectiveToSearch(
   profile: WeightProfile,
   presets: WeightProfile[],
   focusId: string | null,
+  lang?: string,
 ): string {
   const params = new URLSearchParams();
   const basePreset =
@@ -142,6 +143,10 @@ export function serializePerspectiveToSearch(
 
   if (focusId) {
     params.set("focus", focusId);
+  }
+
+  if (lang && lang !== "en") {
+    params.set("lang", lang);
   }
 
   const query = params.toString();

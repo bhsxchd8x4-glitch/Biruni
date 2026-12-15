@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { AggregationMode, NormalizationMode, WeightProfile } from "@biruni/schema";
+  import { i18n } from "../i18n/store.svelte";
 
   interface Props {
     presets: WeightProfile[];
@@ -33,28 +34,11 @@
     shareCopied,
   }: Props = $props();
 
-  const PRESET_TITLES: Record<string, string> = {
-    balanced: "Balanced",
-    economy: "Economy",
-    ecology: "Ecology",
-    freedom_and_media: "Freedom & Media",
-  };
-
-  function presetTitle(id: string): string {
-    return (
-      PRESET_TITLES[id] ??
-      id
-        .split("_")
-        .map((part) => (part.length > 0 ? part.charAt(0).toUpperCase() + part.slice(1) : part))
-        .join(" ")
-    );
-  }
-
   const isZScore = $derived(normalization === "ZScore");
 </script>
 
-<nav class="control-bar glass-panel" aria-label="Perspective and scoring controls">
-  <div class="group presets-group" role="group" aria-label="Perspective presets">
+<nav class="control-bar glass-panel" aria-label={i18n.m.controls.barAria}>
+  <div class="group presets-group" role="group" aria-label={i18n.m.controls.presetsAria}>
     {#each presets as preset (preset.profile_id)}
       <button
         type="button"
@@ -63,9 +47,9 @@
         aria-pressed={basePresetId === preset.profile_id}
         onclick={() => onSelectPreset(preset.profile_id)}
       >
-        {presetTitle(preset.profile_id)}
+        {i18n.presetTitle(preset.profile_id)}
         {#if basePresetId === preset.profile_id && hasCustomWeights}
-          <span class="custom-dot" title="Modified weights" aria-label="modified"></span>
+          <span class="custom-dot" title={i18n.m.controls.modifiedDotTitle} aria-label={i18n.m.controls.modifiedDotTitle}></span>
         {/if}
       </button>
     {/each}
@@ -74,7 +58,7 @@
   <div class="sep" aria-hidden="true"></div>
 
   <div class="group modes-group">
-    <div class="segmented" role="group" aria-label="Normalization mode">
+    <div class="segmented" role="group" aria-label={i18n.m.controls.normalizationAria}>
       <button
         type="button"
         class="seg-btn"
@@ -95,7 +79,7 @@
       </button>
     </div>
 
-    <div class="segmented" role="group" aria-label="Aggregation mode">
+    <div class="segmented" role="group" aria-label={i18n.m.controls.aggregationAria}>
       <button
         type="button"
         class="seg-btn"
@@ -103,7 +87,7 @@
         aria-pressed={aggregation === "Arithmetic"}
         onclick={() => onChangeAggregation("Arithmetic")}
       >
-        Arith
+        {i18n.m.controls.arith}
       </button>
       <button
         type="button"
@@ -112,11 +96,11 @@
         aria-pressed={aggregation === "Geometric"}
         disabled={isZScore}
         title={isZScore
-          ? "Geometric mean requires 0–100 Anchored scale"
-          : "Non-compensatory geometric mean (floor 1.0)"}
+          ? i18n.m.controls.geomDisabledTitle
+          : i18n.m.controls.geomEnabledTitle}
         onclick={() => onChangeAggregation("Geometric")}
       >
-        Geom
+        {i18n.m.controls.geom}
       </button>
     </div>
 
@@ -129,9 +113,9 @@
       onclick={onToggleWeights}
     >
       <span class="sliders-icon" aria-hidden="true">☰</span>
-      <span>Weights</span>
+      <span>{i18n.m.controls.weights}</span>
       {#if hasCustomWeights}
-        <span class="badge-custom">Custom</span>
+        <span class="badge-custom">{i18n.m.controls.customBadge}</span>
       {/if}
     </button>
 
@@ -139,16 +123,16 @@
       type="button"
       class="action-btn share-btn"
       class:copied={shareCopied}
-      title="Copy shareable perspective URL"
+      title={i18n.m.controls.shareTitle}
       onclick={onShareLink}
     >
-      {shareCopied ? "Copied" : "Share"}
+      {shareCopied ? i18n.m.controls.copied : i18n.m.controls.share}
     </button>
 
     {#if lastComputeMs !== null}
       <span
         class="perf-pill tabular desktop-only"
-        title="Last MoonBit core + MapLibre recomputation time"
+        title={i18n.m.controls.perfTitle}
       >
         {lastComputeMs.toFixed(1)} ms
       </span>

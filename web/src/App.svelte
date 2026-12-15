@@ -8,6 +8,7 @@
   } from "@biruni/schema";
   import { createCoreBridge } from "./lib/core/bridge";
   import { bootBiruniSnapshot, type LoadedBiruniData } from "./lib/core/snapshot-loader";
+  import { i18n, type SupportedLocale } from "./lib/i18n/store.svelte";
   import {
     BiruniMapController,
     type HoveredCountry,
@@ -156,6 +157,7 @@
       activeProfile,
       loadedData.presets,
       selected?.id ?? null,
+      i18n.locale,
     );
     const apply = () => {
       if (window.location.search === targetSearch) return;
@@ -440,7 +442,12 @@
 
   function handleWindowPopstate(): void {
     if (!loadedData || typeof window === "undefined") return;
+    i18n.syncFromSearch(window.location.search);
     applyStateFromUrl(loadedData, window.location.search);
+  }
+
+  function handleChangeLocale(_locale: SupportedLocale): void {
+    syncUrl(true);
   }
 </script>
 
@@ -459,7 +466,7 @@
   <div
     class="map-canvas"
     bind:this={mapContainer}
-    aria-label="Interactive Biruni world map"
+    aria-label={i18n.m.app.mapAria}
   ></div>
 
   <div class="observatory-vignette" aria-hidden="true"></div>
@@ -476,6 +483,7 @@
       mode={activeProfile.normalization}
       {isOffline}
       onSelectCountry={handleSelectFromSearch}
+      onChangeLocale={handleChangeLocale}
       onOpenGuide={() => {
         guideOpen = true;
       }}
@@ -554,10 +562,9 @@
       />
     {/if}
 
-    <footer class="attribution" aria-label="Cartographic and data attribution">
+    <footer class="attribution" aria-label={i18n.m.app.footerSourcesBtn}>
       <span>
-        Boundaries: Natural Earth (<em>de facto</em>, Public Domain) · Data: World Bank, WHO,
-        V-Dem, RSF, OWID
+        {i18n.m.app.footerBoundariesPrefix}<em>{i18n.m.app.footerDeFacto}</em>{i18n.m.app.footerDataPrefix}
       </span>
       <button
         type="button"
@@ -566,7 +573,7 @@
           attributionOpen = true;
         }}
       >
-        Sources &amp; Licenses
+        {i18n.m.app.footerSourcesBtn}
       </button>
     </footer>
 
@@ -590,7 +597,7 @@
   {:else if bootError}
     <section class="status-overlay" role="alert">
       <div class="status-card glass-panel">
-        <h1>Snapshot Verification Failed</h1>
+        <h1>{i18n.m.app.errorTitle}</h1>
         <p>{bootError}</p>
       </div>
     </section>
@@ -598,7 +605,7 @@
     <section class="status-overlay" aria-live="polite">
       <div class="status-card glass-panel">
         <div class="spinner" aria-hidden="true"></div>
-        <p>Initializing MoonBit core &amp; verifying snapshot…</p>
+        <p>{i18n.m.app.loadingText}</p>
       </div>
     </section>
   {/if}

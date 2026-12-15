@@ -15,6 +15,7 @@
     TrustTier,
   } from "@biruni/schema";
   import { fly, slide } from "svelte/transition";
+  import { i18n } from "../i18n/store.svelte";
   import MediaPressTab from "./MediaPressTab.svelte";
   import PolicyContextTab from "./PolicyContextTab.svelte";
 
@@ -56,19 +57,15 @@
   let activeTab = $state<DrawerTab>("indicators");
   let expandedIds = $state<Record<string, boolean>>({});
 
+  const displayName = $derived(i18n.countryName(id, name));
+  const displayRegion = $derived(region ? i18n.regionName(region) : "");
+
   const DOMAIN_ORDER: readonly Domain[] = [
     "QualityOfLife",
     "Economy",
     "Ecology",
     "RuleOfLawAndMedia",
   ];
-
-  const DOMAIN_LABELS: Record<Domain, string> = {
-    QualityOfLife: "Quality of Life",
-    Economy: "Economy",
-    Ecology: "Ecology",
-    RuleOfLawAndMedia: "Rule of Law & Media",
-  };
 
   const groupedBreakdowns = $derived.by(() => {
     if (outcome?.type !== "Computed") return [];
@@ -84,7 +81,7 @@
       const domainScore = outcome.score.domain_scores[domain];
       return {
         domain,
-        label: DOMAIN_LABELS[domain],
+        label: i18n.m.domains[domain],
         domainScore: typeof domainScore === "number" ? domainScore : null,
         rows,
       };
@@ -120,24 +117,22 @@
 
   function formatRawValue(value: number, unit: string): string {
     const abs = Math.abs(value);
-    let num: string;
-    if (abs >= 1000) {
-      num = value.toLocaleString("en-US", { maximumFractionDigits: 0 });
-    } else if (abs >= 10) {
-      num = value.toLocaleString("en-US", { maximumFractionDigits: 1 });
-    } else {
-      num = value.toLocaleString("en-US", { maximumFractionDigits: 2 });
-    }
-    return `${num} ${unit}`;
+    const num =
+      abs >= 1000
+        ? i18n.formatNumber(value, 0)
+        : abs >= 10
+          ? i18n.formatNumber(value, 1)
+          : i18n.formatNumber(value, 2);
+    return `${num} ${i18n.indicatorUnit(unit)}`;
   }
 
   function formatDelta(value: number | null): string {
     if (value === null) return "n/a";
     const sign = value > 0 ? "+" : "";
     const abs = Math.abs(value);
-    if (abs >= 1000) return `${sign}${value.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
-    if (abs >= 10) return `${sign}${value.toFixed(1)}`;
-    return `${sign}${value.toFixed(2)}`;
+    if (abs >= 1000) return `${sign}${i18n.formatNumber(value, 0)}`;
+    if (abs >= 10) return `${sign}${i18n.formatNumber(value, 1)}`;
+    return `${sign}${i18n.formatNumber(value, 2)}`;
   }
 
   function formatPct(ratio: number): string {
@@ -147,13 +142,13 @@
   function trendLabel(trend: TrendDirection): string {
     switch (trend) {
       case "Improving":
-        return "↗ Improving";
+        return i18n.m.drawer.trendImproving;
       case "Declining":
-        return "↘ Declining";
+        return i18n.m.drawer.trendDeclining;
       case "Stable":
-        return "→ Stable";
+        return i18n.m.drawer.trendStable;
       case "Unknown":
-        return "· Trend n/a";
+        return i18n.m.drawer.trendUnknown;
     }
   }
 
@@ -173,50 +168,50 @@
   function reliabilityLabel(rel: MethodReliability): string {
     switch (rel) {
       case "High":
-        return "High reliability";
+        return i18n.m.drawer.reliabilityHigh;
       case "Medium":
-        return "Medium reliability";
+        return i18n.m.drawer.reliabilityMedium;
       case "Experimental":
-        return "Experimental";
+        return i18n.m.drawer.reliabilityExperimental;
     }
   }
 
   function trustTierLabel(tier: TrustTier | null): string {
     switch (tier) {
       case "AnchoredSnapshot":
-        return "Tier 1 · Anchored Snapshot";
+        return i18n.m.drawer.tier1;
       case "SignedMultiSource":
-        return "Tier 2 · Signed Multi-Source";
+        return i18n.m.drawer.tier2;
       case "ZkAttested":
-        return "Tier 3 · Midnight ZK";
+        return i18n.m.drawer.tier3;
       case "Raw":
-        return "Tier 0 · Raw";
+        return i18n.m.drawer.tier0;
       case null:
-        return "No verified tier";
+        return i18n.m.drawer.tierNone;
     }
   }
 
   function unitScopeLabel(scope: IndicatorSpec["unit_scope"]): string {
     switch (scope) {
       case "PerCapita":
-        return "Per Capita";
+        return i18n.m.drawer.scopePerCapita;
       case "Aggregate":
-        return "Aggregate";
+        return i18n.m.drawer.scopeAggregate;
       case "Ratio":
-        return "Ratio";
+        return i18n.m.drawer.scopeRatio;
       case "Index":
-        return "Index";
+        return i18n.m.drawer.scopeIndex;
     }
   }
 
   function polarityLabel(polarity: IndicatorSpec["polarity"]): string {
     switch (polarity.type) {
       case "HigherIsBetter":
-        return "Higher is better";
+        return i18n.m.drawer.polarityHigher;
       case "LowerIsBetter":
-        return "Lower is better";
+        return i18n.m.drawer.polarityLower;
       case "TargetBand":
-        return `Target band ${polarity.low}–${polarity.high}`;
+        return i18n.m.drawer.polarityTargetBand(polarity.low, polarity.high);
     }
   }
 
@@ -225,11 +220,14 @@
   ): string {
     switch (out.reason.type) {
       case "CoverageBelowThreshold":
-        return `Weighted data coverage is ${formatPct(out.reason.actual)}, below the required ${formatPct(out.reason.required)} minimum threshold.`;
+        return i18n.m.drawer.insufficientCoverage(
+          formatPct(out.reason.actual),
+          formatPct(out.reason.required),
+        );
       case "NoValidClaims":
-        return "No verified primary-source claims meet the active trust-tier filter in this snapshot.";
+        return i18n.m.drawer.insufficientNoClaims;
       case "AllWeightsZero":
-        return "All active indicator weights are set to 0.0×.";
+        return i18n.m.drawer.insufficientAllZero;
     }
   }
 
@@ -239,7 +237,7 @@
 <aside
   class="drawer glass-panel"
   role="region"
-  aria-label={`Glass-Box breakdown for ${name}`}
+  aria-label={i18n.m.drawer.ariaLabel(displayName)}
   transition:fly={{ x: isCompact ? 0 : 28, y: isCompact ? 32 : 0, duration: 180 }}
 >
   <div class="sheet-handle mobile-only" aria-hidden="true"></div>
@@ -247,11 +245,11 @@
   <header class="drawer-head">
     <div class="identity">
       <div class="name-row">
-        <h2>{name}</h2>
+        <h2>{displayName}</h2>
         <span class="iso-tag">{id}</span>
       </div>
-      {#if region}
-        <p class="region">{region}</p>
+      {#if displayRegion}
+        <p class="region">{displayRegion}</p>
       {/if}
     </div>
 
@@ -261,22 +259,22 @@
         class="icon-text-btn"
         class:copied={shareCopied}
         onclick={onShareFocus}
-        title="Copy direct link to this country and active perspective"
+        title={i18n.m.drawer.linkTitle}
       >
-        {shareCopied ? "Copied" : "Link"}
+        {shareCopied ? i18n.m.drawer.copiedBtn : i18n.m.drawer.linkBtn}
       </button>
       <button
         type="button"
         class="close-btn"
         onclick={onClose}
-        aria-label="Close country Glass-Box drawer"
+        aria-label={i18n.m.drawer.closeAria}
       >
         ×
       </button>
     </div>
   </header>
 
-  <div class="drawer-tabs" role="tablist" aria-label="Country inspection sections">
+  <div class="drawer-tabs" role="tablist" aria-label={i18n.m.drawer.tabsAria}>
     <button
       type="button"
       role="tab"
@@ -287,7 +285,7 @@
         activeTab = "indicators";
       }}
     >
-      Indicators
+      {i18n.m.drawer.tabIndicators}
     </button>
     <button
       type="button"
@@ -299,7 +297,7 @@
         activeTab = "policy";
       }}
     >
-      Policy &amp; Context
+      {i18n.m.drawer.tabPolicy}
       {#if policyGoals.length > 0}
         <span class="tab-count">{policyGoals.length}</span>
       {/if}
@@ -314,7 +312,7 @@
         activeTab = "media";
       }}
     >
-      Media &amp; Press
+      {i18n.m.drawer.tabMedia}
       {#if mediaOutlets.length > 0}
         <span class="tab-count">{mediaOutlets.length}</span>
       {/if}
@@ -323,9 +321,9 @@
 
   <div class="drawer-scroll">
     {#if activeTab === "policy"}
-      <PolicyContextTab countryName={name} context={politicalContext} goals={policyGoals} />
+      <PolicyContextTab countryName={displayName} context={politicalContext} goals={policyGoals} />
     {:else if activeTab === "media"}
-      <MediaPressTab countryName={name} {mediaContext} outlets={mediaOutlets} />
+      <MediaPressTab countryName={displayName} {mediaContext} outlets={mediaOutlets} />
     {:else if outcome?.type === "Computed"}
       {@const coveredCount = outcome.score.breakdowns.filter((b) => b.raw_value !== null).length}
 
@@ -333,7 +331,9 @@
         <div class="score-hero">
           <div class="score-left">
             <span class="score-caption">
-              {normalization === "ZScore" ? "Composite Z-Score" : "Composite Score"}
+              {normalization === "ZScore"
+                ? i18n.m.drawer.compositeZScore
+                : i18n.m.drawer.compositeScore}
             </span>
             <span class="score-big tabular">
               {formatScore(outcome.score.overall_score, normalization)}
@@ -350,23 +350,25 @@
 
         <div class="meta-badges tabular">
           <div class="badge-box">
-            <span class="badge-k">Coverage</span>
+            <span class="badge-k">{i18n.m.drawer.coverage}</span>
             <span class="badge-v">{formatPct(outcome.score.coverage_ratio)}</span>
           </div>
           <div class="badge-box">
-            <span class="badge-k">Freshness</span>
+            <span class="badge-k">{i18n.m.drawer.freshness}</span>
             <span class="badge-v">{formatPct(outcome.score.freshness_score)}</span>
           </div>
           <div class="badge-box">
-            <span class="badge-k">Indicators</span>
+            <span class="badge-k">{i18n.m.drawer.indicators}</span>
             <span class="badge-v">{coveredCount}/{outcome.score.breakdowns.length}</span>
           </div>
         </div>
 
         <p class="formula-note">
-          Computed locally in MoonBit ·
-          {normalization === "ZScore" ? "Z-Score (σ)" : "Anchored 0–100"} ·
-          {aggregation === "Geometric" ? "Geometric mean (floor 1.0)" : "Weighted arithmetic mean"}
+          {i18n.m.drawer.formulaPrefix} ·
+          {normalization === "ZScore" ? i18n.m.drawer.formulaZScore : i18n.m.drawer.formulaAnchored} ·
+          {aggregation === "Geometric"
+            ? i18n.m.drawer.formulaGeometric
+            : i18n.m.drawer.formulaArithmetic}
         </p>
 
         <div class="domain-grid tabular">
@@ -383,9 +385,9 @@
 
       <section class="trace-section">
         <div class="trace-head">
-          <h3>Glass-Box Calculation Trace</h3>
+          <h3>{i18n.m.drawer.traceTitle}</h3>
           <button type="button" class="text-btn" onclick={toggleAllRows}>
-            {allExpanded ? "Collapse all" : "Expand all"}
+            {allExpanded ? i18n.m.drawer.collapseAll : i18n.m.drawer.expandAll}
           </button>
         </div>
 
@@ -406,7 +408,7 @@
                 >
                   <div class="ind-main">
                     <div class="ind-title-row">
-                      <span class="ind-name">{spec.label}</span>
+                      <span class="ind-name">{i18n.indicatorLabel(spec.id, spec.label)}</span>
                       <span class="chevron" class:open={isOpen} aria-hidden="true">▾</span>
                     </div>
                     <div class="ind-sub tabular">
@@ -418,7 +420,7 @@
                           <span class="year-tag">{breakdown.observed_year}</span>
                         {/if}
                       {:else}
-                        <span class="missing-tag">Missing (not imputed)</span>
+                        <span class="missing-tag">{i18n.m.drawer.missingNotImputed}</span>
                       {/if}
                     </div>
                   </div>
@@ -430,7 +432,7 @@
                         : "—"}
                     </span>
                     <span class="eff-weight">
-                      wt {formatPct(breakdown.effective_weight)}
+                      {i18n.m.drawer.weightAbbr} {formatPct(breakdown.effective_weight)}
                       {#if hasData}
                         <span
                           class="mini-trend"
@@ -464,40 +466,40 @@
 
                     <dl class="trace-kv tabular">
                       <div>
-                        <dt>Polarity &amp; Scale</dt>
+                        <dt>{i18n.m.drawer.polarityAndScale}</dt>
                         <dd>{polarityLabel(spec.polarity)} · {spec.transform}</dd>
                       </div>
                       {#if normalization === "ZScore"}
                         <div>
-                          <dt>Reference μ / σ</dt>
+                          <dt>{i18n.m.drawer.referenceMeanStd}</dt>
                           <dd>
-                            μ {spec.reference_mean.toLocaleString("en-US", { maximumFractionDigits: 2 })} ·
-                            σ {spec.reference_stddev.toLocaleString("en-US", { maximumFractionDigits: 2 })}
+                            μ {i18n.formatNumber(spec.reference_mean, 2)} ·
+                            σ {i18n.formatNumber(spec.reference_stddev, 2)}
                           </dd>
                         </div>
                       {:else}
                         <div>
-                          <dt>Anchor Range</dt>
+                          <dt>{i18n.m.drawer.anchorRange}</dt>
                           <dd>
-                            {spec.anchor_min.toLocaleString("en-US", { maximumFractionDigits: 2 })} –
-                            {spec.anchor_max.toLocaleString("en-US", { maximumFractionDigits: 2 })} {spec.unit}
+                            {i18n.formatNumber(spec.anchor_min, 2)} –
+                            {i18n.formatNumber(spec.anchor_max, 2)} {i18n.indicatorUnit(spec.unit)}
                           </dd>
                         </div>
                       {/if}
                       <div>
-                        <dt>Trend Δ (3y / 5y)</dt>
+                        <dt>{i18n.m.drawer.trendDelta}</dt>
                         <dd>
-                          {formatDelta(breakdown.delta_3y)} / {formatDelta(breakdown.delta_5y)} ({breakdown.trend})
+                          {formatDelta(breakdown.delta_3y)} / {formatDelta(breakdown.delta_5y)} ({trendLabel(breakdown.trend)})
                         </dd>
                       </div>
                       <div>
-                        <dt>Freshness &amp; Eff. Weight</dt>
+                        <dt>{i18n.m.drawer.freshnessAndWeight}</dt>
                         <dd>
                           {formatPct(breakdown.freshness_factor)} · {(breakdown.effective_weight * 100).toFixed(1)}%
                         </dd>
                       </div>
                       <div>
-                        <dt>Publisher &amp; License</dt>
+                        <dt>{i18n.m.drawer.publisherAndLicense}</dt>
                         <dd>{spec.publisher} ({spec.license})</dd>
                       </div>
                     </dl>
@@ -509,7 +511,7 @@
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Methodology ↗
+                        {i18n.m.drawer.methodology}
                       </a>
 
                       {#each breakdown.proofs as proof, idx (`${spec.id}-p-${idx}`)}
@@ -519,9 +521,9 @@
                             href={proof.payload.source_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            title={`Fetched ${proof.payload.fetched_at_utc} · SHA-256 ${proof.payload.payload_sha256}`}
+                            title={`${i18n.m.attribution.fetchedLabel} ${proof.payload.fetched_at_utc} · SHA-256 ${proof.payload.payload_sha256}`}
                           >
-                            Primary Source ↗
+                            {i18n.m.drawer.primarySource}
                             <span class="hash-chip">{proof.payload.payload_sha256.slice(0, 8)}</span>
                           </a>
                         {/if}
@@ -538,18 +540,16 @@
       <section class="insuf-panel">
         <div class="insuf-header">
           <span class="hatch-pill" aria-hidden="true"></span>
-          <h3>Insufficient Data</h3>
+          <h3>{i18n.m.drawer.insufficientTitle}</h3>
         </div>
         <p class="insuf-text">{insufficientReasonText(outcome)}</p>
         <p class="anti-bias-note">
-          <strong>Anti-bias guarantee (OBL-03):</strong> Biruni never imputes missing indicators as
-          <code>0</code> or global averages. Countries below the coverage threshold remain explicitly
-          hatched on the map.
+          <strong>{i18n.m.drawer.antiBiasTitle}</strong> {i18n.m.drawer.antiBiasBodyBefore}<code>0</code>{i18n.m.drawer.antiBiasBodyAfter}
         </p>
       </section>
     {:else}
       <section class="insuf-panel">
-        <p class="insuf-text">No snapshot entry found for {id}.</p>
+        <p class="insuf-text">{i18n.m.drawer.noSnapshotEntry(id)}</p>
       </section>
     {/if}
   </div>

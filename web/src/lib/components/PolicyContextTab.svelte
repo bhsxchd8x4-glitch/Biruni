@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { PolicyGoal, PolicyMilestoneStatus, PoliticalContext } from "@biruni/schema";
+  import { i18n } from "../i18n/store.svelte";
 
   interface Props {
     countryName: string;
@@ -12,15 +13,15 @@
   function statusLabel(status: PolicyMilestoneStatus): string {
     switch (status) {
       case "Declared":
-        return "Declared";
+        return i18n.m.policy.statusDeclared;
       case "Legislated":
-        return "Legislated";
+        return i18n.m.policy.statusLegislated;
       case "InProgress":
-        return "In Progress";
+        return i18n.m.policy.statusInProgress;
       case "MetricMet":
-        return "Metric Met";
+        return i18n.m.policy.statusMetricMet;
       case "MetricMissed":
-        return "Metric Missed";
+        return i18n.m.policy.statusMetricMissed;
     }
   }
 
@@ -42,14 +43,14 @@
 <div class="policy-tab">
   <section class="panel-box">
     <div class="section-head">
-      <h3>Political Context</h3>
+      <h3>{i18n.m.policy.contextTitle}</h3>
       {#if context}
         <a
           class="wiki-link mono"
           href={context.wikidata_url}
           target="_blank"
           rel="noopener noreferrer"
-          title="Inspect primary record on Wikidata (CC0)"
+          title={i18n.m.policy.wikidataTitle}
         >
           Wikidata {context.wikidata_qid} ↗
         </a>
@@ -59,22 +60,22 @@
     {#if context}
       <dl class="meta-grid">
         <div>
-          <dt>System</dt>
-          <dd>{context.government_form ?? "Not listed in Wikidata"}</dd>
+          <dt>{i18n.m.policy.system}</dt>
+          <dd>{context.government_form ?? i18n.m.policy.systemFallback}</dd>
         </div>
         <div>
-          <dt>Head of State</dt>
+          <dt>{i18n.m.policy.headOfState}</dt>
           <dd>{context.head_of_state ?? "—"}</dd>
         </div>
         <div>
-          <dt>Head of Government</dt>
+          <dt>{i18n.m.policy.headOfGovernment}</dt>
           <dd>{context.head_of_government ?? "—"}</dd>
         </div>
       </dl>
 
       {#if context.memberships.length > 0}
         <div class="memberships-block">
-          <span class="sub-label">International Memberships</span>
+          <span class="sub-label">{i18n.m.policy.memberships}</span>
           <div class="chip-row">
             {#each context.memberships as org (org)}
               <span class="org-chip">{org}</span>
@@ -84,31 +85,28 @@
       {/if}
 
       <p class="source-foot mono">
-        Source: Wikidata SPARQL (CC0) · Snapshot {context.fetched_at_utc.slice(0, 10)}
+        {i18n.m.policy.sourceFoot(context.fetched_at_utc.slice(0, 10))}
       </p>
     {:else}
       <p class="empty-copy">
-        No Wikidata political context record matched {countryName} in this snapshot.
+        {i18n.m.policy.noContext(countryName)}
       </p>
     {/if}
   </section>
 
   <section class="panel-box">
     <div class="section-head">
-      <h3>Policy Milestone Tracker ({goals.length})</h3>
-      <span class="neutral-tag mono">Non-scored</span>
+      <h3>{i18n.m.policy.trackerTitle(goals.length)}</h3>
+      <span class="neutral-tag mono">{i18n.m.policy.nonScored}</span>
     </div>
 
     <p class="guardrail-note">
-      Government commitments are tracked strictly by verifiable milestone status. Causal
-      explanations are never scored — supporting and critical primary-source citations appear
-      side by side.
+      {i18n.m.policy.guardrailNote}
     </p>
 
     {#if goals.length === 0}
       <p class="empty-copy">
-        No audited policy milestones are cataloged for {countryName} yet. Public milestones can be
-        proposed with primary statutory or UN links via repository PR.
+        {i18n.m.policy.noGoals(countryName)}
       </p>
     {:else}
       <div class="goals-list">
@@ -120,7 +118,7 @@
 
           <article class="goal-card">
             <div class="goal-top">
-              <span class="goal-domain mono">{goal.domain} · {goal.declared_year} → {goal.target_year}</span>
+              <span class="goal-domain mono">{i18n.m.domains[goal.domain]} · {goal.declared_year} → {goal.target_year}</span>
               <span
                 class="milestone-badge mono"
                 class:tone-ok={tone === "ok"}
@@ -136,12 +134,12 @@
 
             <dl class="metric-compare">
               <div>
-                <dt>Target ({goal.target_metric_label})</dt>
+                <dt>{i18n.m.policy.targetLabel(goal.target_metric_label)}</dt>
                 <dd>{goal.target_value_display}</dd>
               </div>
               <div>
-                <dt>Latest Measured Status</dt>
-                <dd class="measured">{goal.measured_value_display ?? "No official measurement yet"}</dd>
+                <dt>{i18n.m.policy.measuredLabel}</dt>
+                <dd class="measured">{goal.measured_value_display ?? i18n.m.policy.noMeasurement}</dd>
               </div>
             </dl>
 
@@ -151,14 +149,14 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              Official statute / registry source ↗
+              {i18n.m.policy.officialSource}
             </a>
 
             {#if supporting.length > 0 || critical.length > 0 || contextual.length > 0}
               <div class="evidence-columns">
                 {#if supporting.length > 0}
                   <div class="ev-col ev-pro">
-                    <span class="ev-heading mono">Supporting Evidence</span>
+                    <span class="ev-heading mono">{i18n.m.policy.supportingHeading}</span>
                     {#each supporting as item, idx (`pro-${idx}`)}
                       <div class="ev-item">
                         <p>{item.summary}</p>
@@ -177,7 +175,7 @@
 
                 {#if critical.length > 0}
                   <div class="ev-col ev-con">
-                    <span class="ev-heading mono">Critical / Audit Evidence</span>
+                    <span class="ev-heading mono">{i18n.m.policy.criticalHeading}</span>
                     {#each critical as item, idx (`con-${idx}`)}
                       <div class="ev-item">
                         <p>{item.summary}</p>
@@ -197,7 +195,7 @@
 
               {#if contextual.length > 0}
                 <div class="ev-col ev-ctx">
-                  <span class="ev-heading mono">Context</span>
+                  <span class="ev-heading mono">{i18n.m.policy.contextualHeading}</span>
                   {#each contextual as item, idx (`ctx-${idx}`)}
                     <div class="ev-item">
                       <p>{item.summary}</p>

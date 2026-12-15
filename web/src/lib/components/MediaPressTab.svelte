@@ -7,6 +7,7 @@
     TransparencyCheckStatus,
     TransparencyCriterion,
   } from "@biruni/schema";
+  import { i18n } from "../i18n/store.svelte";
 
   interface Props {
     countryName: string;
@@ -26,32 +27,32 @@
     }> = [
       {
         key: "political",
-        label: "Political Context",
-        hint: "Autonomy from political pressure & state interference",
+        label: i18n.m.media.dimPolitical,
+        hint: i18n.m.media.dimPoliticalHint,
         data: mediaContext.political,
       },
       {
         key: "economic",
-        label: "Economic Context",
-        hint: "Financial independence, concentration & advertising pressure",
+        label: i18n.m.media.dimEconomic,
+        hint: i18n.m.media.dimEconomicHint,
         data: mediaContext.economic,
       },
       {
         key: "legislative",
-        label: "Legislative Framework",
-        hint: "Legal protection of journalists, sources & access to public data",
+        label: i18n.m.media.dimLegislative,
+        hint: i18n.m.media.dimLegislativeHint,
         data: mediaContext.legislative,
       },
       {
         key: "social",
-        label: "Sociocultural Context",
-        hint: "Social & cultural constraints on independent reporting",
+        label: i18n.m.media.dimSocial,
+        hint: i18n.m.media.dimSocialHint,
         data: mediaContext.social,
       },
       {
         key: "safety",
-        label: "Safety of Journalists",
-        hint: "Freedom from physical, digital & psychological threats",
+        label: i18n.m.media.dimSafety,
+        hint: i18n.m.media.dimSafetyHint,
         data: mediaContext.safety,
       },
     ];
@@ -67,26 +68,26 @@
   function ownershipLabel(model: OwnershipModel): string {
     switch (model) {
       case "public_service":
-        return "Public Service";
+        return i18n.m.media.modelPublicService;
       case "nonprofit_foundation":
-        return "Non-Profit";
+        return i18n.m.media.modelNonprofit;
       case "cooperative_reader_funded":
-        return "Cooperative";
+        return i18n.m.media.modelCooperative;
       case "commercial_private":
-        return "Commercial";
+        return i18n.m.media.modelCommercial;
       case "state_owned":
-        return "State-Owned";
+        return i18n.m.media.modelStateOwned;
     }
   }
 
   function statusLabel(status: TransparencyCheckStatus): string {
     switch (status) {
       case "verified":
-        return "Verified";
+        return i18n.m.media.statusVerified;
       case "partial":
-        return "Partial";
+        return i18n.m.media.statusPartial;
       case "not_published":
-        return "Not Published";
+        return i18n.m.media.statusNotPublished;
     }
   }
 
@@ -96,22 +97,22 @@
     return [
       {
         key: "ownership",
-        label: "Ownership & Funding Disclosure",
+        label: i18n.m.media.critOwnership,
         item: outlet.criteria.ownership_disclosure,
       },
       {
         key: "corrections",
-        label: "Public Corrections Policy",
+        label: i18n.m.media.critCorrections,
         item: outlet.criteria.corrections_policy,
       },
       {
         key: "charter",
-        label: "Editorial Charter & Independence",
+        label: i18n.m.media.critCharter,
         item: outlet.criteria.editorial_charter,
       },
       {
         key: "sources",
-        label: "Primary-Source Linking",
+        label: i18n.m.media.critSources,
         item: outlet.criteria.primary_source_linking,
       },
     ];
@@ -126,7 +127,7 @@
 <div class="media-tab">
   <section class="panel-box">
     <div class="section-head">
-      <h3>RSF Press Freedom — 5 Dimensions</h3>
+      <h3>{i18n.m.media.rsfTitle}</h3>
       {#if mediaContext}
         <a
           class="ext-link mono"
@@ -141,8 +142,7 @@
 
     {#if mediaContext}
       <p class="sub-copy">
-        Disaggregated contextual scores (0–100, higher = freer press environment) sourced from
-        Reporters Without Borders via World Bank Data360.
+        {i18n.m.media.rsfIntro}
       </p>
 
       <div class="dim-list">
@@ -174,27 +174,24 @@
       </div>
     {:else}
       <p class="empty-copy">
-        No RSF 5-context press freedom sub-indices available for {countryName} in this snapshot.
+        {i18n.m.media.noRsf(countryName)}
       </p>
     {/if}
   </section>
 
   <section class="panel-box">
     <div class="section-head">
-      <h3>Media Structural Transparency ({outlets.length})</h3>
-      <span class="neutral-tag mono">Non-scored</span>
+      <h3>{i18n.m.media.transparencyTitle(outlets.length)}</h3>
+      <span class="neutral-tag mono">{i18n.m.media.nonScored}</span>
     </div>
 
     <p class="guardrail-note">
-      Audits verifiable institutional disclosure (ownership, corrections log, editorial charter,
-      primary-source links) without subjective popularity voting. Privacy-preserving bridging
-      consensus on individual claims arrives in Phase 3 (Midnight).
+      {i18n.m.media.guardrailNote}
     </p>
 
     {#if outlets.length === 0}
       <p class="empty-copy">
-        No audited media outlets cataloged for {countryName} yet. Outlets with primary disclosure
-        links can be contributed via repository PR.
+        {i18n.m.media.noOutlets(countryName)}
       </p>
     {:else}
       <div class="outlet-list">
@@ -212,7 +209,7 @@
               </a>
               <div class="outlet-badges mono">
                 <span class="model-badge">{ownershipLabel(outlet.ownership_model)}</span>
-                <span class="score-badge">{verifiedCount}/4 verified</span>
+                <span class="score-badge">{i18n.m.media.verifiedOf4(verifiedCount)}</span>
               </div>
             </div>
 
@@ -238,7 +235,7 @@
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Primary disclosure ↗
+                      {i18n.m.media.primaryDisclosure}
                     </a>
                   {/if}
                 </li>

@@ -1,0 +1,355 @@
+import type { Domain } from "@biruni/schema";
+
+export type SupportedLocale = "en" | "de";
+
+export interface LocaleMeta {
+  readonly code: SupportedLocale;
+  readonly nativeLabel: string;
+  readonly englishName: string;
+  readonly shortCode: string;
+  readonly intlLocale: string;
+  readonly dir: "ltr" | "rtl";
+}
+
+export const LOCALES: readonly LocaleMeta[] = [
+  {
+    code: "en",
+    nativeLabel: "English",
+    englishName: "English",
+    shortCode: "EN",
+    intlLocale: "en-US",
+    dir: "ltr",
+  },
+  {
+    code: "de",
+    nativeLabel: "Deutsch",
+    englishName: "German",
+    shortCode: "DE",
+    intlLocale: "de-DE",
+    dir: "ltr",
+  },
+] as const;
+
+export interface Messages {
+  app: {
+    pageTitle: string;
+    mapAria: string;
+    loadingTitle: string;
+    loadingText: string;
+    errorTitle: string;
+    footerBoundariesPrefix: string;
+    footerDeFacto: string;
+    footerDataPrefix: string;
+    footerSourcesBtn: string;
+    languageLabel: string;
+  };
+  topbar: {
+    tagline: string;
+    guideLabel: string;
+    guideAria: string;
+    offlineBadge: string;
+    offlineTitle: string;
+    scoredSuffix: string;
+    insufficientSuffix: string;
+    verificationAlert: string;
+    tier2Prefix: string;
+    tier1Prefix: string;
+    snapshotPrefix: string;
+    integrityAria: string;
+    tooltipTier2: (count: number, snapshotId: string) => string;
+    tooltipTier1Ref: (snapshotId: string) => string;
+    tooltipDefault: (snapshotId: string, claims: number, indicators: number) => string;
+  };
+  search: {
+    placeholder: string;
+    ariaLabel: string;
+    clearAria: string;
+    listboxAria: string;
+    empty: string;
+    insufPill: string;
+  };
+  controls: {
+    barAria: string;
+    presetsAria: string;
+    normalizationAria: string;
+    aggregationAria: string;
+    modifiedDotTitle: string;
+    arith: string;
+    geom: string;
+    geomDisabledTitle: string;
+    geomEnabledTitle: string;
+    weights: string;
+    customBadge: string;
+    share: string;
+    copied: string;
+    shareTitle: string;
+    perfTitle: string;
+  };
+  weights: {
+    title: string;
+    equal: string;
+    equalTitle: string;
+    reset: string;
+    resetTitle: string;
+    closeAria: string;
+    allZeroWarning: string;
+    higher: string;
+    lower: string;
+    panelAria: string;
+  };
+  legend: {
+    ariaLabel: string;
+    zscoreTitle: string;
+    anchoredTitle: string;
+    counts: (mapped: number, insufficient: number) => string;
+    hatchTitle: string;
+    insufficientLabel: string;
+  };
+  hover: {
+    closeAria: string;
+    coverage: string;
+    freshness: string;
+    indicators: string;
+    insufficient: string;
+    reasonCoverage: (actual: string, required: string) => string;
+    reasonNoClaims: string;
+    reasonAllZero: string;
+    noEntry: string;
+  };
+  drawer: {
+    ariaLabel: (name: string) => string;
+    linkBtn: string;
+    copiedBtn: string;
+    linkTitle: string;
+    closeAria: string;
+    tabsAria: string;
+    tabIndicators: string;
+    tabPolicy: string;
+    tabMedia: string;
+    compositeZScore: string;
+    compositeScore: string;
+    coverage: string;
+    freshness: string;
+    indicators: string;
+    formulaPrefix: string;
+    formulaZScore: string;
+    formulaAnchored: string;
+    formulaGeometric: string;
+    formulaArithmetic: string;
+    traceTitle: string;
+    expandAll: string;
+    collapseAll: string;
+    missingNotImputed: string;
+    weightAbbr: string;
+    polarityAndScale: string;
+    referenceMeanStd: string;
+    anchorRange: string;
+    trendDelta: string;
+    freshnessAndWeight: string;
+    publisherAndLicense: string;
+    methodology: string;
+    primarySource: string;
+    insufficientTitle: string;
+    antiBiasTitle: string;
+    antiBiasBodyBefore: string;
+    antiBiasBodyAfter: string;
+    noSnapshotEntry: (id: string) => string;
+    trendImproving: string;
+    trendDeclining: string;
+    trendStable: string;
+    trendUnknown: string;
+    reliabilityHigh: string;
+    reliabilityMedium: string;
+    reliabilityExperimental: string;
+    tier1: string;
+    tier2: string;
+    tier3: string;
+    tier0: string;
+    tierNone: string;
+    scopePerCapita: string;
+    scopeAggregate: string;
+    scopeRatio: string;
+    scopeIndex: string;
+    polarityHigher: string;
+    polarityLower: string;
+    polarityTargetBand: (low: number, high: number) => string;
+    insufficientCoverage: (actual: string, required: string) => string;
+    insufficientNoClaims: string;
+    insufficientAllZero: string;
+  };
+  policy: {
+    contextTitle: string;
+    wikidataTitle: string;
+    system: string;
+    systemFallback: string;
+    headOfState: string;
+    headOfGovernment: string;
+    memberships: string;
+    sourceFoot: (date: string) => string;
+    noContext: (countryName: string) => string;
+    trackerTitle: (count: number) => string;
+    nonScored: string;
+    guardrailNote: string;
+    noGoals: (countryName: string) => string;
+    targetLabel: (metric: string) => string;
+    measuredLabel: string;
+    noMeasurement: string;
+    officialSource: string;
+    supportingHeading: string;
+    criticalHeading: string;
+    contextualHeading: string;
+    statusDeclared: string;
+    statusLegislated: string;
+    statusInProgress: string;
+    statusMetricMet: string;
+    statusMetricMissed: string;
+  };
+  media: {
+    rsfTitle: string;
+    rsfIntro: string;
+    noRsf: (countryName: string) => string;
+    dimPolitical: string;
+    dimPoliticalHint: string;
+    dimEconomic: string;
+    dimEconomicHint: string;
+    dimLegislative: string;
+    dimLegislativeHint: string;
+    dimSocial: string;
+    dimSocialHint: string;
+    dimSafety: string;
+    dimSafetyHint: string;
+    transparencyTitle: (count: number) => string;
+    nonScored: string;
+    guardrailNote: string;
+    noOutlets: (countryName: string) => string;
+    verifiedOf4: (count: number) => string;
+    critOwnership: string;
+    critCorrections: string;
+    critCharter: string;
+    critSources: string;
+    primaryDisclosure: string;
+    modelPublicService: string;
+    modelNonprofit: string;
+    modelCooperative: string;
+    modelCommercial: string;
+    modelStateOwned: string;
+    statusVerified: string;
+    statusPartial: string;
+    statusNotPublished: string;
+  };
+  guide: {
+    closeAria: string;
+    title: string;
+    subtitle: string;
+    step1Title: string;
+    step1BodyPrefix: string;
+    step1Weights: string;
+    step1BodySuffix: string;
+    step2Title: string;
+    step2BodyPrefix: string;
+    step2BodyMid: string;
+    step2Drawer: string;
+    step2BodySuffix: string;
+    step3Title: string;
+    step3BodyPrefix: string;
+    step3Share: string;
+    step3BodySuffix: string;
+    modesTitle: string;
+    modeScaleTerm: string;
+    modeScaleAnchored: string;
+    modeScaleAnchoredDesc: string;
+    modeScaleZScore: string;
+    modeScaleZScoreAbove: string;
+    modeScaleZScoreBelow: string;
+    modeScaleZScoreEnd: string;
+    modeAggTerm: string;
+    modeAggArith: string;
+    modeAggArithDesc: string;
+    modeAggGeom: string;
+    modeAggGeomDesc: string;
+    modeHatchTerm: string;
+    modeHatchBefore: string;
+    modeHatchNever: string;
+    modeHatchMid: string;
+    modeHatchAfter: string;
+    trustTitle: string;
+    trustBodyBefore: string;
+    trustBodyMid: string;
+    trustBodyAfter: string;
+  };
+  attribution: {
+    closeAria: string;
+    title: string;
+    snapshotLabel: string;
+    schemaLabel: string;
+    tabsAria: string;
+    tabVerification: string;
+    tabAttesters: string;
+    tabSources: string;
+    tier1StateVerified: string;
+    tier1StateMismatch: string;
+    tier1StateUnavailable: string;
+    tier1Desc: string;
+    tier2Invalid: (n: number) => string;
+    tier2Signed: (n: number) => string;
+    tier2SelfCheckOk: string;
+    tier2ReadyZero: string;
+    tier2DescPrefix: string;
+    tier2DescSuffix: string;
+    tier2RefNote: string;
+    tier3State: string;
+    tier3Desc: string;
+    liveChecksTitle: (count: number) => string;
+    noAttestations: string;
+    integrityTitle: string;
+    matchWord: string;
+    mismatchWord: string;
+    unverifiedWord: string;
+    pipelineCommit: string;
+    registryTitle: (count: number) => string;
+    registryIntroBefore: string;
+    registryIntroAfter: string;
+    noAttesters: string;
+    statsAttestations: string;
+    statsClean: string;
+    statsCorrections: string;
+    statsOpenChallenges: string;
+    ledgerTitle: (count: number) => string;
+    ledgerIntro: string;
+    noCorrections: string;
+    attesterLabel: string;
+    reportedLabel: string;
+    resolvedLabel: string;
+    primaryEvidence: string;
+    neutralityTitle: string;
+    neutralityBodyBefore: string;
+    neutralityBodyMid: string;
+    neutralityBodyAfter: string;
+    publishersTitle: (count: number) => string;
+    fetchedLabel: string;
+    licensingTitle: string;
+    licensingCoreLabel: string;
+    licensingCoreDesc: string;
+    licensingWebLabel: string;
+    licensingWebDesc: string;
+    statusVerifiedTier2: string;
+    statusVerifiedRef: string;
+    statusRevoked: string;
+    statusRotated: string;
+    statusInvalidSig: string;
+    statusUnknownAttester: string;
+    statusAlgoMismatch: string;
+    statusFpMismatch: string;
+    statusManifestMismatch: string;
+    statusCryptoUnavailable: string;
+    outcomeUpheld: string;
+    outcomeOpen: string;
+    outcomeDismissed: string;
+    outcomeRetracted: string;
+  };
+  domains: Record<Domain, string>;
+  presets: Record<string, string>;
+  indicators: Record<string, string>;
+  units: Record<string, string>;
+  regions: Record<string, string>;
+}
