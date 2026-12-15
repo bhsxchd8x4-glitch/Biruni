@@ -73,13 +73,19 @@ function extractIndicators(snapshotText: string): IndicatorSpec[] {
   return IndicatorSpecSchema.array().parse((parsed as { indicators: unknown[] }).indicators);
 }
 
+function defaultDataBasePath(): string {
+  const rawBase = import.meta.env?.BASE_URL ?? "/";
+  const normalizedBase = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
+  return `${normalizedBase}data`;
+}
+
 /**
  * Fetches canonical static artifacts once at startup, verifies SHA-256 hashes
  * against `manifest.json`, and initializes the MoonBit core via `load_snapshot`.
  */
 export async function bootBiruniSnapshot(
   bridge: CoreBridge,
-  basePath = "/data",
+  basePath = defaultDataBasePath(),
 ): Promise<LoadedBiruniData> {
   const [snapshotText, manifestText, geoJsonText] = await Promise.all([
     fetchText(`${basePath}/world_data.json`),

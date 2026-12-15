@@ -1,13 +1,17 @@
 // Biruni PWA Service Worker — Fresh-Online + Offline-Capable Cache Strategy
-const CACHE_NAME = "biruni-pwa-v2";
+const CACHE_NAME = "biruni-pwa-v3";
+const SCOPE_URL = new URL(self.registration.scope);
+const BASE_PATH = SCOPE_URL.pathname.endsWith("/")
+  ? SCOPE_URL.pathname
+  : `${SCOPE_URL.pathname}/`;
 const PRECACHE_URLS = [
-  "/",
-  "/index.html",
-  "/manifest.webmanifest",
-  "/favicon.svg",
-  "/data/manifest.json",
-  "/data/countries.geojson",
-  "/data/world_data.json",
+  BASE_PATH,
+  `${BASE_PATH}index.html`,
+  `${BASE_PATH}manifest.webmanifest`,
+  `${BASE_PATH}favicon.svg`,
+  `${BASE_PATH}data/manifest.json`,
+  `${BASE_PATH}data/countries.geojson`,
+  `${BASE_PATH}data/world_data.json`,
 ];
 
 self.addEventListener("install", (event) => {
@@ -37,8 +41,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first ONLY for Vite content-hashed immutable bundles under /assets/
-  if (url.pathname.startsWith("/assets/")) {
+  // Cache-first ONLY for Vite content-hashed immutable bundles under <base>/assets/
+  if (url.pathname.startsWith(`${BASE_PATH}assets/`)) {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;
@@ -68,7 +72,7 @@ self.addEventListener("fetch", (event) => {
         caches.match(request).then((cached) => {
           if (cached) return cached;
           if (request.mode === "navigate") {
-            return caches.match("/index.html");
+            return caches.match(`${BASE_PATH}index.html`);
           }
           return new Response("Offline", { status: 503, statusText: "Offline" });
         }),

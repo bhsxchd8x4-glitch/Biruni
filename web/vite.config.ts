@@ -7,6 +7,13 @@ import { defineConfig, type Plugin } from "vite";
 const here = dirname(fileURLToPath(import.meta.url));
 const repoDataDir = resolve(here, "..", "data");
 
+function normalizeBasePath(raw?: string): string {
+  const cleaned = (raw ?? "/").trim().replace(/^\/+|\/+$/g, "");
+  return cleaned ? `/${cleaned}/` : "/";
+}
+
+const basePath = normalizeBasePath(process.env.VITE_BASE_PATH);
+
 const SNAPSHOT_FILES = [
   "world_data.json",
   "manifest.json",
@@ -23,8 +30,9 @@ function contentTypeFor(fileName: string): string {
  * and copies them into `web/dist/data/` during production builds so `data/` stays
  * the single source of truth with zero checked-in duplicates.
  */
-function biruniDataPlugin(): Plugin {
+function biruniDataPlugin(appBasePath: string): Plugin {
   const allowed = new Set<string>(SNAPSHOT_FILES);
+  const dataPrefixes = Array.from(new Set([`${appBasePath}data/`, "/data/"]));
 
   const attachDataMiddleware = (
     middlewares: {
@@ -47,11 +55,12 @@ function biruniDataPlugin(): Plugin {
         return;
       }
       const pathname = req.url.split("?")[0] ?? "";
-      if (!pathname.startsWith("/data/")) {
+      const matchedPrefix = dataPrefixes.find((prefix) => pathname.startsWith(prefix));
+      if (!matchedPrefix) {
         next();
         return;
       }
-      const fileName = pathname.slice("/data/".length);
+      const fileName = pathname.slice(matchedPrefix.length);
       if (!allowed.has(fileName)) {
         next();
         return;
@@ -101,7 +110,8 @@ function biruniDataPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [svelte(), biruniDataPlugin()],
+  base: basePath,
+  plugins: [svelte(), biruniDataPlugin(basePath)],
   server: {
     port: 5173,
     strictPort: false,
