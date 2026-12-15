@@ -12,6 +12,7 @@
     "build:policy-offline": "tsc -p tsconfig.json && node dist/src/build-policy-offline.js",
     "fetch:media-fixtures": "tsc -p tsconfig.json && node dist/src/fetch-media-fixtures.js",
     "build:media-offline": "tsc -p tsconfig.json && node dist/src/build-media-offline.js",
+    "build:phase3-offline": "tsc -p tsconfig.json && node dist/src/build-phase3-offline.js",
     "verify:attestations": "tsc -p tsconfig.json && node dist/src/verify-attestations.js",
     "sign:attestations": "tsc -p tsconfig.json && node dist/src/sign-attestations.js",
     "test:offline": "tsc -p tsconfig.test.json && node --test \"dist/test/**/*.test.js\""

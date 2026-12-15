@@ -1,8 +1,10 @@
 import {
+  BridgingClaimsBundleSchema,
   IndicatorSpecSchema,
   ManifestSchema,
   MediaContextSnapshotSchema,
   PolicyContextSnapshotSchema,
+  type BridgingClaimsBundle,
   type CoreBridge,
   type IndicatorSpec,
   type Manifest,
@@ -37,6 +39,7 @@ export interface LoadedBiruniData {
   verification: VerificationReport;
   policyContext: PolicyContextSnapshot | null;
   mediaContext: MediaContextSnapshot | null;
+  bridgingClaims: BridgingClaimsBundle | null;
   indicators: IndicatorSpec[];
   countriesGeoJson: CountriesGeoJson;
   presets: WeightProfile[];
@@ -104,6 +107,8 @@ export async function bootBiruniSnapshot(
     attestationsText,
     policyContextText,
     mediaContextText,
+    bridgingClaimsText,
+    zkAttestationsText,
   ] = await Promise.all([
     fetchText(`${basePath}/world_data.json`),
     fetchText(`${basePath}/manifest.json`),
@@ -112,6 +117,8 @@ export async function bootBiruniSnapshot(
     fetchOptionalText(`${basePath}/attestations.json`),
     fetchOptionalText(`${basePath}/policy_context.json`),
     fetchOptionalText(`${basePath}/media_context.json`),
+    fetchOptionalText(`${basePath}/bridging_claims.json`),
+    fetchOptionalText(`${basePath}/zk_attestations.json`),
   ]);
 
   const manifest = ManifestSchema.parse(JSON.parse(manifestText));
@@ -123,6 +130,9 @@ export async function bootBiruniSnapshot(
   const mediaContext = mediaContextText
     ? MediaContextSnapshotSchema.parse(JSON.parse(mediaContextText))
     : null;
+  const bridgingClaims = bridgingClaimsText
+    ? BridgingClaimsBundleSchema.parse(JSON.parse(bridgingClaimsText))
+    : null;
 
   const verification = await verifier.verifySnapshot({
     manifest,
@@ -130,6 +140,7 @@ export async function bootBiruniSnapshot(
     geoJsonText,
     attestersText,
     attestationsText,
+    zkAttestationsText,
   });
 
   const loadResult = bridge.load_snapshot(snapshotText, manifestText);
@@ -151,6 +162,7 @@ export async function bootBiruniSnapshot(
     verification,
     policyContext,
     mediaContext,
+    bridgingClaims,
     indicators,
     countriesGeoJson,
     presets,

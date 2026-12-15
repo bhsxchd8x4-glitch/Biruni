@@ -81,9 +81,15 @@
   - Integrate Phase 2 sidecars + optional CI Ed25519 signing into `.github/workflows/ci.yml` and `update-data.yml`, run full `@verifier` review, and verify live GitHub Pages deployment.
 
 ## Phase 3: Midnight ZK Attestations & Bridging Media Trust
-- Add `contracts/` workspace using Midnight **Compact** smart contracts and `Midnight.js`.
-- Enable **Trust Tier 3 (`ZkAttested`)**:
-  - Privacy-preserving citizen media-claim reviews using unique-human ZK proofs + per-claim nullifiers.
-  - Bridging matrix-factorization consensus (cross-partisan agreement requirement).
-  - Enterprise selective-disclosure threshold proofs (e.g., audited ESG/emissions compliance without leaking private ledgers).
-- Deploy Midnight indexer + gasless **DUST sponsor relay** backed by grant/B2B-funded `NIGHT` capacity.
+*Authoritative detail plan: [docs/phase3-spec.md](phase3-spec.md). All v1 and Phase 2 artifacts remain 100% backward-compatible with `core/` and €0/month static PWA hosting.*
+
+- **Milestone 3.1 — Phase 3 Schemas & Bridging Matrix-Factorization Engine (`packages/schema/`, `pipeline/`, `data/`):**
+  - **WP-3.1a (`packages/schema/`):** Add `zk.ts` (`ZkAttestationBundleSchema`, `ThresholdComplianceClaimSchema`, `DustSponsorPolicySchema`) and `bridging.ts` (`BridgingClaimsBundleSchema`, `BridgingConsensusStatusSchema`).
+  - **WP-3.1b (`pipeline/`, `data/`):** Implement deterministic bridging matrix-factorization engine with anti-brigading unit tests + `build:phase3-offline` emitting `data/bridging_claims.json` and `data/zk_attestations.json`.
+- **Milestone 3.2 — Midnight Compact Smart Contracts & DUST Sponsor Relay (`contracts/`):**
+  - **WP-3.2a (`contracts/`):** Author `bridging_vote.compact` and `threshold_attestation.compact`, plus offline-tested TypeScript adapters (`MidnightIndexerClient`, gasless `DustSponsorRelay` with epoch rate limits, and `LocalSimulationProver`).
+- **Milestone 3.3 — Browser `VerifierPort` Tier 3 & Bridging UI (`web/`):**
+  - **WP-3.3a (`web/src/lib/core/`):** Extend `VerifierPort` with `MidnightIndexerVerifier` (nullifier uniqueness + snapshot binding + honest `onchain_indexer` vs. `reference_simulation` separation).
+  - **WP-3.3b (`web/src/lib/components/`, `web/src/lib/i18n/`):** Activate Tier 3 in `AttributionModal`, add Bridging Media Consensus + interactive local ZK nullifier preview to `MediaPressTab`, fully localized in all 7 languages (incl. RTL).
+- **Milestone 3.4 — Phase 3 CI Hardening, `@verifier` & Live Deploy:**
+  - Integrate `@biruni/contracts` and Phase 3 offline checks into `.github/workflows/ci.yml` and `arch_guard.mjs`, pass `@verifier`, and verify live GitHub Pages deployment.

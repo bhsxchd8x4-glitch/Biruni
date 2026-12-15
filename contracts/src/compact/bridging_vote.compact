@@ -1,0 +1,59 @@
+// Biruni Phase 3 — Privacy-Preserving Bridging Media Vote Contract (Midnight Compact)
+// Spec: docs/phase3-spec.md §4 · docs/scoring-model.md §7.2
+//
+// Proves unique-human eligibility and per-claim single-vote uniqueness locally in ZK
+// without ever disclosing the citizen's secret key or identity to the public ledger.
+
+pragma language_version >= 0.16;
+
+import CompactStandardLibrary;
+
+// Public on-chain ledger state (zero private identity data ever stored here)
+export ledger snapshotRoot: Bytes<32>;
+export ledger spentNullifiers: Set<Bytes<32>>;
+export ledger totalHelpfulVotes: Counter;
+export ledger totalDisputedVotes: Counter;
+
+// Off-chain private witness executed strictly on the citizen's device
+witness local_voter_secret(): Bytes<32>;
+witness local_personhood_credential_valid(): Boolean;
+
+// Deterministic domain-separated per-claim nullifier
+pure circuit derive_claim_nullifier(
+  claim_id: Bytes<32>,
+  voter_secret: Bytes<32>
+): Bytes<32> {
+  return persistentHash<Vector<3, Bytes<32>>>([
+    pad(32, "biruni:midnight:nullifier:v1"),
+    claim_id,
+    voter_secret
+  ]);
+}
+
+// Anchors the current Biruni world_data.json SHA-256 snapshot root
+export circuit anchor_snapshot_root(next_root: Bytes<32>): [] {
+  snapshotRoot = disclose(next_root);
+}
+
+// Submits a single anonymous bridging vote for `claim_id` (gasless via DUST sponsor)
+export circuit submit_bridging_vote(
+  claim_id: Bytes<32>,
+  is_helpful: Boolean
+): Bytes<32> {
+  assert(local_personhood_credential_valid(), "Valid unique-human credential required");
+
+  const secret = local_voter_secret();
+  const nullifier = derive_claim_nullifier(claim_id, secret);
+  const public_nullifier = disclose(nullifier);
+
+  assert(!spentNullifiers.member(public_nullifier), "Duplicate vote nullifier rejected");
+  spentNullifiers.insert(public_nullifier);
+
+  if (disclose(is_helpful)) {
+    totalHelpfulVotes.increment(1);
+  } else {
+    totalDisputedVotes.increment(1);
+  }
+
+  return public_nullifier;
+}

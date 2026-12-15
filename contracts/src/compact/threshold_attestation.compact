@@ -1,0 +1,49 @@
+// Biruni Phase 3 — Selective-Disclosure Threshold Attestation Contract (Midnight Compact)
+// Spec: docs/phase3-spec.md §4 · docs/architecture.md §5
+//
+// Proves that a private audited metric (e.g., corporate or regional ESG/CO2 intensity)
+// satisfies a public threshold rule WITHOUT disclosing the raw private measurement.
+
+pragma language_version >= 0.16;
+
+import CompactStandardLibrary;
+
+export ledger attestedRules: Map<Bytes<32>, Boolean>;
+export ledger attestedCommitments: Map<Bytes<32>, Bytes<32>>;
+export ledger usedAuditNullifiers: Set<Bytes<32>>;
+
+// Off-chain private witnesses executed strictly inside the auditor/enterprise environment
+witness local_audited_metric_scaled(): Uint<64>;
+witness local_auditor_blinding(): Bytes<32>;
+
+pure circuit compute_audit_commitment(
+  rule_key: Bytes<32>,
+  blinding: Bytes<32>
+): Bytes<32> {
+  return persistentHash<Vector<3, Bytes<32>>>([
+    pad(32, "biruni:midnight:threshold:v1"),
+    rule_key,
+    blinding
+  ]);
+}
+
+// Proves `private_metric <= public_max_threshold` without revealing `private_metric`
+export circuit prove_threshold_lte(
+  rule_key: Bytes<32>,
+  public_max_threshold_scaled: Uint<64>
+): Boolean {
+  const private_metric = local_audited_metric_scaled();
+  const blinding = local_auditor_blinding();
+
+  const commitment = disclose(compute_audit_commitment(rule_key, blinding));
+  assert(!usedAuditNullifiers.member(commitment), "Audit commitment already anchored");
+
+  const passed = disclose(private_metric <= public_max_threshold_scaled);
+  const public_rule = disclose(rule_key);
+
+  usedAuditNullifiers.insert(commitment);
+  attestedRules.insert(public_rule, passed);
+  attestedCommitments.insert(public_rule, commitment);
+
+  return passed;
+}

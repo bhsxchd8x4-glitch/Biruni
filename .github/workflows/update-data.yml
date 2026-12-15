@@ -47,11 +47,12 @@ jobs:
           pnpm --filter @biruni/pipeline fetch:policy-fixtures
           pnpm --filter @biruni/pipeline fetch:media-fixtures
 
-      - name: Build canonical snapshot, GeoJSON, manifest & Phase 2 sidecars offline
+      - name: Build canonical snapshot, GeoJSON, manifest & Phase 2/3 sidecars offline
         run: |
           pnpm --filter @biruni/pipeline build:offline
           pnpm --filter @biruni/pipeline build:policy-offline
           pnpm --filter @biruni/pipeline build:media-offline
+          pnpm --filter @biruni/pipeline build:phase3-offline
 
       - name: Sign or sync snapshot attestation bundle
         env:
@@ -69,7 +70,7 @@ jobs:
       - name: Check for canonical data artifact changes
         id: data-diff
         run: |
-          if git diff --quiet -- data/world_data.json data/countries.geojson data/manifest.json data/policy_context.json data/media_context.json data/attestations.json; then
+          if git diff --quiet -- data/world_data.json data/countries.geojson data/manifest.json data/policy_context.json data/media_context.json data/attestations.json data/bridging_claims.json data/zk_attestations.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -93,6 +94,8 @@ jobs:
             - `data/policy_context.json`
             - `data/media_context.json`
             - `data/attestations.json` (when CI signing key is configured)
+            - `data/bridging_claims.json`
+            - `data/zk_attestations.json`
 
             All outputs passed `@biruni/schema` Zod validation and `@biruni/pipeline` offline tests (`test:offline`).
           add-paths: |
@@ -102,3 +105,5 @@ jobs:
             data/policy_context.json
             data/media_context.json
             data/attestations.json
+            data/bridging_claims.json
+            data/zk_attestations.json

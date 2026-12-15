@@ -116,6 +116,11 @@
     return loadedData.mediaContext.outlets.filter((o) => o.entity_id === selected?.id);
   });
 
+  const selectedBridgingClaims = $derived.by(() => {
+    if (!selected || !loadedData?.bridgingClaims) return [];
+    return loadedData.bridgingClaims.claims.filter((c) => c.entity_id === selected?.id);
+  });
+
   const searchableCountries = $derived.by(() => {
     if (!loadedData) return [] as SelectedCountry[];
     return loadedData.countriesGeoJson.features
@@ -554,6 +559,7 @@
         policyGoals={selectedPolicyGoals}
         mediaContext={selectedMediaContext}
         mediaOutlets={selectedMediaOutlets}
+        bridgingClaims={selectedBridgingClaims}
         normalization={activeProfile.normalization}
         aggregation={activeProfile.aggregation}
         onClose={clearSelection}

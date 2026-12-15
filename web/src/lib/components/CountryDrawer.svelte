@@ -1,6 +1,7 @@
 <script lang="ts">
   import type {
     AggregationMode,
+    BridgingClaimRecord,
     CountryMediaContext,
     Domain,
     IndicatorBreakdown,
@@ -29,6 +30,7 @@
     policyGoals?: PolicyGoal[];
     mediaContext?: CountryMediaContext | null;
     mediaOutlets?: MediaOutletRecord[];
+    bridgingClaims?: BridgingClaimRecord[];
     normalization: NormalizationMode;
     aggregation: AggregationMode;
     onClose: () => void;
@@ -46,6 +48,7 @@
     policyGoals = [],
     mediaContext = null,
     mediaOutlets = [],
+    bridgingClaims = [],
     normalization,
     aggregation,
     onClose,
@@ -313,8 +316,8 @@
       }}
     >
       {i18n.m.drawer.tabMedia}
-      {#if mediaOutlets.length > 0}
-        <span class="tab-count">{mediaOutlets.length}</span>
+      {#if mediaOutlets.length + bridgingClaims.length > 0}
+        <span class="tab-count">{mediaOutlets.length + bridgingClaims.length}</span>
       {/if}
     </button>
   </div>
@@ -323,7 +326,12 @@
     {#if activeTab === "policy"}
       <PolicyContextTab countryName={displayName} context={politicalContext} goals={policyGoals} />
     {:else if activeTab === "media"}
-      <MediaPressTab countryName={displayName} {mediaContext} outlets={mediaOutlets} />
+      <MediaPressTab
+        countryName={displayName}
+        {mediaContext}
+        outlets={mediaOutlets}
+        {bridgingClaims}
+      />
     {:else if outcome?.type === "Computed"}
       {@const coveredCount = outcome.score.breakdowns.filter((b) => b.raw_value !== null).length}
 

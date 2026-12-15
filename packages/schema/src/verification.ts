@@ -38,7 +38,7 @@ export const SignatureProofSchema = z
   })
   .strict();
 
-export const MidnightNetworkSchema = z.enum(["mainnet", "testnet"]);
+export const MidnightNetworkSchema = z.enum(["mainnet", "preprod", "preview", "testnet"]);
 
 export const MidnightZkProofSchema = z
   .object({

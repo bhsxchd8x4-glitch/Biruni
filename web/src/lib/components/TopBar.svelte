@@ -39,21 +39,27 @@
   }: Props = $props();
 
   const hasVerificationAlert = $derived(
-    integrity.status === "mismatch" || verification.tier2.invalidCount > 0,
+    integrity.status === "mismatch" ||
+      verification.tier2.invalidCount > 0 ||
+      verification.tier3.invalidCount > 0,
   );
 
   const isVerifiedClean = $derived(
-    integrity.status === "verified" && verification.tier2.invalidCount === 0,
+    integrity.status === "verified" &&
+      verification.tier2.invalidCount === 0 &&
+      verification.tier3.invalidCount === 0,
   );
 
   const integrityLabel = $derived(
     hasVerificationAlert
       ? i18n.m.topbar.verificationAlert
-      : verification.effectiveTrustTier === "SignedMultiSource"
-        ? `${i18n.m.topbar.tier2Prefix} (${verification.tier2.tier2VerifiedCount}) · ${integrity.shortHash}`
-        : integrity.status === "verified"
-          ? `${i18n.m.topbar.tier1Prefix} ${integrity.shortHash}`
-          : `${i18n.m.topbar.snapshotPrefix} ${integrity.shortHash}`,
+      : verification.effectiveTrustTier === "ZkAttested"
+        ? `${i18n.m.topbar.tier3Prefix} (${verification.tier3.onchainVerifiedCount}) · ${integrity.shortHash}`
+        : verification.effectiveTrustTier === "SignedMultiSource"
+          ? `${i18n.m.topbar.tier2Prefix} (${verification.tier2.tier2VerifiedCount}) · ${integrity.shortHash}`
+          : integrity.status === "verified"
+            ? `${i18n.m.topbar.tier1Prefix} ${integrity.shortHash}`
+            : `${i18n.m.topbar.snapshotPrefix} ${integrity.shortHash}`,
   );
 
   const integrityTitle = $derived(

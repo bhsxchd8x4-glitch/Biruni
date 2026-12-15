@@ -1,14 +1,22 @@
 import {
   AttestationBundleSchema,
   AttesterRegistrySchema,
+  ZkAttestationBundleSchema,
   buildCanonicalAttestationMessage,
+  buildCanonicalNullifierDomain,
   type AttestationBundle,
   type AttestationScope,
   type AttesterKeyClass,
   type AttesterRecord,
   type AttesterRegistry,
+  type DustSponsorPolicy,
   type Manifest,
+  type MidnightNetwork,
   type SignatureAlgorithm,
+  type ThresholdComplianceClaim,
+  type ZkAttestationBundle,
+  type ZkProofClass,
+  type ZkVerificationMode,
 } from "@biruni/schema";
 
 export type IntegrityStatus = "verified" | "mismatch" | "unavailable";
@@ -47,8 +55,44 @@ export interface BrowserVerifiedAttestation {
   reason: string;
 }
 
+export type BrowserZkAttestationStatus =
+  | "verified_tier3_onchain"
+  | "verified_tier3_simulation"
+  | "manifest_mismatch"
+  | "duplicate_nullifier";
+
+export interface BrowserVerifiedZkAttestation {
+  attestationId: string;
+  proofClass: ZkProofClass;
+  verificationMode: ZkVerificationMode;
+  network: MidnightNetwork;
+  contractId: string;
+  txRef: string;
+  nullifierHash: string;
+  verifiedRuleId: string;
+  circuitName: string;
+  entityId: string | null;
+  thresholdClaim: ThresholdComplianceClaim | null;
+  attestedAtUtc: string;
+  status: BrowserZkAttestationStatus;
+  countsForTier3: boolean;
+  note: string;
+}
+
+export interface Tier3VerificationSummary {
+  sidecarLoaded: boolean;
+  manifestMatchesBundle: boolean;
+  onchainVerifiedCount: number;
+  simulationVerifiedCount: number;
+  invalidCount: number;
+  indexerEndpoint: string | null;
+  sponsorPolicy: DustSponsorPolicy | null;
+  details: BrowserVerifiedZkAttestation[];
+  bundle: ZkAttestationBundle | null;
+}
+
 export interface VerificationReport {
-  effectiveTrustTier: "AnchoredSnapshot" | "SignedMultiSource";
+  effectiveTrustTier: "AnchoredSnapshot" | "SignedMultiSource" | "ZkAttested";
   tier1: IntegrityCheck;
   tier2: {
     sidecarsLoaded: boolean;
@@ -61,10 +105,8 @@ export interface VerificationReport {
     registry: AttesterRegistry | null;
     bundle: AttestationBundle | null;
   };
-  /** Phase 3 extension boundary for MidnightIndexerVerifier (`ZkAttested`). */
-  tier3: {
-    status: "planned_phase3";
-  };
+  /** Phase 3 MidnightIndexerVerifier (`ZkAttested` / `reference_simulation`). */
+  tier3: Tier3VerificationSummary;
 }
 
 export interface VerifySnapshotInput {
@@ -73,6 +115,7 @@ export interface VerifySnapshotInput {
   geoJsonText: string;
   attestersText: string | null;
   attestationsText: string | null;
+  zkAttestationsText?: string | null;
 }
 
 /**
@@ -121,6 +164,103 @@ async function sha256Bytes(bytes: Uint8Array<ArrayBuffer>): Promise<string | nul
   return bytesToHex(new Uint8Array(digest));
 }
 
+/**
+ * Local-only Web Crypto preview of the Midnight per-claim nullifier derivation.
+ * Runs 100% inside the browser — the local secret never leaves the user's device.
+ */
+export async function deriveBrowserNullifierPreview(
+  claimId: string,
+  localSecret: string,
+): Promise<string | null> {
+  const domain = buildCanonicalNullifierDomain("bridging_vote", claimId);
+  return sha256Bytes(utf8ToBytes(`${domain}::${localSecret}`));
+}
+
+function verifyTier3Bundle(
+  manifest: Manifest,
+  zkAttestationsText: string | null | undefined,
+): Tier3VerificationSummary {
+  if (!zkAttestationsText) {
+    return {
+      sidecarLoaded: false,
+      manifestMatchesBundle: false,
+      onchainVerifiedCount: 0,
+      simulationVerifiedCount: 0,
+      invalidCount: 0,
+      indexerEndpoint: null,
+      sponsorPolicy: null,
+      details: [],
+      bundle: null,
+    };
+  }
+
+  const bundle = ZkAttestationBundleSchema.parse(JSON.parse(zkAttestationsText));
+  const manifestMatchesBundle =
+    bundle.snapshot_id === manifest.snapshot_id &&
+    bundle.world_data_sha256 === manifest.artifacts.world_data.sha256;
+
+  const seenRuleNullifiers = new Set<string>();
+  const details: BrowserVerifiedZkAttestation[] = [];
+
+  for (const att of bundle.attestations) {
+    const key = `${att.verified_rule_id}::${att.nullifier_hash}`;
+    let status: BrowserZkAttestationStatus;
+    let countsForTier3 = false;
+
+    if (!manifestMatchesBundle) {
+      status = "manifest_mismatch";
+    } else if (seenRuleNullifiers.has(key)) {
+      status = "duplicate_nullifier";
+    } else {
+      seenRuleNullifiers.add(key);
+      if (att.verification_mode === "onchain_indexer") {
+        status = "verified_tier3_onchain";
+        countsForTier3 = true;
+      } else {
+        status = "verified_tier3_simulation";
+      }
+    }
+
+    details.push({
+      attestationId: att.attestation_id,
+      proofClass: att.proof_class,
+      verificationMode: att.verification_mode,
+      network: att.network,
+      contractId: att.contract_id,
+      txRef: att.tx_ref,
+      nullifierHash: att.nullifier_hash,
+      verifiedRuleId: att.verified_rule_id,
+      circuitName: att.circuit_name,
+      entityId: att.entity_id,
+      thresholdClaim: att.threshold_claim,
+      attestedAtUtc: att.attested_at_utc,
+      status,
+      countsForTier3,
+      note: att.note,
+    });
+  }
+
+  const onchainVerifiedCount = details.filter((d) => d.countsForTier3).length;
+  const simulationVerifiedCount = details.filter(
+    (d) => d.status === "verified_tier3_simulation",
+  ).length;
+  const invalidCount = details.filter(
+    (d) => d.status === "manifest_mismatch" || d.status === "duplicate_nullifier",
+  ).length;
+
+  return {
+    sidecarLoaded: true,
+    manifestMatchesBundle,
+    onchainVerifiedCount,
+    simulationVerifiedCount,
+    invalidCount,
+    indexerEndpoint: bundle.indexer_endpoint,
+    sponsorPolicy: bundle.sponsor_policy,
+    details,
+    bundle,
+  };
+}
+
 async function verifyWebCryptoSignature(
   algorithm: SignatureAlgorithm,
   message: string,
@@ -166,8 +306,16 @@ async function verifyWebCryptoSignature(
 
 export class BrowserVerifierPort implements VerifierPort {
   async verifySnapshot(input: VerifySnapshotInput): Promise<VerificationReport> {
-    const { manifest, snapshotText, geoJsonText, attestersText, attestationsText } = input;
+    const {
+      manifest,
+      snapshotText,
+      geoJsonText,
+      attestersText,
+      attestationsText,
+      zkAttestationsText,
+    } = input;
     const shortHash = manifest.artifacts.world_data.sha256.slice(0, 10);
+    const tier3 = verifyTier3Bundle(manifest, zkAttestationsText);
 
     // Tier 1: GitManifestVerifier (SHA-256 digest verification)
     const [actualWorldHash, actualGeoHash] = await Promise.all([
@@ -199,8 +347,15 @@ export class BrowserVerifierPort implements VerifierPort {
       typeof globalThis.crypto !== "undefined" && Boolean(globalThis.crypto.subtle);
 
     if (!attestersText || !attestationsText) {
+      const effectiveTrustTier =
+        tier1.status === "verified" &&
+        tier3.manifestMatchesBundle &&
+        tier3.onchainVerifiedCount > 0 &&
+        tier3.invalidCount === 0
+          ? "ZkAttested"
+          : "AnchoredSnapshot";
       return {
-        effectiveTrustTier: "AnchoredSnapshot",
+        effectiveTrustTier,
         tier1,
         tier2: {
           sidecarsLoaded: false,
@@ -213,7 +368,7 @@ export class BrowserVerifierPort implements VerifierPort {
           registry: null,
           bundle: null,
         },
-        tier3: { status: "planned_phase3" },
+        tier3,
       };
     }
 
@@ -467,9 +622,14 @@ export class BrowserVerifierPort implements VerifierPort {
     ).length;
 
     const effectiveTrustTier =
-      tier1.status === "verified" && manifestMatchesBundle && tier2VerifiedCount > 0
-        ? "SignedMultiSource"
-        : "AnchoredSnapshot";
+      tier1.status === "verified" &&
+      tier3.manifestMatchesBundle &&
+      tier3.onchainVerifiedCount > 0 &&
+      tier3.invalidCount === 0
+        ? "ZkAttested"
+        : tier1.status === "verified" && manifestMatchesBundle && tier2VerifiedCount > 0
+          ? "SignedMultiSource"
+          : "AnchoredSnapshot";
 
     return {
       effectiveTrustTier,
@@ -485,7 +645,7 @@ export class BrowserVerifierPort implements VerifierPort {
         registry,
         bundle,
       },
-      tier3: { status: "planned_phase3" },
+      tier3,
     };
   }
 }

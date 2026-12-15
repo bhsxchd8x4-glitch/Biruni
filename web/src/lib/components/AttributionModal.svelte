@@ -3,6 +3,7 @@
   import { fade, fly } from "svelte/transition";
   import type {
     BrowserAttestationStatus,
+    BrowserZkAttestationStatus,
     VerificationReport,
   } from "../core/verifier-port";
   import { i18n } from "../i18n/store.svelte";
@@ -52,6 +53,25 @@
     if (status === "revoked_attester" || status === "rotated_attester" || status === "crypto_unavailable") {
       return "warn";
     }
+    return "bad";
+  }
+
+  function zkStatusBadgeLabel(status: BrowserZkAttestationStatus): string {
+    switch (status) {
+      case "verified_tier3_onchain":
+        return i18n.m.attribution.zkStatusOnchain;
+      case "verified_tier3_simulation":
+        return i18n.m.attribution.zkStatusSim;
+      case "manifest_mismatch":
+        return i18n.m.attribution.zkStatusMismatch;
+      case "duplicate_nullifier":
+        return i18n.m.attribution.zkStatusDupNullifier;
+    }
+  }
+
+  function zkStatusTone(status: BrowserZkAttestationStatus): "ok" | "ref" | "bad" {
+    if (status === "verified_tier3_onchain") return "ok";
+    if (status === "verified_tier3_simulation") return "ref";
     return "bad";
   }
 
@@ -115,7 +135,11 @@
       >
         {i18n.m.attribution.tabVerification}
         <span class="tab-pill mono">
-          {verification.effectiveTrustTier === "SignedMultiSource" ? "T2" : "T1"}
+          {verification.effectiveTrustTier === "ZkAttested"
+            ? "T3"
+            : verification.effectiveTrustTier === "SignedMultiSource"
+              ? "T2"
+              : "T1"}
         </span>
       </button>
       <button
@@ -193,15 +217,82 @@
             </p>
           </div>
 
-          <div class="tier-card tier-planned">
+          <div
+            class="tier-card"
+            class:tier-ok={verification.tier3.onchainVerifiedCount > 0 && verification.tier3.invalidCount === 0}
+            class:tier-ref={verification.tier3.onchainVerifiedCount === 0 && verification.tier3.simulationVerifiedCount > 0 && verification.tier3.invalidCount === 0}
+            class:tier-bad={verification.tier3.invalidCount > 0}
+            class:tier-planned={!verification.tier3.sidecarLoaded}
+          >
             <div class="tier-head">
               <span class="tier-tag mono">Tier 3</span>
-              <span class="tier-state">{i18n.m.attribution.tier3State}</span>
+              <span class="tier-state">
+                {#if verification.tier3.invalidCount > 0}
+                  {i18n.m.attribution.tier3Invalid(verification.tier3.invalidCount)}
+                {:else if verification.tier3.onchainVerifiedCount > 0}
+                  {i18n.m.attribution.tier3LiveOnchain(verification.tier3.onchainVerifiedCount)}
+                {:else if verification.tier3.simulationVerifiedCount > 0}
+                  {i18n.m.attribution.tier3SimOk(verification.tier3.simulationVerifiedCount)}
+                {:else}
+                  {i18n.m.attribution.tier3State}
+                {/if}
+              </span>
             </div>
             <strong>ZkAttested (Midnight)</strong>
             <p>{i18n.m.attribution.tier3Desc}</p>
           </div>
         </section>
+
+        {#if verification.tier3.sidecarLoaded}
+          <section class="info-box">
+            <h3>{i18n.m.attribution.zkChecksTitle(verification.tier3.details.length)}</h3>
+            {#if verification.tier3.sponsorPolicy}
+              <p class="section-intro">
+                <strong>{i18n.m.attribution.zkSponsorTitle}:</strong>
+                {i18n.m.attribution.zkSponsorDetails(
+                  verification.tier3.sponsorPolicy.max_sponsored_tx_per_epoch,
+                  verification.tier3.sponsorPolicy.mode,
+                )}
+              </p>
+            {/if}
+            <ul class="att-list">
+              {#each verification.tier3.details as item (item.attestationId)}
+                {@const tone = zkStatusTone(item.status)}
+                <li class="att-item">
+                  <div class="att-top">
+                    <span class="att-id mono">{item.attestationId}</span>
+                    <span
+                      class="status-badge mono"
+                      class:tone-ok={tone === "ok"}
+                      class:tone-ref={tone === "ref"}
+                      class:tone-bad={tone === "bad"}
+                    >
+                      {zkStatusBadgeLabel(item.status)}
+                    </span>
+                  </div>
+                  <div class="att-meta mono">
+                    <span>{item.network.toUpperCase()}</span>
+                    <span>·</span>
+                    <span>{item.circuitName}</span>
+                    <span>·</span>
+                    <span>{item.verifiedRuleId}</span>
+                    <span>·</span>
+                    <span>nullifier {item.nullifierHash.slice(0, 10)}</span>
+                  </div>
+                  {#if item.thresholdClaim}
+                    <div class="threshold-pill mono" class:passed={item.thresholdClaim.passed}>
+                      {item.thresholdClaim.entity_id} · {item.thresholdClaim.threshold_display} —
+                      {item.thresholdClaim.passed
+                        ? i18n.m.attribution.zkThresholdPassed
+                        : i18n.m.attribution.zkThresholdFailed}
+                    </div>
+                  {/if}
+                  <p class="att-reason" dir="auto">{item.note}</p>
+                </li>
+              {/each}
+            </ul>
+          </section>
+        {/if}
 
         <section class="info-box">
           <h3>{i18n.m.attribution.liveChecksTitle(verification.tier2.details.length)}</h3>
@@ -782,5 +873,20 @@
     direction: ltr;
     unicode-bidi: isolate;
     text-align: right;
+  }
+
+  .threshold-pill {
+    font-size: 0.65rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    background: rgba(248, 113, 113, 0.12);
+    color: #fca5a5;
+  }
+
+  .threshold-pill.passed {
+    border-color: rgba(79, 209, 181, 0.45);
+    background: rgba(79, 209, 181, 0.12);
+    color: var(--accent-teal);
   }
 </style>

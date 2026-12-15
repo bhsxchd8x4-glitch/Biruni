@@ -76,6 +76,12 @@ jobs:
           pnpm --filter @biruni/pipeline test:offline
           pnpm --filter @biruni/pipeline verify:attestations
 
+      - name: Verify @biruni/contracts (Midnight Compact + adapters)
+        run: |
+          pnpm --filter @biruni/contracts build
+          pnpm --filter @biruni/contracts typecheck
+          pnpm --filter @biruni/contracts test
+
       - name: Verify @biruni/web (when scaffolded)
         run: |
           if [ -f web/package.json ]; then

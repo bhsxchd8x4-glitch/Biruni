@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-06T16:43:48.320Z",
+  "snapshot_id": "2026-12-06T16:43:48.320Z",
+  "world_data_sha256": "a6b611dd647e449720e2be7b7950c9abefb7978ecb6698afda0856fb1a06a5ee",
+  "indexer_endpoint": null,
+  "sponsor_policy": {
+    "sponsorship_enabled": true,
+    "mode": "simulation_only",
+    "max_proofs_per_nullifier_per_claim": 1,
+    "max_sponsored_tx_per_epoch": 500,
+    "epoch_duration_seconds": 86400,
+    "payer_is_not_authorizer": true
+  },
+  "attestations": [
+    {
+      "attestation_id": "zk-sim-snapshot-anchor-01",
+      "proof_class": "snapshot_anchor",
+      "verification_mode": "reference_simulation",
+      "network": "preview",
+      "contract_id": "midnight:preview:biruni-bridging-vote-v1",
+      "tx_ref": "sim-anchor-a6b611dd647e",
+      "nullifier_hash": "cae6f81b1a7e5d63ede07e193fb7d78a2e0a70e295755a5ac6dd770053196e01",
+      "verified_rule_id": "rule:snapshot:manifest-root-v1",
+      "circuit_name": "anchor_snapshot_root",
+      "public_commitment_sha256": "a6b611dd647e449720e2be7b7950c9abefb7978ecb6698afda0856fb1a06a5ee",
+      "attested_at_utc": "2026-12-06T16:43:48.320Z",
+      "entity_id": null,
+      "threshold_claim": null,
+      "note": "Offline reference simulation binding world_data.json SHA-256 to Midnight Compact contract interface (awaiting live Preview/Preprod indexer)."
+    },
+    {
+      "attestation_id": "zk-sim-deu-co2-threshold-01",
+      "proof_class": "threshold_compliance",
+      "verification_mode": "reference_simulation",
+      "network": "preview",
+      "contract_id": "midnight:preview:biruni-threshold-attestation-v1",
+      "tx_ref": "sim-threshold-deu-co2-2025",
+      "nullifier_hash": "664c8b6a6bb29b5dccc02acdff8a7524f84a68beb8cbd6df1b16fbb8e604d3db",
+      "verified_rule_id": "rule:esg:co2-per-capita-lte-7.5t",
+      "circuit_name": "prove_threshold_compliance",
+      "public_commitment_sha256": "172f710f2f6c5bc1316dc6d8869e56ec828e13324fe43ab0e166bead9b53d2d9",
+      "attested_at_utc": "2026-12-06T16:43:48.320Z",
+      "entity_id": "DEU",
+      "threshold_claim": {
+        "entity_id": "DEU",
+        "indicator_id": "owid_co2_per_capita",
+        "rule_id": "rule:esg:co2-per-capita-lte-7.5t",
+        "operator": "lte",
+        "threshold_display": "<= 7.5 t CO2/capita",
+        "passed": true,
+        "private_inputs_disclosed": false
+      },
+      "note": "Reference simulation of Midnight selective-disclosure threshold proof: proves compliance <= 7.5 t/yr without disclosing private ledger inputs."
+    },
+    {
+      "attestation_id": "zk-sim-bridging-batch-deu-01",
+      "proof_class": "citizen_bridging_vote",
+      "verification_mode": "reference_simulation",
+      "network": "preview",
+      "contract_id": "midnight:preview:biruni-bridging-vote-v1",
+      "tx_ref": "sim-bridging-batch-deu-renewables",
+      "nullifier_hash": "e83a131443b6ce1b71b709861c316b4f55789b27dd95c98d653e5a4ac147511f",
+      "verified_rule_id": "rule:bridging:claim-deu-renewables-2024",
+      "circuit_name": "submit_bridging_vote",
+      "public_commitment_sha256": "e83a131443b6ce1b71b709861c316b4f55789b27dd95c98d653e5a4ac147511f",
+      "attested_at_utc": "2026-12-06T16:43:48.320Z",
+      "entity_id": "DEU",
+      "threshold_claim": null,
+      "note": "Reference simulation of 16 anonymous unique-human nullifier votes aggregated via biruni-bridging-mf-v1."
+    }
+  ]
+}
