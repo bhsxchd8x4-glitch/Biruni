@@ -851,6 +851,9 @@
     font-size: 0.69rem;
     font-weight: 600;
     color: var(--text-primary);
+    direction: ltr;
+    unicode-bidi: bidi-override;
+    white-space: nowrap;
   }
 
   .claim-foot {

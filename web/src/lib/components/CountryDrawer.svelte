@@ -1202,6 +1202,12 @@
     color: var(--accent-teal);
   }
 
+  @media (max-width: 1440px) {
+    .drawer {
+      top: 130px;
+    }
+  }
+
   @media (max-width: 1180px) {
     .drawer {
       top: 130px;
