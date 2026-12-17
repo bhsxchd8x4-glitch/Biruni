@@ -75,6 +75,9 @@ export const pt: Messages = {
     higher: "↑ maior melhor",
     lower: "↓ menor melhor",
     panelAria: "Pesos dos indicadores",
+    solo: "Solo",
+    soloActive: "Solo ✓",
+    soloTitle: "Isolar apenas este indicador no mapa (clique novamente para restaurar)",
   },
   legend: {
     ariaLabel: "Legenda da escala de cores do mapa",
@@ -163,6 +166,8 @@ export const pt: Messages = {
     compareAdd: "+ Comparar",
     compareAdded: "Em comparação",
     compareFull: "Lista cheia (máx. 3)",
+    soloOnMap: "Isolar no mapa",
+    soloActiveOnMap: "Isolado no mapa ✓",
   },
   policy: {
     contextTitle: "Contexto político",

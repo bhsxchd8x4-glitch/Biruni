@@ -75,6 +75,9 @@ export const tr: Messages = {
     higher: "↑ yüksek iyi",
     lower: "↓ düşük iyi",
     panelAria: "Gösterge ağırlıkları",
+    solo: "Tek",
+    soloActive: "Tek ✓",
+    soloTitle: "Haritada yalnızca bu göstergeyi göster (geri almak için tekrar tıklayın)",
   },
   legend: {
     ariaLabel: "Harita renk ölçeği açıklaması",
@@ -163,6 +166,8 @@ export const tr: Messages = {
     compareAdd: "+ Karşılaştır",
     compareAdded: "Karşılaştırmada",
     compareFull: "Liste dolu (en fazla 3)",
+    soloOnMap: "Haritada izole et",
+    soloActiveOnMap: "Haritada izole ✓",
   },
   policy: {
     contextTitle: "Siyasi bağlam",

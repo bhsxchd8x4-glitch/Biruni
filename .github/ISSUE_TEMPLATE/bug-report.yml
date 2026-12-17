@@ -1,0 +1,36 @@
+name: Bug Report
+description: Report a UI, layout, RTL, PWA, or pipeline bug.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      placeholder: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Biruni URL / Query State
+      placeholder: https://bhsxchd8x4-glitch.github.io/Biruni/?lang=de&compare=DEU,AUT
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS, Viewport & Language
+      placeholder: e.g., Firefox 135, Windows 11, 1440x900, AR (RTL)
+    validations:
+      required: true

@@ -1,0 +1,54 @@
+name: Propose Policy Milestone or Media Outlet
+description: Suggest a verifiable government policy milestone or media transparency audit backed by primary sources.
+title: "[Context Proposal]: "
+labels: ["context-data", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Context sidecars (`policy_context.json`, `media_context.json`) are strictly **non-scored**.
+        Policy proposals require balanced supporting and critical primary sources; media audits require verifiable disclosure URLs.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Proposal Type
+      options:
+        - Policy Goal / Milestone (pipeline/data/policy_goals.json)
+        - Media Outlet Transparency Audit (pipeline/data/media_outlets.json)
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country (Name and ISO-3 Code)
+      placeholder: e.g., Spain (ESP)
+    validations:
+      required: true
+  - type: input
+    id: title_or_outlet
+    attributes:
+      label: Policy Goal Title or Media Outlet Name
+      placeholder: e.g., 81% Renewable Electricity Share by 2030 (PNIEC) / Fundación Civio
+    validations:
+      required: true
+  - type: input
+    id: official_url
+    attributes:
+      label: Official Primary Source / Website URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: supporting_evidence
+    attributes:
+      label: Supporting Primary Source(s) / Verified Disclosure Links
+      placeholder: Include publisher, year, concise factual summary, and direct HTTPS URL.
+    validations:
+      required: true
+  - type: textarea
+    id: critical_evidence
+    attributes:
+      label: Critical / Independent Assessment (required for Policy Milestones)
+      placeholder: Include independent audit body, year, concise factual summary, and direct HTTPS URL.
+    validations:
+      required: false

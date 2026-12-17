@@ -142,6 +142,14 @@
     return map;
   });
 
+  const soloIndicatorId = $derived.by(() => {
+    if (!activeProfile) return null;
+    const positive = Object.entries(activeProfile.indicator_weights).filter(
+      ([, w]) => w > 1e-6,
+    );
+    return positive.length === 1 ? positive[0]![0] : null;
+  });
+
   const searchableCountries = $derived.by(() => {
     if (!loadedData) return [] as SelectedCountry[];
     const byId = new Map<string, SelectedCountry>();
@@ -375,6 +383,27 @@
     );
   }
 
+  function handleSoloIndicator(indicatorId: string): void {
+    if (!loadedData || !activeProfile) return;
+    if (soloIndicatorId === indicatorId) {
+      handleResetPreset();
+      return;
+    }
+    const soloWeights: Record<string, number> = {};
+    for (const ind of loadedData.indicators) {
+      soloWeights[ind.id] = ind.id === indicatorId ? 1.0 : 0.0;
+    }
+    hasCustomWeights = true;
+    applyProfileUpdate(
+      {
+        ...activeProfile,
+        profile_id: `${basePresetId}_custom`,
+        indicator_weights: soloWeights,
+      },
+      true,
+    );
+  }
+
   function handleShareLink(): void {
     syncUrl(true);
     if (typeof window === "undefined") return;
@@ -526,6 +555,34 @@
       } else if (selected) {
         clearSelection();
       }
+      return;
+    }
+
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const target = e.target as HTMLElement | null;
+    if (
+      target &&
+      (target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.tagName === "SELECT" ||
+        target.isContentEditable)
+    ) {
+      return;
+    }
+    if (guideOpen || attributionOpen) return;
+
+    const key = e.key.toLowerCase();
+    if (key === "r") {
+      e.preventDefault();
+      compareOpen = false;
+      rankingsOpen = !rankingsOpen;
+    } else if (key === "c") {
+      e.preventDefault();
+      rankingsOpen = false;
+      compareOpen = !compareOpen;
+    } else if (key === "w" && !compareOpen && !rankingsOpen) {
+      e.preventDefault();
+      weightsOpen = !weightsOpen;
     }
   }
 
@@ -615,8 +672,10 @@
         indicators={loadedData.indicators}
         weights={activeProfile.indicator_weights}
         {hasCustomWeights}
+        {soloIndicatorId}
         {lastComputeMs}
         onWeightChange={handleWeightChange}
+        onSoloIndicator={handleSoloIndicator}
         onResetPreset={handleResetPreset}
         onEqualWeights={handleEqualWeights}
         onClose={() => {
@@ -660,9 +719,11 @@
         aggregation={activeProfile.aggregation}
         isCompared={compareIds.includes(selected.id)}
         compareFull={compareIds.length >= MAX_COMPARE_COUNTRIES}
+        {soloIndicatorId}
         onToggleCompare={() => {
           if (selected) handleToggleCompare(selected.id);
         }}
+        onSoloIndicator={handleSoloIndicator}
         onClose={clearSelection}
         onShareFocus={handleShareLink}
         {shareCopied}

@@ -75,6 +75,9 @@ export const ar: Messages = {
     higher: "↑ الأعلى أفضل",
     lower: "↓ الأقل أفضل",
     panelAria: "أوزان المؤشرات",
+    solo: "منفرد",
+    soloActive: "منفرد ✓",
+    soloTitle: "عرض هذا المؤشر فقط على الخريطة (انقر مجدداً للاستعادة)",
   },
   legend: {
     ariaLabel: "وسيلة إيضاح تدرج ألوان الخريطة",
@@ -163,6 +166,8 @@ export const ar: Messages = {
     compareAdd: "+ مقارنة",
     compareAdded: "في المقارنة",
     compareFull: "القائمة ممتلئة (الحد 3)",
+    soloOnMap: "عزل على الخريطة",
+    soloActiveOnMap: "معزول على الخريطة ✓",
   },
   policy: {
     contextTitle: "السياق السياسي",

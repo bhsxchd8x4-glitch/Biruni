@@ -75,6 +75,9 @@ export const en: Messages = {
     higher: "↑ higher",
     lower: "↓ lower",
     panelAria: "Indicator weights",
+    solo: "Solo",
+    soloActive: "Solo ✓",
+    soloTitle: "Isolate only this indicator on the map (click again to restore preset)",
   },
   legend: {
     ariaLabel: "Map color scale legend",
@@ -163,6 +166,8 @@ export const en: Messages = {
     compareAdd: "+ Compare",
     compareAdded: "In Compare",
     compareFull: "Compare list full (max 3)",
+    soloOnMap: "Isolate on map",
+    soloActiveOnMap: "Isolated on map ✓",
   },
   policy: {
     contextTitle: "Political Context",

@@ -43,8 +43,10 @@ jobs:
       - name: Build @biruni/schema
         run: pnpm --filter @biruni/schema build
 
-      - name: Typecheck @biruni/web
-        run: pnpm --filter @biruni/web check
+      - name: Typecheck and test @biruni/web
+        run: |
+          pnpm --filter @biruni/web check
+          pnpm --filter @biruni/web test
 
       - name: Build @biruni/web for GitHub Pages base path
         env:

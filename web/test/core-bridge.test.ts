@@ -42,5 +42,28 @@ describe("MoonBit Core ESM Bridge integration", () => {
         assert.equal(detail.score.breakdowns.length, 10);
       }
     }
+
+    // Verify solo-indicator isolation (only 1 weight = 1.0, others = 0.0)
+    const soloWeights: Record<string, number> = {};
+    for (const key of Object.keys(balanced.indicator_weights)) {
+      soloWeights[key] = key === "owid_co2_per_capita" ? 1.0 : 0.0;
+    }
+    const soloProfileJson = JSON.stringify({
+      ...balanced,
+      profile_id: "balanced_custom",
+      indicator_weights: soloWeights,
+    });
+    const soloDeu = bridge.compute_entity_detail("DEU", soloProfileJson);
+    assert.equal(soloDeu.type, "Computed");
+    if (soloDeu.type === "Computed") {
+      assert.equal(soloDeu.score.coverage_ratio, 1);
+      const co2Breakdown = soloDeu.score.breakdowns.find(
+        (b) => b.indicator_id === "owid_co2_per_capita",
+      );
+      assert.ok(co2Breakdown && co2Breakdown.normalized_score !== null);
+      assert.ok(
+        Math.abs(soloDeu.score.overall_score - co2Breakdown.normalized_score) < 1e-6,
+      );
+    }
   });
 });

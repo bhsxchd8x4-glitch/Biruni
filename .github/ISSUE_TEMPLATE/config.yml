@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live Biruni World Atlas
+    url: https://bhsxchd8x4-glitch.github.io/Biruni/
+    about: Explore the live Glass-Box world map, compare countries, and inspect source manifests.
+  - name: Report a Security Vulnerability (Private)
+    url: https://github.com/bhsxchd8x4-glitch/Biruni/security/advisories/new
+    about: Please report security, XSS, or cryptographic verification issues privately.
+  - name: Contributing Guide
+    url: https://github.com/bhsxchd8x4-glitch/Biruni/blob/main/CONTRIBUTING.md
+    about: Read the Glass-Box principles, licensing model, and local verification commands.

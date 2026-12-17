@@ -7,8 +7,10 @@
     indicators: IndicatorSpec[];
     weights: Record<string, number>;
     hasCustomWeights: boolean;
+    soloIndicatorId?: string | null;
     lastComputeMs: number | null;
     onWeightChange: (indicatorId: string, value: number) => void;
+    onSoloIndicator?: (indicatorId: string) => void;
     onResetPreset: () => void;
     onEqualWeights: () => void;
     onClose: () => void;
@@ -18,8 +20,10 @@
     indicators,
     weights,
     hasCustomWeights,
+    soloIndicatorId = null,
     lastComputeMs,
     onWeightChange,
+    onSoloIndicator,
     onResetPreset,
     onEqualWeights,
     onClose,
@@ -109,14 +113,29 @@
         {#each group.items as spec (spec.id)}
           {@const currentWeight = weights[spec.id] ?? 0}
           {@const label = i18n.indicatorLabel(spec.id, spec.label)}
-          <label class="slider-row" for={`weight-${spec.id}`}>
+          {@const isSolo = soloIndicatorId === spec.id}
+          <div class="slider-row">
             <div class="row-top">
-              <span class="ind-label" title={`${label} (${spec.publisher})`}>
+              <label class="ind-label" for={`weight-${spec.id}`} title={`${label} (${spec.publisher})`}>
                 {label}
-              </span>
-              <span class="ind-value tabular" class:muted={currentWeight === 0} dir="ltr">
-                {currentWeight.toFixed(1)}×
-              </span>
+              </label>
+              <div class="row-controls">
+                {#if onSoloIndicator}
+                  <button
+                    type="button"
+                    class="solo-btn"
+                    class:active={isSolo}
+                    aria-pressed={isSolo}
+                    title={i18n.m.weights.soloTitle}
+                    onclick={() => onSoloIndicator(spec.id)}
+                  >
+                    {isSolo ? i18n.m.weights.soloActive : i18n.m.weights.solo}
+                  </button>
+                {/if}
+                <span class="ind-value tabular" class:muted={currentWeight === 0} dir="ltr">
+                  {currentWeight.toFixed(1)}×
+                </span>
+              </div>
             </div>
             <div class="row-meta">
               <span class="meta-unit">{i18n.indicatorUnit(spec.unit)}</span>
@@ -132,7 +151,7 @@
               value={currentWeight}
               oninput={(e) => handleSliderInput(spec.id, e)}
             />
-          </label>
+          </div>
         {/each}
       </section>
     {/each}
@@ -219,6 +238,38 @@
   .mini-btn:disabled {
     opacity: 0.35;
     cursor: not-allowed;
+  }
+
+  .row-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .solo-btn {
+    appearance: none;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(148, 163, 184, 0.08);
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .solo-btn:hover {
+    color: var(--text-primary);
+    border-color: rgba(79, 209, 181, 0.45);
+  }
+
+  .solo-btn.active {
+    color: var(--accent-teal);
+    background: rgba(79, 209, 181, 0.16);
+    border-color: rgba(79, 209, 181, 0.55);
   }
 
   .close-btn {

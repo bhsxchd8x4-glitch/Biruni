@@ -141,6 +141,9 @@ export interface Messages {
     higher: string;
     lower: string;
     panelAria: string;
+    solo: string;
+    soloActive: string;
+    soloTitle: string;
   };
   legend: {
     ariaLabel: string;
@@ -226,6 +229,8 @@ export interface Messages {
     compareAdd: string;
     compareAdded: string;
     compareFull: string;
+    soloOnMap: string;
+    soloActiveOnMap: string;
   };
   policy: {
     contextTitle: string;

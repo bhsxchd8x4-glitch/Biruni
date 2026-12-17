@@ -38,7 +38,9 @@
     aggregation: AggregationMode;
     isCompared?: boolean;
     compareFull?: boolean;
+    soloIndicatorId?: string | null;
     onToggleCompare?: () => void;
+    onSoloIndicator?: (indicatorId: string) => void;
     onClose: () => void;
     onShareFocus: () => void;
     shareCopied: boolean;
@@ -60,7 +62,9 @@
     aggregation,
     isCompared = false,
     compareFull = false,
+    soloIndicatorId = null,
     onToggleCompare,
+    onSoloIndicator,
     onClose,
     onShareFocus,
     shareCopied,
@@ -554,6 +558,19 @@
                     </dl>
 
                     <div class="proof-links">
+                      {#if onSoloIndicator}
+                        {@const isSolo = soloIndicatorId === spec.id}
+                        <button
+                          type="button"
+                          class="source-link solo-map-btn"
+                          class:active={isSolo}
+                          aria-pressed={isSolo}
+                          title={i18n.m.weights.soloTitle}
+                          onclick={() => onSoloIndicator(spec.id)}
+                        >
+                          {isSolo ? i18n.m.drawer.soloActiveOnMap : i18n.m.drawer.soloOnMap}
+                        </button>
+                      {/if}
                       <a
                         class="source-link"
                         href={spec.methodology_url}
@@ -718,6 +735,20 @@
   .icon-text-btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
+  }
+
+  .solo-map-btn {
+    cursor: pointer;
+    font-family: var(--font-sans);
+    background: rgba(79, 209, 181, 0.08);
+    border-color: rgba(79, 209, 181, 0.3);
+    color: var(--accent-teal);
+  }
+
+  .solo-map-btn.active {
+    background: rgba(79, 209, 181, 0.2);
+    border-color: rgba(79, 209, 181, 0.6);
+    font-weight: 600;
   }
 
   .close-btn {

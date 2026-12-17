@@ -1,0 +1,50 @@
+name: Data Correction / Source Challenge
+description: Report a factual error, outdated upstream value, or broken primary source link.
+title: "[Data Correction]: "
+labels: ["data-correction", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every claim in Biruni must link directly to a verifiable public primary source.
+        Thank you for helping keep the Glass Box accurate.
+  - type: dropdown
+    id: artifact
+    attributes:
+      label: Affected Dataset
+      options:
+        - Core indicators (data/world_data.json)
+        - Political context / policy goals (data/policy_context.json)
+        - Media transparency / RSF sub-indices (data/media_context.json)
+        - Bridging media claims (data/bridging_claims.json)
+        - Cartography / ISO-3 mapping (data/countries.geojson)
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country (Name and ISO-3 Code)
+      placeholder: e.g., Austria (AUT) or Singapore (SGP)
+    validations:
+      required: true
+  - type: textarea
+    id: current_vs_expected
+    attributes:
+      label: What is currently shown vs. what the primary source states
+      placeholder: Quote the current value/claim and the exact correction needed.
+    validations:
+      required: true
+  - type: input
+    id: primary_source
+    attributes:
+      label: Verifiable Primary Source URL (HTTP/HTTPS)
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: share_url
+    attributes:
+      label: Optional Biruni Share Link
+      placeholder: https://bhsxchd8x4-glitch.github.io/Biruni/?focus=AUT&lang=de
+    validations:
+      required: false
