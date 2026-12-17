@@ -4,11 +4,13 @@ export interface PerspectiveUrlState {
   basePresetId: string;
   profile: WeightProfile;
   focusId: string | null;
+  compareIds: string[];
   hasCustomWeights: boolean;
 }
 
 const DEFAULT_PRESET_ID = "balanced";
 const MAX_WEIGHT = 5;
+export const MAX_COMPARE_COUNTRIES = 3;
 
 function roundWeight(value: number): number {
   const clamped = Math.min(MAX_WEIGHT, Math.max(0, value));
@@ -80,6 +82,18 @@ export function parsePerspectiveFromUrl(
   const rawFocus = params.get("focus")?.trim().toUpperCase() ?? "";
   const focusId = /^[A-Z]{3}$/.test(rawFocus) ? rawFocus : null;
 
+  const rawCompare = params.get("compare") ?? "";
+  const compareIds: string[] = [];
+  if (rawCompare) {
+    for (const part of rawCompare.split(",")) {
+      const code = part.trim().toUpperCase();
+      if (/^[A-Z]{3}$/.test(code) && !compareIds.includes(code)) {
+        compareIds.push(code);
+        if (compareIds.length >= MAX_COMPARE_COUNTRIES) break;
+      }
+    }
+  }
+
   return {
     basePresetId: basePreset.profile_id,
     profile: {
@@ -91,6 +105,7 @@ export function parsePerspectiveFromUrl(
       indicator_weights: weights,
     },
     focusId,
+    compareIds,
     hasCustomWeights,
   };
 }
@@ -106,6 +121,7 @@ export function serializePerspectiveToSearch(
   presets: WeightProfile[],
   focusId: string | null,
   lang?: string,
+  compareIds: readonly string[] = [],
 ): string {
   const params = new URLSearchParams();
   const basePreset =
@@ -143,6 +159,10 @@ export function serializePerspectiveToSearch(
 
   if (focusId) {
     params.set("focus", focusId);
+  }
+
+  if (compareIds.length > 0) {
+    params.set("compare", compareIds.slice(0, MAX_COMPARE_COUNTRIES).join(","));
   }
 
   if (lang && lang !== "en") {

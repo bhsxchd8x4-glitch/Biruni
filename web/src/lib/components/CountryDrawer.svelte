@@ -4,6 +4,7 @@
     BridgingClaimRecord,
     CountryMediaContext,
     Domain,
+    HistoricalPoint,
     IndicatorBreakdown,
     IndicatorSpec,
     MediaOutletRecord,
@@ -19,6 +20,7 @@
   import { i18n } from "../i18n/store.svelte";
   import MediaPressTab from "./MediaPressTab.svelte";
   import PolicyContextTab from "./PolicyContextTab.svelte";
+  import SparklineChart from "./SparklineChart.svelte";
 
   interface Props {
     name: string;
@@ -26,6 +28,7 @@
     region: string;
     outcome: ScoreOutcome | null;
     indicators: IndicatorSpec[];
+    entityHistory?: Map<string, HistoricalPoint[]> | null;
     politicalContext?: PoliticalContext | null;
     policyGoals?: PolicyGoal[];
     mediaContext?: CountryMediaContext | null;
@@ -33,6 +36,9 @@
     bridgingClaims?: BridgingClaimRecord[];
     normalization: NormalizationMode;
     aggregation: AggregationMode;
+    isCompared?: boolean;
+    compareFull?: boolean;
+    onToggleCompare?: () => void;
     onClose: () => void;
     onShareFocus: () => void;
     shareCopied: boolean;
@@ -44,6 +50,7 @@
     region,
     outcome,
     indicators,
+    entityHistory = null,
     politicalContext = null,
     policyGoals = [],
     mediaContext = null,
@@ -51,6 +58,9 @@
     bridgingClaims = [],
     normalization,
     aggregation,
+    isCompared = false,
+    compareFull = false,
+    onToggleCompare,
     onClose,
     onShareFocus,
     shareCopied,
@@ -257,6 +267,18 @@
     </div>
 
     <div class="head-actions">
+      {#if onToggleCompare}
+        <button
+          type="button"
+          class="icon-text-btn"
+          class:compared={isCompared}
+          disabled={!isCompared && compareFull}
+          onclick={onToggleCompare}
+          title={!isCompared && compareFull ? i18n.m.drawer.compareFull : i18n.m.controls.compareTitle}
+        >
+          {isCompared ? i18n.m.drawer.compareAdded : i18n.m.drawer.compareAdd}
+        </button>
+      {/if}
       <button
         type="button"
         class="icon-text-btn"
@@ -406,6 +428,7 @@
             {#each group.rows as { spec, breakdown } (spec.id)}
               {@const isOpen = Boolean(expandedIds[spec.id])}
               {@const hasData = breakdown.raw_value !== null && breakdown.normalized_score !== null}
+              {@const historyPoints = entityHistory?.get(spec.id) ?? []}
 
               <article class="ind-card" class:missing={!hasData}>
                 <button
@@ -426,6 +449,14 @@
                         </span>
                         {#if breakdown.observed_year !== null}
                           <span class="year-tag">{breakdown.observed_year}</span>
+                        {/if}
+                        {#if historyPoints.length >= 2}
+                          <SparklineChart
+                            points={historyPoints}
+                            unit={spec.unit}
+                            trend={breakdown.trend}
+                            variant="inline"
+                          />
                         {/if}
                       {:else}
                         <span class="missing-tag">{i18n.m.drawer.missingNotImputed}</span>
@@ -457,6 +488,16 @@
 
                 {#if isOpen}
                   <div class="ind-details" transition:slide={{ duration: 150 }}>
+                    {#if historyPoints.length >= 2}
+                      <SparklineChart
+                        points={historyPoints}
+                        unit={spec.unit}
+                        trend={breakdown.trend}
+                        variant="expanded"
+                        label={i18n.indicatorLabel(spec.id, spec.label)}
+                      />
+                    {/if}
+
                     <div class="tag-strip">
                       <span class="tag tag-scope">{unitScopeLabel(spec.unit_scope)}</span>
                       <span
@@ -666,6 +707,17 @@
   .icon-text-btn.copied {
     color: var(--accent-teal);
     border-color: rgba(79, 209, 181, 0.45);
+  }
+
+  .icon-text-btn.compared {
+    color: var(--accent-gold);
+    background: rgba(217, 171, 86, 0.16);
+    border-color: rgba(217, 171, 86, 0.45);
+  }
+
+  .icon-text-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
 
   .close-btn {

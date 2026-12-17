@@ -4456,6 +4456,161 @@
   ],
   "outlets": [
     {
+      "outlet_id": "aus.abc",
+      "entity_id": "AUS",
+      "entity_kind": "MediaOutlet",
+      "name": "ABC News (Australian Broadcasting Corporation)",
+      "ownership_model": "public_service",
+      "website_url": "https://www.abc.net.au/news",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://about.abc.net.au/reports-publications/",
+          "note": "Statutory public broadcaster funded via parliamentary appropriation with audited annual reports."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.abc.net.au/news/corrections",
+          "note": "Maintains a public Corrections & Clarifications page and an independent ABC Ombudsman."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.abc.net.au/edpols",
+          "note": "Comprehensive public Editorial Policies governed by the ABC Act 1983."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.abc.net.au/news",
+          "note": "Data and explanatory pieces link ABS and parliamentary primary sources directly."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "aut.derstandard",
+      "entity_id": "AUT",
+      "entity_kind": "MediaOutlet",
+      "name": "DER STANDARD",
+      "ownership_model": "commercial_private",
+      "website_url": "https://www.derstandard.at/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.derstandard.at/impressum",
+          "note": "Publishes full Austrian Media Act (§25 MedienG) shareholding and foundation ownership disclosure."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.derstandard.at/redaktionsstatut",
+          "note": "Member of the Austrian Press Council (Presserat) with transparent inline article correction notes."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.derstandard.at/redaktionsstatut",
+          "note": "Published newsroom statute guaranteeing editorial independence from commercial shareholders."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.derstandard.at/",
+          "note": "Frequently links studies, court decisions, and parliamentary drafts in digital reporting."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "aut.orf",
+      "entity_id": "AUT",
+      "entity_kind": "MediaOutlet",
+      "name": "ORF (Österreichischer Rundfunk)",
+      "ownership_model": "public_service",
+      "website_url": "https://orf.at/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://der.orf.at/unternehmen/transparenz/index.html",
+          "note": "Public-law foundation funded via statutory ORF-Beitrag with published transparency and annual financial reports."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://der.orf.at/unternehmen/gremien/ethikrat/index.html",
+          "note": "Maintains public-service ethics council, audience ombudsman, and statutory right-of-reply procedures."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://der.orf.at/unternehmen/programmauftrag/verhaltenskodex/index.html",
+          "note": "Published ORF Code of Conduct and Redakteursstatut under the Austrian ORF-Gesetz."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://orf.at/",
+          "note": "Science and data pieces cite institutional reports; compact news briefs rarely include direct outbound source links."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "bra.agencia-publica",
+      "entity_id": "BRA",
+      "entity_kind": "MediaOutlet",
+      "name": "Agência Pública",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://apublica.org/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://apublica.org/quem-somos/",
+          "note": "Non-profit investigative journalism agency publishing annual audited financial statements and institutional donors."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://apublica.org/quem-somos/",
+          "note": "IFCN-verified fact-checking unit (Truco) and transparent inline correction notices."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://apublica.org/quem-somos/",
+          "note": "Published editorial independence and Creative Commons republication charter."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://apublica.org/",
+          "note": "Publishes underlying FOIA (LAI) documents, satellite datasets, and primary official filings alongside stories."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "can.cbc",
+      "entity_id": "CAN",
+      "entity_kind": "MediaOutlet",
+      "name": "CBC / Radio-Canada",
+      "ownership_model": "public_service",
+      "website_url": "https://www.cbc.ca/news",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://cbc.radio-canada.ca/en/impact-and-accountability/finances",
+          "note": "Federal Crown corporation publishing audited financial statements and parliamentary appropriations."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.cbc.ca/news/corrections-clarifications-1.5893564",
+          "note": "Dedicated public Corrections & Clarifications ledger plus an independent Ombudsman publishing formal case reviews."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://cbc.radio-canada.ca/en/vision/governance/journalistic-standards-and-practices",
+          "note": "Published Journalistic Standards and Practices (JSP) binding all newsrooms."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.cbc.ca/news",
+          "note": "Frequently links Statistics Canada releases and court rulings in digital reporting."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
       "outlet_id": "che.srf",
       "entity_id": "CHE",
       "entity_kind": "MediaOutlet",
@@ -4580,6 +4735,68 @@
       "audited_at_utc": "2026-12-15T19:50:00Z"
     },
     {
+      "outlet_id": "esp.civio",
+      "entity_id": "ESP",
+      "entity_kind": "MediaOutlet",
+      "name": "Fundación Civio",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://civio.es/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://civio.es/cuentas/",
+          "note": "Independent non-profit foundation publishing audited accounts and every institutional grant down to euro level."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://civio.es/sobre-civio/",
+          "note": "Publishes open methodological corrections and versioned data-audit changelogs."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://civio.es/sobre-civio/",
+          "note": "Published independence charter capping funding concentration and excluding political-party contributions."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://civio.es/el-boe-nuestro-de-cada-dia/",
+          "note": "Every investigation directly links Spain's Official State Gazette (BOE), procurement contracts, and open GitHub datasets."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "esp.rtve",
+      "entity_id": "ESP",
+      "entity_kind": "MediaOutlet",
+      "name": "RTVE Noticias",
+      "ownership_model": "public_service",
+      "website_url": "https://www.rtve.es/noticias/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.rtve.es/corporacion/transparencia/",
+          "note": "State-owned public-service corporation publishing full budgets, contracts, and parliamentary oversight disclosures."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.rtve.es/defensora/",
+          "note": "Dedicated Audience Ombudsperson (Defensora de la Audiencia) with public monthly rectification reports."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://manualdeestilo.rtve.es/",
+          "note": "Comprehensive public Manual de Estilo and statutory newsroom council (Consejo de Informativos)."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.rtve.es/noticias/verificartve/",
+          "note": "VerificaRTVE links primary datasets and decrees; general breaking-news dispatches link selectively."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
       "outlet_id": "fra.lemonde",
       "entity_id": "FRA",
       "entity_kind": "MediaOutlet",
@@ -4609,6 +4826,37 @@
         }
       },
       "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "fra.mediapart",
+      "entity_id": "FRA",
+      "entity_kind": "MediaOutlet",
+      "name": "Mediapart",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://www.mediapart.fr/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.mediapart.fr/qui-sommes-nous",
+          "note": "100% owned by the non-profit Fonds pour une presse libre; funded solely by reader subscriptions with zero advertising."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.mediapart.fr/charte-deontologique",
+          "note": "Publishes timestamped article updates, right-of-reply notices, and annual financial/editorial transparency reports."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.mediapart.fr/charte-deontologique",
+          "note": "Published deontological charter and non-profit governance rules barring sale to commercial groups."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://www.mediapart.fr/",
+          "note": "Investigative reports systematically embed or link primary documents, public filings, and official responses."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
     },
     {
       "outlet_id": "gbr.bbc",
@@ -4673,6 +4921,130 @@
       "audited_at_utc": "2026-12-15T19:50:00Z"
     },
     {
+      "outlet_id": "ind.altnews",
+      "entity_id": "IND",
+      "entity_kind": "MediaOutlet",
+      "name": "Alt News",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://www.altnews.in/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.altnews.in/about/",
+          "note": "Operated by Pravda Media Foundation (Section 8 non-profit) publishing donation policies and institutional transparency notes."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.altnews.in/corrections-policy/",
+          "note": "Published corrections policy documenting error disclosures and updates."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.altnews.in/about/",
+          "note": "Published verification methodology and non-partisan fact-checking charter."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://www.altnews.in/",
+          "note": "Fact-checks systematically include archived source videos, official government circulars, and verifiable references."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "ita.ansa",
+      "entity_id": "ITA",
+      "entity_kind": "MediaOutlet",
+      "name": "ANSA (Agenzia Nazionale Stampa Associata)",
+      "ownership_model": "cooperative_reader_funded",
+      "website_url": "https://www.ansa.it/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.ansa.it/corporate/it/info/chi_siamo.html",
+          "note": "Not-for-profit cooperative owned by member Italian newspaper publishers with published corporate governance."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.ansa.it/sito/static/codice_etico.html",
+          "note": "Bound by Italian Order of Journalists (Ordine dei Giornalisti) statutory rectification and wire-correction rules."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.ansa.it/sito/static/codice_etico.html",
+          "note": "Published ANSA Code of Ethics and fact-checking standards."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.ansa.it/sito/notizie/speciali/factchecking/",
+          "note": "Fact-checking desk cites official bulletins; short wire flashes rely on text attribution."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "jpn.nhk",
+      "entity_id": "JPN",
+      "entity_kind": "MediaOutlet",
+      "name": "NHK (Nippon Hōsō Kyōkai)",
+      "ownership_model": "public_service",
+      "website_url": "https://www3.nhk.or.jp/nhkworld/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.nhk.or.jp/corporateinfo/english/",
+          "note": "Japan's statutory public broadcaster funded via receiving fees with Diet-approved public budgets and annual reports."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.nhk.or.jp/corporateinfo/english/publication/index.html",
+          "note": "Subject to Broadcast Act rectification duties and Broadcasting Ethics & Program Improvement Organization (BPO) review."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.nhk.or.jp/corporateinfo/english/broadcasting/index.html",
+          "note": "Published NHK Broadcast Guidelines under Japan's Broadcast Act."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www3.nhk.or.jp/nhkworld/en/news/",
+          "note": "Cites ministry and Bank of Japan releases reliably, though web articles rarely include direct outbound URLs."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "nld.nos",
+      "entity_id": "NLD",
+      "entity_kind": "MediaOutlet",
+      "name": "NOS Nieuws",
+      "ownership_model": "public_service",
+      "website_url": "https://nos.nl/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://over.nos.nl/organisatie/jaarverslagen/",
+          "note": "Statutory Dutch public-service broadcaster funded via national media budget with published annual reports."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://over.nos.nl/journalistieke-verantwoording/correcties/",
+          "note": "Maintains a public Corrections page and falls under the independent Ombudsman voor de Publieke Omroepen."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://over.nos.nl/journalistieke-verantwoording/stijlboek/",
+          "note": "Publishes the NOS Stijlboek and journalistic accountability guidelines under the Dutch Media Act."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://nos.nl/",
+          "note": "Links parliamentary papers and CBS statistics in explanatory coverage; brief news alerts vary."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
       "outlet_id": "nor.nrk",
       "entity_id": "NOR",
       "entity_kind": "MediaOutlet",
@@ -4702,6 +5074,130 @@
         }
       },
       "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "pol.oko-press",
+      "entity_id": "POL",
+      "entity_kind": "MediaOutlet",
+      "name": "OKO.press",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://oko.press/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://oko.press/o-nas",
+          "note": "Published by non-profit Fundacja Ośrodek Kontroli Obywatelskiej with annual financial reports and reader-donation breakdown."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://oko.press/o-nas",
+          "note": "Publishes explicit error corrections and methodological notes on fact-checks."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://oko.press/o-nas",
+          "note": "Public editorial independence principles separating grant funding from investigative reporting."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://oko.press/",
+          "note": "Investigative and fact-checking reports systematically hyperlink court rulings, statistical tables, and official statutes."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "qat.aljazeera",
+      "entity_id": "QAT",
+      "entity_kind": "MediaOutlet",
+      "name": "Al Jazeera Media Network",
+      "ownership_model": "state_owned",
+      "website_url": "https://www.aljazeera.com/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "partial",
+          "evidence_url": "https://network.aljazeera.net/en/about-us",
+          "note": "Discloses public funding by the State of Qatar, but detailed annual audited budgets are not publicly itemized."
+        },
+        "corrections_policy": {
+          "status": "partial",
+          "evidence_url": "https://network.aljazeera.net/en/about-us/code-of-ethics",
+          "note": "Code of Ethics commits to prompt corrections, though no centralized public corrections archive is indexed."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://network.aljazeera.net/en/about-us/code-of-ethics",
+          "note": "Publishes an editorial Code of Ethics; independent observers note structural sensitivity around domestic Qatari coverage."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.aljazeera.com/",
+          "note": "Data journalism (AJ Labs) cites UN/World Bank datasets; standard news briefs attribute mostly inline."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "swe.svt",
+      "entity_id": "SWE",
+      "entity_kind": "MediaOutlet",
+      "name": "SVT Nyheter",
+      "ownership_model": "public_service",
+      "website_url": "https://www.svt.se/nyheter/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://omoss.svt.se/var-roll/agande-och-finansiering.html",
+          "note": "Owned by an independent public-service foundation (Förvaltningsstiftelsen) funded via earmarked public-service tax."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://omoss.svt.se/sa-gor-vi/rattelser-och-klagomal.html",
+          "note": "Dedicated public corrections notice system plus statutory Granskningsnämnden broadcast oversight."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://omoss.svt.se/var-roll/sandningstillstand.html",
+          "note": "Published broadcasting charter mandating impartiality, factuality, and editorial independence."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.svt.se/nyheter/granskning/",
+          "note": "Investigative and data journalism units link public Swedish registry files; quick updates attribute inline."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "tur.teyit",
+      "entity_id": "TUR",
+      "entity_kind": "MediaOutlet",
+      "name": "Teyit",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://teyit.org/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://teyit.org/en/transparency",
+          "note": "Independent social-enterprise fact-checking organization publishing annual revenue sources and institutional grants."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://teyit.org/en/methodology",
+          "note": "IFCN signatory maintaining a public, timestamped corrections policy and open reader error-reporting form."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://teyit.org/en/principles",
+          "note": "Published non-partisanship, sourcing, and verification methodology charter."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://teyit.org/en/",
+          "note": "Every verification dossier hyperlinks archived primary documents, official statistical releases, and reverse-image records."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
     },
     {
       "outlet_id": "usa.ap",
@@ -4764,6 +5260,37 @@
         }
       },
       "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "zaf.dailymaverick",
+      "entity_id": "ZAF",
+      "entity_kind": "MediaOutlet",
+      "name": "Daily Maverick",
+      "ownership_model": "commercial_private",
+      "website_url": "https://www.dailymaverick.co.za/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.dailymaverick.co.za/about/",
+          "note": "Discloses private company shareholding, reader-membership funding, and philanthropic grants for Scorpio investigative unit."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.dailymaverick.co.za/press-council-code/",
+          "note": "Subscribed to the Press Council of South Africa with binding Press Ombud adjudication and published corrections."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.dailymaverick.co.za/about/",
+          "note": "Published Press Code adherence and investigative editorial firewall."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.dailymaverick.co.za/",
+          "note": "Investigative dossiers frequently embed court affidavits and procurement records; opinion pieces vary."
+        }
+      },
+      "audited_at_utc": "2026-12-17T20:00:00Z"
     }
   ]
 }

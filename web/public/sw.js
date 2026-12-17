@@ -1,5 +1,5 @@
 // Biruni PWA Service Worker — Fresh-Online + Offline-Capable Cache Strategy
-const CACHE_NAME = "biruni-pwa-v7";
+const CACHE_NAME = "biruni-pwa-v8";
 const SCOPE_URL = new URL(self.registration.scope);
 const BASE_PATH = SCOPE_URL.pathname.endsWith("/")
   ? SCOPE_URL.pathname

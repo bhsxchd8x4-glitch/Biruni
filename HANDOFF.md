@@ -2,7 +2,7 @@
 
 > Update before running `/compact` or switching milestones (keep under ~15 lines).
 
-- **Goal:** **Phase 1, 2 & 7-lang i18n LIVE** (`https://bhsxchd8x4-glitch.github.io/Biruni/`, `8f2486a`). **Phase 3 (M3.1–M3.4: Midnight Compact contracts, Bridging Matrix-Factorization, Tier-3 `VerifierPort` & Bridging UI in 7 langs) built locally**; next: commit/push + live check.
+- **Goal:** **Phase 1–3 & 7-lang i18n LIVE** (`https://bhsxchd8x4-glitch.github.io/Biruni/`, `905fc6c`). **UX Expansion & Global Context Data** (10y Sparklines/History, Side-by-Side Compare `?compare=`, Global Rankings + CSV/JSON export, 28 policy goals, 27 media outlets, 18 bridging claims) built locally; next: commit/push + live check.
 - **Done:**
   - **M1.1 (`core/`):** MoonBit 1.0 RC1 codec, `OBL-01`–`OBL-06` scoring/trend engine, 4 presets, ESM/Wasm bridge + pre-indexed `compute_map_scores` fast path (`< 16 ms`), verifier **ACCEPT**.
   - **M1.2 (`packages/schema/`, `pipeline/`, `data/`, `.github/workflows/`):** Zod v4 (`^4.6.6`, 0 high CVEs, 16/16), 13 fixtures, offline ETL (14/14), `data/world_data.json` (218 entities, 1,825 claims), `data/countries.geojson` (171 features), `data/manifest.json`, verifier **ACCEPT**.
@@ -13,6 +13,7 @@
   - **M2.2 (`WP-2.2a`–`WP-2.2c`, pushed `2ab780e` & LIVE):** Hardened Wikidata SPARQL (`BestRank`, `pq:P582`, `wdt:P570`, `en,mul`) + 10 policy milestones (`data/policy_context.json`), `Policy & Context` tab verified live; verifier **ACCEPT**.
   - **M2.3 + M2.4 (`e8d1e89` & LIVE):** RSF 5-context (`178` countries) + `10` audited `MediaOutlet` disclosures (`data/media_context.json`), `Media & Press` drawer tab verified live, weekly `update-data.yml`; verifier **ACCEPT**.
   - **i18n (`9529c1a` + `c22caeb` + `8f2486a`, LIVE):** 7 languages (`EN`, `DE`, `FR`, `ES`, `AR` full RTL, `PT`, `TR`), `Intl.DisplayNames` (~220 countries), multilingual search, `?lang=` URL sync.
-  - **Phase 3 (M3.1–M3.4, uncommitted, `docs/phase3-spec.md`):** `@biruni/schema` ZK/Bridging schemas (28/28), deterministic `biruni-bridging-mf-v1` engine + anti-brigading tests (29/29) + `data/bridging_claims.json` & `data/zk_attestations.json`, `@biruni/contracts` (`bridging_vote.compact`, `threshold_attestation.compact`, `DustSponsorRelay`, `MidnightIndexerClient`, 5/5), Tier-3 `VerifierPort` + Bridging Media UI & local ZK nullifier preview across all 7 languages.
-- **Next:** Commit & push Phase 3 on user Go (auto-deploys to GitHub Pages + runs CI), verify Tier 3 modal + Bridging Media Consensus live (LTR + AR RTL); later connect live Midnight Preview/Preprod indexer + NIGHT-backed DUST sponsor relay.
+  - **Phase 3 (M3.1–M3.4, pushed `d112549` + `905fc6c`, LIVE):** `@biruni/schema` ZK/Bridging schemas (28/28), deterministic `biruni-bridging-mf-v1` engine, `@biruni/contracts` (5/5), Tier-3 `VerifierPort` + Bridging UI across 7 langs.
+  - **UX & Data Expansion (uncommitted):** Context data expanded to 28 policy goals (all 4 domains, 24 countries), 27 audited media outlets (20 countries), 18 bridging claims (13 countries, 29/29 pipeline tests); frontend adds 10y `SparklineChart` history in `CountryDrawer`, 3-country `CompareModal` (`?compare=`), and `RankingsModal` with reproducible CSV/JSON export + all 218 snapshot entities searchable across all 7 languages (`sw.js` v8).
+- **Next:** Commit & push UX + Context Data expansion on user Go (auto-deploys to GitHub Pages + runs CI); later connect live Midnight Preview/Preprod indexer + NIGHT-backed DUST sponsor relay.
 - **Never:** Never add scoring math in TS/Svelte; never weaken tests or proof predicates.

@@ -15,15 +15,18 @@
     type SelectedCountry,
   } from "./lib/map/controller";
   import {
+    MAX_COMPARE_COUNTRIES,
     parsePerspectiveFromUrl,
     serializePerspectiveToSearch,
   } from "./lib/state/url-sync";
   import AttributionModal from "./lib/components/AttributionModal.svelte";
+  import CompareModal from "./lib/components/CompareModal.svelte";
   import ControlBar from "./lib/components/ControlBar.svelte";
   import CountryDrawer from "./lib/components/CountryDrawer.svelte";
   import HoverCard from "./lib/components/HoverCard.svelte";
   import HowItWorksModal from "./lib/components/HowItWorksModal.svelte";
   import MapLegend from "./lib/components/MapLegend.svelte";
+  import RankingsModal from "./lib/components/RankingsModal.svelte";
   import TopBar from "./lib/components/TopBar.svelte";
   import WeightsPanel from "./lib/components/WeightsPanel.svelte";
 
@@ -50,6 +53,9 @@
   let weightsOpen = $state<boolean>(false);
   let attributionOpen = $state<boolean>(false);
   let guideOpen = $state<boolean>(false);
+  let compareOpen = $state<boolean>(false);
+  let rankingsOpen = $state<boolean>(false);
+  let compareIds = $state<string[]>([]);
   let shareCopied = $state<boolean>(false);
   let isOffline = $state<boolean>(
     typeof navigator !== "undefined" ? !navigator.onLine : false,
@@ -121,15 +127,41 @@
     return loadedData.bridgingClaims.claims.filter((c) => c.entity_id === selected?.id);
   });
 
+  const selectedHistory = $derived.by(() => {
+    if (!selected || !loadedData) return null;
+    return loadedData.entityHistories.get(selected.id) ?? null;
+  });
+
+  const compareDetailsById = $derived.by(() => {
+    const map = new Map<string, ScoreOutcome>();
+    if (!compareOpen || !activeProfile || compareIds.length === 0) return map;
+    const profileJson = JSON.stringify(activeProfile);
+    for (const id of compareIds) {
+      map.set(id, bridge.compute_entity_detail(id, profileJson));
+    }
+    return map;
+  });
+
   const searchableCountries = $derived.by(() => {
     if (!loadedData) return [] as SelectedCountry[];
-    return loadedData.countriesGeoJson.features
-      .map((f) => ({
+    const byId = new Map<string, SelectedCountry>();
+    for (const f of loadedData.countriesGeoJson.features) {
+      byId.set(f.properties.id, {
         id: f.properties.id,
         name: f.properties.name,
         region: f.properties.region,
-      }))
-      .sort((a, b) => a.name.localeCompare(b.name));
+      });
+    }
+    for (const ent of loadedData.snapshotEntities) {
+      if (!byId.has(ent.id)) {
+        byId.set(ent.id, {
+          id: ent.id,
+          name: ent.name,
+          region: ent.region,
+        });
+      }
+    }
+    return Array.from(byId.values()).sort((a, b) => a.name.localeCompare(b.name));
   });
 
   let controllerRef: BiruniMapController | null = null;
@@ -147,11 +179,19 @@
 
   function findCountryById(data: LoadedBiruniData, id: string): SelectedCountry | null {
     const match = data.countriesGeoJson.features.find((f) => f.properties.id === id);
-    if (!match) return null;
+    if (match) {
+      return {
+        id: match.properties.id,
+        name: match.properties.name,
+        region: match.properties.region,
+      };
+    }
+    const snap = data.snapshotEntities.find((e) => e.id === id);
+    if (!snap) return null;
     return {
-      id: match.properties.id,
-      name: match.properties.name,
-      region: match.properties.region,
+      id: snap.id,
+      name: snap.name,
+      region: snap.region,
     };
   }
 
@@ -163,6 +203,7 @@
       loadedData.presets,
       selected?.id ?? null,
       i18n.locale,
+      compareIds,
     );
     const apply = () => {
       if (window.location.search === targetSearch) return;
@@ -213,6 +254,12 @@
     const focusCountry = parsed.focusId ? findCountryById(data, parsed.focusId) : null;
     selected = focusCountry;
     controllerRef?.setSelectedCountry(focusCountry?.id ?? null);
+
+    const validCompareIds = parsed.compareIds.filter((id) => findCountryById(data, id) !== null);
+    compareIds = validCompareIds;
+    if (validCompareIds.length > 0) {
+      compareOpen = true;
+    }
 
     const profileJson = JSON.stringify(parsed.profile);
     const t0 = performance.now();
@@ -424,6 +471,39 @@
     syncUrl(true);
   }
 
+  function handleToggleCompare(id: string): void {
+    if (compareIds.includes(id)) {
+      compareIds = compareIds.filter((x) => x !== id);
+    } else if (compareIds.length < MAX_COMPARE_COUNTRIES) {
+      compareIds = [...compareIds, id];
+    }
+    syncUrl(true);
+  }
+
+  function handleAddCompare(id: string): void {
+    if (compareIds.includes(id) || compareIds.length >= MAX_COMPARE_COUNTRIES) return;
+    compareIds = [...compareIds, id];
+    syncUrl(true);
+  }
+
+  function handleRemoveCompare(id: string): void {
+    compareIds = compareIds.filter((x) => x !== id);
+    syncUrl(true);
+  }
+
+  function handleClearCompare(): void {
+    compareIds = [];
+    syncUrl(true);
+  }
+
+  function handleApplyQuickCompare(ids: readonly string[]): void {
+    if (!loadedData) return;
+    compareIds = ids
+      .filter((id) => findCountryById(loadedData!, id) !== null)
+      .slice(0, MAX_COMPARE_COUNTRIES);
+    syncUrl(true);
+  }
+
   function clearSelection(): void {
     selected = null;
     selectedDetail = null;
@@ -433,7 +513,11 @@
 
   function handleWindowKeydown(e: KeyboardEvent): void {
     if (e.key === "Escape") {
-      if (guideOpen) {
+      if (compareOpen) {
+        compareOpen = false;
+      } else if (rankingsOpen) {
+        rankingsOpen = false;
+      } else if (guideOpen) {
         guideOpen = false;
       } else if (attributionOpen) {
         attributionOpen = false;
@@ -504,12 +588,23 @@
       normalization={activeProfile.normalization}
       aggregation={activeProfile.aggregation}
       {weightsOpen}
+      compareCount={compareIds.length}
+      {compareOpen}
+      {rankingsOpen}
       {lastComputeMs}
       onSelectPreset={handleSelectPreset}
       onChangeNormalization={handleChangeNormalization}
       onChangeAggregation={handleChangeAggregation}
       onToggleWeights={() => {
         weightsOpen = !weightsOpen;
+      }}
+      onOpenCompare={() => {
+        rankingsOpen = false;
+        compareOpen = true;
+      }}
+      onOpenRankings={() => {
+        compareOpen = false;
+        rankingsOpen = true;
       }}
       onShareLink={handleShareLink}
       {shareCopied}
@@ -555,6 +650,7 @@
         region={selected.region}
         outcome={selectedDetail}
         indicators={loadedData.indicators}
+        entityHistory={selectedHistory}
         politicalContext={selectedPoliticalContext}
         policyGoals={selectedPolicyGoals}
         mediaContext={selectedMediaContext}
@@ -562,6 +658,11 @@
         bridgingClaims={selectedBridgingClaims}
         normalization={activeProfile.normalization}
         aggregation={activeProfile.aggregation}
+        isCompared={compareIds.includes(selected.id)}
+        compareFull={compareIds.length >= MAX_COMPARE_COUNTRIES}
+        onToggleCompare={() => {
+          if (selected) handleToggleCompare(selected.id);
+        }}
         onClose={clearSelection}
         onShareFocus={handleShareLink}
         {shareCopied}
@@ -597,6 +698,46 @@
       <HowItWorksModal
         onClose={() => {
           guideOpen = false;
+        }}
+      />
+    {/if}
+
+    {#if compareOpen}
+      <CompareModal
+        {compareIds}
+        countries={searchableCountries}
+        detailsById={compareDetailsById}
+        indicators={loadedData.indicators}
+        entityHistories={loadedData.entityHistories}
+        mediaCountries={loadedData.mediaContext?.countries ?? []}
+        mediaOutlets={loadedData.mediaContext?.outlets ?? []}
+        policyGoals={loadedData.policyContext?.goals ?? []}
+        normalization={activeProfile.normalization}
+        {shareCopied}
+        onAddCountry={handleAddCompare}
+        onRemoveCountry={handleRemoveCompare}
+        onClearAll={handleClearCompare}
+        onApplyQuickSet={handleApplyQuickCompare}
+        onFocusCountry={handleSelectFromSearch}
+        onShareLink={handleShareLink}
+        onClose={() => {
+          compareOpen = false;
+        }}
+      />
+    {/if}
+
+    {#if rankingsOpen}
+      <RankingsModal
+        countries={searchableCountries}
+        {outcomeById}
+        profile={activeProfile}
+        snapshotId={loadedData.manifest.snapshot_id}
+        worldDataSha256={loadedData.manifest.artifacts.world_data.sha256}
+        {compareIds}
+        onToggleCompare={handleToggleCompare}
+        onSelectCountry={handleSelectFromSearch}
+        onClose={() => {
+          rankingsOpen = false;
         }}
       />
     {/if}

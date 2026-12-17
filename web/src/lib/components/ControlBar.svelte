@@ -9,11 +9,16 @@
     normalization: NormalizationMode;
     aggregation: AggregationMode;
     weightsOpen: boolean;
+    compareCount: number;
+    compareOpen: boolean;
+    rankingsOpen: boolean;
     lastComputeMs: number | null;
     onSelectPreset: (presetId: string) => void;
     onChangeNormalization: (mode: NormalizationMode) => void;
     onChangeAggregation: (agg: AggregationMode) => void;
     onToggleWeights: () => void;
+    onOpenCompare: () => void;
+    onOpenRankings: () => void;
     onShareLink: () => void;
     shareCopied: boolean;
   }
@@ -25,11 +30,16 @@
     normalization,
     aggregation,
     weightsOpen,
+    compareCount,
+    compareOpen,
+    rankingsOpen,
     lastComputeMs,
     onSelectPreset,
     onChangeNormalization,
     onChangeAggregation,
     onToggleWeights,
+    onOpenCompare,
+    onOpenRankings,
     onShareLink,
     shareCopied,
   }: Props = $props();
@@ -122,6 +132,29 @@
 
     <button
       type="button"
+      class="action-btn"
+      class:active={compareOpen}
+      title={i18n.m.controls.compareTitle}
+      onclick={onOpenCompare}
+    >
+      <span>{i18n.m.controls.compare}</span>
+      {#if compareCount > 0}
+        <span class="badge-custom" dir="ltr">{compareCount}</span>
+      {/if}
+    </button>
+
+    <button
+      type="button"
+      class="action-btn"
+      class:active={rankingsOpen}
+      title={i18n.m.controls.rankingsTitle}
+      onclick={onOpenRankings}
+    >
+      <span>{i18n.m.controls.rankings}</span>
+    </button>
+
+    <button
+      type="button"
       class="action-btn share-btn"
       class:copied={shareCopied}
       title={i18n.m.controls.shareTitle}
@@ -151,8 +184,9 @@
     width: fit-content;
     max-width: calc(100vw - 32px);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 6px 10px;
     padding: 7px 10px;
     border-radius: var(--radius-md);
   }
@@ -353,9 +387,19 @@
 
     .modes-group {
       width: 100%;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 5px;
       flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .modes-group::-webkit-scrollbar {
+      display: none;
+    }
+
+    .modes-group > * {
+      flex-shrink: 0;
     }
 
     .seg-btn {

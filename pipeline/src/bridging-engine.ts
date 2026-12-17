@@ -432,6 +432,126 @@ export const REFERENCE_BRIDGING_SEEDS: readonly BridgingClaimSeed[] = [
     published_date: "2025-01-29",
     verification_mode: "reference_simulation",
   },
+  {
+    claim_id: "claim-aut-hydro-solar-share-2024",
+    entity_id: "AUT",
+    outlet_id: "aut.orf",
+    article_title: "Austria's renewable electricity balance reaches record high on hydro and PV",
+    claim_summary:
+      "E-Control official electricity statistics confirm hydropower and rooftop solar pushed domestic renewable output past 85% of net demand.",
+    article_url: "https://orf.at/",
+    primary_evidence_url: "https://www.e-control.at/statistik/e-statistik",
+    published_date: "2025-01-16",
+    verification_mode: "reference_simulation",
+  },
+  {
+    claim_id: "claim-che-netzero-referendum-spending",
+    entity_id: "CHE",
+    outlet_id: "che.srf",
+    article_title: "Swiss Climate Act heating-replacement subsidy uptake exceeds first-year forecast",
+    claim_summary:
+      "FOEN/BFE federal monitoring confirms cantonal heat-pump replacement applications outpaced initial 2025 budget projections.",
+    article_url: "https://www.srf.ch/news/schweiz",
+    primary_evidence_url: "https://www.bafu.admin.ch/bafu/en/home/topics/climate.html",
+    published_date: "2025-02-05",
+    verification_mode: "reference_simulation",
+  },
+  {
+    claim_id: "claim-nor-ev-registration-share-2024",
+    entity_id: "NOR",
+    outlet_id: "nor.nrk",
+    article_title: "Battery-electric vehicles surpass 88% of new passenger car registrations in Norway",
+    claim_summary:
+      "Statistics Norway (SSB) and OFV vehicle registry data confirm zero-emission cars accounted for 88.9% of new registrations in 2024.",
+    article_url: "https://www.nrk.no/klima/",
+    primary_evidence_url: "https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/bilparken",
+    published_date: "2025-01-03",
+    verification_mode: "reference_simulation",
+  },
+  {
+    claim_id: "claim-esp-renewable-grid-record-2024",
+    entity_id: "ESP",
+    outlet_id: "esp.rtve",
+    article_title: "Renewables generate 56.8% of Spain's electricity in 2024",
+    claim_summary:
+      "Red Eléctrica (REE) primary grid ledger verifies wind and solar led Spain to its highest annual renewable electricity share on record.",
+    article_url: "https://www.rtve.es/noticias/",
+    primary_evidence_url: "https://www.ree.es/en/datos/toddatos",
+    published_date: "2025-01-10",
+    verification_mode: "reference_simulation",
+  },
+  {
+    claim_id: "claim-esp-public-procurement-transparency",
+    entity_id: "ESP",
+    outlet_id: "esp.civio",
+    article_title: "Emergency contract exemptions persist in municipal procurement filings",
+    claim_summary:
+      "Civio audit of BOE procurement records documents ongoing reliance on negotiated no-bid procedures across selected regional tenders.",
+    article_url: "https://civio.es/",
+    primary_evidence_url: "https://www.boe.es/",
+    published_date: "2025-01-27",
+    verification_mode: "reference_simulation",
+  },
+  {
+    claim_id: "claim-bra-amazon-prodes-2024",
+    entity_id: "BRA",
+    outlet_id: "bra.agencia-publica",
+    article_title: "INPE satellite data confirms 30.6% drop in Amazon deforestation in 2024",
+    claim_summary:
+      "INPE PRODES primary satellite series verifies a nine-year low in Amazon forest loss, while Cerrado biome clearing remained elevated.",
+    article_url: "https://apublica.org/",
+    primary_evidence_url: "https://www.gov.br/inpe/pt-br",
+    published_date: "2024-11-08",
+    verification_mode: "reference_simulation",
+  },
+  {
+    claim_id: "claim-tur-cpi-methodology-debate",
+    entity_id: "TUR",
+    outlet_id: "tur.teyit",
+    article_title: "Why official TurkStat CPI and independent inflation baskets diverge",
+    claim_summary:
+      "Teyit primary breakdown explains basket-weight differences between TurkStat official CPI tables and independent academic price indices.",
+    article_url: "https://teyit.org/en/",
+    primary_evidence_url: "https://data.tuik.gov.tr/",
+    published_date: "2025-02-04",
+    verification_mode: "reference_simulation",
+  },
+  {
+    claim_id: "claim-jpn-wage-inflation-gap-2024",
+    entity_id: "JPN",
+    outlet_id: "jpn.nhk",
+    article_title: "Nominal wage increases lag core inflation in annual Japanese labor survey",
+    claim_summary:
+      "Ministry of Health, Labour and Welfare monthly labour statistics show nominal base-pay gains rose at a 30-year high while real wages stayed near flat.",
+    article_url: "https://www3.nhk.or.jp/nhkworld/en/news/",
+    primary_evidence_url: "https://www.stat.go.jp/english/",
+    published_date: "2025-02-06",
+    verification_mode: "reference_simulation",
+  },
+  {
+    claim_id: "claim-can-housing-starts-population-debate",
+    entity_id: "CAN",
+    outlet_id: "can.cbc",
+    article_title: "Competing drivers of Canada's urban rental affordability squeeze",
+    claim_summary:
+      "Policy analysts debate the relative weight of zoning constraints, financing rates, and temporary-resident inflows in CMHC housing data.",
+    article_url: "https://www.cbc.ca/news",
+    primary_evidence_url: "https://www.statcan.gc.ca/en/start",
+    published_date: "2025-01-21",
+    verification_mode: "reference_simulation",
+  },
+  {
+    claim_id: "claim-aus-rooftop-solar-negative-prices",
+    entity_id: "AUS",
+    outlet_id: "aus.abc",
+    article_title: "Midday rooftop solar output drives record negative wholesale price intervals",
+    claim_summary:
+      "AEMO Quarterly Energy Dynamics report verifies a surge in zero or negative midday wholesale electricity intervals across the NEM.",
+    article_url: "https://www.abc.net.au/news",
+    primary_evidence_url: "https://aemo.com.au/",
+    published_date: "2025-01-30",
+    verification_mode: "reference_simulation",
+  },
 ];
 
 function makeReferenceVotes(): BridgingVoteInput[] {
@@ -446,7 +566,7 @@ function makeReferenceVotes(): BridgingVoteInput[] {
   };
 
   // Two distinct latent camps (8 voters Camp A, 8 voters Camp B) established via
-  // two polarized reference topics so the matrix factorization separates camps cleanly.
+  // polarized reference topics so the matrix factorization separates camps cleanly.
   const campA = Array.from({ length: 8 }, (_, i) => `cohort-a-${String(i + 1).padStart(2, "0")}`);
   const campB = Array.from({ length: 8 }, (_, i) => `cohort-b-${String(i + 1).padStart(2, "0")}`);
 
@@ -458,6 +578,10 @@ function makeReferenceVotes(): BridgingVoteInput[] {
   for (const v of campA) pushVote(v, "claim-usa-tariff-growth-debate", "disputed");
   for (const v of campB) pushVote(v, "claim-usa-tariff-growth-debate", "helpful");
 
+  // Polarized Claim 3 (Camp A helpful, Camp B disputed) -> polarized_no_consensus
+  for (const v of campA) pushVote(v, "claim-can-housing-starts-population-debate", "helpful");
+  for (const v of campB) pushVote(v, "claim-can-housing-starts-population-debate", "disputed");
+
   // Cross-partisan bridging helpful claims (both camps corroborate primary evidence;
   // isolated dissent rotates across individual voters rather than forming a correlated bloc)
   const helpfulClaims = [
@@ -466,6 +590,15 @@ function makeReferenceVotes(): BridgingVoteInput[] {
     "claim-fra-nuclear-grid-exports",
     "claim-gbr-nhs-waiting-list-trend",
     "claim-usa-cpi-shelter-component",
+    "claim-aut-hydro-solar-share-2024",
+    "claim-che-netzero-referendum-spending",
+    "claim-nor-ev-registration-share-2024",
+    "claim-esp-renewable-grid-record-2024",
+    "claim-esp-public-procurement-transparency",
+    "claim-bra-amazon-prodes-2024",
+    "claim-tur-cpi-methodology-debate",
+    "claim-jpn-wage-inflation-gap-2024",
+    "claim-aus-rooftop-solar-negative-prices",
   ];
   helpfulClaims.forEach((claimId, claimIdx) => {
     campA.forEach((v, idx) =>

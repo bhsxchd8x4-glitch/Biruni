@@ -6,6 +6,7 @@ import {
   PolicyContextSnapshotSchema,
   type BridgingClaimsBundle,
   type CoreBridge,
+  type HistoricalPoint,
   type IndicatorSpec,
   type Manifest,
   type MediaContextSnapshot,
@@ -32,6 +33,14 @@ export interface CountryFeatureProperties {
 
 export type CountriesGeoJson = FeatureCollection<Geometry, CountryFeatureProperties>;
 
+export type EntityHistoryIndex = Map<string, Map<string, HistoricalPoint[]>>;
+
+export interface SnapshotEntityMeta {
+  id: string;
+  name: string;
+  region: string;
+}
+
 export interface LoadedBiruniData {
   manifest: Manifest;
   summary: SnapshotSummary;
@@ -41,6 +50,8 @@ export interface LoadedBiruniData {
   mediaContext: MediaContextSnapshot | null;
   bridgingClaims: BridgingClaimsBundle | null;
   indicators: IndicatorSpec[];
+  entityHistories: EntityHistoryIndex;
+  snapshotEntities: SnapshotEntityMeta[];
   countriesGeoJson: CountriesGeoJson;
   presets: WeightProfile[];
 }
@@ -76,12 +87,63 @@ function parseCountriesGeoJson(rawText: string): CountriesGeoJson {
   return parsed as CountriesGeoJson;
 }
 
-function extractIndicators(snapshotText: string): IndicatorSpec[] {
+function extractSnapshotVisualData(snapshotText: string): {
+  indicators: IndicatorSpec[];
+  entityHistories: EntityHistoryIndex;
+  snapshotEntities: SnapshotEntityMeta[];
+} {
   const parsed: unknown = JSON.parse(snapshotText);
   if (!parsed || typeof parsed !== "object" || !Array.isArray((parsed as { indicators?: unknown }).indicators)) {
     throw new Error("Invalid world_data.json: missing indicators array.");
   }
-  return IndicatorSpecSchema.array().parse((parsed as { indicators: unknown[] }).indicators);
+  const indicators = IndicatorSpecSchema.array().parse((parsed as { indicators: unknown[] }).indicators);
+  const entityHistories: EntityHistoryIndex = new Map();
+  const snapshotEntities: SnapshotEntityMeta[] = [];
+  const rawEntities = (parsed as { entities?: unknown }).entities;
+  if (Array.isArray(rawEntities)) {
+    for (const ent of rawEntities) {
+      if (!ent || typeof ent !== "object") continue;
+      const entityId = (ent as { id?: unknown }).id;
+      const entityName = (ent as { name?: unknown }).name;
+      const entityRegion = (ent as { region?: unknown }).region;
+      const claims = (ent as { claims?: unknown }).claims;
+      if (typeof entityId !== "string") continue;
+      snapshotEntities.push({
+        id: entityId,
+        name: typeof entityName === "string" && entityName.length > 0 ? entityName : entityId,
+        region: typeof entityRegion === "string" ? entityRegion : "",
+      });
+      if (!Array.isArray(claims)) continue;
+      const indMap = new Map<string, HistoricalPoint[]>();
+      for (const claim of claims) {
+        if (!claim || typeof claim !== "object") continue;
+        const indId = (claim as { indicator_id?: unknown }).indicator_id;
+        const history = (claim as { history?: unknown }).history;
+        if (typeof indId !== "string" || !Array.isArray(history)) continue;
+        const cleanPoints: HistoricalPoint[] = [];
+        for (const pt of history) {
+          if (
+            pt &&
+            typeof pt === "object" &&
+            typeof (pt as { year?: unknown }).year === "number" &&
+            typeof (pt as { value?: unknown }).value === "number" &&
+            Number.isFinite((pt as { value: number }).value)
+          ) {
+            cleanPoints.push({
+              year: (pt as { year: number }).year,
+              value: (pt as { value: number }).value,
+            });
+          }
+        }
+        cleanPoints.sort((a, b) => a.year - b.year);
+        if (cleanPoints.length > 0) {
+          indMap.set(indId, cleanPoints);
+        }
+      }
+      entityHistories.set(entityId, indMap);
+    }
+  }
+  return { indicators, entityHistories, snapshotEntities };
 }
 
 function defaultDataBasePath(): string {
@@ -123,7 +185,7 @@ export async function bootBiruniSnapshot(
 
   const manifest = ManifestSchema.parse(JSON.parse(manifestText));
   const countriesGeoJson = parseCountriesGeoJson(geoJsonText);
-  const indicators = extractIndicators(snapshotText);
+  const { indicators, entityHistories, snapshotEntities } = extractSnapshotVisualData(snapshotText);
   const policyContext = policyContextText
     ? PolicyContextSnapshotSchema.parse(JSON.parse(policyContextText))
     : null;
@@ -164,6 +226,8 @@ export async function bootBiruniSnapshot(
     mediaContext,
     bridgingClaims,
     indicators,
+    entityHistories,
+    snapshotEntities,
     countriesGeoJson,
     presets,
   };
