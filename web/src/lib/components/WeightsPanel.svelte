@@ -155,8 +155,9 @@
 
   .panel-head {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 8px;
     padding: 11px 13px;
     border-bottom: 1px solid var(--border-subtle);
@@ -165,8 +166,9 @@
 
   .head-left {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
     min-width: 0;
   }
 
@@ -176,6 +178,7 @@
     font-weight: 600;
     color: var(--text-primary);
     letter-spacing: 0.02em;
+    line-height: 1.25;
   }
 
   .compute-tag {
