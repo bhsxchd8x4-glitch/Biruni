@@ -82,10 +82,11 @@ jobs:
           pnpm --filter @biruni/contracts typecheck
           pnpm --filter @biruni/contracts test
 
-      - name: Verify @biruni/web (when scaffolded)
+      - name: Verify @biruni/web (check, tests, build)
         run: |
           if [ -f web/package.json ]; then
             pnpm --filter @biruni/web check
+            pnpm --filter @biruni/web test
             pnpm --filter @biruni/web build
           else
             echo "web/ not scaffolded yet — skipping web gate"

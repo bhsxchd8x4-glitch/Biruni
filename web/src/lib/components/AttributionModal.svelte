@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Manifest } from "@biruni/schema";
   import { fade, fly } from "svelte/transition";
+  import { trapModalFocus } from "../a11y/modal-focus";
   import type {
     BrowserAttestationStatus,
     BrowserZkAttestationStatus,
@@ -103,6 +104,8 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="attribution-modal-title"
+    tabindex="-1"
+    use:trapModalFocus
     transition:fly={{ y: 12, duration: 160 }}
   >
     <header class="modal-head">

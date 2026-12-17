@@ -12,6 +12,7 @@
     TrendDirection,
   } from "@biruni/schema";
   import { fade } from "svelte/transition";
+  import { trapModalFocus } from "../a11y/modal-focus";
   import type { EntityHistoryIndex } from "../core/snapshot-loader";
   import { i18n } from "../i18n/store.svelte";
   import type { SelectedCountry } from "../map/controller";
@@ -229,6 +230,8 @@
     role="dialog"
     aria-modal="true"
     aria-label={i18n.m.compare.dialogAria}
+    tabindex="-1"
+    use:trapModalFocus
   >
     <header class="modal-head">
       <div>

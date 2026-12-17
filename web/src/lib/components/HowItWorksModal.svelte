@@ -1,5 +1,6 @@
 <script lang="ts">
   import { fade, fly } from "svelte/transition";
+  import { trapModalFocus } from "../a11y/modal-focus";
   import { i18n } from "../i18n/store.svelte";
 
   interface Props {
@@ -21,6 +22,8 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="guide-modal-title"
+    tabindex="-1"
+    use:trapModalFocus
     transition:fly={{ y: 12, duration: 160 }}
   >
     <header class="modal-head">

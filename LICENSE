@@ -1,0 +1,24 @@
+# Biruni Dual-Layer Open-Source License
+
+Biruni is open-source software licensed under a dual-layer model as specified in
+`docs/product-and-economics.md` (§3):
+
+1. **Core Engine, Schemas, ETL Pipeline, Contracts & Documentation — MIT License**
+   - Applies to: `core/`, `packages/schema/`, `pipeline/`, `contracts/`, `docs/`, `.agents/`
+   - SPDX Identifier: `MIT`
+   - Full text: `LICENSES/MIT.txt` (and per-package `LICENSE` files)
+
+2. **Web Application Frontend — GNU Affero General Public License v3.0 or later**
+   - Applies to: `web/` (excluding the compiled MoonBit core artifact in `web/vendor/biruni-core/`, which remains MIT-licensed)
+   - SPDX Identifier: `AGPL-3.0-or-later`
+   - Full text: `LICENSES/AGPL-3.0.txt` (notice in `web/LICENSE`)
+
+3. **Published Data Snapshots & Cartography (`data/`)**
+   - Generated data files retain the respective open licenses of their upstream primary sources,
+     as recorded in `data/manifest.json` and `docs/data-sources.md`:
+     - World Bank WDI & Data360 (RSF): CC-BY-4.0
+     - Our World in Data (CO2): CC-BY-4.0
+     - World Health Organization (WHO GHO): CC-BY-3.0 IGO
+     - V-Dem Institute: CC-BY-SA-4.0
+     - Wikidata Political Context: CC0 1.0 Public Domain Dedication
+     - Natural Earth 1:110m Admin 0 Boundaries: Public Domain

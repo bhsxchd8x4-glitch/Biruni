@@ -2,7 +2,7 @@
 
 > Update before running `/compact` or switching milestones (keep under ~15 lines).
 
-- **Goal:** **Phase 1–3 & 7-lang i18n LIVE** (`https://bhsxchd8x4-glitch.github.io/Biruni/`, `905fc6c`). **UX Expansion & Global Context Data** (10y Sparklines/History, Side-by-Side Compare `?compare=`, Global Rankings + CSV/JSON export, 28 policy goals, 27 media outlets, 18 bridging claims) built locally; next: commit/push + live check.
+- **Goal:** **Phase 1–3, 7-lang i18n, UX & Context Data LIVE** (`https://bhsxchd8x4-glitch.github.io/Biruni/`, `75be1d9`). **Release & Quality Package** (production `README.md`, dual `MIT`/`AGPL-3.0-or-later` licenses, `CONTRIBUTING.md`, `SECURITY.md`, Open Graph `og-card.jpg`, 11/11 `@biruni/web` test suite wired into CI, modal focus trap & `aria-sort` a11y) built locally; next: commit/push.
 - **Done:**
   - **M1.1 (`core/`):** MoonBit 1.0 RC1 codec, `OBL-01`–`OBL-06` scoring/trend engine, 4 presets, ESM/Wasm bridge + pre-indexed `compute_map_scores` fast path (`< 16 ms`), verifier **ACCEPT**.
   - **M1.2 (`packages/schema/`, `pipeline/`, `data/`, `.github/workflows/`):** Zod v4 (`^4.6.6`, 0 high CVEs, 16/16), 13 fixtures, offline ETL (14/14), `data/world_data.json` (218 entities, 1,825 claims), `data/countries.geojson` (171 features), `data/manifest.json`, verifier **ACCEPT**.
@@ -14,6 +14,7 @@
   - **M2.3 + M2.4 (`e8d1e89` & LIVE):** RSF 5-context (`178` countries) + `10` audited `MediaOutlet` disclosures (`data/media_context.json`), `Media & Press` drawer tab verified live, weekly `update-data.yml`; verifier **ACCEPT**.
   - **i18n (`9529c1a` + `c22caeb` + `8f2486a`, LIVE):** 7 languages (`EN`, `DE`, `FR`, `ES`, `AR` full RTL, `PT`, `TR`), `Intl.DisplayNames` (~220 countries), multilingual search, `?lang=` URL sync.
   - **Phase 3 (M3.1–M3.4, pushed `d112549` + `905fc6c`, LIVE):** `@biruni/schema` ZK/Bridging schemas (28/28), deterministic `biruni-bridging-mf-v1` engine, `@biruni/contracts` (5/5), Tier-3 `VerifierPort` + Bridging UI across 7 langs.
-  - **UX & Data Expansion (uncommitted):** Context data expanded to 28 policy goals (all 4 domains, 24 countries), 27 audited media outlets (20 countries), 18 bridging claims (13 countries, 29/29 pipeline tests); frontend adds 10y `SparklineChart` history in `CountryDrawer`, 3-country `CompareModal` (`?compare=`), and `RankingsModal` with reproducible CSV/JSON export + all 218 snapshot entities searchable across all 7 languages (`sw.js` v8).
-- **Next:** Commit & push UX + Context Data expansion on user Go (auto-deploys to GitHub Pages + runs CI); later connect live Midnight Preview/Preprod indexer + NIGHT-backed DUST sponsor relay.
+  - **UX & Data Expansion (pushed `f38f5b6` + `75be1d9`, LIVE):** 28 policy goals (4 domains, 24 countries), 27 audited media outlets (20 countries), 18 bridging claims (13 countries); 10y `SparklineChart`, 3-country `CompareModal` (`?compare=`), `RankingsModal` (CSV/JSON export), all 218 snapshot entities searchable (`sw.js` v8).
+  - **Release & Quality Package (uncommitted):** Production `README.md`, dual licenses (`MIT` core/schema/pipeline/contracts + `AGPL-3.0-or-later` web), `CONTRIBUTING.md`, `SECURITY.md`, `web/public/og-card.jpg` + OG/Twitter meta tags, `@biruni/web` test suite (`web/test/`, 11/11 pass) wired into `.github/workflows/ci.yml`, `trapModalFocus` & `aria-sort` a11y.
+- **Next:** Commit & push Release & Quality Package on user Go; later connect live Midnight Preview/Preprod indexer + NIGHT-backed DUST sponsor relay (requires user testnet wallet/VPS).
 - **Never:** Never add scoring math in TS/Svelte; never weaken tests or proof predicates.

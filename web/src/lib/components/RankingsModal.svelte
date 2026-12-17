@@ -7,6 +7,7 @@
     WeightProfile,
   } from "@biruni/schema";
   import { fade } from "svelte/transition";
+  import { trapModalFocus } from "../a11y/modal-focus";
   import { i18n } from "../i18n/store.svelte";
   import type { SelectedCountry } from "../map/controller";
   import { MAX_COMPARE_COUNTRIES } from "../state/url-sync";
@@ -209,6 +210,16 @@
     }
   }
 
+  function ariaSortFor(key: SortKey): "ascending" | "descending" | "none" {
+    if (sortKey !== key) return "none";
+    return sortDir === "asc" ? "ascending" : "descending";
+  }
+
+  function sortIndicator(key: SortKey): string {
+    if (sortKey !== key) return "";
+    return sortDir === "desc" ? " ↓" : " ↑";
+  }
+
   function formatScore(val: number | null): string {
     if (val === null) return "—";
     if (normalization === "ZScore") {
@@ -380,11 +391,13 @@
     role="dialog"
     aria-modal="true"
     aria-label={i18n.m.rankings.dialogAria}
+    tabindex="-1"
+    use:trapModalFocus
   >
     <header class="modal-head">
       <div>
         <h2>{i18n.m.rankings.title}</h2>
-        <p class="subtitle">
+        <p class="subtitle" aria-live="polite">
           {i18n.m.rankings.subtitle(filteredSortedRows.length, countries.length)}
         </p>
       </div>
@@ -456,45 +469,45 @@
           <thead>
             <tr>
               <th class="col-rank">{i18n.m.rankings.colRank}</th>
-              <th>
-                <button type="button" class="th-btn" onclick={() => toggleSort("name")}>
-                  {i18n.m.rankings.colCountry}
+              <th aria-sort={ariaSortFor("name")}>
+                <button type="button" class="th-btn" class:sorted={sortKey === "name"} onclick={() => toggleSort("name")}>
+                  {i18n.m.rankings.colCountry}{sortIndicator("name")}
                 </button>
               </th>
               <th class="hide-mobile">{i18n.m.rankings.colRegion}</th>
-              <th>
-                <button type="button" class="th-btn" onclick={() => toggleSort("score")}>
-                  {i18n.m.rankings.colScore}
+              <th aria-sort={ariaSortFor("score")}>
+                <button type="button" class="th-btn" class:sorted={sortKey === "score"} onclick={() => toggleSort("score")}>
+                  {i18n.m.rankings.colScore}{sortIndicator("score")}
                 </button>
               </th>
-              <th class="hide-mobile">
-                <button type="button" class="th-btn" onclick={() => toggleSort("QualityOfLife")}>
-                  {i18n.m.domains.QualityOfLife}
+              <th class="hide-mobile" aria-sort={ariaSortFor("QualityOfLife")}>
+                <button type="button" class="th-btn" class:sorted={sortKey === "QualityOfLife"} onclick={() => toggleSort("QualityOfLife")}>
+                  {i18n.m.domains.QualityOfLife}{sortIndicator("QualityOfLife")}
                 </button>
               </th>
-              <th class="hide-mobile">
-                <button type="button" class="th-btn" onclick={() => toggleSort("Economy")}>
-                  {i18n.m.domains.Economy}
+              <th class="hide-mobile" aria-sort={ariaSortFor("Economy")}>
+                <button type="button" class="th-btn" class:sorted={sortKey === "Economy"} onclick={() => toggleSort("Economy")}>
+                  {i18n.m.domains.Economy}{sortIndicator("Economy")}
                 </button>
               </th>
-              <th class="hide-mobile">
-                <button type="button" class="th-btn" onclick={() => toggleSort("Ecology")}>
-                  {i18n.m.domains.Ecology}
+              <th class="hide-mobile" aria-sort={ariaSortFor("Ecology")}>
+                <button type="button" class="th-btn" class:sorted={sortKey === "Ecology"} onclick={() => toggleSort("Ecology")}>
+                  {i18n.m.domains.Ecology}{sortIndicator("Ecology")}
                 </button>
               </th>
-              <th class="hide-mobile">
-                <button type="button" class="th-btn" onclick={() => toggleSort("RuleOfLawAndMedia")}>
-                  {i18n.m.domains.RuleOfLawAndMedia}
+              <th class="hide-mobile" aria-sort={ariaSortFor("RuleOfLawAndMedia")}>
+                <button type="button" class="th-btn" class:sorted={sortKey === "RuleOfLawAndMedia"} onclick={() => toggleSort("RuleOfLawAndMedia")}>
+                  {i18n.m.domains.RuleOfLawAndMedia}{sortIndicator("RuleOfLawAndMedia")}
                 </button>
               </th>
-              <th>
-                <button type="button" class="th-btn" onclick={() => toggleSort("trend")}>
-                  {i18n.m.rankings.colTrend}
+              <th aria-sort={ariaSortFor("trend")}>
+                <button type="button" class="th-btn" class:sorted={sortKey === "trend"} onclick={() => toggleSort("trend")}>
+                  {i18n.m.rankings.colTrend}{sortIndicator("trend")}
                 </button>
               </th>
-              <th class="hide-mobile">
-                <button type="button" class="th-btn" onclick={() => toggleSort("coverage")}>
-                  {i18n.m.rankings.colCoverage}
+              <th class="hide-mobile" aria-sort={ariaSortFor("coverage")}>
+                <button type="button" class="th-btn" class:sorted={sortKey === "coverage"} onclick={() => toggleSort("coverage")}>
+                  {i18n.m.rankings.colCoverage}{sortIndicator("coverage")}
                 </button>
               </th>
               <th class="col-act">{i18n.m.rankings.colCompare}</th>
@@ -744,6 +757,10 @@
 
   .th-btn:hover {
     color: var(--text-primary);
+  }
+
+  .th-btn.sorted {
+    color: var(--accent-gold);
   }
 
   .rank-table tbody tr:hover {
