@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-27T18:20:44.789Z",
+  "generated_at_utc": "2026-12-27T20:33:34.353Z",
   "source_license": "RSF World Press Freedom Index via World Bank Data360 (CC-BY 4.0 wrapper) & primary outlet disclosures",
   "countries": [
     {
@@ -4456,6 +4456,37 @@
   ],
   "outlets": [
     {
+      "outlet_id": "arg.chequeado",
+      "entity_id": "ARG",
+      "entity_kind": "MediaOutlet",
+      "name": "Chequeado",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://chequeado.com/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://chequeado.com/financiamiento/",
+          "note": "Operated by Fundación La Voz Pública; publishes full itemized donor lists and annual financial statements."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://chequeado.com/metodo/",
+          "note": "IFCN-certified transparent error log and formal public correction protocol."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://chequeado.com/metodo/",
+          "note": "Publishes step-by-step non-partisan verification methodology and rating definitions."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://chequeado.com/",
+          "note": "Every fact-check cites and links primary INDEC statistics, legislation, and official transcripts."
+        }
+      },
+      "audited_at_utc": "2026-12-27T19:30:00Z"
+    },
+    {
       "outlet_id": "aus.abc",
       "entity_id": "AUS",
       "entity_kind": "MediaOutlet",
@@ -4921,6 +4952,37 @@
       "audited_at_utc": "2026-12-15T19:50:00Z"
     },
     {
+      "outlet_id": "idn.tempo",
+      "entity_id": "IDN",
+      "entity_kind": "MediaOutlet",
+      "name": "Tempo",
+      "ownership_model": "commercial_private",
+      "website_url": "https://en.tempo.co/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://korporat.tempo.co/",
+          "note": "Published corporate ownership structure under PT Tempo Inti Media Tbk (IDX-listed)."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://cekfakta.tempo.co/",
+          "note": "IFCN-accredited Cek Fakta unit and Press Council (Dewan Pers) right-of-reply correction process."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://korporat.tempo.co/",
+          "note": "Publishes newsroom code of ethics and editorial independence guidelines."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://cekfakta.tempo.co/",
+          "note": "Fact-checks and investigative reports link court filings, government decrees, and archived media."
+        }
+      },
+      "audited_at_utc": "2026-12-27T19:30:00Z"
+    },
+    {
       "outlet_id": "ind.altnews",
       "entity_id": "IND",
       "entity_kind": "MediaOutlet",
@@ -4950,6 +5012,37 @@
         }
       },
       "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "irl.rte",
+      "entity_id": "IRL",
+      "entity_kind": "MediaOutlet",
+      "name": "RTÉ",
+      "ownership_model": "public_service",
+      "website_url": "https://www.rte.ie/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://about.rte.ie/reports-and-policies/",
+          "note": "Ireland's national public-service broadcaster publishing audited annual reports and license-fee accounts."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://about.rte.ie/contact/feedback-complaints/",
+          "note": "Maintains formal editorial complaints and corrections procedure regulated by Coimisiún na Meán."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://about.rte.ie/reports-and-policies/guidelines/",
+          "note": "Publishes comprehensive RTÉ Journalism & Content Guidelines."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.rte.ie/news/",
+          "note": "Links CSO statistics and court judgments selectively across digital explainers."
+        }
+      },
+      "audited_at_utc": "2026-12-27T19:30:00Z"
     },
     {
       "outlet_id": "ita.ansa",
@@ -5014,6 +5107,99 @@
       "audited_at_utc": "2026-12-17T20:00:00Z"
     },
     {
+      "outlet_id": "ken.nation",
+      "entity_id": "KEN",
+      "entity_kind": "MediaOutlet",
+      "name": "Daily Nation (Nation Media Group)",
+      "ownership_model": "commercial_private",
+      "website_url": "https://nation.africa/kenya",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.nationmedia.com/investors/",
+          "note": "Publicly listed on the Nairobi Securities Exchange with published shareholder disclosures and annual reports."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.nationmedia.com/editorial-policy/",
+          "note": "Operates a Public Editor office and Media Council of Kenya complaint/correction process."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.nationmedia.com/editorial-policy/",
+          "note": "Publishes group-wide editorial policy guidelines and ethics code."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://nation.africa/kenya",
+          "note": "Long-form and data journalism link court filings and audits; daily breaking stories cite sources without deep links."
+        }
+      },
+      "audited_at_utc": "2026-12-27T19:30:00Z"
+    },
+    {
+      "outlet_id": "kor.kbs",
+      "entity_id": "KOR",
+      "entity_kind": "MediaOutlet",
+      "name": "KBS (Korean Broadcasting System)",
+      "ownership_model": "public_service",
+      "website_url": "https://world.kbs.co.kr/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://about.kbs.co.kr/",
+          "note": "Statutory South Korean public broadcaster funded by television license fees and commercial revenue with published annual reports."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://news.kbs.co.kr/",
+          "note": "Publishes formal broadcast and online corrections under Korea Communications Standards Commission rules."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://about.kbs.co.kr/",
+          "note": "Maintains a public broadcasting code and newsroom editorial standards charter."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://world.kbs.co.kr/",
+          "note": "Cites ministries and courts explicitly; direct outbound links to raw primary documents vary by desk."
+        }
+      },
+      "audited_at_utc": "2026-12-27T19:30:00Z"
+    },
+    {
+      "outlet_id": "mex.animalpolitico",
+      "entity_id": "MEX",
+      "entity_kind": "MediaOutlet",
+      "name": "Animal Político",
+      "ownership_model": "commercial_private",
+      "website_url": "https://www.animalpolitico.com/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.animalpolitico.com/quienes-somos",
+          "note": "Independent Mexican digital publisher disclosing corporate ownership and funding partnerships."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.animalpolitico.com/verificacion-de-hechos",
+          "note": "IFCN-signatory fact-checking unit (El Sabueso) with published correction procedures."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.animalpolitico.com/quienes-somos",
+          "note": "Publishes newsroom independence principles and verification methodology."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://www.animalpolitico.com/verificacion-de-hechos",
+          "note": "Investigative and El Sabueso pieces systematically link public procurement records and official datasets."
+        }
+      },
+      "audited_at_utc": "2026-12-27T19:30:00Z"
+    },
+    {
       "outlet_id": "nld.nos",
       "entity_id": "NLD",
       "entity_kind": "MediaOutlet",
@@ -5074,6 +5260,37 @@
         }
       },
       "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "nzl.rnz",
+      "entity_id": "NZL",
+      "entity_kind": "MediaOutlet",
+      "name": "RNZ (Radio New Zealand)",
+      "ownership_model": "public_service",
+      "website_url": "https://www.rnz.co.nz/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.rnz.co.nz/about",
+          "note": "Independent Crown entity public broadcaster publishing annual reports and public funding breakdowns."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.rnz.co.nz/about/complaints",
+          "note": "Publishes formal corrections and operates under New Zealand Media Council & BSA standards."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.rnz.co.nz/about/editorial-policy",
+          "note": "Detailed public RNZ Editorial Policy and statutory public-service charter."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.rnz.co.nz/",
+          "note": "Frequently links parliamentary bills and official reports; brief radio summaries vary."
+        }
+      },
+      "audited_at_utc": "2026-12-27T19:30:00Z"
     },
     {
       "outlet_id": "pol.oko-press",
@@ -5198,6 +5415,37 @@
         }
       },
       "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "ukr.suspilne",
+      "entity_id": "UKR",
+      "entity_kind": "MediaOutlet",
+      "name": "Suspilne (Public Broadcasting Company of Ukraine)",
+      "ownership_model": "public_service",
+      "website_url": "https://suspilne.media/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://corp.suspilne.media/en",
+          "note": "Independent public-service joint-stock broadcaster governed by a civil-society-majority Supervisory Board with public financial reports."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://corp.suspilne.media/en",
+          "note": "Maintains an Editorial Board and public standards/corrections mechanism aligned with EBU norms."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://corp.suspilne.media/en",
+          "note": "Published Editorial Charter guaranteeing newsroom independence from state and commercial influence."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://suspilne.media/",
+          "note": "Links official Ukrainian registries, military briefings, and international reports in investigative desks."
+        }
+      },
+      "audited_at_utc": "2026-12-27T19:30:00Z"
     },
     {
       "outlet_id": "usa.ap",

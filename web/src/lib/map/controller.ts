@@ -381,11 +381,23 @@ export class BiruniMapController {
     if (!this.isLoaded) return;
     const bounds = this.featureBoundsById.get(id);
     if (!bounds) return;
-    const wideViewport = this.map.getContainer().clientWidth > 768;
+    const container = this.map.getContainer();
+    const wideViewport = container.clientWidth > 768;
+    const isRtl =
+      typeof document !== "undefined" && document.documentElement.dir === "rtl";
+    const mobileBottom = Math.max(
+      0,
+      Math.min(Math.round(container.clientHeight * 0.62), container.clientHeight - 190),
+    );
     this.map.fitBounds(bounds, {
       padding: wideViewport
-        ? { top: 140, bottom: 80, left: 60, right: 440 }
-        : { top: 155, bottom: 260, left: 28, right: 28 },
+        ? {
+            top: 140,
+            bottom: 80,
+            left: isRtl ? 440 : 60,
+            right: isRtl ? 60 : 440,
+          }
+        : { top: 120, bottom: mobileBottom, left: 24, right: 24 },
       maxZoom: 4.2,
       duration: 650,
     });

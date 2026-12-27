@@ -73,6 +73,21 @@
   type DrawerTab = "indicators" | "policy" | "media";
   let activeTab = $state<DrawerTab>("indicators");
   let expandedIds = $state<Record<string, boolean>>({});
+  let scrollContainer = $state<HTMLDivElement | null>(null);
+
+  function selectTab(tab: DrawerTab): void {
+    activeTab = tab;
+    if (scrollContainer) {
+      scrollContainer.scrollTop = 0;
+    }
+  }
+
+  $effect(() => {
+    void id;
+    if (scrollContainer) {
+      scrollContainer.scrollTop = 0;
+    }
+  });
 
   const displayName = $derived(i18n.countryName(id, name));
   const displayRegion = $derived(region ? i18n.regionName(region) : "");
@@ -310,9 +325,7 @@
       aria-selected={activeTab === "indicators"}
       class="drawer-tab-btn"
       class:active={activeTab === "indicators"}
-      onclick={() => {
-        activeTab = "indicators";
-      }}
+      onclick={() => selectTab("indicators")}
     >
       {i18n.m.drawer.tabIndicators}
     </button>
@@ -322,9 +335,7 @@
       aria-selected={activeTab === "policy"}
       class="drawer-tab-btn"
       class:active={activeTab === "policy"}
-      onclick={() => {
-        activeTab = "policy";
-      }}
+      onclick={() => selectTab("policy")}
     >
       {i18n.m.drawer.tabPolicy}
       {#if policyGoals.length > 0}
@@ -337,9 +348,7 @@
       aria-selected={activeTab === "media"}
       class="drawer-tab-btn"
       class:active={activeTab === "media"}
-      onclick={() => {
-        activeTab = "media";
-      }}
+      onclick={() => selectTab("media")}
     >
       {i18n.m.drawer.tabMedia}
       {#if mediaOutlets.length + bridgingClaims.length > 0}
@@ -348,7 +357,7 @@
     </button>
   </div>
 
-  <div class="drawer-scroll">
+  <div class="drawer-scroll" bind:this={scrollContainer}>
     {#if activeTab === "policy"}
       <PolicyContextTab countryName={displayName} context={politicalContext} goals={policyGoals} />
     {:else if activeTab === "media"}

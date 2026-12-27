@@ -688,6 +688,12 @@
       mode={activeProfile.normalization}
       mappedComputed={snapshotCounts.mappedComputed}
       mappedInsufficient={snapshotCounts.mappedInsufficient}
+      soloIndicatorLabel={soloIndicatorId
+        ? i18n.indicatorLabel(
+            soloIndicatorId,
+            loadedData.indicators.find((ind) => ind.id === soloIndicatorId)?.label ?? soloIndicatorId,
+          )
+        : null}
     />
 
     {#if hovered && hovered.id !== selected?.id && !weightsOpen}

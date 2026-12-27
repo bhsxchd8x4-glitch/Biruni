@@ -392,6 +392,14 @@
       flex-wrap: nowrap;
       overflow-x: auto;
       scrollbar-width: none;
+      padding-inline-end: 22px;
+      -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+    }
+
+    :global([dir="rtl"]) .modes-group {
+      -webkit-mask-image: linear-gradient(to left, #000 86%, transparent 100%);
+      mask-image: linear-gradient(to left, #000 86%, transparent 100%);
     }
 
     .modes-group::-webkit-scrollbar {

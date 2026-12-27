@@ -866,5 +866,253 @@
         "source_url": "https://www.cbo.gov/topics/economy"
       }
     ]
+  },
+  {
+    "goal_id": "idn.ndc.ghg-2030",
+    "entity_id": "IDN",
+    "entity_kind": "Event",
+    "title": "Enhanced NDC: 31.89% Unconditional GHG Reduction by 2030",
+    "domain": "Ecology",
+    "status": "Legislated",
+    "declared_year": 2022,
+    "target_year": 2030,
+    "target_metric_label": "National GHG emissions vs. business-as-usual baseline",
+    "target_value_display": "-31.89% unconditional (-43.20% conditional) by 2030",
+    "measured_value_display": "Coal share ~61% of power generation (2024, Ember)",
+    "linked_indicator_id": "owid_co2_per_capita",
+    "official_source_url": "https://unfccc.int/NDCREG",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "Ministry of Environment and Forestry (KLHK)",
+        "published_year": 2024,
+        "summary": "Forestry and land-use (FoLU) net-sink policies reduced primary deforestation rates compared to 2015-2019 averages.",
+        "source_url": "https://www.menlhk.go.id/"
+      },
+      {
+        "stance": "critical",
+        "publisher": "International Energy Agency (IEA)",
+        "published_year": 2024,
+        "summary": "Captive coal power expansion for nickel smelting increases industrial emissions faster than grid renewable additions.",
+        "source_url": "https://www.iea.org/countries/indonesia"
+      }
+    ]
+  },
+  {
+    "goal_id": "ken.vision2030.clean-grid",
+    "entity_id": "KEN",
+    "entity_kind": "Event",
+    "title": "100% Clean Electricity Generation by 2030",
+    "domain": "Ecology",
+    "status": "Declared",
+    "declared_year": 2022,
+    "target_year": 2030,
+    "target_metric_label": "Renewable share in national grid electricity generation",
+    "target_value_display": "100% clean electricity by 2030",
+    "measured_value_display": "~86% renewable grid generation (2024, EPRA)",
+    "linked_indicator_id": "wdi_renewable_energy_share",
+    "official_source_url": "https://www.epra.go.ke/",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "Energy and Petroleum Regulatory Authority (EPRA)",
+        "published_year": 2024,
+        "summary": "Geothermal (Olkaria), hydro, wind (Lake Turkana), and solar already supply more than four-fifths of national grid power.",
+        "source_url": "https://www.epra.go.ke/services/electricity/electricity-statistics/"
+      },
+      {
+        "stance": "critical",
+        "publisher": "World Bank",
+        "published_year": 2024,
+        "summary": "Transmission bottlenecks, utility debt at Kenya Power, and drought sensitivity in hydropower challenge full clean baseload reliability.",
+        "source_url": "https://www.worldbank.org/en/country/kenya"
+      }
+    ]
+  },
+  {
+    "goal_id": "nga.nbp.broadband-2025",
+    "entity_id": "NGA",
+    "entity_kind": "Event",
+    "title": "National Broadband Plan (70% Population Penetration Target)",
+    "domain": "Economy",
+    "status": "InProgress",
+    "declared_year": 2020,
+    "target_year": 2026,
+    "target_metric_label": "National broadband internet penetration rate",
+    "target_value_display": "70% broadband penetration",
+    "measured_value_display": "~44% broadband penetration (2024, NCC)",
+    "linked_indicator_id": "wdi_gdp_pcap_ppp",
+    "official_source_url": "https://www.ncc.gov.ng/",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "Nigerian Communications Commission (NCC)",
+        "published_year": 2024,
+        "summary": "5G spectrum licensing and right-of-way fee waivers across multiple states accelerated metro fiber deployments.",
+        "source_url": "https://www.ncc.gov.ng/statistics-reports/industry-overview"
+      },
+      {
+        "stance": "critical",
+        "publisher": "GSMA Intelligence",
+        "published_year": 2024,
+        "summary": "FX volatility, diesel power costs for cell towers, and rural affordability gaps keep nationwide coverage well below the 70% target.",
+        "source_url": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/sub-saharan-africa/"
+      }
+    ]
+  },
+  {
+    "goal_id": "chl.lmcc.netzero-2050",
+    "entity_id": "CHL",
+    "entity_kind": "Event",
+    "title": "Climate Change Framework Law: Carbon Neutrality by 2050",
+    "domain": "Ecology",
+    "status": "Legislated",
+    "declared_year": 2022,
+    "target_year": 2050,
+    "target_metric_label": "Net GHG neutrality & coal power phase-out",
+    "target_value_display": "Net-zero by 2050 (coal exit by 2040)",
+    "measured_value_display": "63% renewable electricity share (2024, Coordinador Eléctrico)",
+    "linked_indicator_id": "wdi_renewable_energy_share",
+    "official_source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1177286",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "Coordinador Eléctrico Nacional",
+        "published_year": 2025,
+        "summary": "Atacama solar and wind capacity drove renewables above 60% of Chile's electricity generation alongside rapid battery storage rollout.",
+        "source_url": "https://www.coordinador.cl/"
+      },
+      {
+        "stance": "critical",
+        "publisher": "International Energy Agency (IEA)",
+        "published_year": 2024,
+        "summary": "North-South transmission congestion still causes substantial solar curtailment pending completion of the Kimal-Lo Aguirre HVDC line.",
+        "source_url": "https://www.iea.org/countries/chile"
+      }
+    ]
+  },
+  {
+    "goal_id": "col.ley2169.ghg-2030",
+    "entity_id": "COL",
+    "entity_kind": "Event",
+    "title": "Climate Action Law 2169: 51% GHG Reduction vs. BAU by 2030",
+    "domain": "Ecology",
+    "status": "Legislated",
+    "declared_year": 2021,
+    "target_year": 2030,
+    "target_metric_label": "National GHG emissions vs. 2030 BAU & Amazon deforestation",
+    "target_value_display": "-51% vs. BAU by 2030 (net-zero 2050)",
+    "measured_value_display": "Deforestation fell 36% in 2023 (IDEAM)",
+    "linked_indicator_id": "owid_co2_per_capita",
+    "official_source_url": "https://www.minambiente.gov.co/",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "IDEAM Colombia",
+        "published_year": 2024,
+        "summary": "Official satellite monitoring recorded a 23-year low in national deforestation during 2023, the largest emissions lever.",
+        "source_url": "https://www.ideam.gov.co/"
+      },
+      {
+        "stance": "critical",
+        "publisher": "Climate Action Tracker",
+        "published_year": 2024,
+        "summary": "Fiscal dependence on coal and oil exports plus renewed dry-season forest fires create execution risks for the 2030 ceiling.",
+        "source_url": "https://climateactiontracker.org/countries/colombia/"
+      }
+    ]
+  },
+  {
+    "goal_id": "mar.energy.renewables-2030",
+    "entity_id": "MAR",
+    "entity_kind": "Event",
+    "title": "52% Installed Renewable Electricity Capacity by 2030",
+    "domain": "Ecology",
+    "status": "InProgress",
+    "declared_year": 2015,
+    "target_year": 2030,
+    "target_metric_label": "Share of renewables in installed power generation capacity",
+    "target_value_display": "52% installed renewable capacity by 2030",
+    "measured_value_display": "~44% installed capacity (2024, MTEDD)",
+    "linked_indicator_id": "wdi_renewable_energy_share",
+    "official_source_url": "https://www.mem.gov.ma/",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "Moroccan Agency for Sustainable Energy (MASEN)",
+        "published_year": 2024,
+        "summary": "Utility-scale solar (Noor Ouarzazate) and Atlantic wind parks lifted installed renewable capacity above 40%.",
+        "source_url": "https://www.masen.ma/"
+      },
+      {
+        "stance": "critical",
+        "publisher": "International Energy Agency (IEA)",
+        "published_year": 2024,
+        "summary": "Coal-fired plants still generate over 60% of actual electricity output, leaving generation share well behind installed capacity.",
+        "source_url": "https://www.iea.org/countries/morocco"
+      }
+    ]
+  },
+  {
+    "goal_id": "nzl.zerocarbon.netzero-2050",
+    "entity_id": "NZL",
+    "entity_kind": "Event",
+    "title": "Zero Carbon Amendment Act: Net-Zero Long-Lived Gases by 2050",
+    "domain": "Ecology",
+    "status": "Legislated",
+    "declared_year": 2019,
+    "target_year": 2050,
+    "target_metric_label": "Net long-lived GHG emissions & biogenic methane split target",
+    "target_value_display": "Net-zero long-lived gases by 2050 (-24% to -47% methane)",
+    "measured_value_display": "~88% renewable electricity; agricultural methane dominant (2024, MfE)",
+    "linked_indicator_id": "owid_co2_per_capita",
+    "official_source_url": "https://www.legislation.govt.nz/act/public/2019/0061/latest/LMS183736.html",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "Ministry for the Environment (NZ)",
+        "published_year": 2024,
+        "summary": "Hydro and geothermal power keep electricity generation near 88% renewable while industrial process-heat electrification expands.",
+        "source_url": "https://environment.govt.nz/facts-and-science/climate-change/measuring-greenhouse-gas-emissions/"
+      },
+      {
+        "stance": "critical",
+        "publisher": "Climate Change Commission (He Pou a Rangi)",
+        "published_year": 2024,
+        "summary": "Independent review warned that heavy reliance on pine forestry offsets and reversed transport policies jeopardize 2030 emissions budgets.",
+        "source_url": "https://www.climatecommission.govt.nz/"
+      }
+    ]
+  },
+  {
+    "goal_id": "ukr.eu.rule-of-law-reforms",
+    "entity_id": "UKR",
+    "entity_kind": "Event",
+    "title": "EU Accession Judicial & Anti-Corruption Reform Benchmarks",
+    "domain": "RuleOfLawAndMedia",
+    "status": "InProgress",
+    "declared_year": 2022,
+    "target_year": 2030,
+    "target_metric_label": "Independent judicial selection & anti-corruption enforcement",
+    "target_value_display": "Full EU Fundamentals Cluster alignment",
+    "measured_value_display": "Accession negotiations formally opened (2024, EU Commission)",
+    "linked_indicator_id": "vdem_access_to_justice",
+    "official_source_url": "https://neighbourhood-enlargement.ec.europa.eu/ukraine_en",
+    "evidence": [
+      {
+        "stance": "supporting",
+        "publisher": "European Commission",
+        "published_year": 2024,
+        "summary": "Enlargement report noted restored asset-declaration requirements, strengthened NABU/SAPO capacity, and Constitutional Court selection reform despite wartime conditions.",
+        "source_url": "https://neighbourhood-enlargement.ec.europa.eu/document/download/1924a044-b30f-48a2-99c1-50edeac14da1_en"
+      },
+      {
+        "stance": "critical",
+        "publisher": "Transparency International Ukraine",
+        "published_year": 2024,
+        "summary": "Civil-society monitors emphasized remaining delays in lower-court integrity vetting and procurement transparency under martial law.",
+        "source_url": "https://ti-ukraine.org/en/"
+      }
+    ]
   }
 ]

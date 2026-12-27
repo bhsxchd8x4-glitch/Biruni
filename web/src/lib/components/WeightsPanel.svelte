@@ -387,7 +387,7 @@
     .weights-panel {
       top: 142px;
       inset-inline: 10px;
-      bottom: 112px;
+      bottom: 136px;
       width: auto;
       max-height: none;
       z-index: 28;

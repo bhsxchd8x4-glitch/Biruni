@@ -7,20 +7,27 @@
     mode: NormalizationMode;
     mappedComputed: number;
     mappedInsufficient: number;
+    soloIndicatorLabel?: string | null;
   }
 
-  let { mode, mappedComputed, mappedInsufficient }: Props = $props();
+  let { mode, mappedComputed, mappedInsufficient, soloIndicatorLabel = null }: Props = $props();
 
   const gradient = $derived(buildLegendGradient(mode));
   const ticks = $derived(mode === "ZScore" ? ["-2.0σ", "0.0", "+2.0σ"] : ["0", "50", "100"]);
   const scaleTitle = $derived(
-    mode === "ZScore" ? i18n.m.legend.zscoreTitle : i18n.m.legend.anchoredTitle,
+    soloIndicatorLabel ??
+      (mode === "ZScore" ? i18n.m.legend.zscoreTitle : i18n.m.legend.anchoredTitle),
   );
 </script>
 
 <aside class="legend glass-panel" aria-label={i18n.m.legend.ariaLabel}>
   <div class="legend-header">
-    <span class="title">{scaleTitle}</span>
+    <span class="title" class:solo={Boolean(soloIndicatorLabel)} title={scaleTitle}>
+      {#if soloIndicatorLabel}
+        <span class="solo-pill">{i18n.m.weights.solo}</span>
+      {/if}
+      <span class="title-text">{scaleTitle}</span>
+    </span>
     <span class="counts tabular">{i18n.m.legend.counts(mappedComputed, mappedInsufficient)}</span>
   </div>
 
@@ -62,10 +69,37 @@
   }
 
   .title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
     font-size: 0.72rem;
     font-weight: 600;
     color: var(--text-primary);
     letter-spacing: 0.02em;
+  }
+
+  .title-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .title.solo .title-text {
+    color: var(--accent-gold);
+  }
+
+  .solo-pill {
+    flex-shrink: 0;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: rgba(217, 171, 86, 0.2);
+    border: 1px solid var(--border-gold);
+    color: var(--accent-gold);
   }
 
   .counts {
@@ -135,7 +169,7 @@
   @media (max-width: 640px) {
     .legend {
       inset-inline: 10px;
-      bottom: 40px;
+      bottom: 58px;
       min-width: 0;
       max-width: none;
       padding: 8px 11px;
