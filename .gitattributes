@@ -1,0 +1,6 @@
+# Keep canonical hash-verified snapshots, fixtures, and Compact contracts strictly LF across OSes.
+data/*.json text eol=lf
+data/*.geojson text eol=lf
+pipeline/test/fixtures/** text eol=lf
+contracts/src/compact/*.compact text eol=lf
+.github/workflows/*.yml text eol=lf

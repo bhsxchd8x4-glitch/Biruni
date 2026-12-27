@@ -4,7 +4,12 @@ import { dirname, resolve } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
+  COMPACT_LANGUAGE_VERSION,
+  COMPACT_TOOLCHAIN_VERSION,
   DustSponsorRelay,
+  MIDNIGHT_INDEXER_V4_CONTRACT_ACTION_GRAPHQL,
+  MIDNIGHT_JS_TARGET_VERSION,
+  MIDNIGHT_LEDGER_TARGET,
   MidnightIndexerClient,
   deriveLocalNullifier,
   simulateBridgingVoteProof,
@@ -14,7 +19,7 @@ import {
 const here = dirname(fileURLToPath(import.meta.url));
 const contractsRoot = resolve(here, "..", "..");
 
-test("Compact contracts declare valid Midnight pragma, witnesses, disclose(), and nullifier guards", () => {
+test("Compact contracts declare Ledger 9 / 0.29.0 pragma, witnesses, disclose(), and nullifier guards", () => {
   const bridgingSrc = readFileSync(
     resolve(contractsRoot, "src/compact/bridging_vote.compact"),
     "utf8",
@@ -24,13 +29,18 @@ test("Compact contracts declare valid Midnight pragma, witnesses, disclose(), an
     "utf8",
   );
 
-  assert.match(bridgingSrc, /pragma language_version/);
+  assert.equal(MIDNIGHT_LEDGER_TARGET, 9);
+  assert.equal(COMPACT_TOOLCHAIN_VERSION, "0.37.0");
+  assert.equal(COMPACT_LANGUAGE_VERSION, "0.29.0");
+  assert.equal(MIDNIGHT_JS_TARGET_VERSION, "6.0.0");
+
+  assert.match(bridgingSrc, /pragma language_version >= 0\.29\.0;/);
   assert.match(bridgingSrc, /import CompactStandardLibrary;/);
   assert.match(bridgingSrc, /witness local_voter_secret\(\): Bytes<32>;/);
   assert.match(bridgingSrc, /spentNullifiers\.member\(/);
   assert.match(bridgingSrc, /disclose\(/);
 
-  assert.match(thresholdSrc, /pragma language_version/);
+  assert.match(thresholdSrc, /pragma language_version >= 0\.29\.0;/);
   assert.match(thresholdSrc, /witness local_audited_metric_scaled\(\): Uint<64>;/);
   assert.match(thresholdSrc, /private_metric <= public_max_threshold_scaled/);
   assert.match(thresholdSrc, /disclose\(/);
@@ -214,7 +224,110 @@ test("MidnightIndexerClient parses GraphQL attestations and deduplicates nullifi
 
   const res = await client.fetchAttestations();
   assert.equal(res.reachable, true);
+  assert.equal(res.apiMode, "biruni_attestation_gateway");
   assert.equal(res.attestations.length, 1);
   assert.equal(res.attestations[0]?.verification_mode, "onchain_indexer");
   assert.equal(res.duplicateNullifiersRejected, 1);
+});
+
+test("MidnightIndexerClient queries Ledger 9 Indexer v4 contractAction state and validates address binding", async () => {
+  const contractAddr = "0200a1b2c3d4e5f60708090a0b0c0d0e0f101112131415161718191a1b1c1d1e";
+  const hash1 = "a".repeat(64);
+  const hash2 = "b".repeat(64);
+  let capturedBody = "";
+
+  const mockFetch = (async (_url: string, init?: RequestInit) => {
+    capturedBody = String(init?.body ?? "");
+    return new Response(
+      JSON.stringify({
+        data: {
+          contractAction: {
+            address: contractAddr,
+            state: "deadbeef01020304",
+            transaction: { hash: "0xledger9txhash" },
+            unshieldedBalances: [{ tokenType: "NIGHT", amount: "1000000" }],
+          },
+        },
+      }),
+      { status: 200, headers: { "content-type": "application/json" } },
+    );
+  }) as unknown as typeof fetch;
+
+  const client = new MidnightIndexerClient({
+    endpointUrl: "https://indexer.preprod.example.invalid/api/v4/graphql",
+    network: "preprod",
+    contractId: contractAddr,
+    apiMode: "ledger9_indexer_v4",
+    stateDecoder: (rawStateHex, ctx) => {
+      assert.equal(rawStateHex, "deadbeef01020304");
+      assert.equal(ctx.txHash, "0xledger9txhash");
+      return [
+        {
+          attestation_id: "zk-l9-01",
+          proof_class: "snapshot_anchor",
+          network: "preprod",
+          contract_id: ctx.address,
+          tx_ref: ctx.txHash ?? "unknown",
+          nullifier_hash: hash1,
+          verified_rule_id: "rule:snapshot:manifest-root-v1",
+          circuit_name: "anchor_snapshot_root",
+          public_commitment_sha256: hash2,
+          attested_at_utc: "2026-12-27T18:00:00.000Z",
+          entity_id: null,
+          threshold_claim: null,
+          note: "Decoded from Ledger 9 Indexer v4 contract state",
+        },
+      ];
+    },
+    fetchFn: mockFetch,
+  });
+
+  const res = await client.fetchAttestations();
+  assert.ok(capturedBody.includes("BiruniLedger9ContractAction"));
+  assert.ok(MIDNIGHT_INDEXER_V4_CONTRACT_ACTION_GRAPHQL.includes("unshieldedBalances"));
+  assert.equal(res.reachable, true);
+  assert.equal(res.apiMode, "ledger9_indexer_v4");
+  assert.equal(res.ledgerStateHex, "deadbeef01020304");
+  assert.equal(res.latestTxHash, "0xledger9txhash");
+  assert.deepEqual(res.unshieldedBalances, [{ tokenType: "NIGHT", amount: "1000000" }]);
+  assert.equal(res.attestations.length, 1);
+  assert.equal(res.attestations[0]?.verification_mode, "onchain_indexer");
+
+  // Reject mismatched contract address from untrusted indexer response
+  const mismatchClient = new MidnightIndexerClient({
+    endpointUrl: "https://indexer.preprod.example.invalid/api/v4/graphql",
+    network: "preprod",
+    contractId: "0200ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    apiMode: "ledger9_indexer_v4",
+    fetchFn: mockFetch,
+  });
+  const mismatchRes = await mismatchClient.fetchAttestations();
+  assert.equal(mismatchRes.reachable, false);
+  assert.match(mismatchRes.error ?? "", /missing or mismatched contract address/i);
+
+  // Fail closed when indexer omits address field completely
+  const missingAddrFetch = (async () =>
+    new Response(
+      JSON.stringify({
+        data: {
+          contractAction: {
+            state: "deadbeef01020304",
+            transaction: { hash: "0xledger9txhash" },
+            unshieldedBalances: [],
+          },
+        },
+      }),
+      { status: 200, headers: { "content-type": "application/json" } },
+    )) as unknown as typeof fetch;
+
+  const missingAddrClient = new MidnightIndexerClient({
+    endpointUrl: "https://indexer.preprod.example.invalid/api/v4/graphql",
+    network: "preprod",
+    contractId: contractAddr,
+    apiMode: "ledger9_indexer_v4",
+    fetchFn: missingAddrFetch,
+  });
+  const missingAddrRes = await missingAddrClient.fetchAttestations();
+  assert.equal(missingAddrRes.reachable, false);
+  assert.match(missingAddrRes.error ?? "", /missing or mismatched contract address/i);
 });

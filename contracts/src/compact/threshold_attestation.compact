@@ -1,10 +1,11 @@
 // Biruni Phase 3 — Selective-Disclosure Threshold Attestation Contract (Midnight Compact)
 // Spec: docs/phase3-spec.md §4 · docs/architecture.md §5
+// Target: Midnight Ledger 9 · Compact Toolchain 0.37.0 · Language 0.29.0 · Midnight.js 6.0.0
 //
 // Proves that a private audited metric (e.g., corporate or regional ESG/CO2 intensity)
 // satisfies a public threshold rule WITHOUT disclosing the raw private measurement.
 
-pragma language_version >= 0.16;
+pragma language_version >= 0.29.0;
 
 import CompactStandardLibrary;
 

@@ -43,6 +43,31 @@ jobs:
           moon test --frozen --deny-warn --target js
           moon prove --frozen --deny-warn --verbose
 
+  midnight-compact:
+    name: Midnight Compact 0.37.0 (Ledger 9 compile check)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Midnight Compact CLI & pin 0.37.0 (Ledger 9)
+        run: |
+          curl --proto '=https' --tlsv1.2 -LsSf https://github.com/midnightntwrk/compact/releases/latest/download/compact-installer.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          compact update 0.37.0
+          compact compile --version
+
+      - name: Compile Biruni Compact contracts (--skip-zk)
+        run: |
+          compact compile --skip-zk contracts/src/compact/bridging_vote.compact /tmp/biruni-compact-vote
+          compact compile --skip-zk contracts/src/compact/threshold_attestation.compact /tmp/biruni-compact-threshold
+          test -f /tmp/biruni-compact-vote/contract/index.d.ts
+          test -f /tmp/biruni-compact-threshold/contract/index.d.ts
+          ls -la /tmp/biruni-compact-vote/contract /tmp/biruni-compact-threshold/contract
+
   typescript-and-harness:
     name: TypeScript Workspace, Architecture Guard & SCA
     runs-on: ubuntu-latest

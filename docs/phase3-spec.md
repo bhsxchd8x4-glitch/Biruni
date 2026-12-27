@@ -61,12 +61,12 @@ Following the Community Notes bridging model (`docs/scoring-model.md` §7.2):
 
 ## 4. Milestone 3.2 — Midnight Compact Smart Contracts & DUST Sponsor Relay (`contracts/`)
 - **WP-3.2a (`contracts/`):**
-  - Add workspace package `@biruni/contracts` in `pnpm-workspace.yaml`.
-  - Author two idiomatic Midnight Compact contracts:
+  - Add workspace package `@biruni/contracts` in `pnpm-workspace.yaml` targeting **Midnight Ledger 9** (`Compact Toolchain 0.37.0` / `Language 0.29.0` / `Midnight.js 6.0.0` / `Proof Server 9.0.2`).
+  - Author two idiomatic Midnight Compact contracts (compiled in GitHub CI via `compact compile --skip-zk`):
     - `contracts/src/compact/bridging_vote.compact`: private unique-human witness + per-claim nullifier (`persistentHash`) + duplicate-vote prevention in public `ledger` + `disclose()` of only the nullifier and vote direction.
     - `contracts/src/compact/threshold_attestation.compact`: private audited metric witness + threshold comparison inside `circuit` + `disclose()` of only `(entity_id, rule_id, passed, commitment)`.
   - Implement TypeScript Midnight integration layer (`contracts/src/indexer-client.ts`, `contracts/src/dust-sponsor.ts`, `contracts/src/simulation-prover.ts`) with full offline tests proving:
-    - GraphQL indexer response parsing & nullifier uniqueness verification.
+    - Official **Midnight Indexer v4 (Ledger 9)** `contractAction` raw `state` + `transaction.hash` + `unshieldedBalances` GraphQL querying with pluggable `stateDecoder`, address-binding checks, and nullifier uniqueness verification (plus backward-compatible Biruni gateway mode).
     - DUST sponsorship separation (`who pays ≠ who authorizes`), per-epoch rate limiting, and anti-drain quota enforcement.
     - Local zero-dependency proof/nullifier simulation for CI and static PWA previews.
 

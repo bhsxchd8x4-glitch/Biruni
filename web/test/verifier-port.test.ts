@@ -1,8 +1,13 @@
 import assert from "node:assert/strict";
+import { createHash, generateKeyPairSync, sign } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { ManifestSchema } from "@biruni/schema";
+import {
+  AttestationBundleSchema,
+  ManifestSchema,
+  buildCanonicalAttestationMessage,
+} from "@biruni/schema";
 import { defaultVerifierPort } from "../src/lib/core/verifier-port";
 
 const REPO_ROOT = path.resolve(process.cwd(), "..");
@@ -22,6 +27,7 @@ describe("Browser VerifierPort (Tier 1 SHA-256, Tier 2 Web Crypto, Tier 3 Midnig
   const zkAttestationsText = readDataFile("zk_attestations.json");
 
   it("verifies repository snapshot and sidecars cleanly while keeping simulation/reference bundles honestly non-production", async () => {
+    const parsedBundle = AttestationBundleSchema.parse(JSON.parse(attestationsText));
     const report = await defaultVerifierPort.verifySnapshot({
       manifest,
       snapshotText,
@@ -35,11 +41,14 @@ describe("Browser VerifierPort (Tier 1 SHA-256, Tier 2 Web Crypto, Tier 3 Midnig
     assert.equal(report.tier1.worldDataMatch, true);
     assert.equal(report.tier1.geoJsonMatch, true);
 
-    // Reference test attestations verify cryptographically, but never promote to production Tier 2
+    // Weekly unsigned snapshots keep attestations=[] cleanly; if reference_test signatures are present they verify without promoting to Tier 2
     assert.equal(report.tier2.sidecarsLoaded, true);
     assert.equal(report.tier2.manifestMatchesBundle, true);
     assert.equal(report.tier2.invalidCount, 0);
-    assert.ok(report.tier2.referenceVerifiedCount >= 1);
+    assert.equal(
+      report.tier2.referenceVerifiedCount + report.tier2.tier2VerifiedCount,
+      parsedBundle.attestations.length,
+    );
     assert.equal(report.tier2.tier2VerifiedCount, 0);
 
     // Offline ZK reference simulations verify cleanly, but never claim live Tier 3 on-chain status
@@ -49,6 +58,97 @@ describe("Browser VerifierPort (Tier 1 SHA-256, Tier 2 Web Crypto, Tier 3 Midnig
     assert.equal(report.tier3.onchainVerifiedCount, 0);
     assert.ok(report.tier3.simulationVerifiedCount >= 3);
     assert.equal(report.effectiveTrustTier, "AnchoredSnapshot");
+  });
+
+  it("cryptographically verifies Ed25519 attestations via Web Crypto and separates reference_test from Tier 2", async () => {
+    const { publicKey, privateKey } = generateKeyPairSync("ed25519");
+    const spkiDer = publicKey.export({ type: "spki", format: "der" });
+    const spkiB64 = spkiDer.toString("base64");
+    const fingerprint = createHash("sha256").update(spkiDer).digest("hex");
+
+    const message = buildCanonicalAttestationMessage({
+      manifest_schema_version: manifest.schema_version,
+      snapshot_id: manifest.snapshot_id,
+      world_data_sha256: manifest.artifacts.world_data.sha256,
+      countries_geojson_sha256: manifest.artifacts.countries_geojson.sha256,
+      attester_id: "test.ed25519.attester",
+      scope: "full_snapshot",
+      signed_at_utc: "2026-12-27T18:00:00Z",
+    });
+    const sigHex = sign(null, Buffer.from(message, "utf8"), privateKey).toString("hex");
+
+    const makeRegistry = (keyClass: "reference_test" | "accredited_auditor") =>
+      JSON.stringify({
+        schema_version: "1.0.0",
+        updated_at_utc: "2026-12-27T18:00:00Z",
+        attesters: [
+          {
+            attester_id: "test.ed25519.attester",
+            name: "Test Ed25519 Attester",
+            organization: "Biruni Test",
+            role: "ngo_auditor",
+            key_class: keyClass,
+            status: "active",
+            algorithm: "ed25519",
+            public_key_spki_b64: spkiB64,
+            key_fingerprint_sha256: fingerprint,
+            valid_from_utc: "2026-12-27T00:00:00Z",
+            revoked_at_utc: null,
+            revocation_reason: null,
+            website_url: "https://example.org/biruni-test",
+            accuracy_stats: {
+              total_attestations: 1,
+              verified_clean: 1,
+              upheld_corrections: 0,
+              open_challenges: 0,
+            },
+          },
+        ],
+        corrections: [],
+      });
+
+    const signedBundle = JSON.stringify({
+      schema_version: "1.0.0",
+      snapshot_id: manifest.snapshot_id,
+      manifest_schema_version: manifest.schema_version,
+      world_data_sha256: manifest.artifacts.world_data.sha256,
+      countries_geojson_sha256: manifest.artifacts.countries_geojson.sha256,
+      attestations: [
+        {
+          attestation_id: "att-test-ed25519",
+          attester_id: "test.ed25519.attester",
+          algorithm: "ed25519",
+          signature_hex: sigHex,
+          signed_at_utc: "2026-12-27T18:00:00Z",
+          scope: "full_snapshot",
+        },
+      ],
+    });
+
+    const refReport = await defaultVerifierPort.verifySnapshot({
+      manifest,
+      snapshotText,
+      geoJsonText,
+      attestersText: makeRegistry("reference_test"),
+      attestationsText: signedBundle,
+      zkAttestationsText: null,
+    });
+    assert.equal(refReport.tier2.referenceVerifiedCount, 1);
+    assert.equal(refReport.tier2.tier2VerifiedCount, 0);
+    assert.equal(refReport.tier2.invalidCount, 0);
+    assert.equal(refReport.effectiveTrustTier, "AnchoredSnapshot");
+
+    const prodReport = await defaultVerifierPort.verifySnapshot({
+      manifest,
+      snapshotText,
+      geoJsonText,
+      attestersText: makeRegistry("accredited_auditor"),
+      attestationsText: signedBundle,
+      zkAttestationsText: null,
+    });
+    assert.equal(prodReport.tier2.tier2VerifiedCount, 1);
+    assert.equal(prodReport.tier2.invalidCount, 0);
+    assert.equal(prodReport.effectiveTrustTier, "SignedMultiSource");
   });
 
   it("detects 1-byte tampering of world_data.json in Tier 1 SHA-256 verification", async () => {
