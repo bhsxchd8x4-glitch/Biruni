@@ -137,6 +137,29 @@
 
 ### Build 5 — Ecosystem & Grants
 - **WP-4.5a `[Autonomous]` — Local Verification CLI (`@biruni/cli`):**
-  - Publish a zero-bloat CLI package for journalists, researchers, and AI agents to verify `world_data.json` + `manifest.json` hashes, Tier-2 signatures, and offline ZK threshold proofs locally.
+  - Add workspace package `packages/cli/` (`@biruni/cli`) for journalists, researchers, and AI agents:
+    - `biruni verify`: offline SHA-256 manifest, Tier-2 Ed25519/ECDSA-P256 attestation, and Tier-3 ZK bundle verification (`--json` + deterministic exit codes).
+    - `biruni inspect <ISO3> [--year YYYY] [--preset ID]`: invokes the MoonBit core to print deterministic scores and Glass-Box calculation traces in the terminal.
+    - `biruni prove-threshold`: generates local `reference_simulation` selective-disclosure threshold proofs without exposing private raw values.
+  - Wire build, typecheck, and tests into `.github/workflows/ci.yml`.
+  - *Gate:* `@biruni/cli build` + `typecheck` + `test`, `arch_guard.mjs`, and `@verifier` `ACCEPT`.
 - **WP-4.5b `[User-Gated]` — Public-Interest Grant Package:**
   - Prepare applications (Prototype Fund, EU NGI / NLnet, Midnight Ecosystem Grant) backed by the formally proved core, live PWA, and Preprod ZK pilot.
+
+### Build 6 — Trajectory Analytics, Global Coverage, Accessibility & Methodology
+- **WP-4.6a `[Autonomous]` — Delta Map Mode & Biggest Movers (`core/`, `web/`):**
+  - Extend MoonBit `core/` with deterministic historical score-delta computation between two years (e.g. `2019 → 2024`, zero scoring math in TS, reusing the Time-Machine engine + `moon test` wasm/js).
+  - Add a diverging "Change / Delta" map view mode and a "Biggest Movers" (top risers & decliners) tab in `RankingsModal.svelte` across all 7 languages (incl. Arabic RTL) with URL sync.
+  - *Gate:* MoonBit `check` + `test` (`wasm` + `js`), rebuilt `web/vendor/biruni-core/`, `@biruni/web check` + `test` + `build`, `< 16 ms` recompute latency, browser visual QA, and `@verifier` `ACCEPT`.
+- **WP-4.6b `[Autonomous]` — Global Content Coverage to 50+ Countries (`pipeline/data/`, `data/`):**
+  - Expand `pipeline/data/policy_goals.json`, `pipeline/data/media_outlets.json`, and Phase 3 bridging claims to cover 50+ countries across underrepresented regions (Africa, Southeast Asia, Latin America, Southern/Northern/Central Europe) with verified primary HTTPS sources and balanced supporting/critical citations.
+  - Rebuild `data/policy_context.json`, `data/media_context.json`, `data/bridging_claims.json`, and `data/zk_attestations.json` cleanly without altering `data/world_data.json` or `data/manifest.json`.
+  - *Gate:* `pnpm --filter @biruni/pipeline validate:community`, `test:offline`, `verify:attestations`, `@biruni/web test`, and `@verifier` `ACCEPT`.
+- **WP-4.6c `[Autonomous]` — Colorblind-Safe Palette, a11y & PWA Update Banner (`web/`):**
+  - Add a toggleable colorblind-safe diverging/sequential palette (`Cividis`/blue-gold in `palette.ts`) with `?palette=cb` URL sync across map and legend in all 7 languages.
+  - Enforce `prefers-reduced-motion` across transitions/Time-Machine playback and add a non-intrusive Service Worker "New snapshot / update available — Reload" banner.
+  - *Gate:* `@biruni/web check` + `test` + `build`, browser visual QA (colorblind palette + RTL + mobile), and `@verifier` `ACCEPT`.
+- **WP-4.6d `[Autonomous]` — Citable Methodology & Transparency Dossier (`docs/METHODOLOGY.md`, `README.md`, `web/`):**
+  - Author a concise, citable `docs/METHODOLOGY.md` documenting normalization formulas, anchor bounds, missing-data rules (`InsufficientData`), formal `moon prove` invariants (`OBL-01`–`OBL-06`), anti-bias guardrails, and primary-source licenses.
+  - Link `docs/METHODOLOGY.md` from `README.md` and `HowItWorksModal.svelte` (all 7 languages).
+  - *Gate:* `@biruni/web check` + `test` + `build`, `arch_guard.mjs`, and `@verifier` `ACCEPT`.
