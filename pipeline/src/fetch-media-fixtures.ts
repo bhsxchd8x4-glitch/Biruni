@@ -13,6 +13,46 @@ interface Data360Page {
   value?: unknown[];
 }
 
+const TIMEOUT_MS = 60_000;
+const MAX_ATTEMPTS = 3;
+const RETRY_DELAY_MS = 3_000;
+
+async function fetchJsonWithRetry(url: string, label: string): Promise<Data360Page> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        headers: {
+          Accept: "application/json",
+          "User-Agent": "BiruniWorldAtlas/1.0 (https://github.com/bhsxchd8x4-glitch/Biruni)",
+        },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (!response.ok) {
+        const err = new Error(`Data360 fetch failed for ${label}: HTTP ${response.status}`);
+        if (attempt < MAX_ATTEMPTS && (response.status === 429 || response.status >= 500)) {
+          lastError = err;
+          await new Promise((r) => setTimeout(r, RETRY_DELAY_MS * 2 ** (attempt - 1)));
+          continue;
+        }
+        throw err;
+      }
+      return (await response.json()) as Data360Page;
+    } catch (err) {
+      lastError = err;
+      const retryable =
+        err instanceof Error &&
+        (err.name === "TimeoutError" || err.name === "AbortError" || err.name === "TypeError");
+      if (attempt < MAX_ATTEMPTS && retryable) {
+        await new Promise((r) => setTimeout(r, RETRY_DELAY_MS * 2 ** (attempt - 1)));
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error(String(lastError));
+}
+
 async function fetchData360AllPages(indicatorCode: string): Promise<string> {
   const baseUrl = `https://data360api.worldbank.org/data360/data?DATABASE_ID=RWB_PFI&INDICATOR=${encodeURIComponent(
     indicatorCode,
@@ -24,18 +64,7 @@ async function fetchData360AllPages(indicatorCode: string): Promise<string> {
 
   for (let page = 0; page < 30; page++) {
     const url = skip === 0 ? baseUrl : `${baseUrl}&skip=${skip}`;
-    const response = await fetch(url, {
-      headers: {
-        Accept: "application/json",
-        "User-Agent": "BiruniWorldAtlas/1.0 (https://github.com/bhsxchd8x4-glitch/Biruni)",
-      },
-    });
-    if (!response.ok) {
-      throw new Error(
-        `Data360 fetch failed for ${indicatorCode} (skip=${skip}): HTTP ${response.status}`,
-      );
-    }
-    const parsed = (await response.json()) as Data360Page;
+    const parsed = await fetchJsonWithRetry(url, `${indicatorCode} (skip=${skip})`);
     if (!Array.isArray(parsed.value)) {
       throw new Error(`Data360 payload for ${indicatorCode} missing "value" array`);
     }

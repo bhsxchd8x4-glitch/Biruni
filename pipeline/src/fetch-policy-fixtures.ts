@@ -12,6 +12,49 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const pipelineRoot = path.resolve(here, "..", "..");
 const fixturesDir = path.join(pipelineRoot, "fixtures");
 
+const TIMEOUT_MS = 60_000;
+const MAX_ATTEMPTS = 3;
+const RETRY_DELAY_MS = 3_000;
+
+async function fetchWithRetry(url: string): Promise<string> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        method: "GET",
+        headers: {
+          Accept: "application/sparql-results+json",
+          "User-Agent": "BiruniWorldAtlas/1.0 (https://github.com/bhsxchd8x4-glitch/Biruni)",
+        },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (!response.ok) {
+        const err = new Error(
+          `Wikidata SPARQL fetch failed with HTTP ${response.status} ${response.statusText}`,
+        );
+        if (attempt < MAX_ATTEMPTS && (response.status === 429 || response.status >= 500)) {
+          lastError = err;
+          await new Promise((r) => setTimeout(r, RETRY_DELAY_MS * 2 ** (attempt - 1)));
+          continue;
+        }
+        throw err;
+      }
+      return await response.text();
+    } catch (err) {
+      lastError = err;
+      const retryable =
+        err instanceof Error &&
+        (err.name === "TimeoutError" || err.name === "AbortError" || err.name === "TypeError");
+      if (attempt < MAX_ATTEMPTS && retryable) {
+        await new Promise((r) => setTimeout(r, RETRY_DELAY_MS * 2 ** (attempt - 1)));
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error(String(lastError));
+}
+
 async function main(): Promise<void> {
   mkdirSync(fixturesDir, { recursive: true });
 
@@ -19,19 +62,7 @@ async function main(): Promise<void> {
     WIKIDATA_POLITICAL_CONTEXT_QUERY,
   )}`;
 
-  const response = await fetch(url, {
-    method: "GET",
-    headers: {
-      Accept: "application/sparql-results+json",
-      "User-Agent": "BiruniWorldAtlas/1.0 (https://github.com/bhsxchd8x4-glitch/Biruni)",
-    },
-  });
-
-  if (!response.ok) {
-    throw new Error(`Wikidata SPARQL fetch failed with HTTP ${response.status} ${response.statusText}`);
-  }
-
-  const rawText = await response.text();
+  const rawText = await fetchWithRetry(url);
   const parsed = JSON.parse(rawText) as WikidataSparqlResponse;
   const bindings = parsed.results?.bindings;
 

@@ -106,12 +106,57 @@ function extractQid(uriOrId: string | undefined): string | null {
   return match?.[1] ?? null;
 }
 
-function cleanLabel(raw: string | undefined): string | null {
+const MAX_PERSON_LABEL_LEN = 90;
+const MAX_GOV_FORM_LABEL_LEN = 120;
+
+const VANDALISM_PERSON_PATTERNS: readonly RegExp[] = [
+  /\b(?:is|was|are|were)\s+(?:dead|died|killed|assassinated|gone|fake|corrupt|evil|stupid|idiot|trash|sucks)\b/i,
+  /\b(?:r\.i\.p\.|fuck\w*|shit\w*|bitch\w*|cunt\w*|vandal\w*)\b/i,
+  /https?:\/\/|www\./i,
+  /[<>!?@#=$*[\]{}]/,
+];
+
+const VANDALISM_GOV_FORM_PATTERNS: readonly RegExp[] = [
+  /https?:\/\/|www\./i,
+  /[<>!?@#=$*[\]{}]/,
+  /\b(?:fuck\w*|shit\w*|bitch\w*|cunt\w*|vandal\w*)\b/i,
+];
+
+export type WikidataLabelKind = "person" | "govForm";
+
+/**
+ * Rejects unresolved QIDs, blank nodes, control characters, implausible lengths,
+ * and common Wikidata vandalism phrases (e.g. "X is dead") before they can enter snapshots.
+ */
+export function isSuspiciousWikidataLabel(
+  raw: string,
+  kind: WikidataLabelKind,
+): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed) return true;
+  if (/^Q[0-9]+$/.test(trimmed) || /^t[0-9]+$/.test(trimmed)) return true;
+  if (/[\r\n\t\x00-\x1f\x7f]/.test(trimmed)) return true;
+
+  const maxLen = kind === "person" ? MAX_PERSON_LABEL_LEN : MAX_GOV_FORM_LABEL_LEN;
+  if (trimmed.length > maxLen) return true;
+
+  const patterns =
+    kind === "person" ? VANDALISM_PERSON_PATTERNS : VANDALISM_GOV_FORM_PATTERNS;
+  return patterns.some((re) => re.test(trimmed));
+}
+
+function cleanLabel(
+  raw: string | undefined,
+  kind: WikidataLabelKind,
+  onReject?: (reason: string) => void,
+): string | null {
   if (!raw) return null;
   const trimmed = raw.trim();
   if (!trimmed) return null;
-  // Filter unresolved Wikidata entity QIDs or blank-node artifacts
-  if (/^Q[0-9]+$/.test(trimmed) || /^t[0-9]+$/.test(trimmed)) {
+  if (isSuspiciousWikidataLabel(trimmed, kind)) {
+    if (!/^Q[0-9]+$/.test(trimmed) && !/^t[0-9]+$/.test(trimmed)) {
+      onReject?.(trimmed);
+    }
     return null;
   }
   return trimmed;
@@ -139,11 +184,13 @@ function recordCandidate(
   rawLabel: string | undefined,
   rankUri: string | undefined,
   startRaw: string | undefined,
+  kind: WikidataLabelKind,
   capitalize = false,
+  onReject?: (value: string) => void,
 ): void {
   const rankWeight = parseRankWeight(rankUri);
   if (rankWeight === 0) return; // Defense-in-depth: never accept DeprecatedRank
-  const cleaned = cleanLabel(rawLabel);
+  const cleaned = cleanLabel(rawLabel, kind, onReject);
   if (!cleaned) return;
   const label = capitalize ? titleCaseFirst(cleaned) : cleaned;
   const startEpochMs = parseStartEpochMs(startRaw);
@@ -184,6 +231,14 @@ interface CountryAccumulator {
   memberships: Set<string>;
 }
 
+export interface ParseWikidataOptions {
+  readonly onSuspiciousLabel?: (info: {
+    entity_id: string;
+    field: "government_form" | "head_of_state" | "head_of_government";
+    rejected_value: string;
+  }) => void;
+}
+
 /**
  * Deterministically parses a frozen Wikidata SPARQL JSON response into sorted `PoliticalContext` records.
  * Selection priority: non-deprecated `PreferredRank` > `NormalRank`, then most recent `pq:P580` start time,
@@ -193,6 +248,7 @@ export function parseWikidataPoliticalContext(
   raw: WikidataSparqlResponse,
   allowedEntityIds: ReadonlySet<string>,
   fetchedAtUtc: string,
+  options?: ParseWikidataOptions,
 ): PoliticalContext[] {
   const bindings = raw.results?.bindings;
   if (!Array.isArray(bindings)) {
@@ -200,6 +256,17 @@ export function parseWikidataPoliticalContext(
   }
 
   const byIso3 = new Map<string, CountryAccumulator>();
+  const reportedRejects = new Set<string>();
+  const reportReject = (
+    entity_id: string,
+    field: "government_form" | "head_of_state" | "head_of_government",
+    rejected_value: string,
+  ): void => {
+    const key = `${entity_id}::${field}::${rejected_value}`;
+    if (reportedRejects.has(key)) return;
+    reportedRejects.add(key);
+    options?.onSuspiciousLabel?.({ entity_id, field, rejected_value });
+  };
 
   for (const row of bindings) {
     const iso3 = row.iso3?.value?.trim().toUpperCase();
@@ -223,9 +290,33 @@ export function parseWikidataPoliticalContext(
       byIso3.set(iso3, acc);
     }
 
-    recordCandidate(acc.govForms, row.govFormLabel?.value, row.govRank?.value, row.govStart?.value, true);
-    recordCandidate(acc.headsOfState, row.headOfStateLabel?.value, row.hosRank?.value, row.hosStart?.value);
-    recordCandidate(acc.headsOfGov, row.headOfGovLabel?.value, row.hogRank?.value, row.hogStart?.value);
+    recordCandidate(
+      acc.govForms,
+      row.govFormLabel?.value,
+      row.govRank?.value,
+      row.govStart?.value,
+      "govForm",
+      true,
+      (v) => reportReject(iso3, "government_form", v),
+    );
+    recordCandidate(
+      acc.headsOfState,
+      row.headOfStateLabel?.value,
+      row.hosRank?.value,
+      row.hosStart?.value,
+      "person",
+      false,
+      (v) => reportReject(iso3, "head_of_state", v),
+    );
+    recordCandidate(
+      acc.headsOfGov,
+      row.headOfGovLabel?.value,
+      row.hogRank?.value,
+      row.hogStart?.value,
+      "person",
+      false,
+      (v) => reportReject(iso3, "head_of_government", v),
+    );
 
     const orgQid = extractQid(row.org?.value);
     if (orgQid && INTERNATIONAL_ORG_LABELS[orgQid]) {
@@ -254,6 +345,7 @@ export interface BuildPolicyContextParams {
   allowedEntityIds: ReadonlySet<string>;
   curatedGoals: unknown[];
   fetchedAtUtc: string;
+  onSuspiciousLabel?: ParseWikidataOptions["onSuspiciousLabel"];
 }
 
 /**
@@ -266,6 +358,9 @@ export function buildPolicyContextSnapshot(
     params.wikidataRaw,
     params.allowedEntityIds,
     params.fetchedAtUtc,
+    params.onSuspiciousLabel
+      ? { onSuspiciousLabel: params.onSuspiciousLabel }
+      : undefined,
   );
 
   const goals: PolicyGoal[] = PolicyGoalSchema.array()

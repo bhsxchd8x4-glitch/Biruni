@@ -6,6 +6,7 @@ import { PolicyContextSnapshotSchema } from "@biruni/schema";
 import {
   WIKIDATA_POLITICAL_CONTEXT_QUERY,
   buildPolicyContextSnapshot,
+  isSuspiciousWikidataLabel,
   parseWikidataPoliticalContext,
   type WikidataSparqlResponse,
 } from "../src/policy.js";
@@ -93,5 +94,60 @@ describe("Phase 2 Wikidata Political Context & Policy Builder (WP-2.2b)", () => 
     assert.notEqual(byId.get("TWN")?.head_of_government, "Chang Chun-hsiung");
     assert.notEqual(byId.get("EST")?.head_of_government, "Kaja Kallas");
     assert.ok(byId.get("MEX")?.head_of_state !== null, "Expected MEX head_of_state resolved via mul label");
+    for (const ctx of parsed.contexts) {
+      if (ctx.head_of_state) {
+        assert.equal(
+          isSuspiciousWikidataLabel(ctx.head_of_state, "person"),
+          false,
+          `Suspicious head_of_state in data/policy_context.json for ${ctx.entity_id}: ${ctx.head_of_state}`,
+        );
+      }
+      if (ctx.head_of_government) {
+        assert.equal(
+          isSuspiciousWikidataLabel(ctx.head_of_government, "person"),
+          false,
+          `Suspicious head_of_government in data/policy_context.json for ${ctx.entity_id}: ${ctx.head_of_government}`,
+        );
+      }
+    }
+  });
+
+  it("rejects Wikidata vandalism strings while preserving valid international names", () => {
+    assert.equal(isSuspiciousWikidataLabel("Mojtaba Khamenei is dead", "person"), true);
+    assert.equal(isSuspiciousWikidataLabel("https://spam.example", "person"), true);
+    assert.equal(isSuspiciousWikidataLabel("Fake Leader!", "person"), true);
+    assert.equal(isSuspiciousWikidataLabel("Q123456", "person"), true);
+    assert.equal(isSuspiciousWikidataLabel("Line1\nLine2", "person"), true);
+
+    assert.equal(isSuspiciousWikidataLabel("Frank-Walter Steinmeier", "person"), false);
+    assert.equal(isSuspiciousWikidataLabel("Gemma Arias-Vasquez", "person"), false);
+    assert.equal(isSuspiciousWikidataLabel("Charles III", "person"), false);
+    assert.equal(isSuspiciousWikidataLabel("Michael D. Higgins", "person"), false);
+    assert.equal(isSuspiciousWikidataLabel("Nana Akufo-Addo", "person"), false);
+    assert.equal(isSuspiciousWikidataLabel("Federal parliamentary republic", "govForm"), false);
+
+    const vandalized: WikidataSparqlResponse = {
+      results: {
+        bindings: [
+          {
+            iso3: { value: "IRN" },
+            country: { value: "http://www.wikidata.org/entity/Q794" },
+            govFormLabel: { value: "Islamic republic" },
+            headOfStateLabel: { value: "Mojtaba Khamenei is dead" },
+          },
+        ],
+      },
+    };
+    const rejected: string[] = [];
+    const contexts = parseWikidataPoliticalContext(
+      vandalized,
+      new Set(["IRN"]),
+      "2026-12-27T18:00:00Z",
+      { onSuspiciousLabel: (info) => rejected.push(`${info.entity_id}.${info.field}:${info.rejected_value}`) },
+    );
+    assert.equal(contexts.length, 1);
+    assert.equal(contexts[0]?.head_of_state, null);
+    assert.equal(contexts[0]?.government_form, "Islamic republic");
+    assert.deepEqual(rejected, ["IRN.head_of_state:Mojtaba Khamenei is dead"]);
   });
 });

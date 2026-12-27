@@ -44,6 +44,11 @@ function main(): void {
     allowedEntityIds,
     curatedGoals,
     fetchedAtUtc,
+    onSuspiciousLabel: ({ entity_id, field, rejected_value }) => {
+      console.warn(
+        `[policy] Rejected suspicious Wikidata label for ${entity_id}.${field}: ${JSON.stringify(rejected_value)}`,
+      );
+    },
   });
 
   writeFileSync(outputPath, `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");

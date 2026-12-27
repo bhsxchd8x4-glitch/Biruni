@@ -13,8 +13,8 @@ import {
 import { SOURCES, type UpstreamSource } from "./sources.js";
 
 const DEFAULT_TIMEOUT_MS = 90_000;
-const DEFAULT_MAX_ATTEMPTS = 2;
-const DEFAULT_RETRY_DELAY_MS = 2_000;
+const DEFAULT_MAX_ATTEMPTS = 4;
+const DEFAULT_RETRY_DELAY_MS = 3_000;
 const MAX_PAGINATION_PAGES = 200;
 const USER_AGENT = "Biruni-ETL/0.1 (+https://github.com/strataNEX/Biruni)";
 
@@ -99,7 +99,7 @@ async function httpGetBytes(
         );
         if (attempt < maxAttempts && isRetryableStatus(response.status)) {
           lastError = httpError;
-          await sleep(retryDelayMs * attempt);
+          await sleep(retryDelayMs * 2 ** (attempt - 1));
           continue;
         }
         throw httpError;
@@ -110,7 +110,7 @@ async function httpGetBytes(
     } catch (error) {
       lastError = error;
       if (attempt < maxAttempts && isRetryableError(error)) {
-        await sleep(retryDelayMs * attempt);
+        await sleep(retryDelayMs * 2 ** (attempt - 1));
         continue;
       }
       throw error;
