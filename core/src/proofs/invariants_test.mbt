@@ -37,4 +37,10 @@ test "OBL-01..OBL-06 proof kernel executable sanity checks" {
   assert_eq(@proofs.are_anchors_valid(10, 10, 5), false)
   assert_eq(@proofs.are_anchors_valid(10, 20, 0), false)
   assert_eq(@proofs.are_anchors_valid(10, 20, 5), true)
+
+  // Time-Machine anti-future-leakage & 6-year rolling window
+  assert_eq(@proofs.is_in_historical_window(2020, 2020), true)
+  assert_eq(@proofs.is_in_historical_window(2015, 2020), true)
+  assert_eq(@proofs.is_in_historical_window(2014, 2020), false)
+  assert_eq(@proofs.is_in_historical_window(2021, 2020), false)
 }

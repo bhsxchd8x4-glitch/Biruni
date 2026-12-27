@@ -16,9 +16,13 @@ pub fn compute_claim_trend(IndicatorSpec, Claim) -> (Double?, Double?, TrendDire
 
 pub fn compute_entity_detail(String, String) -> String
 
+pub fn compute_entity_detail_for_year(String, String, Int32) -> String
+
 pub fn compute_freshness_factor(Int32, Int32) -> Double
 
 pub fn compute_map_scores(String) -> String
+
+pub fn compute_map_scores_for_year(String, Int32) -> String
 
 pub fn decode_core_error(String) -> Result[CoreError, CoreError]
 
@@ -52,13 +56,19 @@ pub fn encode_weight_profiles(Array[WeightProfile]) -> Result[String, CoreError]
 
 pub fn encode_world_snapshot(WorldSnapshot) -> Result[String, CoreError]
 
+pub fn extract_available_years(WorldSnapshot) -> Array[Int32]
+
 pub fn filter_eligible_claims(Array[Claim], TrustTier) -> Array[Claim]
 
 pub fn format_core_error_json(CoreError) -> String
 
+pub fn get_available_years() -> String
+
 pub fn get_presets() -> String
 
 pub fn highest_valid_trust_tier(Array[VerificationRef]) -> TrustTier?
+
+pub let historical_window_max_age : Int32
 
 pub fn is_lowercase_hex(String, Int32) -> Bool
 
@@ -68,13 +78,23 @@ pub fn load_snapshot(String, String) -> String
 
 pub fn normalize_indicator(IndicatorSpec, Double, NormalizationMode) -> Double
 
+pub fn project_claim_as_of(Claim, Int32) -> Claim?
+
+pub fn project_snapshot_as_of(WorldSnapshot, Int32) -> WorldSnapshot
+
 pub fn reset_loaded_snapshot() -> Unit
 
 pub fn score_all_entities(WorldSnapshot, WeightProfile) -> Array[ScoreOutcome]
 
+pub fn score_all_entities_as_of(WorldSnapshot, WeightProfile, Int32) -> Array[ScoreOutcome]
+
 pub fn score_all_entities_for_map(WorldSnapshot, WeightProfile) -> Array[ScoreOutcome]
 
+pub fn score_all_entities_for_map_as_of(WorldSnapshot, WeightProfile, Int32) -> Array[ScoreOutcome]
+
 pub fn score_entity(WorldSnapshot, EntityRecord, WeightProfile) -> ScoreOutcome
+
+pub fn score_entity_as_of(WorldSnapshot, EntityRecord, WeightProfile, Int32) -> ScoreOutcome
 
 pub fn trust_tier_rank(TrustTier) -> Int32
 

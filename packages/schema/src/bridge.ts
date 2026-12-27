@@ -55,6 +55,9 @@ export type SnapshotSummary = z.infer<typeof SnapshotSummarySchema>;
 export type CoreError = z.infer<typeof CoreErrorSchema>;
 export type LoadSnapshotResult = z.infer<typeof LoadSnapshotResultSchema>;
 
+/** Sorted historical years returned by `get_available_years()`. */
+export const AvailableYearsSchema = z.array(z.number().int());
+
 /**
  * Raw JSON-encoded FFI surface exported directly by the MoonBit Wasm/JS module.
  */
@@ -64,6 +67,13 @@ export interface RawCoreBridge {
   compute_map_scores(profile_json: string): string;
   compute_entity_detail(entity_id: string, profile_json: string): string;
   get_presets(): string;
+  get_available_years(): string;
+  compute_map_scores_for_year(profile_json: string, as_of_year: number): string;
+  compute_entity_detail_for_year(
+    entity_id: string,
+    profile_json: string,
+    as_of_year: number,
+  ): string;
 }
 
 /**
@@ -76,4 +86,11 @@ export interface CoreBridge {
   compute_map_scores(profile_json: string): ScoreOutcome[];
   compute_entity_detail(entity_id: string, profile_json: string): ScoreOutcome;
   get_presets(): WeightProfile[];
+  get_available_years(): number[];
+  compute_map_scores_for_year(profile_json: string, as_of_year: number): ScoreOutcome[];
+  compute_entity_detail_for_year(
+    entity_id: string,
+    profile_json: string,
+    as_of_year: number,
+  ): ScoreOutcome;
 }

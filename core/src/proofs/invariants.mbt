@@ -222,3 +222,15 @@ pub fn are_anchors_valid(
 } {
   anchor_max > anchor_min && stddev > 0
 }
+
+///|
+/// Time-Machine OBL-03 / Anti-Future-Leakage Gate:
+/// Returns `true` iff `obs_year <= as_of_year` (no future leakage) and `as_of_year - obs_year <= 5`
+/// (within the 6-year rolling window; stale observations are omitted rather than imputed).
+pub fn is_in_historical_window(obs_year : Int, as_of_year : Int) -> Bool where {
+  proof_ensure: result => result == false || in_historical_window(obs_year, as_of_year),
+  proof_ensure: result => result == true || !in_historical_window(obs_year, as_of_year),
+  proof_ensure: result => obs_year <= as_of_year || result == false,
+} {
+  obs_year <= as_of_year && as_of_year - obs_year <= 5
+}

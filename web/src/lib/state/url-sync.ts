@@ -6,11 +6,16 @@ export interface PerspectiveUrlState {
   focusId: string | null;
   compareIds: string[];
   hasCustomWeights: boolean;
+  embed: boolean;
+  year: number | null;
 }
 
 const DEFAULT_PRESET_ID = "balanced";
 const MAX_WEIGHT = 5;
 export const MAX_COMPARE_COUNTRIES = 3;
+export const DEFAULT_EMBED_HEIGHT = 560;
+export const MIN_EMBED_HEIGHT = 320;
+export const MAX_EMBED_HEIGHT = 1200;
 
 function roundWeight(value: number): number {
   const clamped = Math.min(MAX_WEIGHT, Math.max(0, value));
@@ -94,6 +99,18 @@ export function parsePerspectiveFromUrl(
     }
   }
 
+  const embedParam = params.get("embed")?.trim().toLowerCase();
+  const embed = embedParam === "1" || embedParam === "true";
+
+  const rawYear = params.get("year")?.trim() ?? "";
+  let year: number | null = null;
+  if (/^\d{4}$/.test(rawYear)) {
+    const parsedYear = Number(rawYear);
+    if (parsedYear >= 1900 && parsedYear <= 2200) {
+      year = parsedYear;
+    }
+  }
+
   return {
     basePresetId: basePreset.profile_id,
     profile: {
@@ -107,6 +124,8 @@ export function parsePerspectiveFromUrl(
     focusId,
     compareIds,
     hasCustomWeights,
+    embed,
+    year,
   };
 }
 
@@ -122,6 +141,8 @@ export function serializePerspectiveToSearch(
   focusId: string | null,
   lang?: string,
   compareIds: readonly string[] = [],
+  embed = false,
+  year: number | null = null,
 ): string {
   const params = new URLSearchParams();
   const basePreset =
@@ -169,6 +190,67 @@ export function serializePerspectiveToSearch(
     params.set("lang", lang);
   }
 
+  if (year !== null && Number.isInteger(year) && year >= 1900 && year <= 2200) {
+    params.set("year", String(year));
+  }
+
+  if (embed) {
+    params.set("embed", "1");
+  }
+
   const query = params.toString();
   return query ? `?${query}` : "";
+}
+
+export function clampEmbedHeight(height: number): number {
+  if (!Number.isFinite(height)) return DEFAULT_EMBED_HEIGHT;
+  return Math.round(Math.min(MAX_EMBED_HEIGHT, Math.max(MIN_EMBED_HEIGHT, height)));
+}
+
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+function stripBaseUrl(baseHref: string): string {
+  const hashIdx = baseHref.indexOf("#");
+  const withoutHash = hashIdx >= 0 ? baseHref.slice(0, hashIdx) : baseHref;
+  const queryIdx = withoutHash.indexOf("?");
+  return queryIdx >= 0 ? withoutHash.slice(0, queryIdx) : withoutHash;
+}
+
+/**
+ * Builds an embeddable Biruni URL (`embed=1`) preserving all perspective query parameters.
+ */
+export function buildEmbedUrl(baseHref: string, search: string): string {
+  const cleanBase = stripBaseUrl(baseHref);
+  const params = new URLSearchParams(search);
+  params.set("embed", "1");
+  return `${cleanBase}?${params.toString()}`;
+}
+
+/**
+ * Builds the full-atlas Biruni URL from an embedded perspective by stripping `embed`.
+ */
+export function buildOpenInBiruniUrl(baseHref: string, search: string): string {
+  const cleanBase = stripBaseUrl(baseHref);
+  const params = new URLSearchParams(search);
+  params.delete("embed");
+  const query = params.toString();
+  return query ? `${cleanBase}?${query}` : cleanBase;
+}
+
+/**
+ * Builds a clean, responsive, newsroom-safe HTML `<iframe>` snippet for an embed URL.
+ */
+export function buildEmbedIframeSnippet(
+  embedUrl: string,
+  options: { height?: number; title?: string } = {},
+): string {
+  const height = clampEmbedHeight(options.height ?? DEFAULT_EMBED_HEIGHT);
+  const title = (options.title ?? "Biruni — Verifiable World Atlas").trim() || "Biruni — Verifiable World Atlas";
+  return `<iframe src="${escapeHtmlAttr(embedUrl)}" title="${escapeHtmlAttr(title)}" width="100%" height="${height}" style="border:0;border-radius:12px;overflow:hidden;" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>`;
 }

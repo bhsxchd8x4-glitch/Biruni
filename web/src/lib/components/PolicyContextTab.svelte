@@ -61,7 +61,7 @@
       <dl class="meta-grid">
         <div>
           <dt>{i18n.m.policy.system}</dt>
-          <dd dir="auto">{context.government_form ?? i18n.m.policy.systemFallback}</dd>
+          <dd dir="auto">{i18n.governmentForm(context.government_form)}</dd>
         </div>
         <div>
           <dt>{i18n.m.policy.headOfState}</dt>

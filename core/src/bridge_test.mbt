@@ -650,3 +650,150 @@ test "compute_map_scores matches compute_all_scores numerically with empty break
     }
   }
 }
+
+///|
+test "Time-Machine bridge computes historical years deterministically without future leakage" {
+  @core.reset_loaded_snapshot()
+
+  // Before load_snapshot, Time-Machine endpoints return SNAPSHOT_NOT_LOADED
+  match @core.decode_core_error(@core.get_available_years()) {
+    Ok(err) => assert_eq(err.code, "SNAPSHOT_NOT_LOADED")
+    Err(e) => fail("expected SNAPSHOT_NOT_LOADED from get_available_years, got \{e.code}")
+  }
+
+  ignore(
+    @core.load_snapshot(
+      bridge_example_world_data_json,
+      bridge_valid_manifest_json,
+    ),
+  )
+
+  // Available years in bridge_example_world_data_json are 2020, 2022, 2025
+  match bridge_parse_json(@core.get_available_years()) {
+    Array(arr) => {
+      assert_eq(arr.length(), 3)
+      assert_eq(arr[0], Json::number(2020.0))
+      assert_eq(arr[1], Json::number(2022.0))
+      assert_eq(arr[2], Json::number(2025.0))
+    }
+    _ => fail("expected JSON array from get_available_years()")
+  }
+
+  let base_weights : Map[String, Double] = Map([
+    ("rsf_press_freedom", 1.0),
+    ("wdi_gdp_pcap_ppp", 1.0),
+  ])
+  let profile : @core.WeightProfile = {
+    profile_id: "tm_anchored",
+    normalization: @core.NormalizationMode::AnchoredPercent,
+    aggregation: @core.AggregationMode::Arithmetic,
+    min_coverage_ratio: 0.60,
+    min_trust_tier: @core.TrustTier::AnchoredSnapshot,
+    indicator_weights: base_weights,
+  }
+  let profile_json = match @core.encode_weight_profile(profile) {
+    Ok(s) => s
+    Err(e) => fail("encode failed: \{e.code}")
+  }
+
+  // Year 2020: must use 2020 values (rsf=87.84, gdp=56956), NOT 2022/2025 future values!
+  let detail_2020_json = @core.compute_entity_detail_for_year("DEU", profile_json, 2020)
+  let detail_2020 = match @core.decode_score_outcome(detail_2020_json) {
+    Ok(o) => o
+    Err(e) => fail("decode detail 2020 failed: \{e.code}")
+  }
+  let map_2020_arr = match bridge_parse_json(@core.compute_map_scores_for_year(profile_json, 2020)) {
+    Array(a) => a
+    _ => fail("expected array from compute_map_scores_for_year(2020)")
+  }
+  assert_eq(map_2020_arr.length(), 1)
+  let map_2020 = match @core.decode_score_outcome(map_2020_arr[0].stringify()) {
+    Ok(o) => o
+    Err(e) => fail("decode map 2020 failed: \{e.code}")
+  }
+
+  match (detail_2020, map_2020) {
+    (@core.ScoreOutcome::Computed(ds), @core.ScoreOutcome::Computed(ms)) => {
+      assert_eq(ms.overall_score, ds.overall_score)
+      assert_eq(ms.domain_scores, ds.domain_scores)
+      assert_eq(ms.coverage_ratio, ds.coverage_ratio)
+      assert_eq(ms.freshness_score, ds.freshness_score)
+      assert_eq(ms.overall_trend, ds.overall_trend)
+      assert_eq(ms.breakdowns.length(), 0)
+      assert_eq(ds.breakdowns.length(), 2)
+      let mut found_rsf_20 = false
+      let mut found_gdp_20 = false
+      for b in ds.breakdowns {
+        if b.indicator_id == "rsf_press_freedom" {
+          assert_eq(b.observed_year, Some(2020))
+          assert_true(bridge_near(b.raw_value.unwrap(), 87.84, 1.0e-9))
+          found_rsf_20 = true
+        } else if b.indicator_id == "wdi_gdp_pcap_ppp" {
+          assert_eq(b.observed_year, Some(2020))
+          assert_true(bridge_near(b.raw_value.unwrap(), 56956.0, 1.0e-9))
+          found_gdp_20 = true
+        }
+      }
+      assert_true(found_rsf_20)
+      assert_true(found_gdp_20)
+      // Freshness at exact observed year must be 1.0
+      assert_true(bridge_near(ds.freshness_score, 1.0, 1.0e-12))
+    }
+    _ => fail("expected Computed outcome for DEU in 2020")
+  }
+
+  // Year 2025 breakdowns & domain scores differ from 2020 (proving historical dynamics)
+  let detail_2025 = match
+    @core.decode_score_outcome(
+      @core.compute_entity_detail_for_year("DEU", profile_json, 2025),
+    ) {
+    Ok(o) => o
+    Err(e) => fail("decode detail 2025 failed: \{e.code}")
+  }
+  match (detail_2020, detail_2025) {
+    (@core.ScoreOutcome::Computed(s20), @core.ScoreOutcome::Computed(s25)) => {
+      let mut found_rsf_25 = false
+      let mut found_gdp_25 = false
+      for b in s25.breakdowns {
+        if b.indicator_id == "rsf_press_freedom" {
+          assert_eq(b.observed_year, Some(2025))
+          assert_true(bridge_near(b.raw_value.unwrap(), 83.84, 1.0e-9))
+          found_rsf_25 = true
+        } else if b.indicator_id == "wdi_gdp_pcap_ppp" {
+          assert_eq(b.observed_year, Some(2025))
+          assert_true(bridge_near(b.raw_value.unwrap(), 72599.0, 1.0e-9))
+          found_gdp_25 = true
+        }
+      }
+      assert_true(found_rsf_25)
+      assert_true(found_gdp_25)
+      let econ20 = s20.domain_scores.get("Economy").unwrap()
+      let econ25 = s25.domain_scores.get("Economy").unwrap()
+      assert_true(econ25 > econ20 + 2.0)
+      let law20 = s20.domain_scores.get("RuleOfLawAndMedia").unwrap()
+      let law25 = s25.domain_scores.get("RuleOfLawAndMedia").unwrap()
+      assert_true(law20 > law25 + 2.0)
+    }
+    _ => fail("expected Computed outcomes for 2020 and 2025")
+  }
+
+  // Year 2019 (before earliest history 2020): OBL-03 strictly returns InsufficientData (no future leak!)
+  match
+    @core.decode_score_outcome(
+      @core.compute_entity_detail_for_year("DEU", profile_json, 2019),
+    ) {
+    Ok(@core.ScoreOutcome::InsufficientData(eid, reason)) => {
+      assert_eq(eid, "DEU")
+      assert_eq(reason, @core.InsufficientReason::NoValidClaims)
+    }
+    Ok(_) => fail("expected InsufficientData for 2019 before earliest observation")
+    Err(e) => fail("decode 2019 failed: \{e.code}")
+  }
+
+  // Invalid out-of-range year returns CoreError INVALID_YEAR
+  match
+    @core.decode_core_error(@core.compute_map_scores_for_year(profile_json, 1850)) {
+    Ok(err) => assert_eq(err.code, "INVALID_YEAR")
+    Err(e) => fail("expected INVALID_YEAR, got \{e.code}")
+  }
+}

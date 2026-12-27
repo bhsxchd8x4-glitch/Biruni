@@ -124,6 +124,8 @@ export interface Messages {
     share: string;
     copied: string;
     shareTitle: string;
+    embed: string;
+    embedTitle: string;
     perfTitle: string;
     compare: string;
     compareTitle: string;
@@ -493,9 +495,39 @@ export interface Messages {
     emptyResult: string;
     reproFoot: (snapshotId: string, shortHash: string) => string;
   };
+  embed: {
+    dialogAria: string;
+    title: string;
+    subtitle: string;
+    closeAria: string;
+    heightLabel: string;
+    includeFocusLabel: (countryName: string) => string;
+    snippetLabel: string;
+    copyCode: string;
+    copiedCode: string;
+    copyUrl: string;
+    copiedUrl: string;
+    openPreview: string;
+    note: string;
+    iframeTitle: string;
+    openInBiruni: string;
+    badgeAria: string;
+    attributionShort: string;
+  };
+  timeMachine: {
+    barAria: string;
+    playAria: string;
+    pauseAria: string;
+    sliderAria: string;
+    latestLabel: string;
+    latestTitle: string;
+    historicalBadge: (year: number) => string;
+    windowHint: (year: number) => string;
+  };
   domains: Record<Domain, string>;
   presets: Record<string, string>;
   indicators: Record<string, string>;
   units: Record<string, string>;
   regions: Record<string, string>;
+  governmentForms: Record<string, string>;
 }

@@ -99,6 +99,7 @@ jobs:
         run: |
           pnpm --filter @biruni/pipeline typecheck
           pnpm --filter @biruni/pipeline test:offline
+          pnpm --filter @biruni/pipeline validate:community
           pnpm --filter @biruni/pipeline verify:attestations
 
       - name: Verify @biruni/contracts (Midnight Compact + adapters)

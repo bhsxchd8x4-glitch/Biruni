@@ -1,4 +1,5 @@
 import {
+  AvailableYearsSchema,
   CoreErrorSchema,
   LoadSnapshotResultSchema,
   ScoreOutcomeSchema,
@@ -91,6 +92,40 @@ export function createCoreBridge(raw: RawCoreBridge = rawMoonBitCore): CoreBridg
       const parsed = parseJsonOrThrow(raw.get_presets(), "get_presets");
       throwIfCoreError(parsed);
       return WeightProfilesSchema.parse(parsed);
+    },
+
+    get_available_years(): number[] {
+      const parsed = parseJsonOrThrow(
+        raw.get_available_years(),
+        "get_available_years",
+      );
+      throwIfCoreError(parsed);
+      return AvailableYearsSchema.parse(parsed);
+    },
+
+    compute_map_scores_for_year(
+      profile_json: string,
+      as_of_year: number,
+    ): ScoreOutcome[] {
+      const parsed = parseJsonOrThrow(
+        raw.compute_map_scores_for_year(profile_json, as_of_year),
+        "compute_map_scores_for_year",
+      );
+      throwIfCoreError(parsed);
+      return ScoreOutcomesSchema.parse(parsed);
+    },
+
+    compute_entity_detail_for_year(
+      entity_id: string,
+      profile_json: string,
+      as_of_year: number,
+    ): ScoreOutcome {
+      const parsed = parseJsonOrThrow(
+        raw.compute_entity_detail_for_year(entity_id, profile_json, as_of_year),
+        "compute_entity_detail_for_year",
+      );
+      throwIfCoreError(parsed);
+      return ScoreOutcomeSchema.parse(parsed);
     },
   };
 }

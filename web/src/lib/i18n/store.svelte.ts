@@ -159,6 +159,11 @@ export const i18n = {
   regionName(region: string): string {
     return activeMessages.regions[region] ?? region;
   },
+  governmentForm(raw: string | null | undefined): string {
+    const trimmed = raw?.trim() ?? "";
+    if (!trimmed) return activeMessages.policy.systemFallback;
+    return activeMessages.governmentForms[trimmed.toLowerCase()] ?? trimmed;
+  },
   indicatorLabel(indicatorId: string, fallbackLabel: string): string {
     return activeMessages.indicators[indicatorId] ?? fallbackLabel;
   },

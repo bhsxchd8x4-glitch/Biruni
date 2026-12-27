@@ -36,6 +36,7 @@
     bridgingClaims?: BridgingClaimRecord[];
     normalization: NormalizationMode;
     aggregation: AggregationMode;
+    activeYear?: number | null;
     isCompared?: boolean;
     compareFull?: boolean;
     soloIndicatorId?: string | null;
@@ -60,6 +61,7 @@
     bridgingClaims = [],
     normalization,
     aggregation,
+    activeYear = null,
     isCompared = false,
     compareFull = false,
     soloIndicatorId = null,
@@ -279,6 +281,9 @@
       <div class="name-row">
         <h2>{displayName}</h2>
         <span class="iso-tag" dir="ltr">{id}</span>
+        {#if activeYear !== null}
+          <span class="year-tag tabular" dir="ltr">{activeYear}</span>
+        {/if}
       </div>
       {#if displayRegion}
         <p class="region">{displayRegion}</p>
@@ -695,6 +700,17 @@
     color: var(--accent-gold);
     background: rgba(217, 171, 86, 0.14);
     border: 1px solid rgba(217, 171, 86, 0.3);
+    padding: 1px 6px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+
+  .year-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--accent-teal);
+    background: rgba(79, 209, 181, 0.14);
+    border: 1px solid rgba(79, 209, 181, 0.35);
     padding: 1px 6px;
     border-radius: 5px;
     flex-shrink: 0;

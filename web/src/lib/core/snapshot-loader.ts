@@ -54,6 +54,7 @@ export interface LoadedBiruniData {
   snapshotEntities: SnapshotEntityMeta[];
   countriesGeoJson: CountriesGeoJson;
   presets: WeightProfile[];
+  availableYears: number[];
 }
 
 async function fetchText(url: string): Promise<string> {
@@ -217,6 +218,8 @@ export async function bootBiruniSnapshot(
     throw new Error("MoonBit core returned zero presets.");
   }
 
+  const availableYears = bridge.get_available_years();
+
   return {
     manifest,
     summary: loadResult.value,
@@ -230,5 +233,6 @@ export async function bootBiruniSnapshot(
     snapshotEntities,
     countriesGeoJson,
     presets,
+    availableYears,
   };
 }

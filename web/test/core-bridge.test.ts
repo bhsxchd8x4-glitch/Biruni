@@ -66,4 +66,62 @@ describe("MoonBit Core ESM Bridge integration", () => {
       );
     }
   });
+
+  it("evaluates Historical Map Time-Machine (2016–2025) deterministically with < 16 ms warm recomputation", () => {
+    const bridge = createCoreBridge();
+    const snapshotText = readFileSync(path.join(DATA_DIR, "world_data.json"), "utf8");
+    const manifestText = readFileSync(path.join(DATA_DIR, "manifest.json"), "utf8");
+
+    const loadRes = bridge.load_snapshot(snapshotText, manifestText);
+    assert.equal(loadRes.ok, true);
+
+    const years = bridge.get_available_years();
+    assert.deepEqual(years, [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]);
+
+    const balanced = bridge.get_presets().find((p) => p.profile_id === "balanced")!;
+    const profileJson = JSON.stringify(balanced);
+
+    // Warm up per-year indexes + verify coverage and anti-future-leakage across 2016–2025
+    const deuScoresByYear = new Map<number, number>();
+    for (const year of years) {
+      const outcomes = bridge.compute_map_scores_for_year(profileJson, year);
+      assert.equal(outcomes.length, 218);
+      const computed = outcomes.filter((o) => o.type === "Computed").length;
+      assert.ok(computed >= 180, `Expected >= 180 computed entities in ${year}, got ${computed}`);
+
+      const deuDetail = bridge.compute_entity_detail_for_year("DEU", profileJson, year);
+      assert.equal(deuDetail.type, "Computed");
+      if (deuDetail.type === "Computed") {
+        for (const bd of deuDetail.score.breakdowns) {
+          if (bd.observed_year !== null) {
+            assert.ok(
+              bd.observed_year <= year,
+              `Future leak detected for DEU ${bd.indicator_id} in ${year}: observed_year=${bd.observed_year}`,
+            );
+          }
+        }
+        deuScoresByYear.set(year, deuDetail.score.overall_score);
+      }
+    }
+
+    // Scores must genuinely evolve across the decade
+    assert.notEqual(deuScoresByYear.get(2016), deuScoresByYear.get(2025));
+
+    // Measure warm recomputation latency across all 10 years (must stay strictly < 16 ms avg/max)
+    const timings: number[] = [];
+    for (const year of years) {
+      const t0 = performance.now();
+      const outcomes = bridge.compute_map_scores_for_year(profileJson, year);
+      const elapsed = performance.now() - t0;
+      assert.equal(outcomes.length, 218);
+      timings.push(elapsed);
+    }
+    const maxMs = Math.max(...timings);
+    const avgMs = timings.reduce((a, b) => a + b, 0) / timings.length;
+    console.log(
+      `[Time-Machine benchmark] 2016-2025 warm compute_map_scores_for_year: avg=${avgMs.toFixed(2)}ms, max=${maxMs.toFixed(2)}ms`,
+    );
+    assert.ok(avgMs < 16, `Expected avg Time-Machine recompute < 16 ms, got ${avgMs.toFixed(2)} ms`);
+    assert.ok(maxMs < 16, `Expected max Time-Machine recompute < 16 ms, got ${maxMs.toFixed(2)} ms`);
+  });
 });

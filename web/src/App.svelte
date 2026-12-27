@@ -15,6 +15,7 @@
     type SelectedCountry,
   } from "./lib/map/controller";
   import {
+    buildOpenInBiruniUrl,
     MAX_COMPARE_COUNTRIES,
     parsePerspectiveFromUrl,
     serializePerspectiveToSearch,
@@ -23,10 +24,12 @@
   import CompareModal from "./lib/components/CompareModal.svelte";
   import ControlBar from "./lib/components/ControlBar.svelte";
   import CountryDrawer from "./lib/components/CountryDrawer.svelte";
+  import EmbedModal from "./lib/components/EmbedModal.svelte";
   import HoverCard from "./lib/components/HoverCard.svelte";
   import HowItWorksModal from "./lib/components/HowItWorksModal.svelte";
   import MapLegend from "./lib/components/MapLegend.svelte";
   import RankingsModal from "./lib/components/RankingsModal.svelte";
+  import TimeMachineBar from "./lib/components/TimeMachineBar.svelte";
   import TopBar from "./lib/components/TopBar.svelte";
   import WeightsPanel from "./lib/components/WeightsPanel.svelte";
 
@@ -55,6 +58,10 @@
   let guideOpen = $state<boolean>(false);
   let compareOpen = $state<boolean>(false);
   let rankingsOpen = $state<boolean>(false);
+  let embedModalOpen = $state<boolean>(false);
+  let embedMode = $state<boolean>(false);
+  let activeYear = $state<number | null>(null);
+  let timeMachinePlaying = $state<boolean>(false);
   let compareIds = $state<string[]>([]);
   let shareCopied = $state<boolean>(false);
   let isOffline = $state<boolean>(
@@ -137,7 +144,12 @@
     if (!compareOpen || !activeProfile || compareIds.length === 0) return map;
     const profileJson = JSON.stringify(activeProfile);
     for (const id of compareIds) {
-      map.set(id, bridge.compute_entity_detail(id, profileJson));
+      map.set(
+        id,
+        activeYear !== null
+          ? bridge.compute_entity_detail_for_year(id, profileJson, activeYear)
+          : bridge.compute_entity_detail(id, profileJson),
+      );
     }
     return map;
   });
@@ -149,6 +161,61 @@
     );
     return positive.length === 1 ? positive[0]![0] : null;
   });
+
+  const soloIndicatorLabel = $derived.by(() => {
+    if (!soloIndicatorId || !loadedData) return null;
+    return i18n.indicatorLabel(
+      soloIndicatorId,
+      loadedData.indicators.find((ind) => ind.id === soloIndicatorId)?.label ?? soloIndicatorId,
+    );
+  });
+
+  const activePerspectiveLabel = $derived.by(() => {
+    if (!activeProfile) return i18n.presetTitle(basePresetId);
+    const lens = soloIndicatorLabel
+      ? `${i18n.m.weights.solo}: ${soloIndicatorLabel}`
+      : hasCustomWeights
+        ? `${i18n.presetTitle(basePresetId)} (${i18n.m.controls.customBadge})`
+        : i18n.presetTitle(basePresetId);
+    const scale = activeProfile.normalization === "ZScore" ? "Z-Score" : "0–100";
+    return activeYear !== null ? `${lens} · ${scale} · ${activeYear}` : `${lens} · ${scale}`;
+  });
+
+  const currentBaseHref = $derived(
+    typeof window !== "undefined"
+      ? `${window.location.origin}${window.location.pathname}`
+      : "https://biruni.app/",
+  );
+
+  const searchWithFocus = $derived.by(() => {
+    if (!loadedData || !activeProfile) return "";
+    return serializePerspectiveToSearch(
+      basePresetId,
+      activeProfile,
+      loadedData.presets,
+      selected?.id ?? null,
+      i18n.locale,
+      [],
+      false,
+      activeYear,
+    );
+  });
+
+  const searchWithoutFocus = $derived.by(() => {
+    if (!loadedData || !activeProfile) return "";
+    return serializePerspectiveToSearch(
+      basePresetId,
+      activeProfile,
+      loadedData.presets,
+      null,
+      i18n.locale,
+      [],
+      false,
+      activeYear,
+    );
+  });
+
+  const openInBiruniUrl = $derived(buildOpenInBiruniUrl(currentBaseHref, searchWithFocus));
 
   const searchableCountries = $derived.by(() => {
     if (!loadedData) return [] as SelectedCountry[];
@@ -211,7 +278,9 @@
       loadedData.presets,
       selected?.id ?? null,
       i18n.locale,
-      compareIds,
+      embedMode ? [] : compareIds,
+      embedMode,
+      activeYear,
     );
     const apply = () => {
       if (window.location.search === targetSearch) return;
@@ -232,12 +301,34 @@
     }
   }
 
-  function applyProfileUpdate(nextProfile: WeightProfile, immediateUrl: boolean): void {
+  function computeMapForActiveYear(profileJson: string, year: number | null): ScoreOutcome[] {
+    return year !== null
+      ? bridge.compute_map_scores_for_year(profileJson, year)
+      : bridge.compute_map_scores(profileJson);
+  }
+
+  function computeDetailForActiveYear(
+    entityId: string,
+    profileJson: string,
+    year: number | null,
+  ): ScoreOutcome {
+    return year !== null
+      ? bridge.compute_entity_detail_for_year(entityId, profileJson, year)
+      : bridge.compute_entity_detail(entityId, profileJson);
+  }
+
+  function applyProfileUpdate(
+    nextProfile: WeightProfile,
+    immediateUrl: boolean,
+    yearOverride: number | null | undefined = undefined,
+  ): void {
+    const nextYear = yearOverride === undefined ? activeYear : yearOverride;
     activeProfile = nextProfile;
+    activeYear = nextYear;
     const profileJson = JSON.stringify(nextProfile);
 
     const t0 = performance.now();
-    const outcomes = bridge.compute_map_scores(profileJson);
+    const outcomes = computeMapForActiveYear(profileJson, nextYear);
     controllerRef?.applyScores(outcomes, nextProfile.normalization);
     const elapsed = performance.now() - t0;
 
@@ -245,10 +336,56 @@
     recordTiming(elapsed);
 
     if (selected) {
-      selectedDetail = bridge.compute_entity_detail(selected.id, profileJson);
+      selectedDetail = computeDetailForActiveYear(selected.id, profileJson, nextYear);
     }
     syncUrl(immediateUrl);
   }
+
+  function handleSelectYear(year: number | null, stopPlayback = true): void {
+    if (!loadedData || !activeProfile) return;
+    if (stopPlayback && timeMachinePlaying) {
+      timeMachinePlaying = false;
+    }
+    if (year !== null && !loadedData.availableYears.includes(year)) {
+      return;
+    }
+    applyProfileUpdate(activeProfile, false, year);
+  }
+
+  function handleToggleTimeMachinePlay(): void {
+    if (!loadedData || !activeProfile || loadedData.availableYears.length < 2) return;
+    if (timeMachinePlaying) {
+      timeMachinePlaying = false;
+      return;
+    }
+    const years = loadedData.availableYears;
+    const lastYear = years[years.length - 1]!;
+    if (activeYear === null || activeYear >= lastYear) {
+      applyProfileUpdate(activeProfile, false, years[0]!);
+    }
+    timeMachinePlaying = true;
+  }
+
+  $effect(() => {
+    if (!timeMachinePlaying) return;
+    const id = setInterval(() => {
+      if (!loadedData || !activeProfile || loadedData.availableYears.length < 2) {
+        timeMachinePlaying = false;
+        return;
+      }
+      const years = loadedData.availableYears;
+      const curIdx = activeYear === null ? years.length - 1 : years.indexOf(activeYear);
+      const nextIdx = curIdx + 1;
+      if (nextIdx >= years.length) {
+        timeMachinePlaying = false;
+        return;
+      }
+      applyProfileUpdate(activeProfile, false, years[nextIdx]!);
+    }, 900);
+    return () => {
+      clearInterval(id);
+    };
+  });
 
   function applyStateFromUrl(data: LoadedBiruniData, search: string): void {
     const parsed = parsePerspectiveFromUrl(
@@ -258,6 +395,14 @@
     );
     basePresetId = parsed.basePresetId;
     hasCustomWeights = parsed.hasCustomWeights;
+    embedMode = parsed.embed;
+    timeMachinePlaying = false;
+
+    const validYear =
+      parsed.year !== null && data.availableYears.includes(parsed.year)
+        ? parsed.year
+        : null;
+    activeYear = validYear;
 
     const focusCountry = parsed.focusId ? findCountryById(data, parsed.focusId) : null;
     selected = focusCountry;
@@ -265,13 +410,13 @@
 
     const validCompareIds = parsed.compareIds.filter((id) => findCountryById(data, id) !== null);
     compareIds = validCompareIds;
-    if (validCompareIds.length > 0) {
+    if (validCompareIds.length > 0 && !parsed.embed) {
       compareOpen = true;
     }
 
     const profileJson = JSON.stringify(parsed.profile);
     const t0 = performance.now();
-    const outcomes = bridge.compute_map_scores(profileJson);
+    const outcomes = computeMapForActiveYear(profileJson, validYear);
     controllerRef?.applyScores(outcomes, parsed.profile.normalization);
     const elapsed = performance.now() - t0;
 
@@ -280,7 +425,7 @@
     recordTiming(elapsed);
 
     selectedDetail = focusCountry
-      ? bridge.compute_entity_detail(focusCountry.id, profileJson)
+      ? computeDetailForActiveYear(focusCountry.id, profileJson, validYear)
       : null;
   }
 
@@ -455,9 +600,10 @@
         selected = country;
         const currentProfile = activeProfile;
         if (country && currentProfile) {
-          selectedDetail = bridge.compute_entity_detail(
+          selectedDetail = computeDetailForActiveYear(
             country.id,
             JSON.stringify(currentProfile),
+            activeYear,
           );
           if (typeof window !== "undefined" && window.innerWidth <= 768) {
             weightsOpen = false;
@@ -489,9 +635,10 @@
     controllerRef?.setSelectedCountry(country.id);
     controllerRef?.focusCountry(country.id);
     if (activeProfile) {
-      selectedDetail = bridge.compute_entity_detail(
+      selectedDetail = computeDetailForActiveYear(
         country.id,
         JSON.stringify(activeProfile),
+        activeYear,
       );
     }
     if (typeof window !== "undefined" && window.innerWidth <= 768) {
@@ -542,7 +689,9 @@
 
   function handleWindowKeydown(e: KeyboardEvent): void {
     if (e.key === "Escape") {
-      if (compareOpen) {
+      if (embedModalOpen) {
+        embedModalOpen = false;
+      } else if (compareOpen) {
         compareOpen = false;
       } else if (rankingsOpen) {
         rankingsOpen = false;
@@ -558,6 +707,7 @@
       return;
     }
 
+    if (embedMode) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const target = e.target as HTMLElement | null;
     if (
@@ -569,7 +719,7 @@
     ) {
       return;
     }
-    if (guideOpen || attributionOpen) return;
+    if (guideOpen || attributionOpen || embedModalOpen) return;
 
     const key = e.key.toLowerCase();
     if (key === "r") {
@@ -608,7 +758,7 @@
   }}
 />
 
-<main class="viewport" class:drawer-open={selected !== null}>
+<main class="viewport" class:drawer-open={selected !== null} class:embed-mode={embedMode}>
   <div
     class="map-canvas"
     bind:this={mapContainer}
@@ -618,83 +768,115 @@
   <div class="observatory-vignette" aria-hidden="true"></div>
 
   {#if loadedData && activeProfile}
-    <TopBar
-      summary={loadedData.summary}
-      integrity={loadedData.integrity}
-      verification={loadedData.verification}
-      computedCount={snapshotCounts.computed}
-      insufficientCount={snapshotCounts.insufficient}
-      countries={searchableCountries}
-      {outcomeById}
-      mode={activeProfile.normalization}
-      {isOffline}
-      onSelectCountry={handleSelectFromSearch}
-      onChangeLocale={handleChangeLocale}
-      onOpenGuide={() => {
-        guideOpen = true;
-      }}
-      onOpenAttribution={() => {
-        attributionOpen = true;
-      }}
-    />
-
-    <ControlBar
-      presets={loadedData.presets}
-      {basePresetId}
-      {hasCustomWeights}
-      normalization={activeProfile.normalization}
-      aggregation={activeProfile.aggregation}
-      {weightsOpen}
-      compareCount={compareIds.length}
-      {compareOpen}
-      {rankingsOpen}
-      {lastComputeMs}
-      onSelectPreset={handleSelectPreset}
-      onChangeNormalization={handleChangeNormalization}
-      onChangeAggregation={handleChangeAggregation}
-      onToggleWeights={() => {
-        weightsOpen = !weightsOpen;
-      }}
-      onOpenCompare={() => {
-        rankingsOpen = false;
-        compareOpen = true;
-      }}
-      onOpenRankings={() => {
-        compareOpen = false;
-        rankingsOpen = true;
-      }}
-      onShareLink={handleShareLink}
-      {shareCopied}
-    />
-
-    {#if weightsOpen}
-      <WeightsPanel
-        indicators={loadedData.indicators}
-        weights={activeProfile.indicator_weights}
-        {hasCustomWeights}
-        {soloIndicatorId}
-        {lastComputeMs}
-        onWeightChange={handleWeightChange}
-        onSoloIndicator={handleSoloIndicator}
-        onResetPreset={handleResetPreset}
-        onEqualWeights={handleEqualWeights}
-        onClose={() => {
-          weightsOpen = false;
+    {#if !embedMode}
+      <TopBar
+        summary={loadedData.summary}
+        integrity={loadedData.integrity}
+        verification={loadedData.verification}
+        computedCount={snapshotCounts.computed}
+        insufficientCount={snapshotCounts.insufficient}
+        countries={searchableCountries}
+        {outcomeById}
+        mode={activeProfile.normalization}
+        {isOffline}
+        onSelectCountry={handleSelectFromSearch}
+        onChangeLocale={handleChangeLocale}
+        onOpenGuide={() => {
+          guideOpen = true;
+        }}
+        onOpenAttribution={() => {
+          attributionOpen = true;
         }}
       />
+
+      <ControlBar
+        presets={loadedData.presets}
+        {basePresetId}
+        {hasCustomWeights}
+        normalization={activeProfile.normalization}
+        aggregation={activeProfile.aggregation}
+        {weightsOpen}
+        compareCount={compareIds.length}
+        {compareOpen}
+        {rankingsOpen}
+        embedOpen={embedModalOpen}
+        {lastComputeMs}
+        onSelectPreset={handleSelectPreset}
+        onChangeNormalization={handleChangeNormalization}
+        onChangeAggregation={handleChangeAggregation}
+        onToggleWeights={() => {
+          weightsOpen = !weightsOpen;
+        }}
+        onOpenCompare={() => {
+          rankingsOpen = false;
+          embedModalOpen = false;
+          compareOpen = true;
+        }}
+        onOpenRankings={() => {
+          compareOpen = false;
+          embedModalOpen = false;
+          rankingsOpen = true;
+        }}
+        onOpenEmbed={() => {
+          compareOpen = false;
+          rankingsOpen = false;
+          embedModalOpen = true;
+        }}
+        onShareLink={handleShareLink}
+        {shareCopied}
+      />
+
+      {#if weightsOpen}
+        <WeightsPanel
+          indicators={loadedData.indicators}
+          weights={activeProfile.indicator_weights}
+          {hasCustomWeights}
+          {soloIndicatorId}
+          {lastComputeMs}
+          onWeightChange={handleWeightChange}
+          onSoloIndicator={handleSoloIndicator}
+          onResetPreset={handleResetPreset}
+          onEqualWeights={handleEqualWeights}
+          onClose={() => {
+            weightsOpen = false;
+          }}
+        />
+      {/if}
+    {:else}
+      <header class="embed-badge glass-panel" aria-label={i18n.m.embed.badgeAria}>
+        <span class="embed-brand">
+          <span class="embed-dot" aria-hidden="true"></span>
+          <strong>Biruni</strong>
+        </span>
+        <span class="embed-sep" aria-hidden="true">·</span>
+        <span class="embed-lens">{activePerspectiveLabel}</span>
+        <a
+          class="embed-open-link"
+          href={openInBiruniUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {i18n.m.embed.openInBiruni} ↗
+        </a>
+      </header>
     {/if}
 
     <MapLegend
       mode={activeProfile.normalization}
       mappedComputed={snapshotCounts.mappedComputed}
       mappedInsufficient={snapshotCounts.mappedInsufficient}
-      soloIndicatorLabel={soloIndicatorId
-        ? i18n.indicatorLabel(
-            soloIndicatorId,
-            loadedData.indicators.find((ind) => ind.id === soloIndicatorId)?.label ?? soloIndicatorId,
-          )
-        : null}
+      {soloIndicatorLabel}
     />
+
+    {#if !embedMode && loadedData.availableYears.length >= 2}
+      <TimeMachineBar
+        years={loadedData.availableYears}
+        {activeYear}
+        playing={timeMachinePlaying}
+        onSelectYear={(y) => handleSelectYear(y, true)}
+        onTogglePlay={handleToggleTimeMachinePlay}
+      />
+    {/if}
 
     {#if hovered && hovered.id !== selected?.id && !weightsOpen}
       <HoverCard
@@ -723,35 +905,45 @@
         bridgingClaims={selectedBridgingClaims}
         normalization={activeProfile.normalization}
         aggregation={activeProfile.aggregation}
+        {activeYear}
         isCompared={compareIds.includes(selected.id)}
         compareFull={compareIds.length >= MAX_COMPARE_COUNTRIES}
         {soloIndicatorId}
-        onToggleCompare={() => {
-          if (selected) handleToggleCompare(selected.id);
-        }}
-        onSoloIndicator={handleSoloIndicator}
+        onToggleCompare={embedMode
+          ? undefined
+          : () => {
+              if (selected) handleToggleCompare(selected.id);
+            }}
+        onSoloIndicator={embedMode ? undefined : handleSoloIndicator}
         onClose={clearSelection}
         onShareFocus={handleShareLink}
         {shareCopied}
       />
     {/if}
 
-    <footer class="attribution" aria-label={i18n.m.app.footerSourcesBtn}>
-      <span>
-        {i18n.m.app.footerBoundariesPrefix}<em>{i18n.m.app.footerDeFacto}</em>{i18n.m.app.footerDataPrefix}
-      </span>
-      <button
-        type="button"
-        class="sources-btn"
-        onclick={() => {
-          attributionOpen = true;
-        }}
-      >
-        {i18n.m.app.footerSourcesBtn}
-      </button>
-    </footer>
+    {#if !embedMode}
+      <footer class="attribution" aria-label={i18n.m.app.footerSourcesBtn}>
+        <span>
+          {i18n.m.app.footerBoundariesPrefix}<em>{i18n.m.app.footerDeFacto}</em>{i18n.m.app.footerDataPrefix}
+        </span>
+        <button
+          type="button"
+          class="sources-btn"
+          onclick={() => {
+            attributionOpen = true;
+          }}
+        >
+          {i18n.m.app.footerSourcesBtn}
+        </button>
+      </footer>
+    {:else}
+      <footer class="embed-attribution" aria-label={i18n.m.app.footerSourcesBtn}>
+        <span>{i18n.m.embed.attributionShort}</span>
+        <span class="embed-snap tabular" dir="ltr">{loadedData.manifest.snapshot_id}</span>
+      </footer>
+    {/if}
 
-    {#if attributionOpen}
+    {#if !embedMode && attributionOpen}
       <AttributionModal
         manifest={loadedData.manifest}
         verification={loadedData.verification}
@@ -761,7 +953,7 @@
       />
     {/if}
 
-    {#if guideOpen}
+    {#if !embedMode && guideOpen}
       <HowItWorksModal
         onClose={() => {
           guideOpen = false;
@@ -769,7 +961,20 @@
       />
     {/if}
 
-    {#if compareOpen}
+    {#if !embedMode && embedModalOpen}
+      <EmbedModal
+        baseHref={currentBaseHref}
+        {searchWithFocus}
+        {searchWithoutFocus}
+        focusedCountryName={selected ? i18n.countryName(selected.id, selected.name) : null}
+        perspectiveLabel={activePerspectiveLabel}
+        onClose={() => {
+          embedModalOpen = false;
+        }}
+      />
+    {/if}
+
+    {#if !embedMode && compareOpen}
       <CompareModal
         {compareIds}
         countries={searchableCountries}
@@ -793,7 +998,7 @@
       />
     {/if}
 
-    {#if rankingsOpen}
+    {#if !embedMode && rankingsOpen}
       <RankingsModal
         countries={searchableCountries}
         {outcomeById}
@@ -889,6 +1094,93 @@
     text-decoration: underline;
   }
 
+  .embed-badge {
+    position: absolute;
+    top: 12px;
+    inset-inline-start: 12px;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    max-width: calc(100vw - 24px);
+    border-color: var(--border-gold);
+  }
+
+  .embed-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-primary);
+    letter-spacing: 0.01em;
+    flex-shrink: 0;
+  }
+
+  .embed-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    box-shadow: 0 0 8px rgba(217, 171, 86, 0.55);
+  }
+
+  .embed-sep {
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .embed-lens {
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .embed-open-link {
+    flex-shrink: 0;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(79, 209, 181, 0.14);
+    border: 1px solid rgba(79, 209, 181, 0.38);
+    color: var(--accent-teal);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.14s ease;
+  }
+
+  .embed-open-link:hover {
+    background: rgba(79, 209, 181, 0.24);
+  }
+
+  .embed-attribution {
+    position: absolute;
+    inset-inline-end: 12px;
+    bottom: 10px;
+    z-index: 15;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.63rem;
+    color: var(--text-muted);
+    background: rgba(7, 14, 24, 0.8);
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    max-width: calc(100vw - 24px);
+  }
+
+  .embed-snap {
+    font-family: var(--font-mono);
+    color: var(--accent-gold);
+    padding-inline-start: 6px;
+    border-inline-start: 1px solid rgba(148, 163, 184, 0.22);
+    white-space: nowrap;
+  }
+
   .status-overlay {
     position: absolute;
     inset: 0;
@@ -956,6 +1248,25 @@
       font-size: 0.6rem;
       border-inline-start: none;
       padding-inline-start: 0;
+    }
+
+    .embed-badge {
+      top: 8px;
+      inset-inline-start: 8px;
+      max-width: calc(100vw - 16px);
+      padding: 5px 9px;
+      gap: 6px;
+      font-size: 0.69rem;
+    }
+
+    .embed-attribution {
+      inset-inline: 10px;
+      bottom: 4px;
+      max-width: none;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 0.57rem;
+      gap: 4px 6px;
     }
   }
 </style>

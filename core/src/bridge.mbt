@@ -34,10 +34,15 @@ let loaded_snapshot : Ref[WorldSnapshot?] = Ref(None)
 let loaded_snapshot_index : Ref[CachedSnapshotIndex?] = Ref(None)
 
 ///|
+/// Lazily cached per-year precomputed indexes for `< 16 ms` Time-Machine scrubbing.
+let loaded_year_indexes : Ref[Map[Int, CachedSnapshotIndex]] = Ref(Map([]))
+
+///|
 /// Clears the cached snapshot in module memory (primarily for isolated unit tests).
 pub fn reset_loaded_snapshot() -> Unit {
   loaded_snapshot.val = None
   loaded_snapshot_index.val = None
+  loaded_year_indexes.val = Map([])
 }
 
 ///|
@@ -386,6 +391,7 @@ pub fn load_snapshot(
 
   loaded_snapshot.val = Some(canonical_snapshot)
   loaded_snapshot_index.val = Some(build_snapshot_index(canonical_snapshot))
+  loaded_year_indexes.val = Map([])
 
   let summary : SnapshotSummary = {
     schema_version: canonical_snapshot.schema_version,
@@ -528,6 +534,152 @@ pub fn compute_entity_detail(
 #export_name("get_presets")
 pub fn get_presets() -> String {
   match encode_weight_profiles(default_presets()) {
+    Ok(encoded) => encoded
+    Err(e) => format_core_error_json(e)
+  }
+}
+
+///|
+fn validate_as_of_year(as_of_year : Int) -> Result[Int, CoreError] {
+  if as_of_year < 1900 || as_of_year > 2200 {
+    return Err(
+      make_core_error(
+        "INVALID_YEAR",
+        "as_of_year (\{as_of_year}) must lie within [1900, 2200]",
+        Some("$.as_of_year"),
+      ),
+    )
+  }
+  Ok(as_of_year)
+}
+
+///|
+fn get_or_build_year_index(
+  snapshot : WorldSnapshot,
+  as_of_year : Int,
+) -> CachedSnapshotIndex {
+  match loaded_year_indexes.val.get(as_of_year) {
+    Some(idx) => idx
+    None => {
+      let projected = project_snapshot_as_of(snapshot, as_of_year)
+      let idx = build_snapshot_index(projected)
+      loaded_year_indexes.val.set(as_of_year, idx)
+      idx
+    }
+  }
+}
+
+///|
+/// Returns the sorted list of available Time-Machine historical years in the loaded snapshot
+/// as canonical JSON `Array[Int]` (or `CoreError` if no snapshot is loaded).
+#export_name("get_available_years")
+pub fn get_available_years() -> String {
+  let snapshot = match loaded_snapshot.val {
+    Some(s) => s
+    None =>
+      return format_core_error_json(
+        make_core_error(
+          "SNAPSHOT_NOT_LOADED",
+          "no snapshot has been loaded; call load_snapshot first",
+          None,
+        ),
+      )
+  }
+  let years = extract_available_years(snapshot)
+  let arr : Array[Json] = []
+  for y in years {
+    arr.push(Json::number(y.to_double()))
+  }
+  Json::array(arr).stringify()
+}
+
+///|
+/// Fast batch map-coloring variant for a specific historical year (`as_of_year`):
+/// uses lazily cached per-year claim indexes so Play/Pause scrubbing and slider drags
+/// remain strictly deterministic and well below the 16 ms frame budget.
+#export_name("compute_map_scores_for_year")
+pub fn compute_map_scores_for_year(
+  profile_json : String,
+  as_of_year : Int,
+) -> String {
+  let snapshot = match loaded_snapshot.val {
+    Some(s) => s
+    None =>
+      return format_core_error_json(
+        make_core_error(
+          "SNAPSHOT_NOT_LOADED",
+          "no snapshot has been loaded; call load_snapshot first",
+          None,
+        ),
+      )
+  }
+  let valid_year = match validate_as_of_year(as_of_year) {
+    Ok(y) => y
+    Err(e) => return format_core_error_json(e)
+  }
+  let raw_profile = match decode_weight_profile(profile_json) {
+    Ok(p) => p
+    Err(e) => return format_core_error_json(e)
+  }
+  let valid_profile = match validate_weight_profile(raw_profile) {
+    Ok(p) => p
+    Err(e) => return format_core_error_json(e)
+  }
+  let idx = get_or_build_year_index(snapshot, valid_year)
+  let outcomes = score_indexed_entities_for_map(idx, valid_profile)
+  match encode_score_outcomes(outcomes) {
+    Ok(encoded) => encoded
+    Err(e) => format_core_error_json(e)
+  }
+}
+
+///|
+/// Computes the full Glass-Box `ScoreOutcome` (with breakdowns, trends, freshness, and proofs)
+/// for a single entity evaluated deterministically as of `as_of_year` (no future leakage).
+#export_name("compute_entity_detail_for_year")
+pub fn compute_entity_detail_for_year(
+  entity_id : String,
+  profile_json : String,
+  as_of_year : Int,
+) -> String {
+  let snapshot = match loaded_snapshot.val {
+    Some(s) => s
+    None =>
+      return format_core_error_json(
+        make_core_error(
+          "SNAPSHOT_NOT_LOADED",
+          "no snapshot has been loaded; call load_snapshot first",
+          None,
+        ),
+      )
+  }
+  if entity_id.is_blank() {
+    return format_core_error_json(
+      make_core_error(
+        "INVALID_ENTITY_ID",
+        "entity_id must not be empty",
+        Some("$.entity_id"),
+      ),
+    )
+  }
+  let valid_year = match validate_as_of_year(as_of_year) {
+    Ok(y) => y
+    Err(e) => return format_core_error_json(e)
+  }
+  let raw_profile = match decode_weight_profile(profile_json) {
+    Ok(p) => p
+    Err(e) => return format_core_error_json(e)
+  }
+  let valid_profile = match validate_weight_profile(raw_profile) {
+    Ok(p) => p
+    Err(e) => return format_core_error_json(e)
+  }
+  let outcome : ScoreOutcome = match
+    find_entity_by_id(snapshot.entities, entity_id) {
+    Some(entity) => score_entity_as_of(snapshot, entity, valid_profile, valid_year)
+    None => InsufficientData(entity_id, NoValidClaims)
+  }
+  match encode_score_outcome(outcome) {
     Ok(encoded) => encoded
     Err(e) => format_core_error_json(e)
   }

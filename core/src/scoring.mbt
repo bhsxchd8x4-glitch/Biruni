@@ -723,3 +723,195 @@ pub fn score_all_entities_for_map(
   }
   outcomes
 }
+
+// ============================================================================
+// Historical Map Time-Machine (`as_of_year`) — Deterministic Projection
+// ============================================================================
+
+///|
+/// Rolling observation window span (years inclusive) matching the ETL pipeline spec:
+/// a point `obs_year` is valid for `as_of_year` iff `as_of_year - 5 <= obs_year <= as_of_year`.
+pub let historical_window_max_age : Int = 5
+
+///|
+/// Deterministically projects a `Claim` to a historical cutoff `as_of_year` using strictly
+/// past-or-present observations (`year <= as_of_year`) within the 6-year rolling window
+/// `[as_of_year - 5, as_of_year]`.
+/// - Zero future leakage: points with `year > as_of_year` are excluded from both value and history.
+/// - OBL-03 compliance: returns `None` if no finite observation exists in the window (never imputes).
+pub fn project_claim_as_of(claim : Claim, as_of_year : Int) -> Claim? {
+  let candidates : Array[HistoricalPoint] = []
+  let mut has_observed_year_in_history = false
+  for pt in claim.history {
+    if !pt.value.is_finite() {
+      continue
+    }
+    if pt.year == claim.observed_year {
+      has_observed_year_in_history = true
+    }
+    if pt.year <= as_of_year {
+      candidates.push({ year: pt.year, value: normalize_zero(pt.value) })
+    }
+  }
+  if !has_observed_year_in_history &&
+    claim.observed_year <= as_of_year &&
+    claim.value.is_finite() {
+    candidates.push({
+      year: claim.observed_year,
+      value: normalize_zero(claim.value),
+    })
+  }
+  if candidates.is_empty() {
+    return None
+  }
+
+  // Canonical sort + per-year deduplication for order-independent determinism (OBL-02)
+  candidates.sort_by(fn(a, b) {
+    let cmp = a.year.compare(b.year)
+    if cmp != 0 {
+      cmp
+    } else {
+      a.value.total_compare(b.value)
+    }
+  })
+  let deduped : Array[HistoricalPoint] = []
+  for pt in candidates {
+    let n = deduped.length()
+    if n == 0 || deduped[n - 1].year != pt.year {
+      deduped.push(pt)
+    } else {
+      deduped[n - 1] = pt
+    }
+  }
+
+  let latest = deduped[deduped.length() - 1]
+  let min_valid_year = as_of_year - historical_window_max_age
+  if latest.year < min_valid_year || latest.year > as_of_year {
+    return None
+  }
+
+  Some({
+    claim_id: "\{claim.claim_id}@\{as_of_year}",
+    indicator_id: claim.indicator_id,
+    value: latest.value,
+    observed_year: latest.year,
+    history: deduped,
+    proofs: claim.proofs.copy(),
+  })
+}
+
+///|
+/// Deterministically projects an `EntityRecord` to `as_of_year`, omitting any claims
+/// without a valid observation in `[as_of_year - 5, as_of_year]` (OBL-03).
+fn project_entity_as_of(entity : EntityRecord, as_of_year : Int) -> EntityRecord {
+  let projected_claims : Array[Claim] = []
+  for claim in entity.claims {
+    match project_claim_as_of(claim, as_of_year) {
+      Some(pc) => projected_claims.push(pc)
+      None => ()
+    }
+  }
+  {
+    id: entity.id,
+    kind: entity.kind,
+    name: entity.name,
+    region: entity.region,
+    claims: projected_claims,
+  }
+}
+
+///|
+/// Deterministically projects an entire `WorldSnapshot` to `as_of_year`, setting
+/// `reference_year = as_of_year` so freshness decay and trends evaluate relative to `as_of_year`.
+pub fn project_snapshot_as_of(
+  snapshot : WorldSnapshot,
+  as_of_year : Int,
+) -> WorldSnapshot {
+  let projected_entities : Array[EntityRecord] = []
+  for entity in snapshot.entities {
+    projected_entities.push(project_entity_as_of(entity, as_of_year))
+  }
+  {
+    schema_version: snapshot.schema_version,
+    snapshot_id: snapshot.snapshot_id,
+    reference_year: as_of_year,
+    indicators: snapshot.indicators.copy(),
+    entities: projected_entities,
+  }
+}
+
+///|
+/// Extracts the sorted list of available historical snapshot years within the 10-year
+/// Time-Machine window `[reference_year - 10, reference_year]` that have at least one
+/// eligible (OBL-06 valid-proof) finite observation.
+pub fn extract_available_years(snapshot : WorldSnapshot) -> Array[Int] {
+  let min_year = snapshot.reference_year - 10
+  let max_year = snapshot.reference_year
+  let seen : Map[Int, Bool] = Map([])
+  for entity in snapshot.entities {
+    for claim in entity.claims {
+      match highest_valid_trust_tier(claim.proofs) {
+        None => continue
+        Some(_) => ()
+      }
+      if claim.value.is_finite() &&
+        claim.observed_year >= min_year &&
+        claim.observed_year <= max_year {
+        seen.set(claim.observed_year, true)
+      }
+      for pt in claim.history {
+        if pt.value.is_finite() && pt.year >= min_year && pt.year <= max_year {
+          seen.set(pt.year, true)
+        }
+      }
+    }
+  }
+  let years : Array[Int] = []
+  for y in seen.keys() {
+    years.push(y)
+  }
+  years.sort()
+  years
+}
+
+///|
+/// Computes the deterministic Glass-Box `ScoreOutcome` for a single entity as of `as_of_year`.
+pub fn score_entity_as_of(
+  snapshot : WorldSnapshot,
+  entity : EntityRecord,
+  profile : WeightProfile,
+  as_of_year : Int,
+) -> ScoreOutcome {
+  let sorted_indicators = snapshot.indicators.copy()
+  sorted_indicators.sort_by(fn(a, b) { a.id.compare(b.id) })
+  let projected_entity = project_entity_as_of(entity, as_of_year)
+  score_entity_with_sorted_indicators(
+    as_of_year,
+    sorted_indicators,
+    projected_entity,
+    profile,
+    true,
+  )
+}
+
+///|
+/// Computes deterministic `ScoreOutcome`s for all entities as of `as_of_year` (full breakdowns).
+pub fn score_all_entities_as_of(
+  snapshot : WorldSnapshot,
+  profile : WeightProfile,
+  as_of_year : Int,
+) -> Array[ScoreOutcome] {
+  let projected = project_snapshot_as_of(snapshot, as_of_year)
+  score_all_entities(projected, profile)
+}
+
+///|
+/// Fast batch map-scoring routine for historical year `as_of_year` (empty breakdowns).
+pub fn score_all_entities_for_map_as_of(
+  snapshot : WorldSnapshot,
+  profile : WeightProfile,
+  as_of_year : Int,
+) -> Array[ScoreOutcome] {
+  let projected = project_snapshot_as_of(snapshot, as_of_year)
+  score_all_entities_for_map(projected, profile)
+}

@@ -15,6 +15,7 @@ import { tr } from "../src/lib/i18n/locales/tr";
 
 const REPO_ROOT = path.resolve(process.cwd(), "..");
 const WORLD_DATA_PATH = path.join(REPO_ROOT, "data", "world_data.json");
+const POLICY_CONTEXT_PATH = path.join(REPO_ROOT, "data", "policy_context.json");
 
 const ALL_LOCALES: Record<SupportedLocale, Messages> = { en, de, fr, es, ar, pt, tr };
 
@@ -55,6 +56,18 @@ describe("i18n completeness (7 languages + RTL) and ISO-3 -> ISO-2 coverage", ()
       }
       assert.ok(msg.compare.title.trim().length > 0, `Locale "${code}" missing compare.title`);
       assert.ok(msg.rankings.title.trim().length > 0, `Locale "${code}" missing rankings.title`);
+      assert.ok(msg.controls.embed.trim().length > 0, `Locale "${code}" missing controls.embed`);
+      assert.ok(msg.embed.title.trim().length > 0, `Locale "${code}" missing embed.title`);
+      assert.ok(msg.embed.openInBiruni.trim().length > 0, `Locale "${code}" missing embed.openInBiruni`);
+      assert.ok(
+        msg.embed.includeFocusLabel("Germany").includes("Germany"),
+        `Locale "${code}" invalid embed.includeFocusLabel`,
+      );
+      assert.ok(msg.timeMachine.latestLabel.trim().length > 0, `Locale "${code}" missing timeMachine.latestLabel`);
+      assert.ok(
+        msg.timeMachine.historicalBadge(2020).includes("2020"),
+        `Locale "${code}" invalid timeMachine.historicalBadge`,
+      );
       assert.ok(msg.drawer.historyTitle(2016, 2025).includes("2016"), `Locale "${code}" invalid historyTitle`);
       assert.ok(msg.rankings.reproFoot("2026-12-06", "abc123").includes("abc123"), `Locale "${code}" invalid reproFoot`);
     }
@@ -70,5 +83,46 @@ describe("i18n completeness (7 languages + RTL) and ISO-3 -> ISO-2 coverage", ()
       [],
       `Missing ISO3_TO_ISO2 mappings for snapshot entities: ${missing.join(", ")}`,
     );
+  });
+
+  it("translates 100% of Wikidata government_form labels present in policy_context.json across all 7 locales", () => {
+    const policyData = JSON.parse(readFileSync(POLICY_CONTEXT_PATH, "utf8")) as {
+      contexts: Array<{ government_form?: string | null }>;
+    };
+    const distinctForms = Array.from(
+      new Set(
+        policyData.contexts
+          .map((c) => c.government_form?.trim() ?? "")
+          .filter((v) => v.length > 0),
+      ),
+    ).sort();
+    assert.ok(distinctForms.length >= 20, `Expected >=20 distinct government forms, got ${distinctForms.length}`);
+
+    for (const [code, msg] of Object.entries(ALL_LOCALES)) {
+      const missing: string[] = [];
+      for (const form of distinctForms) {
+        const translated = msg.governmentForms[form.toLowerCase()];
+        if (typeof translated !== "string" || translated.trim().length === 0) {
+          missing.push(form);
+        }
+      }
+      assert.deepEqual(
+        missing,
+        [],
+        `Locale "${code}" missing government_form translations: ${missing.join(", ")}`,
+      );
+      if (code !== "en") {
+        assert.notEqual(
+          msg.governmentForms["federal parliamentary republic"],
+          en.governmentForms["federal parliamentary republic"],
+          `Locale "${code}" should localize "Federal parliamentary republic"`,
+        );
+        assert.notEqual(
+          msg.governmentForms["constitutional monarchy"],
+          en.governmentForms["constitutional monarchy"],
+          `Locale "${code}" should localize "Constitutional monarchy"`,
+        );
+      }
+    }
   });
 });

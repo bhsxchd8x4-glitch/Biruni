@@ -52,3 +52,10 @@ predicate valid_trust_claim(tier_rank : Int, min_tier_rank : Int, proof_count : 
 predicate valid_indicator_anchors(anchor_min : Int, anchor_max : Int, stddev : Int) {
   anchor_max > anchor_min && stddev > 0
 }
+
+///|
+/// Time-Machine OBL-03 / Anti-Future-Leakage: An observation year is admissible for `as_of_year`
+/// iff it does not leak future data (`obs_year <= as_of_year`) and lies inside the 6-year rolling window.
+predicate in_historical_window(obs_year : Int, as_of_year : Int) {
+  obs_year <= as_of_year && as_of_year - obs_year <= 5
+}

@@ -1,0 +1,49 @@
+name: Community Data PR Validator
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "pipeline/data/policy_goals.json"
+      - "pipeline/data/media_outlets.json"
+      - "pipeline/src/validate-community-data.ts"
+      - "pipeline/test/validate-community-data.test.ts"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: community-data-pr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-community-data:
+    name: Validate policy_goals.json & media_outlets.json (offline)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build @biruni/schema
+        run: pnpm --filter @biruni/schema build
+
+      - name: Validate community datasets (Zod, unique IDs, ISO-3, HTTPS, balanced pro/contra)
+        run: |
+          pnpm --filter @biruni/pipeline typecheck
+          pnpm --filter @biruni/pipeline validate:community
+          pnpm --filter @biruni/pipeline test:offline
+          node .agents/checks/arch_guard.mjs

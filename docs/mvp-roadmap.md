@@ -104,28 +104,28 @@
 ### Build 1 — Live Trust & Distribution
 - **WP-4.1a `[User-Gated]` — Live Tier-2 CI Signing (`data/`, GitHub Secrets):**
   - Register a dedicated CI Ed25519 public key in `data/attesters.json` and store the private key in GitHub Secrets (`BIRUNI_ATTESTER_PRIVATE_KEY_PEM`) so weekly snapshots carry live browser-verified Tier-2 signatures.
-- **WP-4.1b `[Autonomous]` — Newsroom Embed Mode (`?embed=1`) & Copy-Embed Dialog (`web/`):**
-  - Add a clean chromeless embed view (`?embed=1`, preserving preset, weights, solo indicator, focus, mode, and locale) with a compact attribution/open-in-Biruni badge.
-  - Add a localized "Copy Embed Code" (`<iframe>`) option in the share flow across all 7 languages + unit tests.
-  - *Gate:* `pnpm --filter @biruni/web check`, `test`, `build`, plus `@verifier` `ACCEPT`.
+- **WP-4.1b `[Autonomous]` ✅ DONE — Newsroom Embed Mode (`?embed=1`) & Copy-Embed Dialog (`web/`):**
+  - Chromeless embed view (`?embed=1`, preserving preset, weights, solo indicator, focus, mode, year, and locale) with compact Biruni/Open-in-Biruni badge and attribution across all 7 languages (incl. Arabic RTL).
+  - Localized "Copy Embed Code" (`<iframe>`) modal (`EmbedModal.svelte`) with height presets, focus toggle, HTML attribute escaping, and unit tests.
+  - *Gate:* `@biruni/web check` (0 errors/warnings), `test` (16/16), `build`, `arch_guard.mjs`, browser visual QA (DE & AR RTL), and `@verifier` **ACCEPT**.
 - **WP-4.1c `[User-Gated]` — Custom Domain & Cloudflare Pages Mirror:**
   - Attach custom domain and configure a secondary static mirror on Cloudflare Pages for censorship/uptime resilience.
 
 ### Build 2 — Historical Map Time-Machine & i18n Polish
-- **WP-4.2a `[Autonomous]` — Historical Map Time-Machine (`2016–2025`) (`core/`, `web/`):**
-  - Extend MoonBit `core/` to evaluate map scores deterministically for any historical snapshot year (`as_of_year`) using the existing 10-year `Claim.history` series (zero scoring math in TS; verified via `moon test` wasm/js + `moon prove`).
-  - Add a compact Play/Pause year scrubber on the map with bidirectional `?year=` URL sync so Dalio-style country trajectories are immediately visible on the choropleth.
-  - *Gate:* MoonBit `check` + `test` (`wasm` + `js`), rebuilt `web/vendor/biruni-core/`, `@biruni/web check` + `test` + `build`, `< 16 ms` recompute latency, and `@verifier` `ACCEPT`.
-- **WP-4.2b `[Autonomous]` — Political Context i18n Polish (`web/`):**
-  - Translate frequent Wikidata `government_form` strings (e.g., *Federal parliamentary republic*, *Constitutional monarchy*, *Semi-presidential system*) across all 7 locales (incl. Arabic RTL) to eliminate mixed-language labels in the Country Drawer.
-  - *Gate:* `@biruni/web check`, `test` (i18n completeness), `build`.
+- **WP-4.2a `[Autonomous]` ✅ DONE — Historical Map Time-Machine (`2016–2025`) (`core/`, `packages/schema/`, `web/`):**
+  - Extended MoonBit `core/` (`project_claim_as_of`, `extract_available_years`, `compute_map_scores_for_year`, `compute_entity_detail_for_year`, `get_available_years`, lazy per-year index cache, plus `in_historical_window` formal proof predicate) — zero scoring math in TS, zero future leakage, strictly enforcing `OBL-01`–`OBL-06`.
+  - Added Play/Pause `TimeMachineBar.svelte` scrubber on the map with bidirectional `?year=` URL sync across all 7 languages and rebuilt `web/vendor/biruni-core/`.
+  - *Gate:* MoonBit `check` + `test` (`wasm` + `js`, 46/46), `@biruni/schema` (28/28), `@biruni/web check` + `test` (16/16, warm benchmark **2.68–2.86 ms avg / 3.04–3.28 ms max < 16 ms**) + `build`, `arch_guard.mjs`, browser visual QA, and `@verifier` **ACCEPT**.
+- **WP-4.2b `[Autonomous]` ✅ DONE — Political Context i18n Polish (`web/`):**
+  - Translated 40 Wikidata `government_form` labels (100% of all 28 distinct forms in `data/policy_context.json` + 12 additional P122 forms) across all 7 locales (incl. Arabic RTL) via `i18n.governmentForm(...)`, eliminating mixed-language labels in `PolicyContextTab`.
+  - *Gate:* `@biruni/web check`, `test` (100% completeness test across 7 locales), `build`, `arch_guard.mjs`, browser visual QA (DE & AR RTL), and `@verifier` **ACCEPT**.
 
 ### Build 3 — Data & Indicator Depth v2
 - **WP-4.3a `[User-Gated]` — Indicator Expansion v2 (`10 → 12–14` Primary Indicators) (`core/`, `packages/schema/`, `pipeline/`, `web/`):**
   - Select 2–4 additional key-free primary indicators with the user (e.g., education, child mortality, unemployment, forest cover) while preserving balanced 4-domain weights and formal `OBL-01`–`OBL-06` invariants.
-- **WP-4.3b `[Autonomous]` — Community Data PR Validator (`pipeline/`, `.github/workflows/`):**
-  - Add a dedicated offline validation command/CI check for community PRs touching `pipeline/data/policy_goals.json` or `pipeline/data/media_outlets.json` (enforcing Zod schema, unique IDs, valid ISO-3 codes, HTTPS primary URLs, and balanced supporting/critical citations).
-  - *Gate:* `@biruni/pipeline typecheck` + `test:offline` + `arch_guard.mjs`.
+- **WP-4.3b `[Autonomous]` ✅ DONE — Community Data PR Validator (`pipeline/`, `.github/workflows/`):**
+  - Added offline validator `pipeline/src/validate-community-data.ts` (`pnpm --filter @biruni/pipeline validate:community`), wired into `.github/workflows/ci.yml` and dedicated path-filtered `.github/workflows/validate-community-data.yml`, enforcing Zod schemas, unique IDs, valid ISO-3 codes, strict public HTTPS URLs, known linked indicators, and balanced supporting/critical citations for `pipeline/data/policy_goals.json` (36 goals) & `pipeline/data/media_outlets.json` (35 outlets).
+  - *Gate:* `@biruni/pipeline typecheck` + `validate:community` + `test:offline` (34/34) + `arch_guard.mjs`, and `@verifier` **ACCEPT**.
 
 ### Build 4 — Midnight Preprod Live Pilot
 - **WP-4.4a `[User-Gated]` — Preprod Contract Deployment (`contracts/`):**

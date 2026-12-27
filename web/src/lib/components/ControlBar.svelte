@@ -12,6 +12,7 @@
     compareCount: number;
     compareOpen: boolean;
     rankingsOpen: boolean;
+    embedOpen: boolean;
     lastComputeMs: number | null;
     onSelectPreset: (presetId: string) => void;
     onChangeNormalization: (mode: NormalizationMode) => void;
@@ -19,6 +20,7 @@
     onToggleWeights: () => void;
     onOpenCompare: () => void;
     onOpenRankings: () => void;
+    onOpenEmbed: () => void;
     onShareLink: () => void;
     shareCopied: boolean;
   }
@@ -33,6 +35,7 @@
     compareCount,
     compareOpen,
     rankingsOpen,
+    embedOpen,
     lastComputeMs,
     onSelectPreset,
     onChangeNormalization,
@@ -40,6 +43,7 @@
     onToggleWeights,
     onOpenCompare,
     onOpenRankings,
+    onOpenEmbed,
     onShareLink,
     shareCopied,
   }: Props = $props();
@@ -161,6 +165,17 @@
       onclick={onShareLink}
     >
       {shareCopied ? i18n.m.controls.copied : i18n.m.controls.share}
+    </button>
+
+    <button
+      type="button"
+      class="action-btn"
+      class:active={embedOpen}
+      title={i18n.m.controls.embedTitle}
+      onclick={onOpenEmbed}
+    >
+      <span class="embed-icon" aria-hidden="true">&lt;/&gt;</span>
+      <span>{i18n.m.controls.embed}</span>
     </button>
 
     {#if lastComputeMs !== null}
@@ -323,6 +338,12 @@
 
   .sliders-icon {
     font-size: 0.72rem;
+    opacity: 0.85;
+  }
+
+  .embed-icon {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
     opacity: 0.85;
   }
 

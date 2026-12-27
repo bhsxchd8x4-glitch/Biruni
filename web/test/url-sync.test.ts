@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { WeightProfile } from "@biruni/schema";
 import {
+  buildEmbedIframeSnippet,
+  buildEmbedUrl,
+  buildOpenInBiruniUrl,
+  clampEmbedHeight,
   MAX_COMPARE_COUNTRIES,
   parsePerspectiveFromUrl,
   serializePerspectiveToSearch,
@@ -110,5 +114,89 @@ describe("Frontend URL perspective & compare sync", () => {
     assert.equal(parsed.profile.indicator_weights.who_life_expectancy, 5);
     assert.equal(parsed.profile.indicator_weights.wdi_gini_index, 0);
     assert.equal("unknown_ind" in parsed.profile.indicator_weights, false);
+  });
+
+  it("parses and preserves ?embed=1 alongside solo weights, focus, mode, and locale", () => {
+    const soloWeights = INDICATOR_IDS.map((id) =>
+      `${id}:${id === "rsf_press_freedom" ? 1 : 0}`,
+    ).join(",");
+    const rawSearch = `?preset=balanced&mode=zscore&w=${soloWeights}&focus=DEU&lang=ar&embed=1`;
+    const parsed = parsePerspectiveFromUrl(rawSearch, PRESETS, INDICATOR_IDS);
+
+    assert.equal(parsed.embed, true);
+    assert.equal(parsed.focusId, "DEU");
+    assert.equal(parsed.profile.normalization, "ZScore");
+    assert.equal(parsed.profile.indicator_weights.rsf_press_freedom, 1);
+    assert.equal(parsed.profile.indicator_weights.who_life_expectancy, 0);
+
+    const reserialized = serializePerspectiveToSearch(
+      parsed.basePresetId,
+      parsed.profile,
+      PRESETS,
+      parsed.focusId,
+      "ar",
+      [],
+      true,
+    );
+    assert.ok(reserialized.includes("embed=1"));
+    assert.ok(reserialized.includes("lang=ar"));
+    assert.ok(reserialized.includes("focus=DEU"));
+    assert.ok(reserialized.includes("mode=zscore"));
+
+    const embedUrl = buildEmbedUrl("https://biruni.example/atlas/", reserialized);
+    assert.ok(embedUrl.startsWith("https://biruni.example/atlas/?"));
+    assert.ok(embedUrl.includes("embed=1"));
+    assert.ok(embedUrl.includes("lang=ar"));
+
+    const fullUrl = buildOpenInBiruniUrl("https://biruni.example/atlas/?old=1#hash", reserialized);
+    assert.equal(fullUrl.includes("embed="), false);
+    assert.ok(fullUrl.includes("focus=DEU"));
+    assert.ok(fullUrl.includes("lang=ar"));
+
+    const iframe = buildEmbedIframeSnippet(embedUrl, {
+      height: 640,
+      title: 'Biruni "Press" & <Atlas>',
+    });
+    assert.ok(iframe.startsWith("<iframe "));
+    assert.ok(iframe.includes('height="640"'));
+    assert.ok(iframe.includes("Biruni &quot;Press&quot; &amp; &lt;Atlas&gt;"));
+    assert.ok(iframe.includes('referrerpolicy="no-referrer"'));
+    assert.equal(clampEmbedHeight(100), 320);
+    assert.equal(clampEmbedHeight(9999), 1200);
+  });
+
+  it("roundtrips ?year= for Historical Map Time-Machine and rejects malformed years", () => {
+    const parsed = parsePerspectiveFromUrl(
+      "?preset=ecology&year=2019&focus=DEU&lang=de",
+      PRESETS,
+      INDICATOR_IDS,
+    );
+    assert.equal(parsed.year, 2019);
+
+    const reserialized = serializePerspectiveToSearch(
+      parsed.basePresetId,
+      parsed.profile,
+      PRESETS,
+      parsed.focusId,
+      "de",
+      [],
+      false,
+      parsed.year,
+    );
+    assert.ok(reserialized.includes("year=2019"));
+    assert.equal(parsePerspectiveFromUrl(reserialized, PRESETS, INDICATOR_IDS).year, 2019);
+
+    // Embed URL & Open-in-Biruni URL both preserve ?year=
+    const embedUrl = buildEmbedUrl("https://biruni.example/", reserialized);
+    assert.ok(embedUrl.includes("year=2019"));
+    assert.ok(embedUrl.includes("embed=1"));
+    const openUrl = buildOpenInBiruniUrl("https://biruni.example/", new URL(embedUrl).search);
+    assert.ok(openUrl.includes("year=2019"));
+    assert.equal(openUrl.includes("embed="), false);
+
+    // Malformed / out-of-range year parameters are safely ignored
+    assert.equal(parsePerspectiveFromUrl("?year=abc", PRESETS, INDICATOR_IDS).year, null);
+    assert.equal(parsePerspectiveFromUrl("?year=999", PRESETS, INDICATOR_IDS).year, null);
+    assert.equal(parsePerspectiveFromUrl("?year=2500", PRESETS, INDICATOR_IDS).year, null);
   });
 });
