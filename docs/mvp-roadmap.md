@@ -93,3 +93,50 @@
   - **WP-3.3b (`web/src/lib/components/`, `web/src/lib/i18n/`):** Activate Tier 3 in `AttributionModal`, add Bridging Media Consensus + interactive local ZK nullifier preview to `MediaPressTab`, fully localized in all 7 languages (incl. RTL).
 - **Milestone 3.4 — Phase 3 CI Hardening, `@verifier` & Live Deploy:**
   - Integrate `@biruni/contracts` and Phase 3 offline checks into `.github/workflows/ci.yml` and `arch_guard.mjs`, pass `@verifier`, and verify live GitHub Pages deployment.
+
+---
+
+## Phase 4: Post-Launch Roadmap — From Reference System to Living Platform
+*Status baseline: Phases 1–3, formal `moon prove` + Z3 CI, `Compact 0.37.0` (Ledger 9) CI, 7-lang RTL i18n, Solo Mode, 36 policy goals (32 countries), and 35 media outlets (28 countries) are live on `main` (`43c5927`).*
+
+*Execution labels:* `[Autonomous]` packages can be built and verified end-to-end in fresh agent sessions without user secrets or paid infrastructure. `[User-Gated]` packages require explicit user decisions, secrets, a domain, or testnet/VPS setup.
+
+### Build 1 — Live Trust & Distribution
+- **WP-4.1a `[User-Gated]` — Live Tier-2 CI Signing (`data/`, GitHub Secrets):**
+  - Register a dedicated CI Ed25519 public key in `data/attesters.json` and store the private key in GitHub Secrets (`BIRUNI_ATTESTER_PRIVATE_KEY_PEM`) so weekly snapshots carry live browser-verified Tier-2 signatures.
+- **WP-4.1b `[Autonomous]` — Newsroom Embed Mode (`?embed=1`) & Copy-Embed Dialog (`web/`):**
+  - Add a clean chromeless embed view (`?embed=1`, preserving preset, weights, solo indicator, focus, mode, and locale) with a compact attribution/open-in-Biruni badge.
+  - Add a localized "Copy Embed Code" (`<iframe>`) option in the share flow across all 7 languages + unit tests.
+  - *Gate:* `pnpm --filter @biruni/web check`, `test`, `build`, plus `@verifier` `ACCEPT`.
+- **WP-4.1c `[User-Gated]` — Custom Domain & Cloudflare Pages Mirror:**
+  - Attach custom domain and configure a secondary static mirror on Cloudflare Pages for censorship/uptime resilience.
+
+### Build 2 — Historical Map Time-Machine & i18n Polish
+- **WP-4.2a `[Autonomous]` — Historical Map Time-Machine (`2016–2025`) (`core/`, `web/`):**
+  - Extend MoonBit `core/` to evaluate map scores deterministically for any historical snapshot year (`as_of_year`) using the existing 10-year `Claim.history` series (zero scoring math in TS; verified via `moon test` wasm/js + `moon prove`).
+  - Add a compact Play/Pause year scrubber on the map with bidirectional `?year=` URL sync so Dalio-style country trajectories are immediately visible on the choropleth.
+  - *Gate:* MoonBit `check` + `test` (`wasm` + `js`), rebuilt `web/vendor/biruni-core/`, `@biruni/web check` + `test` + `build`, `< 16 ms` recompute latency, and `@verifier` `ACCEPT`.
+- **WP-4.2b `[Autonomous]` — Political Context i18n Polish (`web/`):**
+  - Translate frequent Wikidata `government_form` strings (e.g., *Federal parliamentary republic*, *Constitutional monarchy*, *Semi-presidential system*) across all 7 locales (incl. Arabic RTL) to eliminate mixed-language labels in the Country Drawer.
+  - *Gate:* `@biruni/web check`, `test` (i18n completeness), `build`.
+
+### Build 3 — Data & Indicator Depth v2
+- **WP-4.3a `[User-Gated]` — Indicator Expansion v2 (`10 → 12–14` Primary Indicators) (`core/`, `packages/schema/`, `pipeline/`, `web/`):**
+  - Select 2–4 additional key-free primary indicators with the user (e.g., education, child mortality, unemployment, forest cover) while preserving balanced 4-domain weights and formal `OBL-01`–`OBL-06` invariants.
+- **WP-4.3b `[Autonomous]` — Community Data PR Validator (`pipeline/`, `.github/workflows/`):**
+  - Add a dedicated offline validation command/CI check for community PRs touching `pipeline/data/policy_goals.json` or `pipeline/data/media_outlets.json` (enforcing Zod schema, unique IDs, valid ISO-3 codes, HTTPS primary URLs, and balanced supporting/critical citations).
+  - *Gate:* `@biruni/pipeline typecheck` + `test:offline` + `arch_guard.mjs`.
+
+### Build 4 — Midnight Preprod Live Pilot
+- **WP-4.4a `[User-Gated]` — Preprod Contract Deployment (`contracts/`):**
+  - Deploy `bridging_vote.compact` and `threshold_attestation.compact` (Ledger 9 / `Compact 0.37.0`) to Midnight Preprod using a testnet wallet.
+- **WP-4.4b `[User-Gated]` — Live Ledger-9 Indexer v4 Integration (`contracts/`, `web/`):**
+  - Connect a live Preprod Indexer v4 endpoint (Demeter or `dust.pub`) and wire the generated Compact `ledger()` decoder into `MidnightIndexerClient` so the PWA displays its first real `onchain_indexer` Tier-3 badge.
+- **WP-4.4c `[User-Gated]` — Gasless DUST Sponsor Relay & Proof Server Pilot (`contracts/`):**
+  - Host `midnightntwrk/proof-server:9.0.2` and a compact `DustSponsorRelay` service on a small VPS for the first real gasless citizen bridging vote.
+
+### Build 5 — Ecosystem & Grants
+- **WP-4.5a `[Autonomous]` — Local Verification CLI (`@biruni/cli`):**
+  - Publish a zero-bloat CLI package for journalists, researchers, and AI agents to verify `world_data.json` + `manifest.json` hashes, Tier-2 signatures, and offline ZK threshold proofs locally.
+- **WP-4.5b `[User-Gated]` — Public-Interest Grant Package:**
+  - Prepare applications (Prototype Fund, EU NGI / NLnet, Midnight Ecosystem Grant) backed by the formally proved core, live PWA, and Preprod ZK pilot.
