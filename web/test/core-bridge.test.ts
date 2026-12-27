@@ -124,4 +124,54 @@ describe("MoonBit Core ESM Bridge integration", () => {
     assert.ok(avgMs < 16, `Expected avg Time-Machine recompute < 16 ms, got ${avgMs.toFixed(2)} ms`);
     assert.ok(maxMs < 16, `Expected max Time-Machine recompute < 16 ms, got ${maxMs.toFixed(2)} ms`);
   });
+
+  it("computes deterministic 2019→2024 score deltas in MoonBit core with < 16 ms warm recomputation", () => {
+    const bridge = createCoreBridge();
+    const snapshotText = readFileSync(path.join(DATA_DIR, "world_data.json"), "utf8");
+    const manifestText = readFileSync(path.join(DATA_DIR, "manifest.json"), "utf8");
+
+    const loadRes = bridge.load_snapshot(snapshotText, manifestText);
+    assert.equal(loadRes.ok, true);
+
+    const balanced = bridge.get_presets().find((p) => p.profile_id === "balanced")!;
+    const profileJson = JSON.stringify(balanced);
+
+    // Warm up 2019 and 2024 indexes
+    const deltas = bridge.compute_map_deltas(profileJson, 2019, 2024);
+    assert.equal(deltas.length, 218);
+
+    const computed = deltas.filter((d) => d.type === "Computed");
+    assert.ok(computed.length >= 175, `Expected >= 175 computed deltas, got ${computed.length}`);
+
+    // Verify exact consistency with individual year scores for DEU
+    const deu2019 = bridge.compute_entity_detail_for_year("DEU", profileJson, 2019);
+    const deu2024 = bridge.compute_entity_detail_for_year("DEU", profileJson, 2024);
+    const deuDelta = deltas.find(
+      (d) => d.type === "Computed" && d.delta.entity_id === "DEU",
+    );
+    assert.ok(deu2019.type === "Computed" && deu2024.type === "Computed");
+    assert.ok(deuDelta && deuDelta.type === "Computed");
+    assert.ok(
+      Math.abs(
+        deuDelta.delta.delta - (deu2024.score.overall_score - deu2019.score.overall_score),
+      ) < 1e-9,
+    );
+
+    // Warm latency benchmark across 10 runs (must stay strictly < 16 ms avg & max)
+    const timings: number[] = [];
+    for (let i = 0; i < 10; i++) {
+      const t0 = performance.now();
+      const run = bridge.compute_map_deltas(profileJson, 2019, 2024);
+      const elapsed = performance.now() - t0;
+      assert.equal(run.length, 218);
+      timings.push(elapsed);
+    }
+    const avgMs = timings.reduce((a, b) => a + b, 0) / timings.length;
+    const maxMs = Math.max(...timings);
+    console.log(
+      `[Delta benchmark] 2019->2024 warm compute_map_deltas: avg=${avgMs.toFixed(2)}ms, max=${maxMs.toFixed(2)}ms`,
+    );
+    assert.ok(avgMs < 16, `Expected avg Delta recompute < 16 ms, got ${avgMs.toFixed(2)} ms`);
+    assert.ok(maxMs < 16, `Expected max Delta recompute < 16 ms, got ${maxMs.toFixed(2)} ms`);
+  });
 });

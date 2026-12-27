@@ -108,6 +108,12 @@ jobs:
           pnpm --filter @biruni/contracts typecheck
           pnpm --filter @biruni/contracts test
 
+      - name: Verify @biruni/cli (local verification & Glass-Box CLI)
+        run: |
+          pnpm --filter @biruni/cli build
+          pnpm --filter @biruni/cli typecheck
+          pnpm --filter @biruni/cli test
+
       - name: Verify @biruni/web (check, tests, build)
         run: |
           if [ -f web/package.json ]; then

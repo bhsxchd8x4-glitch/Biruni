@@ -684,3 +684,118 @@ pub fn compute_entity_detail_for_year(
     Err(e) => format_core_error_json(e)
   }
 }
+
+///|
+fn compute_delta_outcomes(
+  from_outcomes : Array[ScoreOutcome],
+  to_outcomes : Array[ScoreOutcome],
+  from_year : Int,
+  to_year : Int,
+) -> Array[ScoreDeltaOutcome] {
+  let deltas : Array[ScoreDeltaOutcome] = []
+  let len = if from_outcomes.length() < to_outcomes.length() {
+    from_outcomes.length()
+  } else {
+    to_outcomes.length()
+  }
+  for i = 0; i < len; i = i + 1 {
+    match (from_outcomes[i], to_outcomes[i]) {
+      (Computed(s_from), Computed(s_to)) => {
+        let domain_deltas : Map[String, Double] = Map([])
+        for dom_key in [
+          domain_key(Ecology),
+          domain_key(Economy),
+          domain_key(QualityOfLife),
+          domain_key(RuleOfLawAndMedia),
+        ] {
+          match (s_from.domain_scores.get(dom_key), s_to.domain_scores.get(dom_key)) {
+            (Some(v_from), Some(v_to)) =>
+              domain_deltas.set(dom_key, v_to - v_from)
+            _ => ()
+          }
+        }
+        deltas.push(
+          Computed({
+            entity_id: s_to.entity_id,
+            from_year,
+            to_year,
+            from_score: s_from.overall_score,
+            to_score: s_to.overall_score,
+            delta: s_to.overall_score - s_from.overall_score,
+            from_coverage: s_from.coverage_ratio,
+            to_coverage: s_to.coverage_ratio,
+            domain_deltas,
+          }),
+        )
+      }
+      (InsufficientData(eid, reason), _) =>
+        deltas.push(InsufficientData(eid, from_year, to_year, reason))
+      (_, InsufficientData(eid, reason)) =>
+        deltas.push(InsufficientData(eid, from_year, to_year, reason))
+    }
+  }
+  deltas
+}
+
+///|
+/// Computes deterministic score deltas between two historical years (`from_year < to_year`)
+/// strictly inside the MoonBit core by reusing the cached per-year fast-path indexes.
+/// Countries lacking sufficient coverage in EITHER year return `ScoreDeltaOutcome::InsufficientData`
+/// (OBL-03: never imputed).
+#export_name("compute_map_deltas")
+pub fn compute_map_deltas(
+  profile_json : String,
+  from_year : Int,
+  to_year : Int,
+) -> String {
+  let snapshot = match loaded_snapshot.val {
+    Some(s) => s
+    None =>
+      return format_core_error_json(
+        make_core_error(
+          "SNAPSHOT_NOT_LOADED",
+          "no snapshot has been loaded; call load_snapshot first",
+          None,
+        ),
+      )
+  }
+  let valid_from = match validate_as_of_year(from_year) {
+    Ok(y) => y
+    Err(e) => return format_core_error_json(e)
+  }
+  let valid_to = match validate_as_of_year(to_year) {
+    Ok(y) => y
+    Err(e) => return format_core_error_json(e)
+  }
+  if valid_from >= valid_to {
+    return format_core_error_json(
+      make_core_error(
+        "INVALID_YEAR_RANGE",
+        "from_year (\{valid_from}) must be strictly less than to_year (\{valid_to})",
+        Some("$.from_year"),
+      ),
+    )
+  }
+  let raw_profile = match decode_weight_profile(profile_json) {
+    Ok(p) => p
+    Err(e) => return format_core_error_json(e)
+  }
+  let valid_profile = match validate_weight_profile(raw_profile) {
+    Ok(p) => p
+    Err(e) => return format_core_error_json(e)
+  }
+  let idx_from = get_or_build_year_index(snapshot, valid_from)
+  let idx_to = get_or_build_year_index(snapshot, valid_to)
+  let outcomes_from = score_indexed_entities_for_map(idx_from, valid_profile)
+  let outcomes_to = score_indexed_entities_for_map(idx_to, valid_profile)
+  let deltas = compute_delta_outcomes(
+    outcomes_from,
+    outcomes_to,
+    valid_from,
+    valid_to,
+  )
+  match encode_score_delta_outcomes(deltas) {
+    Ok(encoded) => encoded
+    Err(e) => format_core_error_json(e)
+  }
+}

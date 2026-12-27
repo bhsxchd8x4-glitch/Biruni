@@ -109,6 +109,46 @@ export const ScoreOutcomeSchema = z.discriminatedUnion("type", [
 export const ScoreOutcomesSchema = z.array(ScoreOutcomeSchema);
 export const WeightProfilesSchema = z.array(WeightProfileSchema);
 
+/** Mirrors `EntityScoreDelta` in `core/src/model.mbt`. */
+export const EntityScoreDeltaSchema = z
+  .object({
+    entity_id: NonEmptyStringSchema,
+    from_year: z.number().int(),
+    to_year: z.number().int(),
+    from_score: FiniteNumberSchema,
+    to_score: FiniteNumberSchema,
+    delta: FiniteNumberSchema,
+    from_coverage: FiniteNumberSchema.min(0).max(1),
+    to_coverage: FiniteNumberSchema.min(0).max(1),
+    domain_deltas: z.record(NonEmptyStringSchema, FiniteNumberSchema),
+  })
+  .strict();
+
+const ComputedScoreDeltaOutcomeSchema = z
+  .object({
+    type: z.literal("Computed"),
+    delta: EntityScoreDeltaSchema,
+  })
+  .strict();
+
+const InsufficientScoreDeltaOutcomeSchema = z
+  .object({
+    type: z.literal("InsufficientData"),
+    entity_id: NonEmptyStringSchema,
+    from_year: z.number().int(),
+    to_year: z.number().int(),
+    reason: InsufficientReasonSchema,
+  })
+  .strict();
+
+/** Mirrors `ScoreDeltaOutcome` in `core/src/model.mbt`. */
+export const ScoreDeltaOutcomeSchema = z.discriminatedUnion("type", [
+  ComputedScoreDeltaOutcomeSchema,
+  InsufficientScoreDeltaOutcomeSchema,
+]);
+
+export const ScoreDeltaOutcomesSchema = z.array(ScoreDeltaOutcomeSchema);
+
 export type NormalizationMode = z.infer<typeof NormalizationModeSchema>;
 export type AggregationMode = z.infer<typeof AggregationModeSchema>;
 export type WeightProfile = z.infer<typeof WeightProfileSchema>;
@@ -117,3 +157,5 @@ export type IndicatorBreakdown = z.infer<typeof IndicatorBreakdownSchema>;
 export type EntityScore = z.infer<typeof EntityScoreSchema>;
 export type InsufficientReason = z.infer<typeof InsufficientReasonSchema>;
 export type ScoreOutcome = z.infer<typeof ScoreOutcomeSchema>;
+export type EntityScoreDelta = z.infer<typeof EntityScoreDeltaSchema>;
+export type ScoreDeltaOutcome = z.infer<typeof ScoreDeltaOutcomeSchema>;

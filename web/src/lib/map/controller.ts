@@ -1,4 +1,4 @@
-import type { NormalizationMode, ScoreOutcome } from "@biruni/schema";
+import type { NormalizationMode, ScoreDeltaOutcome, ScoreOutcome } from "@biruni/schema";
 import type { FeatureCollection, Geometry, LineString } from "geojson";
 import maplibregl, {
   type LngLatBoundsLike,
@@ -10,6 +10,8 @@ import {
   buildFillColorExpression,
   createInsufficientHatchImage,
   OBSERVATORY_COLORS,
+  type ColorPaletteMode,
+  type MapVisualMode,
 } from "./palette";
 
 const COUNTRIES_SOURCE_ID = "biruni-countries";
@@ -71,7 +73,8 @@ function buildGraticuleGeoJson(): FeatureCollection<LineString, { kind: "equator
 
 function buildObservatoryStyle(
   countriesGeoJson: CountriesGeoJson,
-  initialMode: NormalizationMode,
+  initialMode: MapVisualMode,
+  initialPalette: ColorPaletteMode = "default",
 ): StyleSpecification {
   return {
     version: 8,
@@ -115,7 +118,7 @@ function buildObservatoryStyle(
         type: "fill",
         source: COUNTRIES_SOURCE_ID,
         paint: {
-          "fill-color": buildFillColorExpression(initialMode),
+          "fill-color": buildFillColorExpression(initialMode, initialPalette),
           "fill-opacity": 0.94,
         },
       },
@@ -220,7 +223,9 @@ export class BiruniMapController {
   private readonly callbacks: MapControllerCallbacks;
   private isLoaded = false;
   private pendingScores: { outcomes: ScoreOutcome[]; mode: NormalizationMode } | null = null;
-  private currentMode: NormalizationMode;
+  private pendingDeltas: { deltas: ScoreDeltaOutcome[]; mode: NormalizationMode } | null = null;
+  private currentMode: MapVisualMode;
+  private currentPalette: ColorPaletteMode;
   private hoveredId: string | null = null;
   private selectedId: string | null = null;
   private destroyed = false;
@@ -228,11 +233,13 @@ export class BiruniMapController {
   constructor(
     container: HTMLElement,
     countriesGeoJson: CountriesGeoJson,
-    initialMode: NormalizationMode,
+    initialMode: MapVisualMode,
     callbacks: MapControllerCallbacks = {},
+    initialPalette: ColorPaletteMode = "default",
   ) {
     this.callbacks = callbacks;
     this.currentMode = initialMode;
+    this.currentPalette = initialPalette;
     this.knownFeatureIds = new Set(
       countriesGeoJson.features
         .map((f) => f.properties?.id)
@@ -251,7 +258,7 @@ export class BiruniMapController {
 
     this.map = new maplibregl.Map({
       container,
-      style: buildObservatoryStyle(countriesGeoJson, initialMode),
+      style: buildObservatoryStyle(countriesGeoJson, initialMode, initialPalette),
       center: compactViewport ? [15, 16] : [12, 18],
       zoom: compactViewport ? 0.65 : 1.45,
       minZoom: 0.4,
@@ -281,7 +288,17 @@ export class BiruniMapController {
         this.map.addImage(HATCH_IMAGE_ID, createInsufficientHatchImage(16), { pixelRatio: 1 });
       }
       this.isLoaded = true;
-      if (this.pendingScores) {
+      this.map.setPaintProperty(
+        "countries-fill",
+        "fill-color",
+        buildFillColorExpression(this.currentMode, this.currentPalette),
+      );
+      if (this.pendingDeltas) {
+        const pending = this.pendingDeltas;
+        this.pendingDeltas = null;
+        this.pendingScores = null;
+        this.applyDeltas(pending.deltas, pending.mode);
+      } else if (this.pendingScores) {
         const pending = this.pendingScores;
         this.pendingScores = null;
         this.applyScores(pending.outcomes, pending.mode);
@@ -389,6 +406,10 @@ export class BiruniMapController {
       0,
       Math.min(Math.round(container.clientHeight * 0.62), container.clientHeight - 190),
     );
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.map.fitBounds(bounds, {
       padding: wideViewport
         ? {
@@ -399,19 +420,36 @@ export class BiruniMapController {
           }
         : { top: 120, bottom: mobileBottom, left: 24, right: 24 },
       maxZoom: 4.2,
-      duration: 650,
+      duration: reducedMotion ? 0 : 650,
     });
+  }
+
+  public setPalette(palette: ColorPaletteMode): void {
+    if (palette === this.currentPalette) return;
+    this.currentPalette = palette;
+    if (this.isLoaded) {
+      this.map.setPaintProperty(
+        "countries-fill",
+        "fill-color",
+        buildFillColorExpression(this.currentMode, this.currentPalette),
+      );
+    }
   }
 
   public applyScores(outcomes: ScoreOutcome[], mode: NormalizationMode): void {
     if (!this.isLoaded) {
       this.pendingScores = { outcomes, mode };
+      this.pendingDeltas = null;
       return;
     }
 
     if (mode !== this.currentMode) {
       this.currentMode = mode;
-      this.map.setPaintProperty("countries-fill", "fill-color", buildFillColorExpression(mode));
+      this.map.setPaintProperty(
+        "countries-fill",
+        "fill-color",
+        buildFillColorExpression(mode, this.currentPalette),
+      );
     }
 
     for (const outcome of outcomes) {
@@ -423,6 +461,48 @@ export class BiruniMapController {
           {
             status: "computed",
             score: outcome.score.overall_score,
+          },
+        );
+      } else {
+        const id = outcome.entity_id;
+        if (!this.knownFeatureIds.has(id)) continue;
+        this.map.setFeatureState(
+          { source: COUNTRIES_SOURCE_ID, id },
+          {
+            status: "insufficient",
+            score: null,
+          },
+        );
+      }
+    }
+  }
+
+  public applyDeltas(deltas: ScoreDeltaOutcome[], mode: NormalizationMode): void {
+    if (!this.isLoaded) {
+      this.pendingDeltas = { deltas, mode };
+      this.pendingScores = null;
+      return;
+    }
+
+    const visualMode: MapVisualMode = mode === "ZScore" ? "DeltaZScore" : "DeltaAnchored";
+    if (visualMode !== this.currentMode) {
+      this.currentMode = visualMode;
+      this.map.setPaintProperty(
+        "countries-fill",
+        "fill-color",
+        buildFillColorExpression(visualMode, this.currentPalette),
+      );
+    }
+
+    for (const outcome of deltas) {
+      if (outcome.type === "Computed") {
+        const id = outcome.delta.entity_id;
+        if (!this.knownFeatureIds.has(id)) continue;
+        this.map.setFeatureState(
+          { source: COUNTRIES_SOURCE_ID, id },
+          {
+            status: "computed",
+            score: outcome.delta.delta,
           },
         );
       } else {

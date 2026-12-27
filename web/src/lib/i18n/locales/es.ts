@@ -311,6 +311,9 @@ export const es: Messages = {
     trustBodyMid: " verificado formalmente. Al cargar, Biruni comprueba hashes criptográficos ",
     trustBodyAfter:
       " y firmas Web Crypto contra el manifiesto público para que nadie pueda alterar los datos en silencio.",
+    methodologyDesc:
+      "Fórmulas de normalización, límites de anclaje, pruebas formales OBL-01–OBL-06 y licencias de fuentes primarias:",
+    methodologyLink: "Dossier metodológico (METHODOLOGY.md)",
   },
   attribution: {
     closeAria: "Cerrar ventana de verificación, certificadores y fuentes",
@@ -572,5 +575,37 @@ export const es: Messages = {
     "principality": "Principado",
     "grand duchy": "Gran ducado",
     "sultanate": "Sultanato",
+  },
+  delta: {
+    toggleLabel: "Cambio",
+    toggleTitle: "Alternar mapa divergente de cambio de puntuación entre dos años",
+    legendTitle: (fromYear, toYear) => `Cambio de puntuación (${fromYear} → ${toYear})`,
+    barAria: "Selector de período de cambio",
+    fromYearAria: "Año inicial",
+    toYearAria: "Año final",
+    exitLabel: "Salir Δ",
+    exitTitle: "Volver a la vista de un solo año",
+    tabRankings: "Clasificación",
+    tabMovers: "Mayores cambios",
+    topRisers: "Mayores ascensos",
+    topDecliners: "Mayores descensos",
+    showOnMapBtn: "Ver cambio en el mapa",
+    colFromScore: (year) => `${year}`,
+    colToScore: (year) => `${year}`,
+    colDelta: "Cambio (Δ)",
+    moversSubtitle: (shown, fromYear, toYear) =>
+      `${shown} países con variación determinista MoonBit (${fromYear} → ${toYear})`,
+    hoverFromTo: (fromYear, toYear) => `${fromYear} → ${toYear}`,
+    noMovers: "Ningún país con cobertura suficiente en ambos años coincide con el filtro.",
+  },
+  a11y: {
+    paletteCbLabel: "Daltónico",
+    paletteCbTitle: "Alternar paleta segura para daltonismo Cividis / Azul–Oro (?palette=cb)",
+    paletteCbSeqBadge: "Cividis",
+    paletteCbDivBadge: "Azul–Oro",
+    reducedMotionHint: "Movimiento reducido activo — avance discreto más lento",
+    pwaUpdateText: "Nueva versión disponible — recargar",
+    pwaReloadBtn: "Recargar",
+    pwaDismissAria: "Cerrar aviso de actualización",
   },
 };

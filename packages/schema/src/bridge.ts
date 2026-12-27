@@ -4,7 +4,7 @@ import {
   NonEmptyStringSchema,
   Sha256HexSchema,
 } from "./primitives.js";
-import type { ScoreOutcome, WeightProfile } from "./scoring.js";
+import type { ScoreDeltaOutcome, ScoreOutcome, WeightProfile } from "./scoring.js";
 
 /**
  * Summary metadata returned by `load_snapshot` on success.
@@ -74,6 +74,11 @@ export interface RawCoreBridge {
     profile_json: string,
     as_of_year: number,
   ): string;
+  compute_map_deltas(
+    profile_json: string,
+    from_year: number,
+    to_year: number,
+  ): string;
 }
 
 /**
@@ -93,4 +98,9 @@ export interface CoreBridge {
     profile_json: string,
     as_of_year: number,
   ): ScoreOutcome;
+  compute_map_deltas(
+    profile_json: string,
+    from_year: number,
+    to_year: number,
+  ): ScoreDeltaOutcome[];
 }

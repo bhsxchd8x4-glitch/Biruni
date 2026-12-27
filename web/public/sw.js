@@ -1,5 +1,5 @@
 // Biruni PWA Service Worker — Fresh-Online + Offline-Capable Cache Strategy
-const CACHE_NAME = "biruni-pwa-v8";
+const CACHE_NAME = "biruni-pwa-v9";
 const SCOPE_URL = new URL(self.registration.scope);
 const BASE_PATH = SCOPE_URL.pathname.endsWith("/")
   ? SCOPE_URL.pathname
@@ -22,11 +22,14 @@ const PRECACHE_URLS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
-      .then(() => self.skipWaiting()),
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)),
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", (event) => {

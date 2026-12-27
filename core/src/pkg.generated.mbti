@@ -20,6 +20,8 @@ pub fn compute_entity_detail_for_year(String, String, Int32) -> String
 
 pub fn compute_freshness_factor(Int32, Int32) -> Double
 
+pub fn compute_map_deltas(String, Int32, Int32) -> String
+
 pub fn compute_map_scores(String) -> String
 
 pub fn compute_map_scores_for_year(String, Int32) -> String
@@ -43,6 +45,8 @@ pub fn domain_key(Domain) -> String
 pub fn encode_core_error(CoreError) -> Result[String, CoreError]
 
 pub fn encode_manifest(Manifest) -> Result[String, CoreError]
+
+pub fn encode_score_delta_outcomes(Array[ScoreDeltaOutcome]) -> Result[String, CoreError]
 
 pub fn encode_score_outcome(ScoreOutcome) -> Result[String, CoreError]
 
@@ -174,6 +178,19 @@ pub(all) struct EntityScore {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct EntityScoreDelta {
+  entity_id : String
+  from_year : Int32
+  to_year : Int32
+  from_score : Double
+  to_score : Double
+  delta : Double
+  from_coverage : Double
+  to_coverage : Double
+  domain_deltas : Map[String, Double]
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct HistoricalPoint {
   year : Int32
   value : Double
@@ -276,6 +293,12 @@ pub(all) enum Polarity {
 pub(all) enum ScaleTransform {
   Linear
   Log10
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ScoreDeltaOutcome {
+  Computed(EntityScoreDelta)
+  InsufficientData(String, Int32, Int32, InsufficientReason)
 }
 
 #derive(Eq, @debug.Debug)

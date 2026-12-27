@@ -325,6 +325,7 @@ describe("Positive schema validation", () => {
       get_available_years: () => "[]",
       compute_map_scores_for_year: (_p, _y) => "[]",
       compute_entity_detail_for_year: (_id, _p, _y) => "{}",
+      compute_map_deltas: (_p, _from, _to) => "[]",
     };
 
     const mockTypedBridge: CoreBridge = {
@@ -347,6 +348,7 @@ describe("Positive schema validation", () => {
         entity_id: entityId,
         reason: { type: "NoValidClaims" },
       }),
+      compute_map_deltas: () => [],
     };
 
     assert.equal(mockRawBridge.get_presets(), "[]");

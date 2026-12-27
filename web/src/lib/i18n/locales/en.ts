@@ -311,6 +311,9 @@ export const en: Messages = {
     trustBodyMid: " core. On load, Biruni checks cryptographic ",
     trustBodyAfter:
       " hashes and Web Crypto signatures against the public snapshot manifest so nobody can silently alter the data.",
+    methodologyDesc:
+      "Full normalization formulas, anchor bounds, formal OBL-01–OBL-06 proofs, and primary-source licenses:",
+    methodologyLink: "Methodology Dossier (METHODOLOGY.md)",
   },
   attribution: {
     closeAria: "Close verification, attesters and sources modal",
@@ -572,5 +575,37 @@ export const en: Messages = {
     "principality": "Principality",
     "grand duchy": "Grand duchy",
     "sultanate": "Sultanate",
+  },
+  delta: {
+    toggleLabel: "Change",
+    toggleTitle: "Toggle diverging score-change map between two years",
+    legendTitle: (fromYear, toYear) => `Score Change (${fromYear} → ${toYear})`,
+    barAria: "Score-change period selector",
+    fromYearAria: "Baseline year",
+    toYearAria: "Comparison year",
+    exitLabel: "Exit Δ",
+    exitTitle: "Return to single-year score view",
+    tabRankings: "Rankings",
+    tabMovers: "Biggest Movers",
+    topRisers: "Top Risers",
+    topDecliners: "Largest Declines",
+    showOnMapBtn: "Show change on map",
+    colFromScore: (year) => `${year}`,
+    colToScore: (year) => `${year}`,
+    colDelta: "Change (Δ)",
+    moversSubtitle: (shown, fromYear, toYear) =>
+      `${shown} countries with deterministic MoonBit score deltas (${fromYear} → ${toYear})`,
+    hoverFromTo: (fromYear, toYear) => `${fromYear} → ${toYear}`,
+    noMovers: "No countries with complete coverage in both selected years match your filter.",
+  },
+  a11y: {
+    paletteCbLabel: "Colorblind",
+    paletteCbTitle: "Toggle colorblind-safe Cividis / Blue–Gold palette (?palette=cb)",
+    paletteCbSeqBadge: "Cividis",
+    paletteCbDivBadge: "Blue–Gold",
+    reducedMotionHint: "Reduced motion enabled — slower discrete stepping",
+    pwaUpdateText: "New version available — reload to update",
+    pwaReloadBtn: "Reload",
+    pwaDismissAria: "Dismiss update notice",
   },
 };

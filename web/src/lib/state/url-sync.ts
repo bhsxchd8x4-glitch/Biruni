@@ -1,4 +1,10 @@
 import type { AggregationMode, NormalizationMode, WeightProfile } from "@biruni/schema";
+import type { ColorPaletteMode } from "../map/palette";
+
+export interface DeltaYearRange {
+  from: number;
+  to: number;
+}
 
 export interface PerspectiveUrlState {
   basePresetId: string;
@@ -8,6 +14,20 @@ export interface PerspectiveUrlState {
   hasCustomWeights: boolean;
   embed: boolean;
   year: number | null;
+  deltaRange: DeltaYearRange | null;
+  palette: ColorPaletteMode;
+}
+
+export function resolveDefaultDeltaRange(
+  availableYears: readonly number[],
+): DeltaYearRange | null {
+  if (availableYears.length < 2) return null;
+  if (availableYears.includes(2019) && availableYears.includes(2024)) {
+    return { from: 2019, to: 2024 };
+  }
+  const to = availableYears[availableYears.length - 1]!;
+  const from = availableYears[Math.max(0, availableYears.length - 6)]!;
+  return from < to ? { from, to } : { from: availableYears[0]!, to };
 }
 
 const DEFAULT_PRESET_ID = "balanced";
@@ -111,6 +131,21 @@ export function parsePerspectiveFromUrl(
     }
   }
 
+  const rawDelta = params.get("delta")?.trim() ?? "";
+  let deltaRange: DeltaYearRange | null = null;
+  const deltaMatch = /^(\d{4})-(\d{4})$/.exec(rawDelta);
+  if (deltaMatch) {
+    const from = Number(deltaMatch[1]);
+    const to = Number(deltaMatch[2]);
+    if (from >= 1900 && to <= 2200 && from < to) {
+      deltaRange = { from, to };
+    }
+  }
+
+  const paletteParam = params.get("palette")?.trim().toLowerCase();
+  const palette: ColorPaletteMode =
+    paletteParam === "cb" || paletteParam === "colorblind" ? "cb" : "default";
+
   return {
     basePresetId: basePreset.profile_id,
     profile: {
@@ -125,7 +160,9 @@ export function parsePerspectiveFromUrl(
     compareIds,
     hasCustomWeights,
     embed,
-    year,
+    year: deltaRange ? null : year,
+    deltaRange,
+    palette,
   };
 }
 
@@ -143,6 +180,8 @@ export function serializePerspectiveToSearch(
   compareIds: readonly string[] = [],
   embed = false,
   year: number | null = null,
+  deltaRange: DeltaYearRange | null = null,
+  palette: ColorPaletteMode = "default",
 ): string {
   const params = new URLSearchParams();
   const basePreset =
@@ -190,8 +229,21 @@ export function serializePerspectiveToSearch(
     params.set("lang", lang);
   }
 
-  if (year !== null && Number.isInteger(year) && year >= 1900 && year <= 2200) {
+  if (
+    deltaRange !== null &&
+    Number.isInteger(deltaRange.from) &&
+    Number.isInteger(deltaRange.to) &&
+    deltaRange.from >= 1900 &&
+    deltaRange.to <= 2200 &&
+    deltaRange.from < deltaRange.to
+  ) {
+    params.set("delta", `${deltaRange.from}-${deltaRange.to}`);
+  } else if (year !== null && Number.isInteger(year) && year >= 1900 && year <= 2200) {
     params.set("year", String(year));
+  }
+
+  if (palette === "cb") {
+    params.set("palette", "cb");
   }
 
   if (embed) {

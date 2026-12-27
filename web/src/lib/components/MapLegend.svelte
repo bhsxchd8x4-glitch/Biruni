@@ -1,23 +1,60 @@
 <script lang="ts">
   import type { NormalizationMode } from "@biruni/schema";
   import { i18n } from "../i18n/store.svelte";
-  import { buildLegendGradient } from "../map/palette";
+  import {
+    buildLegendGradient,
+    type ColorPaletteMode,
+    type MapVisualMode,
+  } from "../map/palette";
+  import type { DeltaYearRange } from "../state/url-sync";
 
   interface Props {
     mode: NormalizationMode;
     mappedComputed: number;
     mappedInsufficient: number;
     soloIndicatorLabel?: string | null;
+    deltaRange?: DeltaYearRange | null;
+    palette?: ColorPaletteMode;
   }
 
-  let { mode, mappedComputed, mappedInsufficient, soloIndicatorLabel = null }: Props = $props();
+  let {
+    mode,
+    mappedComputed,
+    mappedInsufficient,
+    soloIndicatorLabel = null,
+    deltaRange = null,
+    palette = "default",
+  }: Props = $props();
 
-  const gradient = $derived(buildLegendGradient(mode));
-  const ticks = $derived(mode === "ZScore" ? ["-2.0σ", "0.0", "+2.0σ"] : ["0", "50", "100"]);
-  const scaleTitle = $derived(
-    soloIndicatorLabel ??
-      (mode === "ZScore" ? i18n.m.legend.zscoreTitle : i18n.m.legend.anchoredTitle),
+  const visualMode: MapVisualMode = $derived(
+    deltaRange
+      ? mode === "ZScore"
+        ? "DeltaZScore"
+        : "DeltaAnchored"
+      : mode,
   );
+  const gradient = $derived(buildLegendGradient(visualMode, palette));
+  const cbBadgeLabel = $derived(
+    visualMode === "AnchoredPercent"
+      ? i18n.m.a11y.paletteCbSeqBadge
+      : i18n.m.a11y.paletteCbDivBadge,
+  );
+  const ticks = $derived.by(() => {
+    if (deltaRange) {
+      return mode === "ZScore" ? ["-1.0σ", "0", "+1.0σ"] : ["-15", "0", "+15"];
+    }
+    return mode === "ZScore" ? ["-2.0σ", "0.0", "+2.0σ"] : ["0", "50", "100"];
+  });
+  const scaleTitle = $derived.by(() => {
+    if (deltaRange) {
+      const base = i18n.m.delta.legendTitle(deltaRange.from, deltaRange.to);
+      return soloIndicatorLabel ? `${soloIndicatorLabel} · ${base}` : base;
+    }
+    return (
+      soloIndicatorLabel ??
+      (mode === "ZScore" ? i18n.m.legend.zscoreTitle : i18n.m.legend.anchoredTitle)
+    );
+  });
 </script>
 
 <aside class="legend glass-panel" aria-label={i18n.m.legend.ariaLabel}>
@@ -25,6 +62,9 @@
     <span class="title" class:solo={Boolean(soloIndicatorLabel)} title={scaleTitle}>
       {#if soloIndicatorLabel}
         <span class="solo-pill">{i18n.m.weights.solo}</span>
+      {/if}
+      {#if palette === "cb"}
+        <span class="cb-pill" title={i18n.m.a11y.paletteCbTitle}>◐ {cbBadgeLabel}</span>
       {/if}
       <span class="title-text">{scaleTitle}</span>
     </span>
@@ -100,6 +140,18 @@
     background: rgba(217, 171, 86, 0.2);
     border: 1px solid var(--border-gold);
     color: var(--accent-gold);
+  }
+
+  .cb-pill {
+    flex-shrink: 0;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(92, 150, 204, 0.22);
+    border: 1px solid rgba(253, 231, 55, 0.45);
+    color: #fde737;
   }
 
   .counts {

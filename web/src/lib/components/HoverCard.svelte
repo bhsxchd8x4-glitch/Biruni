@@ -1,12 +1,20 @@
 <script lang="ts">
-  import type { NormalizationMode, ScoreOutcome, TrendDirection } from "@biruni/schema";
+  import type {
+    NormalizationMode,
+    ScoreDeltaOutcome,
+    ScoreOutcome,
+    TrendDirection,
+  } from "@biruni/schema";
   import { i18n } from "../i18n/store.svelte";
+  import type { DeltaYearRange } from "../state/url-sync";
 
   interface Props {
     name: string;
     id: string;
     region: string;
     outcome: ScoreOutcome | null;
+    deltaOutcome?: ScoreDeltaOutcome | null;
+    deltaRange?: DeltaYearRange | null;
     mode: NormalizationMode;
     pinned?: boolean;
     x?: number;
@@ -19,6 +27,8 @@
     id,
     region,
     outcome,
+    deltaOutcome = null,
+    deltaRange = null,
     mode,
     pinned = false,
     x = 0,
@@ -28,6 +38,7 @@
 
   const displayName = $derived(i18n.countryName(id, name));
   const displayRegion = $derived(region ? i18n.regionName(region) : "");
+  const deltaEps = $derived(mode === "ZScore" ? 0.005 : 0.05);
 
   function trendSymbol(trend: TrendDirection): string {
     switch (trend) {
@@ -47,6 +58,14 @@
       return `${value >= 0 ? "+" : ""}${value.toFixed(2)}σ`;
     }
     return value.toFixed(1);
+  }
+
+  function formatDelta(value: number, normMode: NormalizationMode): string {
+    const sign = value > 0 ? "+" : "";
+    if (normMode === "ZScore") {
+      return `${sign}${value.toFixed(2)}σ`;
+    }
+    return `${sign}${value.toFixed(1)}`;
   }
 
   function formatPct(ratio: number): string {
@@ -103,7 +122,55 @@
     {/if}
   </div>
 
-  {#if outcome?.type === "Computed"}
+  {#if deltaRange}
+    {#if deltaOutcome?.type === "Computed"}
+      {@const d = deltaOutcome.delta}
+      <div class="score-body">
+        <div class="score-main">
+          <span
+            class="score-value tabular"
+            class:delta-pos={d.delta > deltaEps}
+            class:delta-neg={d.delta < -deltaEps}
+            dir="ltr"
+          >
+            {formatDelta(d.delta, mode)}
+          </span>
+          <span class="trend-badge" dir="ltr">
+            {i18n.m.delta.hoverFromTo(d.from_year, d.to_year)}
+          </span>
+        </div>
+
+        <div class="metrics tabular two-col">
+          <div class="metric">
+            <span class="metric-label" dir="ltr">{d.from_year}</span>
+            <span class="metric-val" dir="ltr">{formatScore(d.from_score, mode)}</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label" dir="ltr">{d.to_year}</span>
+            <span class="metric-val" dir="ltr">{formatScore(d.to_score, mode)}</span>
+          </div>
+        </div>
+      </div>
+    {:else if deltaOutcome?.type === "InsufficientData"}
+      <div class="insuf-body">
+        <span class="insuf-badge">
+          <span class="mini-hatch" aria-hidden="true"></span>
+          {i18n.m.hover.insufficient}
+        </span>
+        <p class="insuf-reason">
+          {formatReason({
+            type: "InsufficientData",
+            entity_id: deltaOutcome.entity_id,
+            reason: deltaOutcome.reason,
+          })}
+        </p>
+      </div>
+    {:else}
+      <div class="insuf-body">
+        <span class="insuf-badge">{i18n.m.hover.noEntry}</span>
+      </div>
+    {/if}
+  {:else if outcome?.type === "Computed"}
     <div class="score-body">
       <div class="score-main">
         <span class="score-value tabular" dir="ltr">{formatScore(outcome.score.overall_score, mode)}</span>
@@ -250,6 +317,14 @@
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--text-primary);
+  }
+
+  .score-value.delta-pos {
+    color: var(--accent-teal);
+  }
+
+  .score-value.delta-neg {
+    color: #f39b92;
   }
 
   .trend-badge {

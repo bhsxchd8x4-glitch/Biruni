@@ -310,6 +310,9 @@ export const tr: Messages = {
     trustBodyMid: " çekirdeğiyle doğrudan tarayıcınızda deterministik olarak çalışır. Yükleme sırasında Biruni, kriptografik ",
     trustBodyAfter:
       " özetlerini ve Web Crypto imzalarını kamusal bildirimle karşılaştırır; böylece kimse verileri sessizce değiştiremez.",
+    methodologyDesc:
+      "Normalizasyon formülleri, çapa sınırları, resmi OBL-01–OBL-06 kanıtları ve birincil kaynak lisansları:",
+    methodologyLink: "Metodoloji Dosyası (METHODOLOGY.md)",
   },
   attribution: {
     closeAria: "Doğrulama, onaylayıcılar ve kaynaklar penceresini kapat",
@@ -571,5 +574,37 @@ export const tr: Messages = {
     "principality": "Prenslik",
     "grand duchy": "Büyük dükalık",
     "sultanate": "Sultanlık",
+  },
+  delta: {
+    toggleLabel: "Değişim",
+    toggleTitle: "İki yıl arasındaki ayrışan puan değişimi haritasını aç/kapat",
+    legendTitle: (fromYear, toYear) => `Puan Değişimi (${fromYear} → ${toYear})`,
+    barAria: "Puan değişimi dönemi seçicisi",
+    fromYearAria: "Başlangıç yılı",
+    toYearAria: "Karşılaştırma yılı",
+    exitLabel: "Δ çık",
+    exitTitle: "Tek yıl puan görünümüne dön",
+    tabRankings: "Sıralama",
+    tabMovers: "En Büyük Değişimler",
+    topRisers: "En Çok Yükselenler",
+    topDecliners: "En Çok Düşenler",
+    showOnMapBtn: "Haritada göster",
+    colFromScore: (year) => `${year}`,
+    colToScore: (year) => `${year}`,
+    colDelta: "Değişim (Δ)",
+    moversSubtitle: (shown, fromYear, toYear) =>
+      `${shown} ülke — deterministik MoonBit puan farkı (${fromYear} → ${toYear})`,
+    hoverFromTo: (fromYear, toYear) => `${fromYear} → ${toYear}`,
+    noMovers: "Her iki yılda yeterli kapsama sahip ve filtreye uyan ülke yok.",
+  },
+  a11y: {
+    paletteCbLabel: "Renk körlüğü",
+    paletteCbTitle: "Renk körlüğü dostu Cividis / Mavi–Altın paletini aç/kapat (?palette=cb)",
+    paletteCbSeqBadge: "Cividis",
+    paletteCbDivBadge: "Mavi–Altın",
+    reducedMotionHint: "Azaltılmış hareket etkin — daha yavaş ayrık adımlar",
+    pwaUpdateText: "Yeni sürüm mevcut — güncellemek için yenileyin",
+    pwaReloadBtn: "Yenile",
+    pwaDismissAria: "Güncelleme bildirimini kapat",
   },
 };

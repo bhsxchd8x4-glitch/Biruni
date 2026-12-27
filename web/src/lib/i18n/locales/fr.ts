@@ -311,6 +311,9 @@ export const fr: Messages = {
     trustBodyMid: " formellement vérifié. Au chargement, Biruni contrôle les empreintes cryptographiques ",
     trustBodyAfter:
       " et les signatures Web Crypto par rapport au manifeste public afin que personne ne puisse altérer les données en silence.",
+    methodologyDesc:
+      "Formules de normalisation, bornes d’ancrage, preuves formelles OBL-01–OBL-06 et licences des sources primaires :",
+    methodologyLink: "Dossier méthodologique (METHODOLOGY.md)",
   },
   attribution: {
     closeAria: "Fermer la fenêtre de vérification, d’attestateurs et de sources",
@@ -572,5 +575,37 @@ export const fr: Messages = {
     "principality": "Principauté",
     "grand duchy": "Grand-duché",
     "sultanate": "Sultanat",
+  },
+  delta: {
+    toggleLabel: "Évolution",
+    toggleTitle: "Activer la carte divergente d’évolution des scores entre deux années",
+    legendTitle: (fromYear, toYear) => `Évolution du score (${fromYear} → ${toYear})`,
+    barAria: "Sélecteur de période d’évolution",
+    fromYearAria: "Année de départ",
+    toYearAria: "Année cible",
+    exitLabel: "Quitter Δ",
+    exitTitle: "Revenir à la vue d’une seule année",
+    tabRankings: "Classement",
+    tabMovers: "Plus fortes évolutions",
+    topRisers: "Plus fortes hausses",
+    topDecliners: "Plus fortes baisses",
+    showOnMapBtn: "Afficher sur la carte",
+    colFromScore: (year) => `${year}`,
+    colToScore: (year) => `${year}`,
+    colDelta: "Évolution (Δ)",
+    moversSubtitle: (shown, fromYear, toYear) =>
+      `${shown} pays avec écart déterministe MoonBit (${fromYear} → ${toYear})`,
+    hoverFromTo: (fromYear, toYear) => `${fromYear} → ${toYear}`,
+    noMovers: "Aucun pays ne dispose d’une couverture suffisante sur les deux années sélectionnées.",
+  },
+  a11y: {
+    paletteCbLabel: "Daltonien",
+    paletteCbTitle: "Activer la palette adaptée au daltonisme Cividis / Bleu–Or (?palette=cb)",
+    paletteCbSeqBadge: "Cividis",
+    paletteCbDivBadge: "Bleu–Or",
+    reducedMotionHint: "Mouvement réduit actif — défilement lent par paliers",
+    pwaUpdateText: "Nouvelle version disponible — recharger",
+    pwaReloadBtn: "Recharger",
+    pwaDismissAria: "Fermer la notification de mise à jour",
   },
 };

@@ -3228,6 +3228,37 @@
   ],
   "goals": [
     {
+      "goal_id": "arg.fiscal.disinflation-2026",
+      "entity_id": "ARG",
+      "entity_kind": "Event",
+      "title": "Macroeconomic Stabilization & Annual CPI Disinflation Framework",
+      "domain": "Economy",
+      "status": "InProgress",
+      "declared_year": 2024,
+      "target_year": 2026,
+      "target_metric_label": "Monthly and annual consumer price inflation (INDEC CPI)",
+      "target_value_display": "Sustained fiscal balance & single-digit monthly/declining annual CPI",
+      "measured_value_display": "Monthly CPI fell from 25.5% (Dec 2023) to ~2.7% (Dec 2024, INDEC)",
+      "linked_indicator_id": "wdi_cpi_inflation",
+      "official_source_url": "https://www.indec.gob.ar/",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "International Monetary Fund (IMF)",
+          "published_year": 2024,
+          "summary": "Program reviews confirmed Argentina achieved its first primary fiscal surplus in over a decade alongside sharply declining monthly inflation.",
+          "source_url": "https://www.imf.org/en/Countries/ARG"
+        },
+        {
+          "stance": "critical",
+          "publisher": "World Bank",
+          "published_year": 2024,
+          "summary": "Social indicators documented sharp near-term real-wage contraction and elevated poverty rates during fiscal adjustment.",
+          "source_url": "https://www.worldbank.org/en/country/argentina"
+        }
+      ]
+    },
+    {
       "goal_id": "aus.climate-act-2030",
       "entity_id": "AUS",
       "entity_kind": "Event",
@@ -3286,6 +3317,68 @@
           "published_year": 2024,
           "summary": "Federal audit highlighted permitting bottlenecks in wind power and grid-expansion delays across several federal states.",
           "source_url": "https://www.rechnungshof.gv.at/"
+        }
+      ]
+    },
+    {
+      "goal_id": "bel.necp.ghg-2030",
+      "entity_id": "BEL",
+      "entity_kind": "Event",
+      "title": "EU Effort Sharing Commitment: 47% Non-ETS GHG Reduction by 2030 vs. 2005",
+      "domain": "Ecology",
+      "status": "InProgress",
+      "declared_year": 2023,
+      "target_year": 2030,
+      "target_metric_label": "Non-ETS GHG emissions (transport, buildings, agriculture)",
+      "target_value_display": "-47% non-ETS GHG by 2030 vs. 2005",
+      "measured_value_display": "Offshore wind >2.2 GW; non-ETS trajectory behind EU binding target (2024, EC)",
+      "linked_indicator_id": "owid_co2_per_capita",
+      "official_source_url": "https://commission.europa.eu/energy-climate-change-environment/implementation-eu-countries/energy-and-climate-governance-and-reporting/national-energy-and-climate-plans_en",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Elia / Federal Planning Bureau",
+          "published_year": 2024,
+          "summary": "North Sea offshore wind, company-car electrification tax reforms, and rooftop solar boosted clean-energy adoption.",
+          "source_url": "https://www.plan.be/index.php?lang=en"
+        },
+        {
+          "stance": "critical",
+          "publisher": "European Commission",
+          "published_year": 2024,
+          "summary": "NECP assessment identified a substantial gap toward Belgium's binding 47% non-ETS target due to fragmented regional climate policies.",
+          "source_url": "https://commission.europa.eu/energy-climate-change-environment_en"
+        }
+      ]
+    },
+    {
+      "goal_id": "bgd.mcpp.renewables-2041",
+      "entity_id": "BGD",
+      "entity_kind": "Event",
+      "title": "Mujib Climate Prosperity Plan: 40% Clean Electricity Share by 2041",
+      "domain": "Ecology",
+      "status": "Declared",
+      "declared_year": 2022,
+      "target_year": 2041,
+      "target_metric_label": "Share of clean/renewable energy in electricity supply",
+      "target_value_display": "40% clean energy by 2041",
+      "measured_value_display": "~4.5% renewable electricity capacity share (2024, SREDA/IEEFA)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://unfccc.int/NDCREG",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "World Bank",
+          "published_year": 2024,
+          "summary": "Millions of off-grid solar home systems and coastal climate-adaptation investments strengthened resilience for vulnerable populations.",
+          "source_url": "https://www.worldbank.org/en/country/bangladesh"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Institute for Energy Economics and Financial Analysis (IEEFA)",
+          "published_year": 2024,
+          "summary": "Studies highlighted severe land-acquisition hurdles, FX shortages, and heavy reliance on imported LNG and coal power plants.",
+          "source_url": "https://ieefa.org/"
         }
       ]
     },
@@ -3476,6 +3569,68 @@
       ]
     },
     {
+      "goal_id": "cri.decarbonization.netzero-2050",
+      "entity_id": "CRI",
+      "entity_kind": "Event",
+      "title": "National Decarbonization Plan: Net-Zero Economy by 2050",
+      "domain": "Ecology",
+      "status": "InProgress",
+      "declared_year": 2019,
+      "target_year": 2050,
+      "target_metric_label": "Net GHG emissions & transport electrification",
+      "target_value_display": "Net-zero by 2050; 30% zero-emission fleet by 2035",
+      "measured_value_display": "~98% renewable power grid; EV sales rising (2024, MINAE)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://unfccc.int/NDCREG",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "OECD",
+          "published_year": 2024,
+          "summary": "Economic survey praised Costa Rica's near-100% renewable grid, forest-cover recovery past 55%, and rapid private EV uptake.",
+          "source_url": "https://www.oecd.org/en/countries/costa-rica.html"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Climate Action Tracker",
+          "published_year": 2024,
+          "summary": "Review flagged stalled public electric rail/bus investments and rising road-transport oil consumption as key gaps.",
+          "source_url": "https://climateactiontracker.org/countries/costa-rica/"
+        }
+      ]
+    },
+    {
+      "goal_id": "cze.necp.coal-exit-2033",
+      "entity_id": "CZE",
+      "entity_kind": "Event",
+      "title": "National Energy & Climate Plan: Coal Phase-Out by 2033 & 30% Renewables by 2030",
+      "domain": "Ecology",
+      "status": "InProgress",
+      "declared_year": 2023,
+      "target_year": 2033,
+      "target_metric_label": "Coal phase-out & renewable share in gross final energy",
+      "target_value_display": "Coal exit by 2033; 30% renewable final energy by 2030",
+      "measured_value_display": "~19% renewable final energy; coal down to ~36% of power (2024, ERÚ)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://commission.europa.eu/energy-climate-change-environment/implementation-eu-countries/energy-and-climate-governance-and-reporting/national-energy-and-climate-plans_en",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "International Energy Agency (IEA)",
+          "published_year": 2024,
+          "summary": "Rooftop solar additions and EU Modernization Fund investments accelerated coal decline alongside existing nuclear baseload.",
+          "source_url": "https://www.iea.org/countries/czech-republic"
+        },
+        {
+          "stance": "critical",
+          "publisher": "European Commission",
+          "published_year": 2024,
+          "summary": "NECP evaluation noted wind-power permitting bottlenecks and high per-capita emissions from district heating and industry.",
+          "source_url": "https://commission.europa.eu/energy-climate-change-environment_en"
+        }
+      ]
+    },
+    {
       "goal_id": "deu.eeg.renewables-2030",
       "entity_id": "DEU",
       "entity_kind": "Event",
@@ -3569,6 +3724,37 @@
       ]
     },
     {
+      "goal_id": "dnk.climate-act.ghg-2030",
+      "entity_id": "DNK",
+      "entity_kind": "Event",
+      "title": "Danish Climate Act: 70% GHG Reduction by 2030 vs. 1990",
+      "domain": "Ecology",
+      "status": "Legislated",
+      "declared_year": 2020,
+      "target_year": 2030,
+      "target_metric_label": "National GHG emissions vs. 1990 (incl. agricultural carbon tax)",
+      "target_value_display": "-70% by 2030 (climate neutral 2045)",
+      "measured_value_display": "~46% reduction achieved; Tripartite agriculture tax passed (2024)",
+      "linked_indicator_id": "owid_co2_per_capita",
+      "official_source_url": "https://en.kefm.dk/",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Danish Council on Climate Change (Klimarådet)",
+          "published_year": 2025,
+          "summary": "High wind-power share (>55%) and the landmark Green Tripartite agricultural emissions tax substantially narrowed the 2030 gap.",
+          "source_url": "https://klimaraadet.dk/en"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Danish Council on Climate Change (Klimarådet)",
+          "published_year": 2025,
+          "summary": "Independent assessment noted execution risks around carbon capture and storage (CCS) tenders and peatland rewetting timelines.",
+          "source_url": "https://klimaraadet.dk/en"
+        }
+      ]
+    },
+    {
       "goal_id": "egy.nccs.renewables-2030",
       "entity_id": "EGY",
       "entity_kind": "Event",
@@ -3619,7 +3805,7 @@
           "publisher": "Red Eléctrica de España (REE)",
           "published_year": 2025,
           "summary": "Wind and utility-scale solar pushed renewable generation to a historic 56.8% share of Spain's electricity mix in 2024.",
-          "source_url": "https://www.ree.es/en/datos/toddatos"
+          "source_url": "https://www.ree.es/en/datos/generacion/estructura-generacion"
         },
         {
           "stance": "critical",
@@ -3627,6 +3813,99 @@
           "published_year": 2024,
           "summary": "Limited cross-border interconnection with France and low storage capacity increase renewable curtailment risks.",
           "source_url": "https://www.iea.org/countries/spain"
+        }
+      ]
+    },
+    {
+      "goal_id": "est.energy.renewables-2030",
+      "entity_id": "EST",
+      "entity_kind": "Event",
+      "title": "100% Renewable Electricity Consumption by 2030 (Oil-Shale Transition)",
+      "domain": "Ecology",
+      "status": "Legislated",
+      "declared_year": 2022,
+      "target_year": 2030,
+      "target_metric_label": "Renewable electricity production relative to total consumption",
+      "target_value_display": "100% renewable electricity consumption by 2030",
+      "measured_value_display": "~38% renewable share in electricity consumption (2024, Elering)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://elering.ee/en",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Elering (Estonian TSO)",
+          "published_year": 2024,
+          "summary": "New onshore wind parks, Baltic grid desynchronization from BRELL, and solar expansion rapidly reduced oil-shale power generation.",
+          "source_url": "https://elering.ee/en"
+        },
+        {
+          "stance": "critical",
+          "publisher": "OECD",
+          "published_year": 2024,
+          "summary": "Environmental review highlighted high emissions intensity of remaining oil-shale oil production and regional just-transition costs in Ida-Virumaa.",
+          "source_url": "https://www.oecd.org/en/countries/estonia.html"
+        }
+      ]
+    },
+    {
+      "goal_id": "eth.crge.reforestation-hydro-2030",
+      "entity_id": "ETH",
+      "entity_kind": "Event",
+      "title": "Updated NDC: 68.8% GHG Reduction Below BAU by 2030 (CRGE)",
+      "domain": "Ecology",
+      "status": "InProgress",
+      "declared_year": 2021,
+      "target_year": 2030,
+      "target_metric_label": "Conditional GHG emissions reduction vs. business-as-usual",
+      "target_value_display": "-68.8% vs. BAU by 2030 (14% unconditional)",
+      "measured_value_display": ">90% renewable electricity generation via hydropower (2024, IEA)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://unfccc.int/NDCREG",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "International Energy Agency (IEA)",
+          "published_year": 2024,
+          "summary": "Large hydropower additions and the Green Legacy reforestation campaign keep per-capita grid emissions among the lowest globally.",
+          "source_url": "https://www.iea.org/countries/ethiopia"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Climate Action Tracker",
+          "published_year": 2024,
+          "summary": "Analysts highlighted heavy dependence on international climate finance and hydrological drought risk for conditional targets.",
+          "source_url": "https://climateactiontracker.org/countries/ethiopia/"
+        }
+      ]
+    },
+    {
+      "goal_id": "fin.climate-act.carbon-neutral-2035",
+      "entity_id": "FIN",
+      "entity_kind": "Event",
+      "title": "Finnish Climate Act: Carbon Neutrality by 2035",
+      "domain": "Ecology",
+      "status": "Legislated",
+      "declared_year": 2022,
+      "target_year": 2035,
+      "target_metric_label": "Net GHG emissions (incl. LULUCF forest sinks)",
+      "target_value_display": "Net-zero by 2035 (-60% by 2030 vs. 1990)",
+      "measured_value_display": "Clean power >90%, but land-use sink turned net source (2024, Statistics Finland)",
+      "linked_indicator_id": "owid_co2_per_capita",
+      "official_source_url": "https://ym.fi/en/climate-change-act",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Statistics Finland",
+          "published_year": 2024,
+          "summary": "Olkiluoto 3 nuclear startup and wind expansion drove rapid power-sector decarbonization and steep fossil-emission declines.",
+          "source_url": "https://stat.fi/en"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Finnish Climate Change Panel",
+          "published_year": 2024,
+          "summary": "Advisory panel warned that high timber harvesting rates collapsed the forest carbon sink, putting the 2035 statutory target at risk.",
+          "source_url": "https://www.ilmastopaneeli.fi/en/"
         }
       ]
     },
@@ -3724,6 +4003,68 @@
       ]
     },
     {
+      "goal_id": "gha.etip.renewables-2030",
+      "entity_id": "GHA",
+      "entity_kind": "Event",
+      "title": "National Energy Transition Plan: 10% Non-Hydro Renewables by 2030",
+      "domain": "Ecology",
+      "status": "Declared",
+      "declared_year": 2023,
+      "target_year": 2030,
+      "target_metric_label": "Non-hydro renewable share in national electricity mix",
+      "target_value_display": "10% non-hydro renewables by 2030 (net-zero 2060)",
+      "measured_value_display": "~2.8% solar/modern non-hydro share (2024, Energy Commission)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://www.energycom.gov.gh/",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Energy Commission of Ghana",
+          "published_year": 2024,
+          "summary": "Utility-scale solar parks and mini-grid programs expanded installed solar capacity and decentralized rural access.",
+          "source_url": "https://www.energycom.gov.gh/"
+        },
+        {
+          "stance": "critical",
+          "publisher": "International Monetary Fund (IMF)",
+          "published_year": 2024,
+          "summary": "Macro-fiscal reviews noted power-sector arrears and take-or-pay thermal contracts constrain capital for rapid grid modernization.",
+          "source_url": "https://www.imf.org/en/Countries/GHA"
+        }
+      ]
+    },
+    {
+      "goal_id": "grc.necp.lignite-exit-2028",
+      "entity_id": "GRC",
+      "entity_kind": "Event",
+      "title": "National Climate Law: Lignite Exit by 2028 & 82% Renewable Power by 2030",
+      "domain": "Ecology",
+      "status": "Legislated",
+      "declared_year": 2022,
+      "target_year": 2030,
+      "target_metric_label": "Renewable share in electricity generation & lignite phase-out",
+      "target_value_display": "Lignite exit 2028; 82% renewable power by 2030",
+      "measured_value_display": "~57% renewable electricity share in 2024 (IPTO/Green Tank)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://commission.europa.eu/energy-climate-change-environment/implementation-eu-countries/energy-and-climate-governance-and-reporting/national-energy-and-climate-plans_en",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Ember Climate",
+          "published_year": 2025,
+          "summary": "Rapid solar PV deployment elevated Greece among the top EU countries for solar electricity share while lignite output fell steeply.",
+          "source_url": "https://ember-energy.org/"
+        },
+        {
+          "stance": "critical",
+          "publisher": "European Commission",
+          "published_year": 2024,
+          "summary": "Assessment flagged rising renewable curtailment due to storage gaps and continued reliance on imported fossil gas for peak load.",
+          "source_url": "https://commission.europa.eu/energy-climate-change-environment_en"
+        }
+      ]
+    },
+    {
       "goal_id": "idn.ndc.ghg-2030",
       "entity_id": "IDN",
       "entity_kind": "Event",
@@ -3786,6 +4127,37 @@
       ]
     },
     {
+      "goal_id": "irl.climate-act.ghg-2030",
+      "entity_id": "IRL",
+      "entity_kind": "Event",
+      "title": "Climate Action Act: 51% GHG Emissions Reduction by 2030 vs. 2018",
+      "domain": "Ecology",
+      "status": "Legislated",
+      "declared_year": 2021,
+      "target_year": 2030,
+      "target_metric_label": "National GHG emissions across statutory carbon budgets",
+      "target_value_display": "-51% by 2030 (net-zero 2050)",
+      "measured_value_display": "-6.8% drop in 2023, but projected -29% by 2030 under current policies (EPA)",
+      "linked_indicator_id": "owid_co2_per_capita",
+      "official_source_url": "https://www.gov.ie/en/publication/79659-climate-action-plan-2024/",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Environmental Protection Agency (EPA Ireland)",
+          "published_year": 2024,
+          "summary": "Power-sector emissions dropped over 21% in 2023 on record wind generation and lower coal/oil usage.",
+          "source_url": "https://www.epa.ie/our-services/monitoring--assessment/climate-change/ghg/"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Climate Change Advisory Council (Ireland)",
+          "published_year": 2024,
+          "summary": "Council warned Ireland is off track to meet its first two carbon budgets due to agricultural methane and rapid data-centre electricity demand.",
+          "source_url": "https://www.climatecouncil.ie/"
+        }
+      ]
+    },
+    {
       "goal_id": "ita.pniec.renewables-2030",
       "entity_id": "ITA",
       "entity_kind": "Event",
@@ -3813,6 +4185,37 @@
           "published_year": 2024,
           "summary": "Commission review noted regional siting disputes and slow wind permitting create gaps toward 2030 EU effort-sharing targets.",
           "source_url": "https://energy.ec.europa.eu/topics/energy-strategy/national-energy-and-climate-plans-necps_en"
+        }
+      ]
+    },
+    {
+      "goal_id": "jor.energy-strategy.renewables-2030",
+      "entity_id": "JOR",
+      "entity_kind": "Event",
+      "title": "Energy Sector Strategy: 31% Renewable Electricity Share by 2030",
+      "domain": "Ecology",
+      "status": "InProgress",
+      "declared_year": 2020,
+      "target_year": 2030,
+      "target_metric_label": "Renewable share in electricity generation",
+      "target_value_display": "31% renewable electricity by 2030",
+      "measured_value_display": "~27% of electricity generated from solar and wind (2024, MEMR)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://www.memr.gov.jo/",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "International Renewable Energy Agency (IRENA)",
+          "published_year": 2024,
+          "summary": "Jordan became a regional leader in utility-scale solar and wind deployment, approaching its 2030 electricity share ahead of schedule.",
+          "source_url": "https://www.irena.org/Data"
+        },
+        {
+          "stance": "critical",
+          "publisher": "World Bank",
+          "published_year": 2024,
+          "summary": "Grid congestion, curtailment, and NEPCO legacy power-purchase debt remain key bottlenecks for adding further distributed solar.",
+          "source_url": "https://www.worldbank.org/en/country/jordan"
         }
       ]
     },
@@ -3972,6 +4375,37 @@
       ]
     },
     {
+      "goal_id": "mys.netr.renewables-2050",
+      "entity_id": "MYS",
+      "entity_kind": "Event",
+      "title": "National Energy Transition Roadmap (NETR): 70% Renewable Capacity by 2050",
+      "domain": "Ecology",
+      "status": "Declared",
+      "declared_year": 2023,
+      "target_year": 2050,
+      "target_metric_label": "Renewable share of installed power capacity",
+      "target_value_display": "40% by 2035; 70% by 2050 (net-zero 2050)",
+      "measured_value_display": "~25% installed renewable capacity (2024, Energy Commission)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://www.ekonomi.gov.my/",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "International Energy Agency (IEA)",
+          "published_year": 2024,
+          "summary": "Corporate Green Power Programme and cross-border renewable export openings boosted solar deployment momentum.",
+          "source_url": "https://www.iea.org/countries/malaysia"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Ember Climate",
+          "published_year": 2024,
+          "summary": "Review noted coal and gas still generate over 80% of Peninsular Malaysia electricity, requiring faster grid flexibility and subsidy reform.",
+          "source_url": "https://ember-energy.org/"
+        }
+      ]
+    },
+    {
       "goal_id": "nga.nbp.broadband-2025",
       "entity_id": "NGA",
       "entity_kind": "Event",
@@ -4096,6 +4530,68 @@
       ]
     },
     {
+      "goal_id": "per.ndc.ghg-2030",
+      "entity_id": "PER",
+      "entity_kind": "Event",
+      "title": "Updated NDC: 30–40% GHG Reduction vs. BAU by 2030 (Framework Climate Law)",
+      "domain": "Ecology",
+      "status": "Legislated",
+      "declared_year": 2020,
+      "target_year": 2030,
+      "target_metric_label": "National GHG emissions ceiling (208.8 MtCO2e unconditional)",
+      "target_value_display": "-30% unconditional (-40% conditional) by 2030",
+      "measured_value_display": "Amazon deforestation remains primary emissions driver (2024, MINAM)",
+      "linked_indicator_id": "owid_co2_per_capita",
+      "official_source_url": "https://unfccc.int/NDCREG",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "OECD",
+          "published_year": 2024,
+          "summary": "Peru enacted a statutory Framework Law on Climate Change and maintains a low-carbon hydropower/gas electricity grid.",
+          "source_url": "https://www.oecd.org/en/countries/peru.html"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Climate Action Tracker",
+          "published_year": 2024,
+          "summary": "Analysts warned that weakening forestry-law enforcement and illegal Amazon mining threaten land-use emissions goals.",
+          "source_url": "https://climateactiontracker.org/countries/peru/"
+        }
+      ]
+    },
+    {
+      "goal_id": "phl.nrep.renewables-2030",
+      "entity_id": "PHL",
+      "entity_kind": "Event",
+      "title": "National Renewable Energy Program: 35% Renewable Electricity by 2030",
+      "domain": "Ecology",
+      "status": "InProgress",
+      "declared_year": 2022,
+      "target_year": 2030,
+      "target_metric_label": "Share of renewables in power generation mix",
+      "target_value_display": "35% by 2030 (50% by 2040)",
+      "measured_value_display": "~22% renewable share in generation (2024, DOE/Ember)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://www.doe.gov.ph/",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "Department of Energy (Philippines)",
+          "published_year": 2024,
+          "summary": "Removing foreign-ownership caps on solar and wind plus Green Energy Auctions drew gigawatts of new project bids.",
+          "source_url": "https://www.doe.gov.ph/"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Institute for Energy Economics and Financial Analysis (IEEFA)",
+          "published_year": 2024,
+          "summary": "Report noted coal still accounts for over 60% of generation and grid interconnection delays slow renewable integration.",
+          "source_url": "https://ieefa.org/"
+        }
+      ]
+    },
+    {
       "goal_id": "pol.pep2040.coal-transition",
       "entity_id": "POL",
       "entity_kind": "Event",
@@ -4123,6 +4619,99 @@
           "published_year": 2024,
           "summary": "Auditors cited distribution-grid congestion and long timelines for offshore wind and planned nuclear capacity.",
           "source_url": "https://www.nik.gov.pl/en/"
+        }
+      ]
+    },
+    {
+      "goal_id": "prt.pniec.renewables-2030",
+      "entity_id": "PRT",
+      "entity_kind": "Event",
+      "title": "PNEC 2030: 85% Renewable Electricity Share & Net-Zero by 2045",
+      "domain": "Ecology",
+      "status": "InProgress",
+      "declared_year": 2023,
+      "target_year": 2030,
+      "target_metric_label": "Share of renewables in gross electricity consumption",
+      "target_value_display": "85% renewable electricity by 2030 (net-zero 2045)",
+      "measured_value_display": "71% renewable electricity share in 2024 (REN)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://commission.europa.eu/energy-climate-change-environment/implementation-eu-countries/energy-and-climate-governance-and-reporting/national-energy-and-climate-plans_en",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "REN (Redes Energéticas Nacionais)",
+          "published_year": 2025,
+          "summary": "Coal phase-out completed in 2021 and strong hydro, wind, and solar output pushed renewables to 71% of consumption in 2024.",
+          "source_url": "https://www.ren.pt/en-gb"
+        },
+        {
+          "stance": "critical",
+          "publisher": "European Commission",
+          "published_year": 2024,
+          "summary": "NECP review highlighted limited Iberian–France grid interconnection and slow decarbonization in road transport and buildings.",
+          "source_url": "https://commission.europa.eu/energy-climate-change-environment_en"
+        }
+      ]
+    },
+    {
+      "goal_id": "rwa.ndc.ghg-2030",
+      "entity_id": "RWA",
+      "entity_kind": "Event",
+      "title": "Enhanced NDC: 38% GHG Emissions Reduction vs. BAU by 2030",
+      "domain": "Ecology",
+      "status": "InProgress",
+      "declared_year": 2020,
+      "target_year": 2030,
+      "target_metric_label": "National GHG emissions reduction (16% unconditional + 22% conditional)",
+      "target_value_display": "-38% vs. BAU by 2030",
+      "measured_value_display": "Green Fund (FONERWA) & e-mobility scaling underway (2024, REMA)",
+      "linked_indicator_id": "owid_co2_per_capita",
+      "official_source_url": "https://www.rema.gov.rw/",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "World Bank",
+          "published_year": 2024,
+          "summary": "Climate-smart agriculture, electric motorcycle adoption, and IMF Resilience and Sustainability financing strengthened implementation.",
+          "source_url": "https://www.worldbank.org/en/country/rwanda"
+        },
+        {
+          "stance": "critical",
+          "publisher": "International Monetary Fund (IMF)",
+          "published_year": 2024,
+          "summary": "Assessments noted that achieving the conditional share requires substantial concessional external finance and private-sector co-investment.",
+          "source_url": "https://www.imf.org/en/Countries/RWA"
+        }
+      ]
+    },
+    {
+      "goal_id": "sen.jetp.renewables-2030",
+      "entity_id": "SEN",
+      "entity_kind": "Event",
+      "title": "Just Energy Transition Partnership: 40% Renewable Electricity by 2030",
+      "domain": "Ecology",
+      "status": "Declared",
+      "declared_year": 2023,
+      "target_year": 2030,
+      "target_metric_label": "Share of renewables in installed electricity capacity",
+      "target_value_display": "40% renewable capacity by 2030",
+      "measured_value_display": "~31% installed renewable capacity (2024, Senelec/IRENA)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://unfccc.int/NDCREG",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "International Renewable Energy Agency (IRENA)",
+          "published_year": 2024,
+          "summary": "Taïba N'Diaye wind and utility solar plants brought Senegal close to a third of installed capacity from renewables.",
+          "source_url": "https://www.irena.org/Data"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Natural Resource Governance Institute (NRGI)",
+          "published_year": 2024,
+          "summary": "Policy brief warned that concurrent offshore gas development creates transition and fiscal-dependency tensions with JETP commitments.",
+          "source_url": "https://resourcegovernance.org/"
         }
       ]
     },
@@ -4189,6 +4778,68 @@
       ]
     },
     {
+      "goal_id": "tha.pdp.carbon-neutral-2050",
+      "entity_id": "THA",
+      "entity_kind": "Event",
+      "title": "Updated NDC: 30–40% GHG Reduction vs. BAU by 2030 & Carbon Neutrality 2050",
+      "domain": "Ecology",
+      "status": "Declared",
+      "declared_year": 2022,
+      "target_year": 2030,
+      "target_metric_label": "GHG emissions reduction vs. BAU baseline",
+      "target_value_display": "-30% unconditional (-40% conditional) by 2030",
+      "measured_value_display": "EV manufacturing growing; natural gas still >55% of power (2024, IEA)",
+      "linked_indicator_id": "owid_co2_per_capita",
+      "official_source_url": "https://unfccc.int/NDCREG",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "International Energy Agency (IEA)",
+          "published_year": 2024,
+          "summary": "EV3.5 incentives accelerated electric-vehicle adoption and draft Climate Change Act lays groundwork for domestic carbon pricing.",
+          "source_url": "https://www.iea.org/countries/thailand"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Climate Action Tracker",
+          "published_year": 2024,
+          "summary": "Assessment rated fossil-gas power expansion in draft PDP plans as inconsistent with a 1.5°C-aligned emissions pathway.",
+          "source_url": "https://climateactiontracker.org/countries/thailand/"
+        }
+      ]
+    },
+    {
+      "goal_id": "tun.solar-plan.renewables-2030",
+      "entity_id": "TUN",
+      "entity_kind": "Event",
+      "title": "Tunisian Solar Plan: 35% Renewable Electricity Share by 2030",
+      "domain": "Ecology",
+      "status": "InProgress",
+      "declared_year": 2022,
+      "target_year": 2030,
+      "target_metric_label": "Share of renewables in national electricity generation",
+      "target_value_display": "35% renewable electricity by 2030",
+      "measured_value_display": "~4–5% renewable share in generation (2024, IEA/STEG)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://www.anme.tn/",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "International Energy Agency (IEA)",
+          "published_year": 2024,
+          "summary": "New 500 MW solar tenders and the ELMED Italy–Tunisia interconnector unlocked fresh private-sector renewable commitments.",
+          "source_url": "https://www.iea.org/countries/tunisia"
+        },
+        {
+          "stance": "critical",
+          "publisher": "World Bank",
+          "published_year": 2024,
+          "summary": "Energy diagnostics pointed to slow project commissioning, utility financial strain, and heavy reliance on imported natural gas.",
+          "source_url": "https://www.worldbank.org/en/country/tunisia"
+        }
+      ]
+    },
+    {
       "goal_id": "tur.ndc.netzero-2053",
       "entity_id": "TUR",
       "entity_kind": "Event",
@@ -4251,6 +4902,37 @@
       ]
     },
     {
+      "goal_id": "ury.energy.clean-grid-2030",
+      "entity_id": "URY",
+      "entity_kind": "Event",
+      "title": "Second Energy Transition: Maintain >95% Renewable Electricity & Decarbonize Transport",
+      "domain": "Ecology",
+      "status": "MetricMet",
+      "declared_year": 2022,
+      "target_year": 2030,
+      "target_metric_label": "Renewable share of electricity generation",
+      "target_value_display": ">95% renewable electricity + green hydrogen roadmap",
+      "measured_value_display": "~98% renewable electricity in 2024 (MIEM/ADME)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://www.gub.uy/ministerio-industria-energia-mineria/",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "International Renewable Energy Agency (IRENA)",
+          "published_year": 2024,
+          "summary": "Wind, hydro, biomass, and solar consistently deliver over 90–98% of Uruguay's grid electricity in normal hydrological years.",
+          "source_url": "https://www.irena.org/Data"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Inter-American Development Bank (IDB)",
+          "published_year": 2024,
+          "summary": "Reports noted that livestock methane and fossil-fuel freight transport remain the hardest sectors to decarbonize beyond the power grid.",
+          "source_url": "https://www.iadb.org/en"
+        }
+      ]
+    },
+    {
       "goal_id": "usa.fed.price-stability-2pct",
       "entity_id": "USA",
       "entity_kind": "Event",
@@ -4309,6 +4991,37 @@
           "published_year": 2024,
           "summary": "Current enacted policies project a 32-43% reduction by 2030, short of the 50-52% NDC commitment without further action.",
           "source_url": "https://rhg.com/research/taking-stock-2024/"
+        }
+      ]
+    },
+    {
+      "goal_id": "vnm.pdp8.netzero-2050",
+      "entity_id": "VNM",
+      "entity_kind": "Event",
+      "title": "Power Development Plan VIII (PDP8): 31–39% Renewables by 2030 & Net-Zero 2050",
+      "domain": "Ecology",
+      "status": "Legislated",
+      "declared_year": 2023,
+      "target_year": 2030,
+      "target_metric_label": "Renewable share in electricity generation (excl. large hydro)",
+      "target_value_display": "30.9–39.2% renewables by 2030 (net-zero 2050)",
+      "measured_value_display": "Rapid solar/wind surge; coal still ~46% of generation (2024, IEA)",
+      "linked_indicator_id": "wdi_renewable_energy_share",
+      "official_source_url": "https://unfccc.int/NDCREG",
+      "evidence": [
+        {
+          "stance": "supporting",
+          "publisher": "International Energy Agency (IEA)",
+          "published_year": 2024,
+          "summary": "Direct Power Purchase Agreement (DPPA) decree and JETP financing framework opened corporate renewable procurement.",
+          "source_url": "https://www.iea.org/countries/viet-nam"
+        },
+        {
+          "stance": "critical",
+          "publisher": "Ember Climate",
+          "published_year": 2024,
+          "summary": "Analysis showed coal generation hit record levels in 2024 to meet industrial demand while transmission upgrades and offshore wind permitting lagged.",
+          "source_url": "https://ember-energy.org/"
         }
       ]
     },

@@ -10,6 +10,11 @@ import {
   parsePerspectiveFromUrl,
   serializePerspectiveToSearch,
 } from "../src/lib/state/url-sync";
+import { buildLegendGradient, stopsForMode } from "../src/lib/map/palette";
+import {
+  hasPendingServiceWorkerUpdate,
+  shouldReloadOnControllerChange,
+} from "../src/lib/pwa/sw-updates";
 
 const INDICATOR_IDS = [
   "who_life_expectancy",
@@ -198,5 +203,96 @@ describe("Frontend URL perspective & compare sync", () => {
     assert.equal(parsePerspectiveFromUrl("?year=abc", PRESETS, INDICATOR_IDS).year, null);
     assert.equal(parsePerspectiveFromUrl("?year=999", PRESETS, INDICATOR_IDS).year, null);
     assert.equal(parsePerspectiveFromUrl("?year=2500", PRESETS, INDICATOR_IDS).year, null);
+  });
+
+  it("roundtrips ?delta=YYYY-YYYY for Delta Map Mode and rejects invalid ranges", () => {
+    const parsed = parsePerspectiveFromUrl(
+      "?preset=ecology&delta=2019-2024&focus=DEU&lang=ar",
+      PRESETS,
+      INDICATOR_IDS,
+    );
+    assert.deepEqual(parsed.deltaRange, { from: 2019, to: 2024 });
+    assert.equal(parsed.year, null);
+
+    const reserialized = serializePerspectiveToSearch(
+      parsed.basePresetId,
+      parsed.profile,
+      PRESETS,
+      parsed.focusId,
+      "ar",
+      [],
+      false,
+      null,
+      parsed.deltaRange,
+    );
+    assert.ok(reserialized.includes("delta=2019-2024"));
+    assert.deepEqual(
+      parsePerspectiveFromUrl(reserialized, PRESETS, INDICATOR_IDS).deltaRange,
+      { from: 2019, to: 2024 },
+    );
+
+    // Invalid delta ranges (from >= to or malformed) are ignored
+    assert.equal(parsePerspectiveFromUrl("?delta=2024-2019", PRESETS, INDICATOR_IDS).deltaRange, null);
+    assert.equal(parsePerspectiveFromUrl("?delta=2022-2022", PRESETS, INDICATOR_IDS).deltaRange, null);
+    assert.equal(parsePerspectiveFromUrl("?delta=abc", PRESETS, INDICATOR_IDS).deltaRange, null);
+  });
+
+  it("roundtrips ?palette=cb, produces Cividis/Blue-Gold gradients, and detects waiting SW updates", () => {
+    const parsed = parsePerspectiveFromUrl(
+      "?preset=balanced&palette=cb&delta=2019-2024&lang=de",
+      PRESETS,
+      INDICATOR_IDS,
+    );
+    assert.equal(parsed.palette, "cb");
+
+    const reserialized = serializePerspectiveToSearch(
+      parsed.basePresetId,
+      parsed.profile,
+      PRESETS,
+      parsed.focusId,
+      "de",
+      [],
+      false,
+      null,
+      parsed.deltaRange,
+      parsed.palette,
+    );
+    assert.ok(reserialized.includes("palette=cb"));
+    assert.equal(parsePerspectiveFromUrl(reserialized, PRESETS, INDICATOR_IDS).palette, "cb");
+
+    // Default palette omits ?palette=
+    const defaultSearch = serializePerspectiveToSearch(
+      "balanced",
+      PRESETS[0]!,
+      PRESETS,
+      null,
+      "en",
+      [],
+      false,
+      null,
+      null,
+      "default",
+    );
+    assert.equal(defaultSearch, "");
+
+    // Colorblind palette stops & gradients differ cleanly from default Observatory stops
+    assert.notDeepEqual(
+      stopsForMode("AnchoredPercent", "cb"),
+      stopsForMode("AnchoredPercent", "default"),
+    );
+    assert.ok(buildLegendGradient("AnchoredPercent", "cb").includes("#00204d"));
+    assert.ok(buildLegendGradient("AnchoredPercent", "cb").includes("#fde737"));
+    assert.ok(buildLegendGradient("DeltaAnchored", "cb").includes("#1d5fa7"));
+
+    // SW update banner detection only triggers when both a waiting worker and existing controller exist
+    const fakeWorker = { state: "installed", postMessage: () => {} };
+    assert.equal(hasPendingServiceWorkerUpdate({ waiting: fakeWorker }, true), true);
+    assert.equal(hasPendingServiceWorkerUpdate({ waiting: fakeWorker }, false), false);
+    assert.equal(hasPendingServiceWorkerUpdate({ waiting: null }, true), false);
+
+    // First-visit controller attachment via clients.claim() must NOT trigger an unsolicited reload
+    assert.equal(shouldReloadOnControllerChange(false, false), false);
+    assert.equal(shouldReloadOnControllerChange(true, false), true);
+    assert.equal(shouldReloadOnControllerChange(true, true), false);
   });
 });

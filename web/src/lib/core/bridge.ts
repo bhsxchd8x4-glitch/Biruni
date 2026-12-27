@@ -2,12 +2,14 @@ import {
   AvailableYearsSchema,
   CoreErrorSchema,
   LoadSnapshotResultSchema,
+  ScoreDeltaOutcomesSchema,
   ScoreOutcomeSchema,
   ScoreOutcomesSchema,
   WeightProfilesSchema,
   type CoreBridge,
   type LoadSnapshotResult,
   type RawCoreBridge,
+  type ScoreDeltaOutcome,
   type ScoreOutcome,
   type WeightProfile,
 } from "@biruni/schema";
@@ -126,6 +128,19 @@ export function createCoreBridge(raw: RawCoreBridge = rawMoonBitCore): CoreBridg
       );
       throwIfCoreError(parsed);
       return ScoreOutcomeSchema.parse(parsed);
+    },
+
+    compute_map_deltas(
+      profile_json: string,
+      from_year: number,
+      to_year: number,
+    ): ScoreDeltaOutcome[] {
+      const parsed = parseJsonOrThrow(
+        raw.compute_map_deltas(profile_json, from_year, to_year),
+        "compute_map_deltas",
+      );
+      throwIfCoreError(parsed);
+      return ScoreDeltaOutcomesSchema.parse(parsed);
     },
   };
 }

@@ -311,6 +311,9 @@ export const ar: Messages = {
     trustBodyMid: " مُثبتة رسمياً. عند التحميل، يفحص بيروني بصمات ",
     trustBodyAfter:
       " التشفيرية وتواقيع Web Crypto مقابل البيان العام حتى لا يتمكن أحد من تعديل البيانات خفية.",
+    methodologyDesc:
+      "صيغ التطبيع الكاملة وحدود المرجعيات والبراهين الرسمية OBL-01–OBL-06 وتراخيص المصادر الأولية:",
+    methodologyLink: "ملف المنهجية والشفافية (METHODOLOGY.md)",
   },
   attribution: {
     closeAria: "إغلاق نافذة التحقق والمصدِّقين والمصادر",
@@ -572,5 +575,37 @@ export const ar: Messages = {
     "principality": "إمارة",
     "grand duchy": "دوقية كبرى",
     "sultanate": "سلطنة",
+  },
+  delta: {
+    toggleLabel: "التغيير",
+    toggleTitle: "تبديل خريطة التغيير المتباين للنتائج بين عامين",
+    legendTitle: (fromYear, toYear) => `تغيّر النتيجة (${fromYear} → ${toYear})`,
+    barAria: "محدد فترة تغيّر النتيجة",
+    fromYearAria: "سنة الأساس",
+    toYearAria: "سنة المقارنة",
+    exitLabel: "إنهاء Δ",
+    exitTitle: "العودة إلى عرض سنة واحدة",
+    tabRankings: "التصنيف",
+    tabMovers: "أكبر التحركات",
+    topRisers: "الأكثر صعوداً",
+    topDecliners: "الأكثر تراجعاً",
+    showOnMapBtn: "عرض التغيير على الخريطة",
+    colFromScore: (year) => `${year}`,
+    colToScore: (year) => `${year}`,
+    colDelta: "التغيير (Δ)",
+    moversSubtitle: (shown, fromYear, toYear) =>
+      `${shown} دولة بفوارق حتمية محسوبة في نواة MoonBit (${fromYear} → ${toYear})`,
+    hoverFromTo: (fromYear, toYear) => `${fromYear} → ${toYear}`,
+    noMovers: "لا توجد دول بتغطية كافية في كلا العامين تطابق الفلتر.",
+  },
+  a11y: {
+    paletteCbLabel: "عمى الألوان",
+    paletteCbTitle: "تبديل لوحة الألوان الآمنة لعمى الألوان Cividis / أزرق–ذهبي (?palette=cb)",
+    paletteCbSeqBadge: "Cividis",
+    paletteCbDivBadge: "أزرق–ذهبي",
+    reducedMotionHint: "تقليل الحركة مفعّل — خطوات أبطأ ومتقطعة",
+    pwaUpdateText: "يتوفر إصدار جديد — أعد التحميل للتحديث",
+    pwaReloadBtn: "إعادة التحميل",
+    pwaDismissAria: "إغلاق إشعار التحديث",
   },
 };

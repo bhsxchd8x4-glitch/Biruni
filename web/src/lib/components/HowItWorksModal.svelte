@@ -97,6 +97,17 @@
         <p>
           {i18n.m.guide.trustBodyBefore}<strong>MoonBit</strong>{i18n.m.guide.trustBodyMid}<strong>SHA-256</strong>{i18n.m.guide.trustBodyAfter}
         </p>
+        <div class="methodology-row">
+          <p class="methodology-desc">{i18n.m.guide.methodologyDesc}</p>
+          <a
+            class="methodology-link"
+            href="https://github.com/bhsxchd8x4-glitch/Biruni/blob/main/docs/METHODOLOGY.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {i18n.m.guide.methodologyLink} ↗
+          </a>
+        </div>
       </section>
     </div>
   </div>
@@ -127,7 +138,7 @@
   .modal {
     position: relative;
     z-index: 1;
-    width: 660px;
+    width: min(660px, calc(100vw - 32px));
     max-width: 100%;
     max-height: 86vh;
     border-radius: var(--radius-lg);
@@ -289,6 +300,46 @@
     font-size: 0.75rem;
     line-height: 1.48;
     color: var(--text-secondary);
+  }
+
+  .methodology-row {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(79, 209, 181, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+
+  .methodology-desc {
+    flex: 1 1 260px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .methodology-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid rgba(79, 209, 181, 0.45);
+    background: rgba(79, 209, 181, 0.14);
+    color: var(--accent-teal);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+    line-height: 1.35;
+  }
+
+  .methodology-link:hover {
+    background: rgba(79, 209, 181, 0.25);
   }
 
   kbd,

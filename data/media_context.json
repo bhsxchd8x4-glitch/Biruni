@@ -4580,6 +4580,68 @@
       "audited_at_utc": "2026-12-17T20:00:00Z"
     },
     {
+      "outlet_id": "bel.vrt",
+      "entity_id": "BEL",
+      "entity_kind": "MediaOutlet",
+      "name": "VRT NWS (Vlaamse Radio- en Televisieomroeporganisatie)",
+      "ownership_model": "public_service",
+      "website_url": "https://www.vrt.be/vrtnws/en/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.vrt.be/en/about-vrt/",
+          "note": "Flemish public-service broadcaster publishing audited annual reports and management contract."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.vrt.be/vrtnws/nl/ombudsman/",
+          "note": "Independent News Ombudsman publishes regular accuracy reviews and corrections."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.vrt.be/en/about-vrt/",
+          "note": "Published Editorial Charter and Fact-Checking Standards."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.vrt.be/vrtnws/en/",
+          "note": "Links Statbel, Federal Planning Bureau, and EU Commission primary reports in explainers."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
+      "outlet_id": "bgd.thedailystar",
+      "entity_id": "BGD",
+      "entity_kind": "MediaOutlet",
+      "name": "The Daily Star (Bangladesh)",
+      "ownership_model": "commercial_private",
+      "website_url": "https://www.thedailystar.net/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.thedailystar.net/about-us",
+          "note": "Published by Mediaworld Ltd (Transcom Group) with named publisher and editor."
+        },
+        "corrections_policy": {
+          "status": "partial",
+          "evidence_url": "https://www.thedailystar.net/about-us",
+          "note": "Issues clarifications and corrigenda on stories without a centralized public log."
+        },
+        "editorial_charter": {
+          "status": "partial",
+          "evidence_url": "https://www.thedailystar.net/about-us",
+          "note": "States independent newsroom policy in its public mission statement."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.thedailystar.net/",
+          "note": "Cites Bangladesh Bank, BBS, and World Bank reports across business and climate desks."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
       "outlet_id": "bra.agencia-publica",
       "entity_id": "BRA",
       "entity_kind": "MediaOutlet",
@@ -4671,6 +4733,130 @@
         }
       },
       "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "chl.ciper",
+      "entity_id": "CHL",
+      "entity_kind": "MediaOutlet",
+      "name": "CIPER Chile",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://www.ciperchile.cl/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.ciperchile.cl/quienes-somos/",
+          "note": "Nonprofit investigative foundation publishing annual financial statements, member revenue, and institutional grants."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.ciperchile.cl/quienes-somos/",
+          "note": "Documents corrections and clarifications transparently at the top or foot of updated investigations."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.ciperchile.cl/quienes-somos/",
+          "note": "Publishes editorial independence principles and conflict-of-interest rules."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://www.ciperchile.cl/",
+          "note": "Investigative reports embed public procurement files, court rulings, and transparency-request documents."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
+      "outlet_id": "col.lasillavacia",
+      "entity_id": "COL",
+      "entity_kind": "MediaOutlet",
+      "name": "La Silla Vacía",
+      "ownership_model": "commercial_private",
+      "website_url": "https://www.lasillavacia.com/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.lasillavacia.com/quienes-somos/",
+          "note": "Publishes ownership structure, institutional funders, and revenue sources annually."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.lasillavacia.com/quienes-somos/",
+          "note": "IFCN-aligned fact-checking desk (Detector de Mentiras) publishes formal corrections."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.lasillavacia.com/quienes-somos/",
+          "note": "Published ethics and non-partisanship standards."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://www.lasillavacia.com/detector-de-mentiras/",
+          "note": "Fact-checks and political profiles link official DANE, congressional, and judicial documents."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
+      "outlet_id": "cri.doblecheck",
+      "entity_id": "CRI",
+      "entity_kind": "MediaOutlet",
+      "name": "Doble Check (Universidad de Costa Rica)",
+      "ownership_model": "public_service",
+      "website_url": "https://doblecheck.cr/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://doblecheck.cr/acerca-de-doble-check/",
+          "note": "Public-university verification newsroom operating under Universidad de Costa Rica public budgets."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://doblecheck.cr/politica-de-correcciones/",
+          "note": "IFCN-certified public corrections policy with visible revision history."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://doblecheck.cr/metodologia/",
+          "note": "Published step-by-step non-partisan verification methodology."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://doblecheck.cr/",
+          "note": "Systematically embeds primary INEC, BCCR, and legislative records."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
+      "outlet_id": "cze.ct24",
+      "entity_id": "CZE",
+      "entity_kind": "MediaOutlet",
+      "name": "Česká televize (ČT24)",
+      "ownership_model": "public_service",
+      "website_url": "https://ct24.ceskatelevize.cz/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.ceskatelevize.cz/english/",
+          "note": "Public-service broadcaster funded by statutory licence fee with published annual financial audits."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.ceskatelevize.cz/vse-o-ct/kodex-ct/",
+          "note": "Public Ombudsman and Czech Television Council publish formal editorial reviews and corrections."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.ceskatelevize.cz/vse-o-ct/kodex-ct/",
+          "note": "Published binding Code of Czech Television (Kodex ČT)."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://ct24.ceskatelevize.cz/",
+          "note": "Links ČSÚ statistics and parliamentary bills in analytical online pieces."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
     },
     {
       "outlet_id": "deu.correctiv",
@@ -4766,6 +4952,68 @@
       "audited_at_utc": "2026-12-15T19:50:00Z"
     },
     {
+      "outlet_id": "dnk.dr",
+      "entity_id": "DNK",
+      "entity_kind": "MediaOutlet",
+      "name": "DR (Danmarks Radio)",
+      "ownership_model": "public_service",
+      "website_url": "https://www.dr.dk/nyheder",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.dr.dk/om-dr/fakta-om-dr",
+          "note": "Independent public-service institution funded via public appropriations with audited annual reports."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.dr.dk/etik-og-rettelser/fejl-og-fakta",
+          "note": "Maintains a dedicated public corrections log (Fejl og fakta) and independent Listeners' & Viewers' Editor."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.dr.dk/etik-og-rettelser",
+          "note": "Published DR Ethics Guidelines and statutory Public Service Contract."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.dr.dk/nyheder",
+          "note": "Links Statistics Denmark, Klimarådet, and Folketinget documents in in-depth reporting."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
+      "outlet_id": "egy.madamasr",
+      "entity_id": "EGY",
+      "entity_kind": "MediaOutlet",
+      "name": "Mada Masr",
+      "ownership_model": "commercial_private",
+      "website_url": "https://www.madamasr.com/en/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.madamasr.com/en/about-us/",
+          "note": "Independent journalist-owned publication disclosing membership funding and donor policies."
+        },
+        "corrections_policy": {
+          "status": "partial",
+          "evidence_url": "https://www.madamasr.com/en/about-us/",
+          "note": "Publishes inline corrections on updated articles without a centralized corrections ledger."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.madamasr.com/en/about-us/",
+          "note": "Published mission and editorial independence statement."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.madamasr.com/en/",
+          "note": "Links official gazettes, CAPMAS releases, and IMF filings in economic reporting."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
       "outlet_id": "esp.civio",
       "entity_id": "ESP",
       "entity_kind": "MediaOutlet",
@@ -4826,6 +5074,99 @@
         }
       },
       "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "est.err",
+      "entity_id": "EST",
+      "entity_kind": "MediaOutlet",
+      "name": "ERR News (Eesti Rahvusringhääling)",
+      "ownership_model": "public_service",
+      "website_url": "https://news.err.ee/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://info.err.ee/about",
+          "note": "Estonian Public Broadcasting governed by statutory Act with published annual reports."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://info.err.ee/about",
+          "note": "Dedicated Journalism Ethics Adviser handles public complaints and publishes correction rulings."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://info.err.ee/about",
+          "note": "Published ERR Good Practice and Estonian Code of Journalism Ethics."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://news.err.ee/",
+          "note": "Links Statistics Estonia, Elering, and Riigikogu filings across English and Estonian desks."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
+      "outlet_id": "eth.addisstandard",
+      "entity_id": "ETH",
+      "entity_kind": "MediaOutlet",
+      "name": "Addis Standard",
+      "ownership_model": "commercial_private",
+      "website_url": "https://addisstandard.com/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://addisstandard.com/about-us/",
+          "note": "Published by JAKENN Publishing PLC with disclosed editorial leadership."
+        },
+        "corrections_policy": {
+          "status": "partial",
+          "evidence_url": "https://addisstandard.com/about-us/",
+          "note": "Publishes inline corrections and clarifications on individual stories."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://addisstandard.com/about-us/",
+          "note": "Publishes editorial independence guidelines and mission statement."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://addisstandard.com/",
+          "note": "Links Ethiopian Human Rights Commission, UN, and federal ministry documents selectively."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
+      "outlet_id": "fin.yle",
+      "entity_id": "FIN",
+      "entity_kind": "MediaOutlet",
+      "name": "Yle (Yleisradio)",
+      "ownership_model": "public_service",
+      "website_url": "https://yle.fi/news",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://yle.fi/aihe/about-yle",
+          "note": "Finnish national public broadcaster funded by statutory Yle tax with published annual financial statements."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://yle.fi/aihe/about-yle",
+          "note": "Bound by Council for Mass Media (JSN) guidelines with timestamped public corrections."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://yle.fi/aihe/about-yle",
+          "note": "Published Programme Guidelines and statutory Act on Yleisradio Oy."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://yle.fi/news",
+          "note": "Links Statistics Finland and parliamentary materials across data-driven features."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
     },
     {
       "outlet_id": "fra.lemonde",
@@ -4952,6 +5293,68 @@
       "audited_at_utc": "2026-12-15T19:50:00Z"
     },
     {
+      "outlet_id": "gha.fourth-estate",
+      "entity_id": "GHA",
+      "entity_kind": "MediaOutlet",
+      "name": "The Fourth Estate (MFWA)",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://thefourthestategh.com/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://thefourthestategh.com/about-us/",
+          "note": "Nonprofit public-interest journalism project of the Media Foundation for West Africa (MFWA)."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://thefourthestategh.com/about-us/",
+          "note": "Published public-interest accuracy and right-of-reply standards."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://thefourthestategh.com/about-us/",
+          "note": "Published accountability journalism charter and donor-independence policy."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://thefourthestategh.com/",
+          "note": "Investigative series routinely publish Auditor-General reports and RTI filings."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
+      "outlet_id": "grc.ellinikahoaxes",
+      "entity_id": "GRC",
+      "entity_kind": "MediaOutlet",
+      "name": "Ellinika Hoaxes",
+      "ownership_model": "commercial_private",
+      "website_url": "https://www.ellinikahoaxes.gr/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.ellinikahoaxes.gr/about-us/",
+          "note": "Discloses legal entity, editorial team, and funding breakdown under IFCN/EFCSN transparency rules."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.ellinikahoaxes.gr/corrections-policy/",
+          "note": "IFCN- and EFCSN-certified public corrections and complaints procedure."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.ellinikahoaxes.gr/methodology/",
+          "note": "Publishes non-partisan verification methodology and ethics code."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://www.ellinikahoaxes.gr/",
+          "note": "Every fact-check cites primary ELSTAT, Eurostat, and official legal gazette entries."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
       "outlet_id": "idn.tempo",
       "entity_id": "IDN",
       "entity_kind": "MediaOutlet",
@@ -5076,6 +5479,37 @@
       "audited_at_utc": "2026-12-17T20:00:00Z"
     },
     {
+      "outlet_id": "jor.7iber",
+      "entity_id": "JOR",
+      "entity_kind": "MediaOutlet",
+      "name": "7iber (Hiber)",
+      "ownership_model": "commercial_private",
+      "website_url": "https://www.7iber.com/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.7iber.com/about/",
+          "note": "Discloses Amman-based media organization structure, founders, and institutional grant funding."
+        },
+        "corrections_policy": {
+          "status": "partial",
+          "evidence_url": "https://www.7iber.com/about/",
+          "note": "Posts article-level clarifications and updates; no standalone public corrections archive."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.7iber.com/about/",
+          "note": "Publishes editorial principles covering public-interest reporting and independence."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.7iber.com/",
+          "note": "Long-form policy investigations link official laws, budgets, and court decisions."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
       "outlet_id": "jpn.nhk",
       "entity_id": "JPN",
       "entity_kind": "MediaOutlet",
@@ -5169,6 +5603,37 @@
       "audited_at_utc": "2026-12-27T19:30:00Z"
     },
     {
+      "outlet_id": "mar.telquel",
+      "entity_id": "MAR",
+      "entity_kind": "MediaOutlet",
+      "name": "TelQuel",
+      "ownership_model": "commercial_private",
+      "website_url": "https://telquel.ma/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://telquel.ma/mentions-legales",
+          "note": "Discloses publisher TelQuel Média, editorial leadership, and legal registration."
+        },
+        "corrections_policy": {
+          "status": "partial",
+          "evidence_url": "https://telquel.ma/mentions-legales",
+          "note": "Follows Moroccan Press Code right-of-reply rules without a standalone public corrections log."
+        },
+        "editorial_charter": {
+          "status": "partial",
+          "evidence_url": "https://telquel.ma/",
+          "note": "States independent newsroom positioning; detailed internal charter is not publicly posted."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://telquel.ma/",
+          "note": "Cites HCP statistics, Bank Al-Maghrib reports, and parliamentary bills in digital analyses."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
       "outlet_id": "mex.animalpolitico",
       "entity_id": "MEX",
       "entity_kind": "MediaOutlet",
@@ -5198,6 +5663,68 @@
         }
       },
       "audited_at_utc": "2026-12-27T19:30:00Z"
+    },
+    {
+      "outlet_id": "mys.malaysiakini",
+      "entity_id": "MYS",
+      "entity_kind": "MediaOutlet",
+      "name": "Malaysiakini",
+      "ownership_model": "commercial_private",
+      "website_url": "https://www.malaysiakini.com/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.malaysiakini.com/about",
+          "note": "Publishes corporate ownership (Mkini Dotcom Sdn Bhd), subscriber model, and shareholder disclosures."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.malaysiakini.com/about",
+          "note": "Publishes visible editor's notes and corrections on revised articles."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.malaysiakini.com/about",
+          "note": "Published editorial independence and ethics guidelines."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.malaysiakini.com/",
+          "note": "Links parliamentary Hansard, DOSM tables, and court rulings in data-journalism pieces."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
+      "outlet_id": "nga.premiumtimes",
+      "entity_id": "NGA",
+      "entity_kind": "MediaOutlet",
+      "name": "Premium Times Nigeria",
+      "ownership_model": "commercial_private",
+      "website_url": "https://www.premiumtimesng.com/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.premiumtimesng.com/about-us",
+          "note": "Publishes ownership, executive leadership, and investigative foundation partnerships (CJID)."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://www.premiumtimesng.com/about-us",
+          "note": "Maintains an editorial corrections policy and collaborates with IFCN-certified DUBAWA fact-checkers."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://www.premiumtimesng.com/about-us",
+          "note": "Published investigative journalism ethics and accountability standards."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.premiumtimesng.com/",
+          "note": "Links NBS statistical releases, court filings, and budget documents in investigative features."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
     },
     {
       "outlet_id": "nld.nos",
@@ -5293,6 +5820,68 @@
       "audited_at_utc": "2026-12-27T19:30:00Z"
     },
     {
+      "outlet_id": "per.ojopublico",
+      "entity_id": "PER",
+      "entity_kind": "MediaOutlet",
+      "name": "OjoPúblico",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://ojo-publico.com/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://ojo-publico.com/quienes-somos",
+          "note": "Nonprofit investigative newsroom publishing annual financing, donors, and governance."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://ojo-publico.com/quienes-somos",
+          "note": "IFCN-verified fact-checking unit (OjoBiónico) with formal public corrections standard."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://ojo-publico.com/quienes-somos",
+          "note": "Published code of ethics and investigative verification manual."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://ojo-publico.com/",
+          "note": "Publishes open datasets, procurement records, and satellite deforestation sources alongside articles."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
+      "outlet_id": "phl.verafiles",
+      "entity_id": "PHL",
+      "entity_kind": "MediaOutlet",
+      "name": "VERA Files",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://verafiles.org/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://verafiles.org/about",
+          "note": "Nonprofit journalist-run media organization publishing trustees, governance, and funding sources."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://verafiles.org/corrections-policy",
+          "note": "IFCN-verified public corrections policy with timestamped updates."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://verafiles.org/about",
+          "note": "Published non-partisanship and fact-checking methodology standards."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://verafiles.org/",
+          "note": "Every fact-check and investigation directly links PSA, DOE, and official government records."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
       "outlet_id": "pol.oko-press",
       "entity_id": "POL",
       "entity_kind": "MediaOutlet",
@@ -5322,6 +5911,37 @@
         }
       },
       "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "prt.rtp",
+      "entity_id": "PRT",
+      "entity_kind": "MediaOutlet",
+      "name": "RTP (Rádio e Televisão de Portugal)",
+      "ownership_model": "public_service",
+      "website_url": "https://www.rtp.pt/noticias/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://media.rtp.pt/empresa/",
+          "note": "Public-service broadcaster overseen by Independent General Council with published annual accounts."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://media.rtp.pt/empresa/",
+          "note": "Independent Viewer & Listener Ombudsmen (Provedor) publish public reviews and corrections."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://media.rtp.pt/empresa/estatuto-editorial/",
+          "note": "Published statutory Editorial Statute and Public Service Concession Contract."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.rtp.pt/noticias/",
+          "note": "Cites INE, REN, and Banco de Portugal reports selectively in online coverage."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
     },
     {
       "outlet_id": "qat.aljazeera",
@@ -5355,6 +5975,99 @@
       "audited_at_utc": "2026-12-17T20:00:00Z"
     },
     {
+      "outlet_id": "rwa.newtimes",
+      "entity_id": "RWA",
+      "entity_kind": "MediaOutlet",
+      "name": "The New Times (Rwanda)",
+      "ownership_model": "commercial_private",
+      "website_url": "https://www.newtimes.co.rw/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "partial",
+          "evidence_url": "https://www.newtimes.co.rw/about-us",
+          "note": "Lists corporate publisher (The New Times Publications SARL); beneficial ownership detail is limited."
+        },
+        "corrections_policy": {
+          "status": "partial",
+          "evidence_url": "https://www.newtimes.co.rw/about-us",
+          "note": "Operates under Rwanda Media Commission code without a dedicated public corrections log."
+        },
+        "editorial_charter": {
+          "status": "partial",
+          "evidence_url": "https://www.newtimes.co.rw/about-us",
+          "note": "Publishes mission statement; formal newsroom independence charter is not publicly posted."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.newtimes.co.rw/",
+          "note": "References NISR and parliamentary announcements; outbound primary-source links vary."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
+      "outlet_id": "sen.africacheck-fr",
+      "entity_id": "SEN",
+      "entity_kind": "MediaOutlet",
+      "name": "Africa Check (Dakar / Francophone Desk)",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://africacheck.org/fr",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://africacheck.org/about-us/how-we-are-funded",
+          "note": "Nonprofit fact-checking organization publishing annual financial audits and full donor disclosures."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://africacheck.org/about-us/our-corrections-policy",
+          "note": "IFCN-certified public corrections policy with visible correction notices."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://africacheck.org/about-us/our-process",
+          "note": "Publishes non-partisan fact-checking methodology and conflict-of-interest standards."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://africacheck.org/fr",
+          "note": "Every verification report cites primary ANSD, WHO, and ministry datasets."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
+      "outlet_id": "sgp.cna",
+      "entity_id": "SGP",
+      "entity_kind": "MediaOutlet",
+      "name": "CNA (Channel NewsAsia / Mediacorp)",
+      "ownership_model": "state_owned",
+      "website_url": "https://www.channelnewsasia.com/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://www.mediacorp.sg/about-us",
+          "note": "Transparently owned by Temasek Holdings (Singapore state investment company) via Mediacorp."
+        },
+        "corrections_policy": {
+          "status": "partial",
+          "evidence_url": "https://www.channelnewsasia.com/about-us",
+          "note": "Updates articles with editor's notes; no centralized public corrections archive."
+        },
+        "editorial_charter": {
+          "status": "partial",
+          "evidence_url": "https://www.mediacorp.sg/about-us",
+          "note": "Publishes corporate governance and broadcast code compliance under IMDA licensing."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://www.channelnewsasia.com/",
+          "note": "Cites SingStat, MAS, and parliamentary transcripts selectively in explainer journalism."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
       "outlet_id": "swe.svt",
       "entity_id": "SWE",
       "entity_kind": "MediaOutlet",
@@ -5384,6 +6097,68 @@
         }
       },
       "audited_at_utc": "2026-12-17T20:00:00Z"
+    },
+    {
+      "outlet_id": "tha.thaipbs",
+      "entity_id": "THA",
+      "entity_kind": "MediaOutlet",
+      "name": "Thai PBS (Thai Public Broadcasting Service)",
+      "ownership_model": "public_service",
+      "website_url": "https://world.thaipbs.or.th/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://org.thaipbs.or.th/en/about",
+          "note": "Statutory public broadcaster funded by earmarked excise levy with published annual reports."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://org.thaipbs.or.th/en/about",
+          "note": "Maintains an independent Audience Council and public complaints/corrections procedure."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://org.thaipbs.or.th/en/about",
+          "note": "Published Code of Ethics and statutory public-service editorial standards."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://world.thaipbs.or.th/",
+          "note": "Cites Bank of Thailand, NESDC, and parliamentary reports in policy explainers."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
+      "outlet_id": "tun.inkyfada",
+      "entity_id": "TUN",
+      "entity_kind": "MediaOutlet",
+      "name": "Inkyfada",
+      "ownership_model": "nonprofit_foundation",
+      "website_url": "https://inkyfada.com/en/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://inkyfada.com/en/about/",
+          "note": "Published by nonprofit association Al Khatt with disclosed funding partners and governance."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://inkyfada.com/en/about/",
+          "note": "Publishes editorial accountability and verification standards for data investigations."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://inkyfada.com/en/about/",
+          "note": "Published editorial charter focused on independent data and investigative journalism."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://inkyfada.com/en/",
+          "note": "Interactive investigations cite official gazettes, INS datasets, and parliamentary records."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
     },
     {
       "outlet_id": "tur.teyit",
@@ -5448,6 +6223,37 @@
       "audited_at_utc": "2026-12-27T19:30:00Z"
     },
     {
+      "outlet_id": "ury.ladiaria",
+      "entity_id": "URY",
+      "entity_kind": "MediaOutlet",
+      "name": "la diaria",
+      "ownership_model": "cooperative_reader_funded",
+      "website_url": "https://ladiaria.com.uy/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://ladiaria.com.uy/acerca-de/",
+          "note": "Worker-owned cooperative media outlet funded primarily by reader subscriptions."
+        },
+        "corrections_policy": {
+          "status": "verified",
+          "evidence_url": "https://ladiaria.com.uy/acerca-de/",
+          "note": "Maintains an editorial ombudsman/verification desk (la diaria Verifica) with public corrections."
+        },
+        "editorial_charter": {
+          "status": "verified",
+          "evidence_url": "https://ladiaria.com.uy/acerca-de/",
+          "note": "Published cooperative newsroom statute and journalistic ethics standards."
+        },
+        "primary_source_linking": {
+          "status": "verified",
+          "evidence_url": "https://ladiaria.com.uy/verifica/",
+          "note": "Verification and policy desks routinely link INE, MIEM, and parliamentary documents."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
+    },
+    {
       "outlet_id": "usa.ap",
       "entity_id": "USA",
       "entity_kind": "MediaOutlet",
@@ -5508,6 +6314,37 @@
         }
       },
       "audited_at_utc": "2026-12-15T19:50:00Z"
+    },
+    {
+      "outlet_id": "vnm.vtv",
+      "entity_id": "VNM",
+      "entity_kind": "MediaOutlet",
+      "name": "Vietnam Television (VTV)",
+      "ownership_model": "state_owned",
+      "website_url": "https://vtv.vn/",
+      "criteria": {
+        "ownership_disclosure": {
+          "status": "verified",
+          "evidence_url": "https://vtv.vn/",
+          "note": "National state broadcaster operating under the Government of Vietnam."
+        },
+        "corrections_policy": {
+          "status": "not_published",
+          "evidence_url": null,
+          "note": "No independent public corrections log is published."
+        },
+        "editorial_charter": {
+          "status": "not_published",
+          "evidence_url": null,
+          "note": "Editorial direction is governed by statutory state media directives rather than an independent newsroom charter."
+        },
+        "primary_source_linking": {
+          "status": "partial",
+          "evidence_url": "https://vtv.vn/",
+          "note": "Cites official ministry statistics and decrees; rarely links external primary datasets."
+        }
+      },
+      "audited_at_utc": "2026-12-27T21:55:00Z"
     },
     {
       "outlet_id": "zaf.dailymaverick",

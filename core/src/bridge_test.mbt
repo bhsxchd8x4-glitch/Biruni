@@ -797,3 +797,132 @@ test "Time-Machine bridge computes historical years deterministically without fu
     Err(e) => fail("expected INVALID_YEAR, got \{e.code}")
   }
 }
+
+///|
+test "compute_map_deltas computes deterministic score deltas and enforces OBL-03" {
+  @core.reset_loaded_snapshot()
+
+  let base_weights : Map[String, Double] = Map([
+    ("rsf_press_freedom", 1.0),
+    ("wdi_gdp_pcap_ppp", 1.0),
+  ])
+  let profile : @core.WeightProfile = {
+    profile_id: "delta_test",
+    normalization: @core.NormalizationMode::AnchoredPercent,
+    aggregation: @core.AggregationMode::Arithmetic,
+    min_coverage_ratio: 0.60,
+    min_trust_tier: @core.TrustTier::AnchoredSnapshot,
+    indicator_weights: base_weights,
+  }
+  let profile_json = match @core.encode_weight_profile(profile) {
+    Ok(s) => s
+    Err(e) => fail("encode failed: \{e.code}")
+  }
+
+  // Before load_snapshot, returns SNAPSHOT_NOT_LOADED
+  match @core.decode_core_error(@core.compute_map_deltas(profile_json, 2020, 2025)) {
+    Ok(err) => assert_eq(err.code, "SNAPSHOT_NOT_LOADED")
+    Err(e) => fail("expected SNAPSHOT_NOT_LOADED, got \{e.code}")
+  }
+
+  ignore(
+    @core.load_snapshot(
+      bridge_example_world_data_json,
+      bridge_valid_manifest_json,
+    ),
+  )
+
+  // Invalid year ordering (from_year >= to_year) returns INVALID_YEAR_RANGE
+  match @core.decode_core_error(@core.compute_map_deltas(profile_json, 2025, 2020)) {
+    Ok(err) => assert_eq(err.code, "INVALID_YEAR_RANGE")
+    Err(e) => fail("expected INVALID_YEAR_RANGE for 2025->2020, got \{e.code}")
+  }
+  match @core.decode_core_error(@core.compute_map_deltas(profile_json, 2022, 2022)) {
+    Ok(err) => assert_eq(err.code, "INVALID_YEAR_RANGE")
+    Err(e) => fail("expected INVALID_YEAR_RANGE for 2022->2022, got \{e.code}")
+  }
+  match @core.decode_core_error(@core.compute_map_deltas(profile_json, 1800, 2025)) {
+    Ok(err) => assert_eq(err.code, "INVALID_YEAR")
+    Err(e) => fail("expected INVALID_YEAR, got \{e.code}")
+  }
+
+  // Valid range 2020 -> 2025: exact match with compute_entity_detail_for_year(2025) - (2020)
+  let delta_raw_1 = @core.compute_map_deltas(profile_json, 2020, 2025)
+  let delta_raw_2 = @core.compute_map_deltas(profile_json, 2020, 2025)
+  // Determinism (OBL-01)
+  assert_eq(delta_raw_1, delta_raw_2)
+
+  let s20 = match
+    @core.decode_score_outcome(
+      @core.compute_entity_detail_for_year("DEU", profile_json, 2020),
+    ) {
+    Ok(@core.ScoreOutcome::Computed(s)) => s
+    _ => fail("expected Computed for 2020")
+  }
+  let s25 = match
+    @core.decode_score_outcome(
+      @core.compute_entity_detail_for_year("DEU", profile_json, 2025),
+    ) {
+    Ok(@core.ScoreOutcome::Computed(s)) => s
+    _ => fail("expected Computed for 2025")
+  }
+
+  match bridge_parse_json(delta_raw_1) {
+    Array(arr) => {
+      assert_eq(arr.length(), 1)
+      match arr[0] {
+        Object(obj) => {
+          assert_eq(obj.get("type"), Some(Json::string("Computed")))
+          match obj.get("delta") {
+            Some(Object(d)) => {
+              assert_eq(d.get("entity_id"), Some(Json::string("DEU")))
+              assert_eq(d.get("from_year"), Some(Json::number(2020.0)))
+              assert_eq(d.get("to_year"), Some(Json::number(2025.0)))
+              match (d.get("from_score"), d.get("to_score"), d.get("delta")) {
+                (Some(Number(fs, ..)), Some(Number(ts, ..)), Some(Number(dv, ..))) => {
+                  assert_true(bridge_near(fs, s20.overall_score, 1.0e-12))
+                  assert_true(bridge_near(ts, s25.overall_score, 1.0e-12))
+                  assert_true(
+                    bridge_near(dv, s25.overall_score - s20.overall_score, 1.0e-12),
+                  )
+                }
+                _ => fail("expected numeric from_score, to_score, delta")
+              }
+              match d.get("domain_deltas") {
+                Some(Object(dd)) => {
+                  match dd.get("Economy") {
+                    Some(Number(ev, ..)) => assert_true(ev > 2.0)
+                    _ => fail("expected positive Economy domain delta")
+                  }
+                  match dd.get("RuleOfLawAndMedia") {
+                    Some(Number(lv, ..)) => assert_true(lv < -2.0)
+                    _ => fail("expected negative RuleOfLawAndMedia domain delta")
+                  }
+                }
+                _ => fail("expected domain_deltas object")
+              }
+            }
+            _ => fail("expected delta object")
+          }
+        }
+        _ => fail("expected JSON object entry")
+      }
+    }
+    _ => fail("expected JSON array from compute_map_deltas")
+  }
+
+  // Range 2019 -> 2025: 2019 has no observations -> must return InsufficientData (no imputation!)
+  match bridge_parse_json(@core.compute_map_deltas(profile_json, 2019, 2025)) {
+    Array(arr) => {
+      assert_eq(arr.length(), 1)
+      match arr[0] {
+        Object(obj) => {
+          assert_eq(obj.get("type"), Some(Json::string("InsufficientData")))
+          assert_eq(obj.get("entity_id"), Some(Json::string("DEU")))
+        }
+        _ => fail("expected InsufficientData object for 2019->2025")
+      }
+    }
+    _ => fail("expected array for 2019->2025")
+  }
+}

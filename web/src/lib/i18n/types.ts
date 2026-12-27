@@ -358,6 +358,8 @@ export interface Messages {
     trustBodyBefore: string;
     trustBodyMid: string;
     trustBodyAfter: string;
+    methodologyDesc: string;
+    methodologyLink: string;
   };
   attribution: {
     closeAria: string;
@@ -523,6 +525,37 @@ export interface Messages {
     latestTitle: string;
     historicalBadge: (year: number) => string;
     windowHint: (year: number) => string;
+  };
+  delta: {
+    toggleLabel: string;
+    toggleTitle: string;
+    legendTitle: (fromYear: number, toYear: number) => string;
+    barAria: string;
+    fromYearAria: string;
+    toYearAria: string;
+    exitLabel: string;
+    exitTitle: string;
+    tabRankings: string;
+    tabMovers: string;
+    topRisers: string;
+    topDecliners: string;
+    showOnMapBtn: string;
+    colFromScore: (year: number) => string;
+    colToScore: (year: number) => string;
+    colDelta: string;
+    moversSubtitle: (shown: number, fromYear: number, toYear: number) => string;
+    hoverFromTo: (fromYear: number, toYear: number) => string;
+    noMovers: string;
+  };
+  a11y: {
+    paletteCbLabel: string;
+    paletteCbTitle: string;
+    paletteCbSeqBadge: string;
+    paletteCbDivBadge: string;
+    reducedMotionHint: string;
+    pwaUpdateText: string;
+    pwaReloadBtn: string;
+    pwaDismissAria: string;
   };
   domains: Record<Domain, string>;
   presets: Record<string, string>;

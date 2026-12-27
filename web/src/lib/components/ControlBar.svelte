@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { AggregationMode, NormalizationMode, WeightProfile } from "@biruni/schema";
   import { i18n } from "../i18n/store.svelte";
+  import type { ColorPaletteMode } from "../map/palette";
 
   interface Props {
     presets: WeightProfile[];
@@ -13,11 +14,16 @@
     compareOpen: boolean;
     rankingsOpen: boolean;
     embedOpen: boolean;
+    deltaAvailable?: boolean;
+    deltaActive?: boolean;
+    palette?: ColorPaletteMode;
     lastComputeMs: number | null;
     onSelectPreset: (presetId: string) => void;
     onChangeNormalization: (mode: NormalizationMode) => void;
     onChangeAggregation: (agg: AggregationMode) => void;
     onToggleWeights: () => void;
+    onToggleDelta?: () => void;
+    onTogglePalette?: () => void;
     onOpenCompare: () => void;
     onOpenRankings: () => void;
     onOpenEmbed: () => void;
@@ -36,11 +42,16 @@
     compareOpen,
     rankingsOpen,
     embedOpen,
+    deltaAvailable = false,
+    deltaActive = false,
+    palette = "default",
     lastComputeMs,
     onSelectPreset,
     onChangeNormalization,
     onChangeAggregation,
     onToggleWeights,
+    onToggleDelta,
+    onTogglePalette,
     onOpenCompare,
     onOpenRankings,
     onOpenEmbed,
@@ -133,6 +144,34 @@
         <span class="badge-custom">{i18n.m.controls.customBadge}</span>
       {/if}
     </button>
+
+    {#if deltaAvailable && onToggleDelta}
+      <button
+        type="button"
+        class="action-btn"
+        class:active={deltaActive}
+        aria-pressed={deltaActive}
+        title={i18n.m.delta.toggleTitle}
+        onclick={onToggleDelta}
+      >
+        <span class="delta-glyph" aria-hidden="true">Δ</span>
+        <span>{i18n.m.delta.toggleLabel}</span>
+      </button>
+    {/if}
+
+    {#if onTogglePalette}
+      <button
+        type="button"
+        class="action-btn"
+        class:active={palette === "cb"}
+        aria-pressed={palette === "cb"}
+        title={i18n.m.a11y.paletteCbTitle}
+        onclick={onTogglePalette}
+      >
+        <span class="cb-glyph" aria-hidden="true">◐</span>
+        <span>{i18n.m.a11y.paletteCbLabel}</span>
+      </button>
+    {/if}
 
     <button
       type="button"
@@ -345,6 +384,18 @@
     font-family: var(--font-mono);
     font-size: 0.66rem;
     opacity: 0.85;
+  }
+
+  .delta-glyph {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: var(--accent-teal);
+  }
+
+  .cb-glyph {
+    font-size: 0.78rem;
+    color: var(--accent-gold);
   }
 
   .badge-custom {

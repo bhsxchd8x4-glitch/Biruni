@@ -234,3 +234,26 @@ pub(all) enum ScoreOutcome {
   Computed(EntityScore)
   InsufficientData(String, InsufficientReason)
 }
+
+///|
+/// Deterministic score trajectory delta between two historical years (`from_year < to_year`).
+/// Computed strictly inside the MoonBit core; never imputed when either endpoint lacks coverage.
+#derive(Eq, Debug)
+pub(all) struct EntityScoreDelta {
+  entity_id : String
+  from_year : Int
+  to_year : Int
+  from_score : Double
+  to_score : Double
+  delta : Double
+  from_coverage : Double
+  to_coverage : Double
+  domain_deltas : Map[String, Double]
+}
+
+///|
+#derive(Eq, Debug)
+pub(all) enum ScoreDeltaOutcome {
+  Computed(EntityScoreDelta)
+  InsufficientData(String, Int, Int, InsufficientReason)
+}

@@ -1,6 +1,13 @@
 import type { NormalizationMode } from "@biruni/schema";
 import type { ExpressionSpecification } from "maplibre-gl";
 
+export type MapVisualMode =
+  | NormalizationMode
+  | "DeltaAnchored"
+  | "DeltaZScore";
+
+export type ColorPaletteMode = "default" | "cb";
+
 export interface ColorStop {
   value: number;
   color: string;
@@ -22,6 +29,19 @@ export const ANCHORED_COLOR_STOPS: readonly ColorStop[] = [
 ];
 
 /**
+ * Cividis-inspired colorblind-safe sequential palette (0–100) for deuteranopia,
+ * protanopia, and tritanopia accessibility on dark observatory backgrounds.
+ */
+export const CB_ANCHORED_COLOR_STOPS: readonly ColorStop[] = [
+  { value: 0, color: "#00204d" },
+  { value: 20, color: "#1f3c6d" },
+  { value: 40, color: "#545b6c" },
+  { value: 60, color: "#7e7c75" },
+  { value: 80, color: "#b8a858" },
+  { value: 100, color: "#fde737" },
+];
+
+/**
  * Dark Observatory diverging palette for Z-Score mode centered cleanly at 0.0.
  */
 export const ZSCORE_COLOR_STOPS: readonly ColorStop[] = [
@@ -31,6 +51,89 @@ export const ZSCORE_COLOR_STOPS: readonly ColorStop[] = [
   { value: 1.0, color: "#2f9c95" },
   { value: 2.0, color: "#5ce1e6" },
 ];
+
+/**
+ * Colorblind-safe Blue–Neutral–Gold diverging palette for Z-Score mode (-2σ..+2σ).
+ */
+export const CB_ZSCORE_COLOR_STOPS: readonly ColorStop[] = [
+  { value: -2.0, color: "#1d5fa7" },
+  { value: -1.0, color: "#5c96cc" },
+  { value: 0.0, color: "#3b4758" },
+  { value: 1.0, color: "#d6a438" },
+  { value: 2.0, color: "#fde737" },
+];
+
+/**
+ * Diverging palette for AnchoredPercent score deltas (e.g. -15 to +15 points) centered at 0.
+ */
+export const DELTA_ANCHORED_COLOR_STOPS: readonly ColorStop[] = [
+  { value: -15, color: "#a63a42" },
+  { value: -6, color: "#c96d49" },
+  { value: 0, color: "#33465e" },
+  { value: 6, color: "#2f9c95" },
+  { value: 15, color: "#5ce1e6" },
+];
+
+/**
+ * Colorblind-safe Blue–Neutral–Gold diverging palette for AnchoredPercent score deltas.
+ */
+export const CB_DELTA_ANCHORED_COLOR_STOPS: readonly ColorStop[] = [
+  { value: -15, color: "#1d5fa7" },
+  { value: -6, color: "#5c96cc" },
+  { value: 0, color: "#3b4758" },
+  { value: 6, color: "#d6a438" },
+  { value: 15, color: "#fde737" },
+];
+
+/**
+ * Diverging palette for Z-Score deltas (e.g. -1.0σ to +1.0σ) centered at 0.
+ */
+export const DELTA_ZSCORE_COLOR_STOPS: readonly ColorStop[] = [
+  { value: -1.0, color: "#a63a42" },
+  { value: -0.4, color: "#c96d49" },
+  { value: 0.0, color: "#33465e" },
+  { value: 0.4, color: "#2f9c95" },
+  { value: 1.0, color: "#5ce1e6" },
+];
+
+/**
+ * Colorblind-safe Blue–Neutral–Gold diverging palette for Z-Score deltas.
+ */
+export const CB_DELTA_ZSCORE_COLOR_STOPS: readonly ColorStop[] = [
+  { value: -1.0, color: "#1d5fa7" },
+  { value: -0.4, color: "#5c96cc" },
+  { value: 0.0, color: "#3b4758" },
+  { value: 0.4, color: "#d6a438" },
+  { value: 1.0, color: "#fde737" },
+];
+
+export function stopsForMode(
+  mode: MapVisualMode,
+  palette: ColorPaletteMode = "default",
+): readonly ColorStop[] {
+  if (palette === "cb") {
+    switch (mode) {
+      case "ZScore":
+        return CB_ZSCORE_COLOR_STOPS;
+      case "DeltaAnchored":
+        return CB_DELTA_ANCHORED_COLOR_STOPS;
+      case "DeltaZScore":
+        return CB_DELTA_ZSCORE_COLOR_STOPS;
+      default:
+        return CB_ANCHORED_COLOR_STOPS;
+    }
+  }
+  switch (mode) {
+    case "ZScore":
+      return ZSCORE_COLOR_STOPS;
+    case "DeltaAnchored":
+      return DELTA_ANCHORED_COLOR_STOPS;
+    case "DeltaZScore":
+      return DELTA_ZSCORE_COLOR_STOPS;
+    default:
+      return ANCHORED_COLOR_STOPS;
+  }
+}
 
 export const OBSERVATORY_COLORS = {
   ocean: "#070e18",
@@ -43,12 +146,16 @@ export const OBSERVATORY_COLORS = {
   selectedBorder: "#e6b863",
 } as const;
 
-export function buildFillColorExpression(mode: NormalizationMode): ExpressionSpecification {
-  const stops = mode === "ZScore" ? ZSCORE_COLOR_STOPS : ANCHORED_COLOR_STOPS;
+export function buildFillColorExpression(
+  mode: MapVisualMode,
+  palette: ColorPaletteMode = "default",
+): ExpressionSpecification {
+  const stops = stopsForMode(mode, palette);
+  const fallbackVal = mode === "AnchoredPercent" ? 50 : 0;
   const interpolateArgs: unknown[] = [
     "interpolate",
     ["linear"],
-    ["coalesce", ["feature-state", "score"], mode === "ZScore" ? 0 : 50],
+    ["coalesce", ["feature-state", "score"], fallbackVal],
   ];
   for (const stop of stops) {
     interpolateArgs.push(stop.value, stop.color);
@@ -64,8 +171,11 @@ export function buildFillColorExpression(mode: NormalizationMode): ExpressionSpe
   ];
 }
 
-export function buildLegendGradient(mode: NormalizationMode): string {
-  const stops = mode === "ZScore" ? ZSCORE_COLOR_STOPS : ANCHORED_COLOR_STOPS;
+export function buildLegendGradient(
+  mode: MapVisualMode,
+  palette: ColorPaletteMode = "default",
+): string {
+  const stops = stopsForMode(mode, palette);
   const min = stops[0]?.value ?? 0;
   const max = stops[stops.length - 1]?.value ?? 100;
   const span = max - min || 1;

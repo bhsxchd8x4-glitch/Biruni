@@ -311,6 +311,9 @@ export const de: Messages = {
     trustBodyMid: "-Kern. Beim Laden prüft Biruni kryptografische ",
     trustBodyAfter:
       "-Hashes und Web-Crypto-Signaturen gegen das öffentliche Manifest, sodass niemand Daten still manipulieren kann.",
+    methodologyDesc:
+      "Alle Normalisierungsformeln, Ankerwerte, formalen OBL-01–OBL-06-Beweise und Primärquellen-Lizenzen:",
+    methodologyLink: "Methodik-Dossier (METHODOLOGY.md)",
   },
   attribution: {
     closeAria: "Verifikation, Attester und Quellen schließen",
@@ -572,5 +575,37 @@ export const de: Messages = {
     "principality": "Fürstentum",
     "grand duchy": "Großherzogtum",
     "sultanate": "Sultanat",
+  },
+  delta: {
+    toggleLabel: "Veränderung",
+    toggleTitle: "Divergierenden Veränderungs-Kartenmodus zwischen zwei Jahren umschalten",
+    legendTitle: (fromYear, toYear) => `Score-Veränderung (${fromYear} → ${toYear})`,
+    barAria: "Zeitraum-Auswahl für Score-Veränderung",
+    fromYearAria: "Ausgangsjahr",
+    toYearAria: "Zieljahr",
+    exitLabel: "Δ beenden",
+    exitTitle: "Zur Einzeljahres-Score-Ansicht zurückkehren",
+    tabRankings: "Rangliste",
+    tabMovers: "Größte Bewegungen",
+    topRisers: "Aufsteiger",
+    topDecliners: "Absteiger",
+    showOnMapBtn: "Auf Karte zeigen",
+    colFromScore: (year) => `${year}`,
+    colToScore: (year) => `${year}`,
+    colDelta: "Veränderung (Δ)",
+    moversSubtitle: (shown, fromYear, toYear) =>
+      `${shown} Länder mit deterministischem MoonBit-Score-Delta (${fromYear} → ${toYear})`,
+    hoverFromTo: (fromYear, toYear) => `${fromYear} → ${toYear}`,
+    noMovers: "Keine Länder mit ausreichender Abdeckung in beiden Jahren entsprechen dem Filter.",
+  },
+  a11y: {
+    paletteCbLabel: "Farbenblind",
+    paletteCbTitle: "Farbenblind-sichere Cividis- / Blau-Gold-Palette umschalten (?palette=cb)",
+    paletteCbSeqBadge: "Cividis",
+    paletteCbDivBadge: "Blau–Gold",
+    reducedMotionHint: "Reduzierte Bewegung aktiv — ruhige Einzelschritte",
+    pwaUpdateText: "Neue Version verfügbar — neu laden",
+    pwaReloadBtn: "Neu laden",
+    pwaDismissAria: "Update-Hinweis schließen",
   },
 };

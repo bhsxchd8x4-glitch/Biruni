@@ -1748,6 +1748,96 @@ pub fn decode_score_outcome(raw : String) -> Result[ScoreOutcome, CoreError] {
   score_outcome_from_json(root, "$")
 }
 
+///|
+fn entity_score_delta_to_json(
+  item : EntityScoreDelta,
+  path : String,
+) -> Result[Json, CoreError] {
+  let obj : Map[String, Json] = Map([])
+  obj.set("entity_id", Json::string(item.entity_id))
+  obj.set("from_year", Json::number(item.from_year.to_double()))
+  obj.set("to_year", Json::number(item.to_year.to_double()))
+  match finite_json_number(item.from_score, "\{path}.from_score") {
+    Ok(v) => obj.set("from_score", v)
+    Err(e) => return Err(e)
+  }
+  match finite_json_number(item.to_score, "\{path}.to_score") {
+    Ok(v) => obj.set("to_score", v)
+    Err(e) => return Err(e)
+  }
+  match finite_json_number(item.delta, "\{path}.delta") {
+    Ok(v) => obj.set("delta", v)
+    Err(e) => return Err(e)
+  }
+  match finite_json_number(item.from_coverage, "\{path}.from_coverage") {
+    Ok(v) => obj.set("from_coverage", v)
+    Err(e) => return Err(e)
+  }
+  match finite_json_number(item.to_coverage, "\{path}.to_coverage") {
+    Ok(v) => obj.set("to_coverage", v)
+    Err(e) => return Err(e)
+  }
+  let dom_keys : Array[String] = []
+  item.domain_deltas.each(fn(k, _v) { dom_keys.push(k) })
+  dom_keys.sort_by(fn(a, b) { a.compare(b) })
+  let dom_obj : Map[String, Json] = Map([])
+  for k in dom_keys {
+    match item.domain_deltas.get(k) {
+      Some(v) =>
+        match finite_json_number(v, "\{path}.domain_deltas.\{k}") {
+          Ok(jv) => dom_obj.set(k, jv)
+          Err(e) => return Err(e)
+        }
+      None => ()
+    }
+  }
+  obj.set("domain_deltas", Json::object(dom_obj))
+  Ok(Json::object(obj))
+}
+
+///|
+fn score_delta_outcome_to_json(
+  outcome : ScoreDeltaOutcome,
+  path : String,
+) -> Result[Json, CoreError] {
+  let obj : Map[String, Json] = Map([])
+  match outcome {
+    Computed(d) => {
+      obj.set("type", Json::string("Computed"))
+      match entity_score_delta_to_json(d, "\{path}.delta") {
+        Ok(dj) => obj.set("delta", dj)
+        Err(e) => return Err(e)
+      }
+    }
+    InsufficientData(entity_id, from_year, to_year, reason) => {
+      obj.set("type", Json::string("InsufficientData"))
+      obj.set("entity_id", Json::string(entity_id))
+      obj.set("from_year", Json::number(from_year.to_double()))
+      obj.set("to_year", Json::number(to_year.to_double()))
+      match insufficient_reason_to_json(reason, "\{path}.reason") {
+        Ok(r) => obj.set("reason", r)
+        Err(e) => return Err(e)
+      }
+    }
+  }
+  Ok(Json::object(obj))
+}
+
+///|
+/// Serializes an array of `ScoreDeltaOutcome` values to canonical deterministic JSON.
+pub fn encode_score_delta_outcomes(
+  outcomes : Array[ScoreDeltaOutcome],
+) -> Result[String, CoreError] {
+  let out : Array[Json] = []
+  for i, item in outcomes {
+    match score_delta_outcome_to_json(item, "$[\{i}]") {
+      Ok(j) => out.push(j)
+      Err(e) => return Err(e)
+    }
+  }
+  Ok(Json::array(out).stringify())
+}
+
 // ============================================================================
 // 7. SnapshotSummary & CoreError
 // ============================================================================

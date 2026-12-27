@@ -1,20 +1,42 @@
 <script lang="ts">
   import { i18n } from "../i18n/store.svelte";
+  import type { DeltaYearRange } from "../state/url-sync";
 
   interface Props {
     years: number[];
     activeYear: number | null;
     playing: boolean;
+    reducedMotion?: boolean;
+    deltaRange?: DeltaYearRange | null;
     onSelectYear: (year: number | null) => void;
     onTogglePlay: () => void;
+    onChangeDeltaRange?: (range: DeltaYearRange) => void;
+    onExitDelta?: () => void;
   }
 
-  let { years, activeYear, playing, onSelectYear, onTogglePlay }: Props = $props();
+  let {
+    years,
+    activeYear,
+    playing,
+    reducedMotion = false,
+    deltaRange = null,
+    onSelectYear,
+    onTogglePlay,
+    onChangeDeltaRange,
+    onExitDelta,
+  }: Props = $props();
 
   const minYear = $derived(years[0] ?? 2016);
   const maxYear = $derived(years[years.length - 1] ?? 2025);
   const displayYear = $derived(activeYear ?? maxYear);
   const isHistorical = $derived(activeYear !== null);
+
+  const validFromYears = $derived(
+    deltaRange ? years.filter((y) => y < deltaRange.to) : [],
+  );
+  const validToYears = $derived(
+    deltaRange ? years.filter((y) => y > deltaRange.from) : [],
+  );
 
   const sliderIndex = $derived.by(() => {
     if (years.length === 0) return 0;
@@ -30,17 +52,79 @@
       onSelectYear(chosen);
     }
   }
+
+  function handleFromChange(e: Event): void {
+    if (!deltaRange || !onChangeDeltaRange) return;
+    const nextFrom = Number((e.currentTarget as HTMLSelectElement).value);
+    if (Number.isInteger(nextFrom) && nextFrom < deltaRange.to) {
+      onChangeDeltaRange({ from: nextFrom, to: deltaRange.to });
+    }
+  }
+
+  function handleToChange(e: Event): void {
+    if (!deltaRange || !onChangeDeltaRange) return;
+    const nextTo = Number((e.currentTarget as HTMLSelectElement).value);
+    if (Number.isInteger(nextTo) && nextTo > deltaRange.from) {
+      onChangeDeltaRange({ from: deltaRange.from, to: nextTo });
+    }
+  }
 </script>
 
 {#if years.length >= 2}
-  <section class="time-machine glass-panel" aria-label={i18n.m.timeMachine.barAria}>
+  {#if deltaRange}
+    <section class="time-machine delta-bar glass-panel" aria-label={i18n.m.delta.barAria}>
+      <span class="delta-badge" aria-hidden="true">Δ</span>
+
+      <div class="delta-selects" dir="ltr">
+        <select
+          class="year-select tabular"
+          aria-label={i18n.m.delta.fromYearAria}
+          value={deltaRange.from}
+          onchange={handleFromChange}
+        >
+          {#each validFromYears as y (y)}
+            <option value={y}>{y}</option>
+          {/each}
+        </select>
+
+        <span class="arrow" aria-hidden="true">→</span>
+
+        <select
+          class="year-select tabular"
+          aria-label={i18n.m.delta.toYearAria}
+          value={deltaRange.to}
+          onchange={handleToChange}
+        >
+          {#each validToYears as y (y)}
+            <option value={y}>{y}</option>
+          {/each}
+        </select>
+      </div>
+
+      {#if onExitDelta}
+        <button
+          type="button"
+          class="latest-btn exit-delta-btn"
+          title={i18n.m.delta.exitTitle}
+          onclick={onExitDelta}
+        >
+          {i18n.m.delta.exitLabel}
+        </button>
+      {/if}
+    </section>
+  {:else}
+    <section class="time-machine glass-panel" aria-label={i18n.m.timeMachine.barAria}>
     <button
       type="button"
       class="play-btn"
       class:playing
       aria-label={playing ? i18n.m.timeMachine.pauseAria : i18n.m.timeMachine.playAria}
       aria-pressed={playing}
-      title={playing ? i18n.m.timeMachine.pauseAria : i18n.m.timeMachine.playAria}
+      title={reducedMotion
+        ? `${playing ? i18n.m.timeMachine.pauseAria : i18n.m.timeMachine.playAria} — ${i18n.m.a11y.reducedMotionHint}`
+        : playing
+          ? i18n.m.timeMachine.pauseAria
+          : i18n.m.timeMachine.playAria}
       onclick={onTogglePlay}
     >
       {#if playing}
@@ -85,6 +169,7 @@
       {i18n.m.timeMachine.latestLabel}
     </button>
   </section>
+  {/if}
 {/if}
 
 <style>
@@ -199,6 +284,59 @@
     background: rgba(79, 209, 181, 0.12);
     color: var(--accent-teal);
     cursor: default;
+  }
+
+  .delta-bar {
+    width: fit-content;
+    min-width: 240px;
+    max-width: calc(100vw - 32px);
+    justify-content: center;
+    border-color: rgba(79, 209, 181, 0.42);
+  }
+
+  .delta-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--accent-teal);
+    background: rgba(79, 209, 181, 0.16);
+    border: 1px solid rgba(79, 209, 181, 0.42);
+    flex-shrink: 0;
+  }
+
+  .delta-selects {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .year-select {
+    appearance: auto;
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(10, 20, 34, 0.9);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .arrow {
+    color: var(--accent-gold);
+    font-weight: 700;
+    font-size: 0.82rem;
+  }
+
+  .exit-delta-btn {
+    border-color: rgba(217, 171, 86, 0.45);
+    color: var(--accent-gold);
   }
 
   @media (max-width: 1120px) {

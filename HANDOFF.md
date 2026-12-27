@@ -2,7 +2,7 @@
 
 > Update before running `/compact` or switching milestones (keep under ~15 lines).
 
-- **Goal:** **Phase 4 Autonomous Batch 1 (`WP-4.1b`, `WP-4.2b`, `WP-4.2a`, `WP-4.3b`, pushed `4c95575`) LIVE & 100% GREEN** (CI `52174081744` incl. `moon prove` + Pages Deploy `52174081680`). **Autonomous Batch 2** (`WP-4.5a`, `WP-4.6a`–`WP-4.6d`) added to `docs/mvp-roadmap.md`; ready for fresh `/goal` session.
+- **Goal:** **Phase 4 Autonomous Batch 2 (`WP-4.5a`, `WP-4.6a`–`WP-4.6d`) 100% DONE & `@verifier` ACCEPTED** (awaiting user Commit + Push approval). All autonomous Phase 4 work packages are now complete; only `[User-Gated]` builds remain.
 - **Done:**
   - **M1.1 (`core/`):** MoonBit 1.0 RC1 codec, `OBL-01`–`OBL-06` scoring/trend engine, 4 presets, ESM/Wasm bridge + pre-indexed `compute_map_scores` fast path (`< 16 ms`), verifier **ACCEPT**.
   - **M1.2 (`packages/schema/`, `pipeline/`, `data/`, `.github/workflows/`):** Zod v4 (`^4.6.6`, 0 high CVEs, 16/16), 13 fixtures, offline ETL (14/14), `data/world_data.json` (218 entities, 1,825 claims), `data/countries.geojson` (171 features), `data/manifest.json`, verifier **ACCEPT**.
@@ -21,10 +21,12 @@
   - **Midnight Ledger 9 Upgrade (`640cfc3`, LIVE):** Both `.compact` contracts pinned to `pragma language_version >= 0.29.0;` and verified by real `compact 0.37.0` Linux CI job (7s, 100% green), `MidnightIndexerClient` upgraded to Indexer v4 with fail-closed address/network checks, `.gitattributes` (LF) & live Ed25519 Web Crypto test added.
   - **Maintenance, Live-Audit UX Fixes & Data Expansion (`43c5927`, LIVE):** All 3 GitHub workflows upgraded to Node-24-native actions (0 warnings in CI & Deploy); 5 UX fixes from live browser audit; expanded to **36 policy goals (32 countries)** and **35 audited media outlets (28 countries)**.
   - **Phase 4 Roadmap (`bec28d7`):** Added Builds 1–5 (`WP-4.1a`–`WP-4.5b`) to `docs/mvp-roadmap.md`, tagging `[Autonomous]` vs. `[User-Gated]` work packages.
-  - **Phase 4 Autonomous Batch 1 (`4c95575`, LIVE & CI GREEN):**
-    - `WP-4.1b`: Chromeless Newsroom Embed Mode (`?embed=1`) + localized Copy-Embed (`<iframe>`) dialog (`EmbedModal.svelte`) across 7 languages incl. Arabic RTL.
-    - `WP-4.2b`: Translated 40 Wikidata `government_form` labels (100% of `data/policy_context.json`) across all 7 languages via `i18n.governmentForm(...)`.
-    - `WP-4.2a`: Historical Map Time-Machine (`2016–2025`) in MoonBit `core/` (46/46 `wasm`/`js` + `in_historical_window` formal proof proved in Linux CI + rebuilt `web/vendor/biruni-core/`) & Play/Pause `TimeMachineBar.svelte` with `?year=` URL sync (warm benchmark **2.68–2.86 ms avg < 16 ms**).
-    - `WP-4.3b`: Offline Community Data PR Validator (`pipeline/src/validate-community-data.ts`, `validate:community`, 34/34 offline tests) + `.github/workflows/validate-community-data.yml` & `ci.yml` gate.
-- **Next:** Execute Phase 4 Autonomous Batch 2 in a fresh session: **WP-4.5a** (`@biruni/cli`), **WP-4.6a** (Delta Map Mode & Biggest Movers in MoonBit `core/` + `web/`), **WP-4.6b** (50+ countries policy/media/bridging coverage), **WP-4.6c** (colorblind-safe palette, `prefers-reduced-motion`, PWA update banner), **WP-4.6d** (`docs/METHODOLOGY.md` + UI links). Afterwards: `[User-Gated]` builds (`WP-4.1a`, `WP-4.1c`, `WP-4.3a`, `WP-4.4a`–`c`).
+  - **Phase 4 Autonomous Batch 1 (`4c95575`, LIVE & CI GREEN):** `WP-4.1b` (Newsroom Embed `?embed=1`), `WP-4.2b` (40 Wikidata `government_form` i18n), `WP-4.2a` (2016–2025 Time-Machine in MoonBit + UI), `WP-4.3b` (Offline Community PR Validator).
+  - **Phase 4 Autonomous Batch 2 (all 5 `@verifier` ACCEPT, uncommitted):**
+    - `WP-4.5a`: Local CLI `@biruni/cli` (`verify`, `inspect`, `prove-threshold`, 10/10 tests, wired into `ci.yml`).
+    - `WP-4.6a`: MoonBit `compute_map_deltas` (47/47 `wasm`/`js`, warm **4.5 ms avg < 16 ms**, rebuilt `web/vendor/biruni-core/`) + diverging Delta Map Mode (`?delta=YYYY-YYYY`) & Biggest Movers tab in `RankingsModal.svelte` (7 langs).
+    - `WP-4.6b`: Expanded global coverage to **55 countries** across all 3 sidecars (**59 policy goals**, **62 media outlets**, **60 bridging claims**); `world_data.json` & `manifest.json` byte-identical.
+    - `WP-4.6c`: Colorblind-safe Cividis / Blue–Gold palette (`?palette=cb`), `prefers-reduced-motion`, and Service Worker v9 update banner (`sw-updates.ts` with first-visit reload guard).
+    - `WP-4.6d`: Citable `docs/METHODOLOGY.md` (formulas, anchors, `OBL-01`–`OBL-06`, licenses, BibTeX) linked from `README.md` & `HowItWorksModal.svelte` (7 langs).
+- **Next:** Commit & push Phase 4 Batch 2 on user approval, verify GitHub Actions CI (`moon prove` + Compact + TS/CLI/Web) & Pages deploy, then proceed with `[User-Gated]` builds (`WP-4.1a`, `WP-4.1c`, `WP-4.3a`, `WP-4.4a`–`c`, `WP-4.5b`).
 - **Never:** Never add scoring math in TS/Svelte; never weaken tests or proof predicates.
