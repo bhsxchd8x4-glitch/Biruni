@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "snapshot_id": "2026-12-27T18:20:08.281Z",
-  "pipeline_commit_sha": "408f082b87cd7b5af5596707b113592faf73783a",
+  "snapshot_id": "2026-12-28T12:50:44.406Z",
+  "pipeline_commit_sha": "71f078bb899959f805cd23bdd536999e7a53e1fa",
   "artifacts": {
     "world_data": {
       "path": "data/world_data.json",
-      "sha256": "59014c9accbbe2cd47598198cf65c293de94f032dc6bedfd773f07efd0bc9e59",
+      "sha256": "4b05fe8c970663402832b151a9d2b62a3077c9c970306201541ecda1a811536e",
       "byte_size": 2883356,
       "entity_count": 218,
       "claim_count": 1825
@@ -20,100 +20,100 @@
     {
       "id": "natural_earth_countries",
       "endpoint": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",
-      "fetched_at_utc": "2026-12-27T18:20:37.754Z",
+      "fetched_at_utc": "2026-12-28T12:51:12.951Z",
       "raw_response_sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
       "license": "Public Domain"
     },
     {
       "id": "owid_co2_per_capita",
       "endpoint": "https://catalog.ourworldindata.org/emissions/owid_co2/owid_co2.csv",
-      "fetched_at_utc": "2026-12-27T18:20:37.585Z",
+      "fetched_at_utc": "2026-12-28T12:51:12.880Z",
       "raw_response_sha256": "573b5a366028d9a5e8667ad8911602c9b09091908c0b7e6e80b5f8964553cd6d",
       "license": "CC-BY 4.0 (Our World in Data & Global Carbon Project)"
     },
     {
       "id": "rsf_press_freedom",
       "endpoint": "https://data360api.worldbank.org/data360/data?DATABASE_ID=RWB_PFI&INDICATOR=RWB_PFI_OVRL",
-      "fetched_at_utc": "2026-12-27T18:20:11.608Z",
+      "fetched_at_utc": "2026-12-28T12:50:47.870Z",
       "raw_response_sha256": "1eb31bc173a25774771b372e960a3a8ed8fa59c6ced83be143fbe9c5d7d9e44e",
       "license": "License Specified Externally (RSF; Data360 API wrapper CC-BY 4.0)"
     },
     {
       "id": "vdem_access_to_justice",
       "endpoint": "https://data360api.worldbank.org/data360/data?DATABASE_ID=VDEM_CORE&INDICATOR=VDEM_CORE_V2XCL_ACJST",
-      "fetched_at_utc": "2026-12-27T18:20:35.297Z",
+      "fetched_at_utc": "2026-12-28T12:51:11.385Z",
       "raw_response_sha256": "38495d8b0ba7e6d9bd6c6c11a38fef1332d677da02270447feed64c282b37022",
       "license": "License Specified Externally (V-Dem; Data360 API wrapper CC-BY 4.0)"
     },
     {
       "id": "vdem_accountability",
       "endpoint": "https://data360api.worldbank.org/data360/data?DATABASE_ID=VDEM_CORE&INDICATOR=VDEM_CORE_V2X_ACCOUNTABILITY",
-      "fetched_at_utc": "2026-12-27T18:20:25.021Z",
+      "fetched_at_utc": "2026-12-28T12:50:58.876Z",
       "raw_response_sha256": "c2256d635927f41655c2992f68f57baf0f45dd6227f199326063d6f8b39820f8",
       "license": "License Specified Externally (V-Dem; Data360 API wrapper CC-BY 4.0)"
     },
     {
       "id": "wb_countries",
       "endpoint": "https://api.worldbank.org/v2/country?format=json&per_page=500",
-      "fetched_at_utc": "2026-12-27T18:20:08.451Z",
+      "fetched_at_utc": "2026-12-28T12:50:44.507Z",
       "raw_response_sha256": "ba006d57b1fb243ff5a6d13a9fd1283e0a758ab6750cc4159eebbd454a98b462",
       "license": "CC-BY 4.0"
     },
     {
       "id": "wdi_cpi_inflation",
       "endpoint": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=2016:2026",
-      "fetched_at_utc": "2026-12-27T18:20:09.318Z",
+      "fetched_at_utc": "2026-12-28T12:50:44.967Z",
       "raw_response_sha256": "c0eb466728f9bcfef87a65859dbd2757bdeae791ffff8c7caf751e3ccd26bc03",
       "license": "CC-BY 4.0"
     },
     {
       "id": "wdi_gdp_pcap_ppp",
       "endpoint": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.CD?format=json&per_page=20000&date=2016:2026",
-      "fetched_at_utc": "2026-12-27T18:20:08.868Z",
+      "fetched_at_utc": "2026-12-28T12:50:44.723Z",
       "raw_response_sha256": "b496ac56ad0b289664ef7495d2e7f47bd4c1798bdc19a031625f12a037334b49",
       "license": "CC-BY 4.0"
     },
     {
       "id": "wdi_gini_index",
       "endpoint": "https://api.worldbank.org/v2/country/all/indicator/SI.POV.GINI?format=json&per_page=20000&date=2016:2026",
-      "fetched_at_utc": "2026-12-27T18:20:09.012Z",
+      "fetched_at_utc": "2026-12-28T12:50:44.844Z",
       "raw_response_sha256": "bb961c8775a5344c2b3a9f7b5c98506b0f6e53b35c651377893485ab64abe2e3",
       "license": "CC-BY 4.0"
     },
     {
       "id": "wdi_pm25_air_pollution",
       "endpoint": "https://api.worldbank.org/v2/country/all/indicator/EN.ATM.PM25.MC.M3?format=json&per_page=20000&date=2016:2026",
-      "fetched_at_utc": "2026-12-27T18:20:08.741Z",
+      "fetched_at_utc": "2026-12-28T12:50:44.623Z",
       "raw_response_sha256": "d899b39787bc91345cc8364f0a91d87814efcb9548ca2666f6640ea170db6e6b",
       "license": "CC-BY 4.0"
     },
     {
       "id": "wdi_renewable_energy_share",
       "endpoint": "https://api.worldbank.org/v2/country/all/indicator/EG.FEC.RNEW.ZS?format=json&per_page=20000&date=2016:2026",
-      "fetched_at_utc": "2026-12-27T18:20:09.517Z",
+      "fetched_at_utc": "2026-12-28T12:50:45.033Z",
       "raw_response_sha256": "95175cb8ffccf96741deee7fdafed234dbd4a77830a688fefb72db8d196d2d32",
       "license": "CC-BY 4.0"
     },
     {
       "id": "who_countries",
       "endpoint": "https://ghoapi.azureedge.net/api/DIMENSION/COUNTRY/DimensionValues",
-      "fetched_at_utc": "2026-12-27T18:20:36.518Z",
+      "fetched_at_utc": "2026-12-28T12:51:11.621Z",
       "raw_response_sha256": "7db1dabf96910634c222bb5d752ec1add3b2872d587684619b19666ef17ce410",
       "license": "WHO Open Public Data (attribution required)"
     },
     {
       "id": "who_life_expectancy",
       "endpoint": "https://ghoapi.azureedge.net/api/WHOSIS_000001?$filter=Dim1%20eq%20%27SEX_BTSX%27",
-      "fetched_at_utc": "2026-12-27T18:20:36.569Z",
-      "raw_response_sha256": "14bbc523ee9584065fd05d24cc65c2dbdd22b12d3b0c56ab64416a93a9b0729b",
+      "fetched_at_utc": "2026-12-28T12:51:11.842Z",
+      "raw_response_sha256": "70afe4a2ccfbec860b3e124ba7652240b5639198e8de35a50be5f98afcd541cc",
       "license": "WHO Open Public Data (attribution required)"
     }
   ],
   "anchors": [
     {
       "type": "git_commit",
-      "ref": "main@408f082b87cd7b5af5596707b113592faf73783a",
-      "anchored_at_utc": "2026-12-27T18:20:08.281Z"
+      "ref": "main@71f078bb899959f805cd23bdd536999e7a53e1fa",
+      "anchored_at_utc": "2026-12-28T12:50:44.406Z"
     }
   ]
 }
