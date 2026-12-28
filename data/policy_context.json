@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-27T20:33:26.768Z",
+  "generated_at_utc": "2026-12-28T12:51:15.587Z",
   "source_license": "CC0 1.0 (Wikidata SPARQL) & primary official government / UN registries",
   "contexts": [
     {
@@ -13,7 +13,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "AFG",
@@ -27,7 +27,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "AGO",
@@ -42,7 +42,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ALB",
@@ -57,7 +57,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "AND",
@@ -71,7 +71,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ARE",
@@ -85,7 +85,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ARG",
@@ -101,7 +101,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ARM",
@@ -115,7 +115,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ASM",
@@ -127,7 +127,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ATG",
@@ -142,7 +142,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "AUS",
@@ -159,7 +159,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "AUT",
@@ -175,7 +175,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "AZE",
@@ -189,7 +189,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BDI",
@@ -204,7 +204,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BEL",
@@ -221,7 +221,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BEN",
@@ -236,7 +236,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BFA",
@@ -251,7 +251,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BGD",
@@ -266,7 +266,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BGR",
@@ -282,7 +282,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BHR",
@@ -296,7 +296,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BHS",
@@ -311,7 +311,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BIH",
@@ -325,7 +325,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BLR",
@@ -339,7 +339,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BLZ",
@@ -354,7 +354,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BMU",
@@ -366,7 +366,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BOL",
@@ -381,7 +381,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BRA",
@@ -397,7 +397,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BRB",
@@ -412,7 +412,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BRN",
@@ -428,7 +428,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BTN",
@@ -442,7 +442,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "BWA",
@@ -458,7 +458,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "CAF",
@@ -473,7 +473,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "CAN",
@@ -492,7 +492,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "CHE",
@@ -507,7 +507,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "CHL",
@@ -522,7 +522,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "CHN",
@@ -537,7 +537,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "CIV",
@@ -552,7 +552,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "CMR",
@@ -568,7 +568,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "COD",
@@ -583,7 +583,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "COG",
@@ -598,7 +598,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "COL",
@@ -613,7 +613,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "COM",
@@ -628,7 +628,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "CPV",
@@ -643,7 +643,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "CRI",
@@ -658,7 +658,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "CUB",
@@ -672,7 +672,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "CUW",
@@ -684,7 +684,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "CYM",
@@ -696,7 +696,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "CYP",
@@ -712,7 +712,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "CZE",
@@ -729,7 +729,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "DEU",
@@ -748,7 +748,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "DJI",
@@ -763,7 +763,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "DMA",
@@ -778,7 +778,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "DNK",
@@ -792,7 +792,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "DOM",
@@ -806,7 +806,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "DZA",
@@ -821,7 +821,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ECU",
@@ -835,7 +835,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "EGY",
@@ -850,7 +850,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ERI",
@@ -865,7 +865,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ESP",
@@ -882,7 +882,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "EST",
@@ -899,7 +899,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ETH",
@@ -914,7 +914,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "FIN",
@@ -931,7 +931,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "FJI",
@@ -946,7 +946,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "FRA",
@@ -965,7 +965,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "FRO",
@@ -977,7 +977,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "FSM",
@@ -991,7 +991,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GAB",
@@ -1007,7 +1007,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GBR",
@@ -1026,7 +1026,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GEO",
@@ -1040,7 +1040,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GHA",
@@ -1056,7 +1056,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GIB",
@@ -1068,7 +1068,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GIN",
@@ -1083,7 +1083,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GMB",
@@ -1099,7 +1099,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GNB",
@@ -1114,7 +1114,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GNQ",
@@ -1129,7 +1129,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GRC",
@@ -1146,7 +1146,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GRD",
@@ -1161,7 +1161,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GRL",
@@ -1173,7 +1173,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GTM",
@@ -1187,7 +1187,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GUM",
@@ -1199,7 +1199,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "GUY",
@@ -1214,7 +1214,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "HKG",
@@ -1226,7 +1226,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "HND",
@@ -1240,7 +1240,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "HRV",
@@ -1256,7 +1256,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "HTI",
@@ -1270,7 +1270,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "HUN",
@@ -1287,7 +1287,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "IDN",
@@ -1303,7 +1303,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "IMN",
@@ -1315,7 +1315,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "IND",
@@ -1331,7 +1331,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "IRL",
@@ -1347,7 +1347,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "IRN",
@@ -1361,7 +1361,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "IRQ",
@@ -1375,7 +1375,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ISL",
@@ -1391,7 +1391,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ISR",
@@ -1406,7 +1406,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ITA",
@@ -1425,7 +1425,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "JAM",
@@ -1440,7 +1440,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "JOR",
@@ -1454,7 +1454,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "JPN",
@@ -1471,7 +1471,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "KAZ",
@@ -1485,7 +1485,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "KEN",
@@ -1501,7 +1501,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "KGZ",
@@ -1515,7 +1515,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "KHM",
@@ -1530,7 +1530,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "KIR",
@@ -1545,7 +1545,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "KNA",
@@ -1560,7 +1560,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "KOR",
@@ -1576,7 +1576,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "KWT",
@@ -1590,7 +1590,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "LAO",
@@ -1605,7 +1605,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "LBN",
@@ -1619,7 +1619,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "LBR",
@@ -1634,7 +1634,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "LBY",
@@ -1649,7 +1649,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "LCA",
@@ -1664,7 +1664,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "LIE",
@@ -1678,7 +1678,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "LKA",
@@ -1693,7 +1693,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "LSO",
@@ -1709,7 +1709,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "LTU",
@@ -1726,7 +1726,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "LUX",
@@ -1743,7 +1743,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "LVA",
@@ -1760,7 +1760,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MAC",
@@ -1772,7 +1772,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MAF",
@@ -1784,7 +1784,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MAR",
@@ -1799,7 +1799,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MCO",
@@ -1813,7 +1813,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MDA",
@@ -1827,7 +1827,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MDG",
@@ -1842,7 +1842,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MDV",
@@ -1857,7 +1857,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MEX",
@@ -1873,7 +1873,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MHL",
@@ -1887,7 +1887,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MKD",
@@ -1902,7 +1902,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MLI",
@@ -1917,7 +1917,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MLT",
@@ -1933,7 +1933,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MMR",
@@ -1948,7 +1948,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MNE",
@@ -1963,7 +1963,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MNG",
@@ -1977,7 +1977,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MNP",
@@ -1989,7 +1989,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MOZ",
@@ -2005,7 +2005,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MRT",
@@ -2020,7 +2020,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MUS",
@@ -2036,7 +2036,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MWI",
@@ -2052,7 +2052,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "MYS",
@@ -2068,7 +2068,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "NAM",
@@ -2084,7 +2084,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "NCL",
@@ -2096,7 +2096,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "NER",
@@ -2111,7 +2111,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "NGA",
@@ -2127,7 +2127,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "NIC",
@@ -2141,7 +2141,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "NLD",
@@ -2155,7 +2155,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "NOR",
@@ -2171,7 +2171,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "NPL",
@@ -2185,7 +2185,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "NRU",
@@ -2200,7 +2200,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "NZL",
@@ -2216,7 +2216,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "OMN",
@@ -2230,7 +2230,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "PAK",
@@ -2245,7 +2245,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "PAN",
@@ -2259,7 +2259,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "PER",
@@ -2273,7 +2273,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "PHL",
@@ -2288,7 +2288,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "PLW",
@@ -2302,7 +2302,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "PNG",
@@ -2317,7 +2317,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "POL",
@@ -2334,7 +2334,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "PRI",
@@ -2346,7 +2346,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "PRK",
@@ -2360,7 +2360,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "PRT",
@@ -2377,7 +2377,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "PRY",
@@ -2392,7 +2392,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "PSE",
@@ -2404,7 +2404,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "PYF",
@@ -2416,7 +2416,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "QAT",
@@ -2430,7 +2430,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ROU",
@@ -2446,7 +2446,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "RUS",
@@ -2461,7 +2461,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "RWA",
@@ -2477,7 +2477,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SAU",
@@ -2492,7 +2492,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SDN",
@@ -2507,7 +2507,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SEN",
@@ -2522,7 +2522,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SGP",
@@ -2538,7 +2538,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SLB",
@@ -2553,7 +2553,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SLE",
@@ -2569,7 +2569,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SLV",
@@ -2583,7 +2583,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SMR",
@@ -2597,7 +2597,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SOM",
@@ -2612,7 +2612,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SRB",
@@ -2626,7 +2626,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SSD",
@@ -2641,7 +2641,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "STP",
@@ -2656,7 +2656,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SUR",
@@ -2670,7 +2670,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SVK",
@@ -2687,7 +2687,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SVN",
@@ -2704,7 +2704,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SWE",
@@ -2721,7 +2721,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SWZ",
@@ -2737,7 +2737,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SXM",
@@ -2749,7 +2749,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SYC",
@@ -2765,7 +2765,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "SYR",
@@ -2779,7 +2779,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "TCA",
@@ -2791,7 +2791,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "TCD",
@@ -2806,7 +2806,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "TGO",
@@ -2822,7 +2822,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "THA",
@@ -2837,7 +2837,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "TJK",
@@ -2851,7 +2851,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "TKM",
@@ -2865,7 +2865,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "TLS",
@@ -2880,7 +2880,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "TON",
@@ -2895,7 +2895,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "TTO",
@@ -2910,7 +2910,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "TUN",
@@ -2925,7 +2925,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "TUR",
@@ -2942,7 +2942,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "TUV",
@@ -2957,7 +2957,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "TWN",
@@ -2969,7 +2969,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "TZA",
@@ -2985,7 +2985,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "UGA",
@@ -3001,7 +3001,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "UKR",
@@ -3015,7 +3015,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "URY",
@@ -3030,7 +3030,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "USA",
@@ -3048,7 +3048,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "UZB",
@@ -3062,7 +3062,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "VCT",
@@ -3077,7 +3077,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "VEN",
@@ -3092,7 +3092,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "VGB",
@@ -3104,7 +3104,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "VIR",
@@ -3116,7 +3116,7 @@
       "memberships": [],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "VNM",
@@ -3131,7 +3131,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "VUT",
@@ -3146,7 +3146,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "WSM",
@@ -3161,7 +3161,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "YEM",
@@ -3175,7 +3175,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ZAF",
@@ -3192,7 +3192,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ZMB",
@@ -3208,7 +3208,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     },
     {
       "entity_id": "ZWE",
@@ -3223,7 +3223,7 @@
       ],
       "last_election_year": null,
       "next_election_year": null,
-      "fetched_at_utc": "2026-12-27T20:33:26.768Z"
+      "fetched_at_utc": "2026-12-28T12:51:15.587Z"
     }
   ],
   "goals": [
