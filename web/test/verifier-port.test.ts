@@ -26,7 +26,7 @@ describe("Browser VerifierPort (Tier 1 SHA-256, Tier 2 Web Crypto, Tier 3 Midnig
   const attestationsText = readDataFile("attestations.json");
   const zkAttestationsText = readDataFile("zk_attestations.json");
 
-  it("verifies repository snapshot and sidecars cleanly while keeping simulation/reference bundles honestly non-production", async () => {
+  it("verifies repository snapshot and live Tier 2 CI signature cleanly while keeping Tier 3 simulations honestly non-production", async () => {
     const parsedBundle = AttestationBundleSchema.parse(JSON.parse(attestationsText));
     const report = await defaultVerifierPort.verifySnapshot({
       manifest,
@@ -41,7 +41,7 @@ describe("Browser VerifierPort (Tier 1 SHA-256, Tier 2 Web Crypto, Tier 3 Midnig
     assert.equal(report.tier1.worldDataMatch, true);
     assert.equal(report.tier1.geoJsonMatch, true);
 
-    // Weekly unsigned snapshots keep attestations=[] cleanly; if reference_test signatures are present they verify without promoting to Tier 2
+    // Canonical repository snapshot carries a live Web-Crypto-verified Tier 2 Ed25519 CI signature
     assert.equal(report.tier2.sidecarsLoaded, true);
     assert.equal(report.tier2.manifestMatchesBundle, true);
     assert.equal(report.tier2.invalidCount, 0);
@@ -49,7 +49,10 @@ describe("Browser VerifierPort (Tier 1 SHA-256, Tier 2 Web Crypto, Tier 3 Midnig
       report.tier2.referenceVerifiedCount + report.tier2.tier2VerifiedCount,
       parsedBundle.attestations.length,
     );
-    assert.equal(report.tier2.tier2VerifiedCount, 0);
+    assert.ok(
+      report.tier2.tier2VerifiedCount >= 1,
+      `Expected >= 1 live Tier 2 signature, got ${report.tier2.tier2VerifiedCount}`,
+    );
 
     // Offline ZK reference simulations verify cleanly, but never claim live Tier 3 on-chain status
     assert.equal(report.tier3.sidecarLoaded, true);
@@ -57,7 +60,7 @@ describe("Browser VerifierPort (Tier 1 SHA-256, Tier 2 Web Crypto, Tier 3 Midnig
     assert.equal(report.tier3.invalidCount, 0);
     assert.equal(report.tier3.onchainVerifiedCount, 0);
     assert.ok(report.tier3.simulationVerifiedCount >= 3);
-    assert.equal(report.effectiveTrustTier, "AnchoredSnapshot");
+    assert.equal(report.effectiveTrustTier, "SignedMultiSource");
   });
 
   it("cryptographically verifies Ed25519 attestations via Web Crypto and separates reference_test from Tier 2", async () => {

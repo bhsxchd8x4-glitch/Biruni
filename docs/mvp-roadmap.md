@@ -102,8 +102,8 @@
 *Execution labels:* `[Autonomous]` packages can be built and verified end-to-end in fresh agent sessions without user secrets or paid infrastructure. `[User-Gated]` packages require explicit user decisions, secrets, a domain, or testnet/VPS setup.
 
 ### Build 1 — Live Trust & Distribution
-- **WP-4.1a `[User-Gated]` — Live Tier-2 CI Signing (`data/`, GitHub Secrets):**
-  - Register a dedicated CI Ed25519 public key in `data/attesters.json` and store the private key in GitHub Secrets (`BIRUNI_ATTESTER_PRIVATE_KEY_PEM`) so weekly snapshots carry live browser-verified Tier-2 signatures.
+- **WP-4.1a `[User-Gated]` ✅ DONE — Live Tier-2 CI Signing (`data/`, GitHub Secrets):**
+  - Generated dedicated Ed25519 CI signing key in RAM (`biruni.ci.ed25519-2027`, `key_class: "ci_pipeline"`, SPKI SHA-256 `36543f84517f72bc231afebf6d30b4b016e05a5b5a717aeba4f91fa68833bfe3`), uploaded private key & attester ID directly to GitHub Secrets (`BIRUNI_ATTESTER_PRIVATE_KEY_PEM`, `BIRUNI_ATTESTER_ID`) with zero disk/log exposure, registered public key in `data/attesters.json`, and signed `data/attestations.json` for live browser-verified Tier 2 (`SignedMultiSource`).
 - **WP-4.1b `[Autonomous]` ✅ DONE — Newsroom Embed Mode (`?embed=1`) & Copy-Embed Dialog (`web/`):**
   - Chromeless embed view (`?embed=1`, preserving preset, weights, solo indicator, focus, mode, year, and locale) with compact Biruni/Open-in-Biruni badge and attribution across all 7 languages (incl. Arabic RTL).
   - Localized "Copy Embed Code" (`<iframe>`) modal (`EmbedModal.svelte`) with height presets, focus toggle, HTML attribute escaping, and unit tests.

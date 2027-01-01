@@ -2,7 +2,7 @@
 
 > Update before running `/compact` or switching milestones (keep under ~15 lines).
 
-- **Goal:** **Phase 4 `WP-4.3a` (Indicator Expansion v2: 10 → 17 Primary Indicators) 100% DONE & `@verifier` ACCEPTED** (awaiting user Commit + Push approval). Remaining `[User-Gated]` packages: `WP-4.1a`, `WP-4.1c`, `WP-4.4a`–`c`, `WP-4.5b`.
+- **Goal:** **Phase 4 `WP-4.1a` (Live Tier-2 CI Ed25519 Signing) 100% DONE & `@verifier` ACCEPTED** (awaiting user Commit + Push approval). Remaining `[User-Gated]` packages: `WP-4.1c`, `WP-4.4a`–`c`, `WP-4.5b`.
 - **Done:**
   - **M1.1 (`core/`):** MoonBit 1.0 RC1 codec, `OBL-01`–`OBL-06` scoring/trend engine, 4 presets, ESM/Wasm bridge + pre-indexed `compute_map_scores` fast path (`< 16 ms`), verifier **ACCEPT**.
   - **M1.2 (`packages/schema/`, `pipeline/`, `data/`, `.github/workflows/`):** Zod v4 (`^4.6.6`, 0 high CVEs, 16/16), 13 fixtures, offline ETL (14/14), `data/world_data.json` (218 entities, 1,825 claims), `data/countries.geojson` (171 features), `data/manifest.json`, verifier **ACCEPT**.
@@ -23,6 +23,7 @@
   - **Phase 4 Roadmap (`bec28d7`):** Added Builds 1–5 (`WP-4.1a`–`WP-4.5b`) to `docs/mvp-roadmap.md`, tagging `[Autonomous]` vs. `[User-Gated]` work packages.
   - **Phase 4 Autonomous Batch 1 (`4c95575`, LIVE & CI GREEN):** `WP-4.1b` (Newsroom Embed `?embed=1`), `WP-4.2b` (40 Wikidata `government_form` i18n), `WP-4.2a` (2016–2025 Time-Machine in MoonBit + UI), `WP-4.3b` (Offline Community PR Validator).
   - **Phase 4 Autonomous Batch 2 (`71f078b`, LIVE & CI GREEN):** `WP-4.5a` (`@biruni/cli`), `WP-4.6a` (Delta Map Mode & Biggest Movers), `WP-4.6b` (55-country sidecar coverage), `WP-4.6c` (Cividis/Blue–Gold palette, a11y, SW update banner), `WP-4.6d` (`docs/METHODOLOGY.md`).
-  - **Phase 4 `WP-4.3a` (`@verifier` ACCEPT, uncommitted):** Expanded from 10 to **17 primary indicators across 4 domains (5/4/4/4)** (`wdi_under5_mortality`, `wdi_basic_water`, `wdi_internet_users`, `wdi_unemployment_ilo`, `wdi_protected_areas`, `wdi_forest_area`, `vdem_political_corruption`); balanced MoonBit presets + fused zero-allocation `eval_indexed_entity_fast` & `compute_indexed_deltas_fused` (`3.37 ms avg / 8.26 ms max < 16 ms`); canonical `data/world_data.json` (**218 entities, 3,192 claims**, 20 sources); 7-lang i18n (incl. AR RTL); `sw.js` v10; `docs/data-sources.md` & `docs/METHODOLOGY.md` updated.
-- **Next:** Commit & push `WP-4.3a` on user approval, verify GitHub Actions CI (`moon prove` + Compact + TS/CLI/Web) & Pages deploy, then pick next `[User-Gated]` package (`WP-4.1a`, `WP-4.1c`, `WP-4.4a`–`c`, `WP-4.5b`).
+  - **Phase 4 `WP-4.3a` (`0f61d52`, LIVE & CI GREEN):** Expanded from 10 to **17 primary indicators across 4 domains (5/4/4/4)**; fused zero-allocation MoonBit core (`3.37 ms avg / 8.26 ms max`); `data/world_data.json` (**218 entities, 3,192 claims**, 20 sources); 7-lang i18n; `docs/METHODOLOGY.md` updated.
+  - **Phase 4 `WP-4.1a` (`@verifier` ACCEPT, uncommitted):** Provisioned `biruni.ci.ed25519-2027` (`key_class: "ci_pipeline"`, SPKI SHA-256 `36543f84517f…`) strictly in RAM -> GitHub Secrets (`BIRUNI_ATTESTER_PRIVATE_KEY_PEM`, `BIRUNI_ATTESTER_ID`), registered public key in `data/attesters.json`, signed `data/attestations.json` -> live `SignedMultiSource` (Tier 2), bumped `sw.js` to `v11`.
+- **Next:** Commit & push `WP-4.1a` on user approval, verify live Tier 2 badge on GitHub Pages, then pick next `[User-Gated]` package (`WP-4.1c`, `WP-4.4a`–`c`, `WP-4.5b`).
 - **Never:** Never add scoring math in TS/Svelte; never weaken tests or proof predicates.

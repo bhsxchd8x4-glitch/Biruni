@@ -55,10 +55,11 @@ test("biruni verify passes on canonical repository data/ (exit 0 + valid JSON)",
   assert.equal(parsed.tier1.world_data_match, true);
   assert.equal(parsed.tier1.countries_geojson_match, true);
   assert.equal(parsed.tier2.sidecars_present, true);
+  assert.ok(parsed.tier2.tier2_verified_count >= 1);
   assert.equal(parsed.tier2.invalid_count, 0);
   assert.equal(parsed.tier3.sidecar_present, true);
   assert.equal(parsed.tier3.invalid_count, 0);
-  assert.equal(parsed.effective_trust_tier, "AnchoredSnapshot");
+  assert.equal(parsed.effective_trust_tier, "SignedMultiSource");
 });
 
 test("biruni verify fails closed (exit 1) when world_data.json is tampered", async () => {
@@ -435,7 +436,7 @@ test("biruni verify fails closed when Tier 3 claims onchain_indexer with null in
 
     const report = verifyDataDir({ dataDir: tempDir });
     assert.equal(report.ok, false);
-    assert.equal(report.effective_trust_tier, "AnchoredSnapshot");
+    assert.notEqual(report.effective_trust_tier, "ZkAttested");
     assert.equal(report.tier3.onchain_verified_count, 0);
     assert.equal(report.tier3.invalid_count, 1);
     assert.equal(report.tier3.details[0]?.status, "invalid_onchain_claim");

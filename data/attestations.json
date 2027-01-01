@@ -4,5 +4,15 @@
   "manifest_schema_version": "1.0.0",
   "world_data_sha256": "5f1fd4ca51e3e6e5908df60c45a16169c809e5f4a3d931b8257f77702b1a664f",
   "countries_geojson_sha256": "07a5cb0d4da3074898044fc908b33b4f97c7d74910c24199cb5e5b7b2fef2590",
-  "attestations": []
+  "attestations": [
+    {
+      "attestation_id": "att-biruni.ci.ed25519-2027-2027-01-01",
+      "attester_id": "biruni.ci.ed25519-2027",
+      "algorithm": "ed25519",
+      "signature_hex": "7d42e47726daaba62e92a8e8a192b1399c3356eff363aab4c41ac7e95523cf959e7063c8f07e4584df6110722e67e8feb0ab96f0e395456e0e69356cb8de360f",
+      "signed_at_utc": "2027-01-01T19:28:41Z",
+      "scope": "full_snapshot",
+      "note": "Initial Tier 2 CI pipeline Ed25519 signature for v2 17-indicator snapshot"
+    }
+  ]
 }

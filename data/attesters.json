@@ -1,7 +1,28 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-15T19:15:00Z",
+  "updated_at_utc": "2027-01-01T19:28:41Z",
   "attesters": [
+    {
+      "attester_id": "biruni.ci.ed25519-2027",
+      "name": "Biruni Automated CI Pipeline (GitHub Actions)",
+      "organization": "Biruni Open Data Initiative",
+      "role": "pipeline_builder",
+      "key_class": "ci_pipeline",
+      "status": "active",
+      "algorithm": "ed25519",
+      "public_key_spki_b64": "MCowBQYDK2VwAyEA9vb7z2PadiqbDvTg/70iEJc7iGKlp8w2Kz+TSEveYDY=",
+      "key_fingerprint_sha256": "36543f84517f72bc231afebf6d30b4b016e05a5b5a717aeba4f91fa68833bfe3",
+      "valid_from_utc": "2027-01-01T19:28:41Z",
+      "revoked_at_utc": null,
+      "revocation_reason": null,
+      "website_url": "https://github.com/bhsxchd8x4-glitch/Biruni/actions/workflows/update-data.yml",
+      "accuracy_stats": {
+        "total_attestations": 1,
+        "verified_clean": 1,
+        "upheld_corrections": 0,
+        "open_challenges": 0
+      }
+    },
     {
       "attester_id": "biruni.reference.ed25519-check",
       "name": "Biruni Ed25519 Browser Verifier Reference",
