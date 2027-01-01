@@ -50,6 +50,8 @@ jobs:
           pnpm --filter @biruni/contracts test
 
       - name: Install Midnight Compact CLI 0.37.0 (Ledger 9)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           curl --proto '=https' --tlsv1.2 -LsSf https://github.com/midnightntwrk/compact/releases/latest/download/compact-installer.sh | sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
