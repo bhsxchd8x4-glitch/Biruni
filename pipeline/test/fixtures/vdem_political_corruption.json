@@ -1,0 +1,41 @@
+{
+  "count": 6,
+  "value": [
+    {
+      "REF_AREA": "DEU",
+      "TIME_PERIOD": "2024",
+      "OBS_VALUE": "0.04",
+      "UNIT_MEASURE": "SCORE"
+    },
+    {
+      "REF_AREA": "FRA",
+      "TIME_PERIOD": "2024",
+      "OBS_VALUE": "0.08",
+      "UNIT_MEASURE": "SCORE"
+    },
+    {
+      "REF_AREA": "NOR",
+      "TIME_PERIOD": "2024",
+      "OBS_VALUE": "0.02",
+      "UNIT_MEASURE": "SCORE"
+    },
+    {
+      "REF_AREA": "USA",
+      "TIME_PERIOD": "2024",
+      "OBS_VALUE": "0.14",
+      "UNIT_MEASURE": "SCORE"
+    },
+    {
+      "REF_AREA": "TWN",
+      "TIME_PERIOD": "2024",
+      "OBS_VALUE": "0.12",
+      "UNIT_MEASURE": "SCORE"
+    },
+    {
+      "REF_AREA": "XKX",
+      "TIME_PERIOD": "2024",
+      "OBS_VALUE": "0.42",
+      "UNIT_MEASURE": "SCORE"
+    }
+  ]
+}

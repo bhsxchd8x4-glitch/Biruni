@@ -224,7 +224,7 @@ test("biruni inspect DEU invokes MoonBit core and returns Glass-Box breakdowns",
   assert.equal(report.preset_id, "balanced");
   assert.equal(report.outcome.type, "Computed");
   assert.ok(report.outcome.score.overall_score >= 0 && report.outcome.score.overall_score <= 100);
-  assert.equal(report.outcome.score.breakdowns.length, 10);
+  assert.equal(report.outcome.score.breakdowns.length, 17);
 });
 
 test("biruni inspect rejects unknown preset with exit 1 and invalid usage with exit 2", async () => {

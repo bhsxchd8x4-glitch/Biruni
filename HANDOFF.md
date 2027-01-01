@@ -2,7 +2,7 @@
 
 > Update before running `/compact` or switching milestones (keep under ~15 lines).
 
-- **Goal:** **Phase 4 Autonomous Batch 2 (`WP-4.5a`, `WP-4.6a`–`WP-4.6d`) 100% DONE & `@verifier` ACCEPTED** (awaiting user Commit + Push approval). All autonomous Phase 4 work packages are now complete; only `[User-Gated]` builds remain.
+- **Goal:** **Phase 4 `WP-4.3a` (Indicator Expansion v2: 10 → 17 Primary Indicators) 100% DONE & `@verifier` ACCEPTED** (awaiting user Commit + Push approval). Remaining `[User-Gated]` packages: `WP-4.1a`, `WP-4.1c`, `WP-4.4a`–`c`, `WP-4.5b`.
 - **Done:**
   - **M1.1 (`core/`):** MoonBit 1.0 RC1 codec, `OBL-01`–`OBL-06` scoring/trend engine, 4 presets, ESM/Wasm bridge + pre-indexed `compute_map_scores` fast path (`< 16 ms`), verifier **ACCEPT**.
   - **M1.2 (`packages/schema/`, `pipeline/`, `data/`, `.github/workflows/`):** Zod v4 (`^4.6.6`, 0 high CVEs, 16/16), 13 fixtures, offline ETL (14/14), `data/world_data.json` (218 entities, 1,825 claims), `data/countries.geojson` (171 features), `data/manifest.json`, verifier **ACCEPT**.
@@ -22,11 +22,7 @@
   - **Maintenance, Live-Audit UX Fixes & Data Expansion (`43c5927`, LIVE):** All 3 GitHub workflows upgraded to Node-24-native actions (0 warnings in CI & Deploy); 5 UX fixes from live browser audit; expanded to **36 policy goals (32 countries)** and **35 audited media outlets (28 countries)**.
   - **Phase 4 Roadmap (`bec28d7`):** Added Builds 1–5 (`WP-4.1a`–`WP-4.5b`) to `docs/mvp-roadmap.md`, tagging `[Autonomous]` vs. `[User-Gated]` work packages.
   - **Phase 4 Autonomous Batch 1 (`4c95575`, LIVE & CI GREEN):** `WP-4.1b` (Newsroom Embed `?embed=1`), `WP-4.2b` (40 Wikidata `government_form` i18n), `WP-4.2a` (2016–2025 Time-Machine in MoonBit + UI), `WP-4.3b` (Offline Community PR Validator).
-  - **Phase 4 Autonomous Batch 2 (all 5 `@verifier` ACCEPT, uncommitted):**
-    - `WP-4.5a`: Local CLI `@biruni/cli` (`verify`, `inspect`, `prove-threshold`, 10/10 tests, wired into `ci.yml`).
-    - `WP-4.6a`: MoonBit `compute_map_deltas` (47/47 `wasm`/`js`, warm **4.5 ms avg < 16 ms**, rebuilt `web/vendor/biruni-core/`) + diverging Delta Map Mode (`?delta=YYYY-YYYY`) & Biggest Movers tab in `RankingsModal.svelte` (7 langs).
-    - `WP-4.6b`: Expanded global coverage to **55 countries** across all 3 sidecars (**59 policy goals**, **62 media outlets**, **60 bridging claims**); `world_data.json` & `manifest.json` byte-identical.
-    - `WP-4.6c`: Colorblind-safe Cividis / Blue–Gold palette (`?palette=cb`), `prefers-reduced-motion`, and Service Worker v9 update banner (`sw-updates.ts` with first-visit reload guard).
-    - `WP-4.6d`: Citable `docs/METHODOLOGY.md` (formulas, anchors, `OBL-01`–`OBL-06`, licenses, BibTeX) linked from `README.md` & `HowItWorksModal.svelte` (7 langs).
-- **Next:** Commit & push Phase 4 Batch 2 on user approval, verify GitHub Actions CI (`moon prove` + Compact + TS/CLI/Web) & Pages deploy, then proceed with `[User-Gated]` builds (`WP-4.1a`, `WP-4.1c`, `WP-4.3a`, `WP-4.4a`–`c`, `WP-4.5b`).
+  - **Phase 4 Autonomous Batch 2 (`71f078b`, LIVE & CI GREEN):** `WP-4.5a` (`@biruni/cli`), `WP-4.6a` (Delta Map Mode & Biggest Movers), `WP-4.6b` (55-country sidecar coverage), `WP-4.6c` (Cividis/Blue–Gold palette, a11y, SW update banner), `WP-4.6d` (`docs/METHODOLOGY.md`).
+  - **Phase 4 `WP-4.3a` (`@verifier` ACCEPT, uncommitted):** Expanded from 10 to **17 primary indicators across 4 domains (5/4/4/4)** (`wdi_under5_mortality`, `wdi_basic_water`, `wdi_internet_users`, `wdi_unemployment_ilo`, `wdi_protected_areas`, `wdi_forest_area`, `vdem_political_corruption`); balanced MoonBit presets + fused zero-allocation `eval_indexed_entity_fast` & `compute_indexed_deltas_fused` (`3.37 ms avg / 8.26 ms max < 16 ms`); canonical `data/world_data.json` (**218 entities, 3,192 claims**, 20 sources); 7-lang i18n (incl. AR RTL); `sw.js` v10; `docs/data-sources.md` & `docs/METHODOLOGY.md` updated.
+- **Next:** Commit & push `WP-4.3a` on user approval, verify GitHub Actions CI (`moon prove` + Compact + TS/CLI/Web) & Pages deploy, then pick next `[User-Gated]` package (`WP-4.1a`, `WP-4.1c`, `WP-4.4a`–`c`, `WP-4.5b`).
 - **Never:** Never add scoring math in TS/Svelte; never weaken tests or proof predicates.

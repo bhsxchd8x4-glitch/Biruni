@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "snapshot_id": "2026-12-27T18:20:08.281Z",
+  "snapshot_id": "2027-01-01T18:49:50.182Z",
   "manifest_schema_version": "1.0.0",
-  "world_data_sha256": "59014c9accbbe2cd47598198cf65c293de94f032dc6bedfd773f07efd0bc9e59",
+  "world_data_sha256": "5f1fd4ca51e3e6e5908df60c45a16169c809e5f4a3d931b8257f77702b1a664f",
   "countries_geojson_sha256": "07a5cb0d4da3074898044fc908b33b4f97c7d74910c24199cb5e5b7b2fef2590",
   "attestations": []
 }

@@ -7,20 +7,27 @@ All v1 sources must satisfy four rules:
 3. **Institutional diversity** (World Bank, WHO, RSF, V-Dem, Global Carbon Project / OWID).
 4. **Verifiable provenance** (immutable download URL + raw payload SHA-256 computed via `node:crypto` and stored in `data/manifest.json`).
 
-## 2. Core Indicator Matrix (10 Indicators across 4 Domains)
+## 2. Core Indicator Matrix (17 Indicators across 4 Domains — v2)
 
 | Indicator ID | Domain | Label | Publisher | Upstream API / ID | Polarity | Transform | Unit Scope | Reliability |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `who_life_expectancy` | `QualityOfLife` | Life Expectancy at Birth (years) | WHO GHO | `WHOSIS_000001` (`Dim1 eq 'SEX_BTSX'`) | `HigherIsBetter` | `Linear` | `PerCapita` | `High` |
 | `wdi_pm25_air_pollution` | `QualityOfLife` | PM2.5 Air Pollution (µg/m³) | World Bank (WDI) | `EN.ATM.PM25.MC.M3` | `LowerIsBetter` | `Log10` | `Ratio` | `Medium` |
+| `wdi_under5_mortality` | `QualityOfLife` | Under-5 Mortality Rate (per 1,000 live births) | UN IGME via World Bank (WDI) | `SH.DYN.MORT` | `LowerIsBetter` | `Log10` | `Ratio` | `High` |
+| `wdi_basic_water` | `QualityOfLife` | Basic Drinking Water Access (% pop.) | WHO/UNICEF JMP via World Bank (WDI) | `SH.H2O.BASW.ZS` | `HigherIsBetter` | `Linear` | `Ratio` | `High` |
+| `wdi_internet_users` | `QualityOfLife` | Internet Users (% pop.) | ITU via World Bank (WDI) | `IT.NET.USER.ZS` | `HigherIsBetter` | `Linear` | `Ratio` | `High` |
 | `wdi_gdp_pcap_ppp` | `Economy` | GDP per Capita, PPP (Intl. $) | World Bank (WDI) | `NY.GDP.PCAP.PP.CD` | `HigherIsBetter` | `Log10` | `PerCapita` | `High` |
 | `wdi_gini_index` | `Economy` | Income Inequality (Gini Index) | World Bank (WDI) | `SI.POV.GINI` | `LowerIsBetter` | `Linear` | `Index` | `Medium` |
 | `wdi_cpi_inflation` | `Economy` | Consumer Price Inflation (% p.a.) | World Bank (WDI) | `FP.CPI.TOTL.ZG` | `TargetBand(1.0, 3.0)` | `Linear` | `Ratio` | `High` |
+| `wdi_unemployment_ilo` | `Economy` | Unemployment Rate (% labor force, ILO) | ILO via World Bank (WDI) | `SL.UEM.TOTL.ZS` | `LowerIsBetter` | `Linear` | `Ratio` | `High` |
 | `owid_co2_per_capita` | `Ecology` | CO₂ Emissions per Capita (t/yr) | Global Carbon Project via OWID | `owid_co2.csv` (`co2_per_capita`) | `LowerIsBetter` | `Log10` | `PerCapita` | `High` |
 | `wdi_renewable_energy_share` | `Ecology` | Renewable Energy Share (% final) | World Bank (WDI) | `EG.FEC.RNEW.ZS` | `HigherIsBetter` | `Linear` | `Ratio` | `High` |
+| `wdi_protected_areas` | `Ecology` | Terrestrial & Marine Protected Areas (% total) | UNEP-WCMC via World Bank (WDI) | `ER.PTD.TOTL.ZS` | `HigherIsBetter` | `Linear` | `Ratio` | `Medium` |
+| `wdi_forest_area` | `Ecology` | Forest Area (% of land area) | FAO via World Bank (WDI) | `AG.LND.FRST.ZS` | `HigherIsBetter` | `Linear` | `Ratio` | `High` |
 | `rsf_press_freedom` | `RuleOfLawAndMedia` | World Press Freedom Index (0–100) | Reporters Without Borders (RSF) | Data360 `RWB_PFI` → `RWB_PFI_OVRL` | `HigherIsBetter` | `Linear` | `Index` | `Medium` |
 | `vdem_accountability` | `RuleOfLawAndMedia` | Political Accountability Index | V-Dem Institute | Data360 `VDEM_CORE` → `VDEM_CORE_V2X_ACCOUNTABILITY` | `HigherIsBetter` | `Linear` | `Index` | `Medium` |
 | `vdem_access_to_justice` | `RuleOfLawAndMedia` | Access to Justice & Rule of Law | V-Dem Institute | Data360 `VDEM_CORE` → `VDEM_CORE_V2XCL_ACJST` | `HigherIsBetter` | `Linear` | `Index` | `Medium` |
+| `vdem_political_corruption` | `RuleOfLawAndMedia` | Political Corruption Index (V-Dem) | V-Dem Institute | Data360 `VDEM_CORE` → `VDEM_CORE_V2X_CORR` | `LowerIsBetter` | `Linear` | `Index` | `Medium` |
 
 *Optional v1.1 Media Depth:* RSF exposes five contextual sub-indices in Data360 (`RWB_PFI_PLC`, `RWB_PFI_ECC`, `RWB_PFI_LGC`, `RWB_PFI_SLC`, `RWB_PFI_SFTY`) that can be attached as supplementary detail fields in the country drawer.
 

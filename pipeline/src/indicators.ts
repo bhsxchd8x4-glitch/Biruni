@@ -48,7 +48,7 @@ function sourceMetadata(sourceId: string): {
 }
 
 /**
- * Authoritative v1 indicator matrix matching `docs/data-sources.md` §2.
+ * Authoritative v2 indicator matrix (17 indicators across 4 domains) matching `docs/data-sources.md` §2.
  * Sorted canonically by `id` (ASCII ascending).
  */
 const RAW_INDICATOR_DEFINITIONS: readonly IndicatorDefinition[] = [
@@ -73,6 +73,39 @@ const RAW_INDICATOR_DEFINITIONS: readonly IndicatorDefinition[] = [
     transform: "Log10",
     reliability: "Medium",
     ...sourceMetadata("wdi_pm25_air_pollution"),
+  },
+  {
+    id: "wdi_under5_mortality",
+    domain: "QualityOfLife",
+    label: "Under-5 Mortality Rate (per 1,000 live births)",
+    unit: "per 1,000 live births",
+    unit_scope: "Ratio",
+    polarity: { type: "LowerIsBetter" },
+    transform: "Log10",
+    reliability: "High",
+    ...sourceMetadata("wdi_under5_mortality"),
+  },
+  {
+    id: "wdi_basic_water",
+    domain: "QualityOfLife",
+    label: "Basic Drinking Water Access (% pop.)",
+    unit: "% population",
+    unit_scope: "Ratio",
+    polarity: { type: "HigherIsBetter" },
+    transform: "Linear",
+    reliability: "High",
+    ...sourceMetadata("wdi_basic_water"),
+  },
+  {
+    id: "wdi_internet_users",
+    domain: "QualityOfLife",
+    label: "Internet Users (% pop.)",
+    unit: "% population",
+    unit_scope: "Ratio",
+    polarity: { type: "HigherIsBetter" },
+    transform: "Linear",
+    reliability: "High",
+    ...sourceMetadata("wdi_internet_users"),
   },
   {
     id: "wdi_gdp_pcap_ppp",
@@ -108,6 +141,17 @@ const RAW_INDICATOR_DEFINITIONS: readonly IndicatorDefinition[] = [
     ...sourceMetadata("wdi_cpi_inflation"),
   },
   {
+    id: "wdi_unemployment_ilo",
+    domain: "Economy",
+    label: "Unemployment Rate (% labor force, ILO)",
+    unit: "% labor force",
+    unit_scope: "Ratio",
+    polarity: { type: "LowerIsBetter" },
+    transform: "Linear",
+    reliability: "High",
+    ...sourceMetadata("wdi_unemployment_ilo"),
+  },
+  {
     id: "owid_co2_per_capita",
     domain: "Ecology",
     label: "CO₂ Emissions per Capita (t/yr)",
@@ -128,6 +172,28 @@ const RAW_INDICATOR_DEFINITIONS: readonly IndicatorDefinition[] = [
     transform: "Linear",
     reliability: "High",
     ...sourceMetadata("wdi_renewable_energy_share"),
+  },
+  {
+    id: "wdi_protected_areas",
+    domain: "Ecology",
+    label: "Terrestrial & Marine Protected Areas (% total)",
+    unit: "% total area",
+    unit_scope: "Ratio",
+    polarity: { type: "HigherIsBetter" },
+    transform: "Linear",
+    reliability: "Medium",
+    ...sourceMetadata("wdi_protected_areas"),
+  },
+  {
+    id: "wdi_forest_area",
+    domain: "Ecology",
+    label: "Forest Area (% of land area)",
+    unit: "% land area",
+    unit_scope: "Ratio",
+    polarity: { type: "HigherIsBetter" },
+    transform: "Linear",
+    reliability: "High",
+    ...sourceMetadata("wdi_forest_area"),
   },
   {
     id: "rsf_press_freedom",
@@ -161,6 +227,17 @@ const RAW_INDICATOR_DEFINITIONS: readonly IndicatorDefinition[] = [
     transform: "Linear",
     reliability: "Medium",
     ...sourceMetadata("vdem_access_to_justice"),
+  },
+  {
+    id: "vdem_political_corruption",
+    domain: "RuleOfLawAndMedia",
+    label: "Political Corruption Index (V-Dem)",
+    unit: "Index (0-1)",
+    unit_scope: "Index",
+    polarity: { type: "LowerIsBetter" },
+    transform: "Linear",
+    reliability: "Medium",
+    ...sourceMetadata("vdem_political_corruption"),
   },
 ];
 

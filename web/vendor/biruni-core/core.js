@@ -984,14 +984,15 @@ function _M0TPB5ArrayGRP26biruni4core18CachedClaimMetricsE(param0, param1) {
   this.buf = param0;
   this.len = param1;
 }
-function _M0TP26biruni4core18CachedClaimMetrics(param0, param1, param2, param3, param4, param5, param6) {
+function _M0TP26biruni4core18CachedClaimMetrics(param0, param1, param2, param3, param4, param5, param6, param7) {
   this.indicator_idx = param0;
   this.domain = param1;
   this.anchored_score = param2;
-  this.zscore_value = param3;
-  this.freshness = param4;
-  this.norm_delta = param5;
-  this.highest_tier = param6;
+  this.ln_anchored_score = param3;
+  this.zscore_value = param4;
+  this.freshness = param5;
+  this.norm_delta = param6;
+  this.highest_tier = param7;
 }
 function _M0TP26biruni4core19CachedEntityMetrics(param0, param1) {
   this.id = param0;
@@ -1001,6 +1002,21 @@ function _M0TP26biruni4core19CachedSnapshotIndex(param0, param1) {
   this.indicator_ids = param0;
   this.entities = param1;
 }
+function _M0DTP26biruni4core14FastEntityEval12FastComputed(param0, param1, param2, param3, param4, param5, param6, param7) {
+  this._0 = param0;
+  this._1 = param1;
+  this._2 = param2;
+  this._3 = param3;
+  this._4 = param4;
+  this._5 = param5;
+  this._6 = param6;
+  this._7 = param7;
+}
+_M0DTP26biruni4core14FastEntityEval12FastComputed.prototype.$tag = 0;
+function _M0DTP26biruni4core14FastEntityEval16FastInsufficient(param0) {
+  this._0 = param0;
+}
+_M0DTP26biruni4core14FastEntityEval16FastInsufficient.prototype.$tag = 1;
 function _M0TPB5ArrayGdE(param0, param1) {
   this.buf = param0;
   this.len = param1;
@@ -1150,42 +1166,42 @@ var _M0FP26biruni4core18validate__snapshotN6constrS3873 = "$.indicators";
 var _M0FP26biruni4core18validate__snapshotN6constrS3874 = "$.entities";
 var _M0FP26biruni4core16loaded__snapshot = _M0MPC13ref3Ref3RefGORP26biruni4core19CachedSnapshotIndexE(undefined);
 var _M0FPC28internal7strconv17parse__scientificN8exp__numS2903 = 0n;
-var _M0FP26biruni4core17parse__json__rootN6constrS4358 = "$";
-var _M0FP26biruni4core24entity__kind__from__jsonN6constrS4547 = new _M0DTPB6ResultGRP26biruni4core10EntityKindRP26biruni4core9CoreErrorE2Ok(0);
-var _M0FP26biruni4core24entity__kind__from__jsonN6constrS4548 = new _M0DTPB6ResultGRP26biruni4core10EntityKindRP26biruni4core9CoreErrorE2Ok(1);
-var _M0FP26biruni4core24entity__kind__from__jsonN6constrS4549 = new _M0DTPB6ResultGRP26biruni4core10EntityKindRP26biruni4core9CoreErrorE2Ok(2);
-var _M0FP26biruni4core24entity__kind__from__jsonN6constrS4550 = new _M0DTPB6ResultGRP26biruni4core10EntityKindRP26biruni4core9CoreErrorE2Ok(3);
-var _M0FP26biruni4core23trust__tier__from__jsonN6constrS4490 = new _M0DTPB6ResultGRP26biruni4core9TrustTierRP26biruni4core9CoreErrorE2Ok(0);
-var _M0FP26biruni4core23trust__tier__from__jsonN6constrS4491 = new _M0DTPB6ResultGRP26biruni4core9TrustTierRP26biruni4core9CoreErrorE2Ok(1);
-var _M0FP26biruni4core23trust__tier__from__jsonN6constrS4492 = new _M0DTPB6ResultGRP26biruni4core9TrustTierRP26biruni4core9CoreErrorE2Ok(2);
-var _M0FP26biruni4core23trust__tier__from__jsonN6constrS4493 = new _M0DTPB6ResultGRP26biruni4core9TrustTierRP26biruni4core9CoreErrorE2Ok(3);
-var _M0FP26biruni4core31method__reliability__from__jsonN6constrS4536 = new _M0DTPB6ResultGRP26biruni4core17MethodReliabilityRP26biruni4core9CoreErrorE2Ok(0);
-var _M0FP26biruni4core31method__reliability__from__jsonN6constrS4537 = new _M0DTPB6ResultGRP26biruni4core17MethodReliabilityRP26biruni4core9CoreErrorE2Ok(1);
-var _M0FP26biruni4core31method__reliability__from__jsonN6constrS4538 = new _M0DTPB6ResultGRP26biruni4core17MethodReliabilityRP26biruni4core9CoreErrorE2Ok(2);
-var _M0FP26biruni4core18domain__from__jsonN6constrS4502 = new _M0DTPB6ResultGRP26biruni4core6DomainRP26biruni4core9CoreErrorE2Ok(0);
-var _M0FP26biruni4core18domain__from__jsonN6constrS4503 = new _M0DTPB6ResultGRP26biruni4core6DomainRP26biruni4core9CoreErrorE2Ok(1);
-var _M0FP26biruni4core18domain__from__jsonN6constrS4504 = new _M0DTPB6ResultGRP26biruni4core6DomainRP26biruni4core9CoreErrorE2Ok(2);
-var _M0FP26biruni4core18domain__from__jsonN6constrS4505 = new _M0DTPB6ResultGRP26biruni4core6DomainRP26biruni4core9CoreErrorE2Ok(3);
-var _M0FP26biruni4core23unit__scope__from__jsonN6constrS4524 = new _M0DTPB6ResultGRP26biruni4core9UnitScopeRP26biruni4core9CoreErrorE2Ok(0);
-var _M0FP26biruni4core23unit__scope__from__jsonN6constrS4525 = new _M0DTPB6ResultGRP26biruni4core9UnitScopeRP26biruni4core9CoreErrorE2Ok(1);
-var _M0FP26biruni4core23unit__scope__from__jsonN6constrS4526 = new _M0DTPB6ResultGRP26biruni4core9UnitScopeRP26biruni4core9CoreErrorE2Ok(2);
-var _M0FP26biruni4core23unit__scope__from__jsonN6constrS4527 = new _M0DTPB6ResultGRP26biruni4core9UnitScopeRP26biruni4core9CoreErrorE2Ok(3);
-var _M0FP26biruni4core28scale__transform__from__jsonN6constrS4514 = new _M0DTPB6ResultGRP26biruni4core14ScaleTransformRP26biruni4core9CoreErrorE2Ok(0);
-var _M0FP26biruni4core28scale__transform__from__jsonN6constrS4515 = new _M0DTPB6ResultGRP26biruni4core14ScaleTransformRP26biruni4core9CoreErrorE2Ok(1);
-var _M0FP26biruni4core14load__snapshotN6constrS5733 = "$.schema_version";
-var _M0FP26biruni4core14load__snapshotN6constrS5734 = "$.snapshot_id";
-var _M0FP26biruni4core31normalization__mode__from__jsonN6constrS4560 = new _M0DTPB6ResultGRP26biruni4core17NormalizationModeRP26biruni4core9CoreErrorE2Ok(0);
-var _M0FP26biruni4core31normalization__mode__from__jsonN6constrS4561 = new _M0DTPB6ResultGRP26biruni4core17NormalizationModeRP26biruni4core9CoreErrorE2Ok(1);
-var _M0FP26biruni4core29aggregation__mode__from__jsonN6constrS4571 = new _M0DTPB6ResultGRP26biruni4core15AggregationModeRP26biruni4core9CoreErrorE2Ok(0);
-var _M0FP26biruni4core29aggregation__mode__from__jsonN6constrS4572 = new _M0DTPB6ResultGRP26biruni4core15AggregationModeRP26biruni4core9CoreErrorE2Ok(1);
+var _M0FP26biruni4core17parse__json__rootN6constrS4365 = "$";
+var _M0FP26biruni4core24entity__kind__from__jsonN6constrS4554 = new _M0DTPB6ResultGRP26biruni4core10EntityKindRP26biruni4core9CoreErrorE2Ok(0);
+var _M0FP26biruni4core24entity__kind__from__jsonN6constrS4555 = new _M0DTPB6ResultGRP26biruni4core10EntityKindRP26biruni4core9CoreErrorE2Ok(1);
+var _M0FP26biruni4core24entity__kind__from__jsonN6constrS4556 = new _M0DTPB6ResultGRP26biruni4core10EntityKindRP26biruni4core9CoreErrorE2Ok(2);
+var _M0FP26biruni4core24entity__kind__from__jsonN6constrS4557 = new _M0DTPB6ResultGRP26biruni4core10EntityKindRP26biruni4core9CoreErrorE2Ok(3);
+var _M0FP26biruni4core23trust__tier__from__jsonN6constrS4497 = new _M0DTPB6ResultGRP26biruni4core9TrustTierRP26biruni4core9CoreErrorE2Ok(0);
+var _M0FP26biruni4core23trust__tier__from__jsonN6constrS4498 = new _M0DTPB6ResultGRP26biruni4core9TrustTierRP26biruni4core9CoreErrorE2Ok(1);
+var _M0FP26biruni4core23trust__tier__from__jsonN6constrS4499 = new _M0DTPB6ResultGRP26biruni4core9TrustTierRP26biruni4core9CoreErrorE2Ok(2);
+var _M0FP26biruni4core23trust__tier__from__jsonN6constrS4500 = new _M0DTPB6ResultGRP26biruni4core9TrustTierRP26biruni4core9CoreErrorE2Ok(3);
+var _M0FP26biruni4core31method__reliability__from__jsonN6constrS4543 = new _M0DTPB6ResultGRP26biruni4core17MethodReliabilityRP26biruni4core9CoreErrorE2Ok(0);
+var _M0FP26biruni4core31method__reliability__from__jsonN6constrS4544 = new _M0DTPB6ResultGRP26biruni4core17MethodReliabilityRP26biruni4core9CoreErrorE2Ok(1);
+var _M0FP26biruni4core31method__reliability__from__jsonN6constrS4545 = new _M0DTPB6ResultGRP26biruni4core17MethodReliabilityRP26biruni4core9CoreErrorE2Ok(2);
+var _M0FP26biruni4core18domain__from__jsonN6constrS4509 = new _M0DTPB6ResultGRP26biruni4core6DomainRP26biruni4core9CoreErrorE2Ok(0);
+var _M0FP26biruni4core18domain__from__jsonN6constrS4510 = new _M0DTPB6ResultGRP26biruni4core6DomainRP26biruni4core9CoreErrorE2Ok(1);
+var _M0FP26biruni4core18domain__from__jsonN6constrS4511 = new _M0DTPB6ResultGRP26biruni4core6DomainRP26biruni4core9CoreErrorE2Ok(2);
+var _M0FP26biruni4core18domain__from__jsonN6constrS4512 = new _M0DTPB6ResultGRP26biruni4core6DomainRP26biruni4core9CoreErrorE2Ok(3);
+var _M0FP26biruni4core23unit__scope__from__jsonN6constrS4531 = new _M0DTPB6ResultGRP26biruni4core9UnitScopeRP26biruni4core9CoreErrorE2Ok(0);
+var _M0FP26biruni4core23unit__scope__from__jsonN6constrS4532 = new _M0DTPB6ResultGRP26biruni4core9UnitScopeRP26biruni4core9CoreErrorE2Ok(1);
+var _M0FP26biruni4core23unit__scope__from__jsonN6constrS4533 = new _M0DTPB6ResultGRP26biruni4core9UnitScopeRP26biruni4core9CoreErrorE2Ok(2);
+var _M0FP26biruni4core23unit__scope__from__jsonN6constrS4534 = new _M0DTPB6ResultGRP26biruni4core9UnitScopeRP26biruni4core9CoreErrorE2Ok(3);
+var _M0FP26biruni4core28scale__transform__from__jsonN6constrS4521 = new _M0DTPB6ResultGRP26biruni4core14ScaleTransformRP26biruni4core9CoreErrorE2Ok(0);
+var _M0FP26biruni4core28scale__transform__from__jsonN6constrS4522 = new _M0DTPB6ResultGRP26biruni4core14ScaleTransformRP26biruni4core9CoreErrorE2Ok(1);
+var _M0FP26biruni4core14load__snapshotN6constrS5793 = "$.schema_version";
+var _M0FP26biruni4core14load__snapshotN6constrS5794 = "$.snapshot_id";
+var _M0FP26biruni4core31normalization__mode__from__jsonN6constrS4567 = new _M0DTPB6ResultGRP26biruni4core17NormalizationModeRP26biruni4core9CoreErrorE2Ok(0);
+var _M0FP26biruni4core31normalization__mode__from__jsonN6constrS4568 = new _M0DTPB6ResultGRP26biruni4core17NormalizationModeRP26biruni4core9CoreErrorE2Ok(1);
+var _M0FP26biruni4core29aggregation__mode__from__jsonN6constrS4578 = new _M0DTPB6ResultGRP26biruni4core15AggregationModeRP26biruni4core9CoreErrorE2Ok(0);
+var _M0FP26biruni4core29aggregation__mode__from__jsonN6constrS4579 = new _M0DTPB6ResultGRP26biruni4core15AggregationModeRP26biruni4core9CoreErrorE2Ok(1);
 var _M0FP26biruni4core25validate__weight__profileN6constrS4022 = "$.min_coverage_ratio";
 var _M0FP26biruni4core25validate__weight__profileN6constrS4023 = "$.min_coverage_ratio";
 var _M0FP26biruni4core25validate__weight__profileN6constrS4024 = "$.aggregation";
 var _M0FP26biruni4core25validate__weight__profileN6constrS4025 = "$.min_trust_tier";
-var _M0FP26biruni4core23compute__entity__detailN6constrS5809 = "$.entity_id";
-var _M0FP26biruni4core22validate__as__of__yearN6constrS5837 = "$.as_of_year";
-var _M0FP26biruni4core34compute__entity__detail__for__yearN6constrS5882 = "$.entity_id";
-var _M0FP26biruni4core20compute__map__deltasN6constrS5947 = "$.from_year";
+var _M0FP26biruni4core23compute__entity__detailN6constrS5869 = "$.entity_id";
+var _M0FP26biruni4core22validate__as__of__yearN6constrS5897 = "$.as_of_year";
+var _M0FP26biruni4core34compute__entity__detail__for__yearN6constrS5942 = "$.entity_id";
+var _M0FP26biruni4core20compute__map__deltasN6constrS6047 = "$.from_year";
 function _M0MPC16string10StringView12unsafe__view(self, start, end) {
   return new _M0TPC16string10StringView(self.str, self.start + start | 0, self.start + end | 0);
 }
@@ -10545,46 +10561,46 @@ function _M0FPC14math5log10(_tmp) {
 function _M0FPC14math3exp(_tmp) {
   return Math.exp(_tmp);
 }
-function _M0IP26biruni4core14ScaleTransformPB2Eq5equal(_x_1627, _x_1628) {
-  if (_x_1627 === 0) {
-    if (_x_1628 === 0) {
+function _M0IP26biruni4core14ScaleTransformPB2Eq5equal(_x_1710, _x_1711) {
+  if (_x_1710 === 0) {
+    if (_x_1711 === 0) {
       return true;
     } else {
       return false;
     }
   } else {
-    if (_x_1628 === 1) {
+    if (_x_1711 === 1) {
       return true;
     } else {
       return false;
     }
   }
 }
-function _M0IP26biruni4core9TrustTierPB2Eq5equal(_x_1525, _x_1526) {
-  switch (_x_1525) {
+function _M0IP26biruni4core9TrustTierPB2Eq5equal(_x_1608, _x_1609) {
+  switch (_x_1608) {
     case 0: {
-      if (_x_1526 === 0) {
+      if (_x_1609 === 0) {
         return true;
       } else {
         return false;
       }
     }
     case 1: {
-      if (_x_1526 === 1) {
+      if (_x_1609 === 1) {
         return true;
       } else {
         return false;
       }
     }
     case 2: {
-      if (_x_1526 === 2) {
+      if (_x_1609 === 2) {
         return true;
       } else {
         return false;
       }
     }
     default: {
-      if (_x_1526 === 3) {
+      if (_x_1609 === 3) {
         return true;
       } else {
         return false;
@@ -12132,23 +12148,30 @@ function _M0FP26biruni4core21score__entity__as__of(snapshot, entity, profile, as
   const projected_entity = _M0FP26biruni4core23project__entity__as__of(entity, as_of_year);
   return _M0FP26biruni4core39score__entity__with__sorted__indicators(as_of_year, sorted_indicators, projected_entity, profile, true);
 }
-function _M0FP26biruni4core16make__v1__preset(profile_id, owid_co2_per_capita, rsf_press_freedom, vdem_access_to_justice, vdem_accountability, wdi_cpi_inflation, wdi_gdp_pcap_ppp, wdi_gini_index, wdi_pm25_air_pollution, wdi_renewable_energy_share, who_life_expectancy) {
+function _M0FP26biruni4core16make__v2__preset(profile_id, owid_co2_per_capita, rsf_press_freedom, vdem_access_to_justice, vdem_accountability, vdem_political_corruption, wdi_basic_water, wdi_cpi_inflation, wdi_forest_area, wdi_gdp_pcap_ppp, wdi_gini_index, wdi_internet_users, wdi_pm25_air_pollution, wdi_protected_areas, wdi_renewable_energy_share, wdi_under5_mortality, wdi_unemployment_ilo, who_life_expectancy) {
   const _bind$2 = [];
   const weights = _M0MPB3Map3MapGsdE(new _M0TPB9ArrayViewGUsdEE(_bind$2, 0, 0), undefined);
   _M0MPB3Map3setGsdE(weights, "owid_co2_per_capita", owid_co2_per_capita);
   _M0MPB3Map3setGsdE(weights, "rsf_press_freedom", rsf_press_freedom);
   _M0MPB3Map3setGsdE(weights, "vdem_access_to_justice", vdem_access_to_justice);
   _M0MPB3Map3setGsdE(weights, "vdem_accountability", vdem_accountability);
+  _M0MPB3Map3setGsdE(weights, "vdem_political_corruption", vdem_political_corruption);
+  _M0MPB3Map3setGsdE(weights, "wdi_basic_water", wdi_basic_water);
   _M0MPB3Map3setGsdE(weights, "wdi_cpi_inflation", wdi_cpi_inflation);
+  _M0MPB3Map3setGsdE(weights, "wdi_forest_area", wdi_forest_area);
   _M0MPB3Map3setGsdE(weights, "wdi_gdp_pcap_ppp", wdi_gdp_pcap_ppp);
   _M0MPB3Map3setGsdE(weights, "wdi_gini_index", wdi_gini_index);
+  _M0MPB3Map3setGsdE(weights, "wdi_internet_users", wdi_internet_users);
   _M0MPB3Map3setGsdE(weights, "wdi_pm25_air_pollution", wdi_pm25_air_pollution);
+  _M0MPB3Map3setGsdE(weights, "wdi_protected_areas", wdi_protected_areas);
   _M0MPB3Map3setGsdE(weights, "wdi_renewable_energy_share", wdi_renewable_energy_share);
+  _M0MPB3Map3setGsdE(weights, "wdi_under5_mortality", wdi_under5_mortality);
+  _M0MPB3Map3setGsdE(weights, "wdi_unemployment_ilo", wdi_unemployment_ilo);
   _M0MPB3Map3setGsdE(weights, "who_life_expectancy", who_life_expectancy);
   return new _M0TP26biruni4core13WeightProfile(profile_id, 0, 0, 0.6, 1, weights);
 }
 function _M0FP26biruni4core16default__presets() {
-  return new _M0TPB5ArrayGRP26biruni4core13WeightProfileE([_M0FP26biruni4core16make__v1__preset("balanced", 1.5, 1, 1, 1, 1, 1, 1, 1.5, 1.5, 1.5), _M0FP26biruni4core16make__v1__preset("economy", 0.5, 0.5, 1, 1, 2, 3, 2, 0.5, 0.5, 1), _M0FP26biruni4core16make__v1__preset("ecology", 3, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 2, 3, 1), _M0FP26biruni4core16make__v1__preset("freedom_and_media", 0.5, 3, 2.5, 2.5, 0.5, 0.5, 1, 0.5, 0.5, 1)], 4);
+  return new _M0TPB5ArrayGRP26biruni4core13WeightProfileE([_M0FP26biruni4core16make__v2__preset("balanced", 2.5, 2.5, 2.5, 2.5, 2.5, 2, 2.5, 2.5, 2.5, 2.5, 2, 2, 2.5, 2.5, 2, 2.5, 2), _M0FP26biruni4core16make__v2__preset("economy", 0.5, 0.5, 1, 1, 1.5, 0.5, 2, 0.5, 3, 2, 1.5, 0.5, 0.5, 0.5, 0.5, 2.5, 1), _M0FP26biruni4core16make__v2__preset("ecology", 3, 0.5, 0.5, 0.5, 0.5, 1.5, 0.5, 2, 0.5, 0.5, 0.5, 2, 2.5, 3, 0.5, 0.5, 1), _M0FP26biruni4core16make__v2__preset("freedom_and_media", 0.5, 3, 2.5, 2.5, 2.5, 0.5, 0.5, 0.5, 0.5, 1, 1.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1)], 4);
 }
 function _M0FP26biruni4core17parse__json__root(raw) {
   let _try_err;
@@ -12165,7 +12188,7 @@ function _M0FP26biruni4core17parse__json__root(raw) {
     }
     return new _M0DTPB6ResultGRPC14json4JsonRP26biruni4core9CoreErrorE2Ok(parsed);
   }
-  return new _M0DTPB6ResultGRPC14json4JsonRP26biruni4core9CoreErrorE3Err(_M0FP26biruni4core17make__core__error("JSON_PARSE_ERROR", _M0IP016_24default__implPB4Show10to__stringGRPC14json10ParseErrorE(_try_err), _M0FP26biruni4core17parse__json__rootN6constrS4358));
+  return new _M0DTPB6ResultGRPC14json4JsonRP26biruni4core9CoreErrorE3Err(_M0FP26biruni4core17make__core__error("JSON_PARSE_ERROR", _M0IP016_24default__implPB4Show10to__stringGRPC14json10ParseErrorE(_try_err), _M0FP26biruni4core17parse__json__rootN6constrS4365));
 }
 function _M0FP26biruni4core13decode__error(message, path) {
   return _M0FP26biruni4core17make__core__error("JSON_DECODE_ERROR", message, path);
@@ -12477,16 +12500,16 @@ function _M0FP26biruni4core23trust__tier__from__json(json, path) {
   }
   switch (s) {
     case "Raw": {
-      return _M0FP26biruni4core23trust__tier__from__jsonN6constrS4490;
+      return _M0FP26biruni4core23trust__tier__from__jsonN6constrS4497;
     }
     case "AnchoredSnapshot": {
-      return _M0FP26biruni4core23trust__tier__from__jsonN6constrS4491;
+      return _M0FP26biruni4core23trust__tier__from__jsonN6constrS4498;
     }
     case "SignedMultiSource": {
-      return _M0FP26biruni4core23trust__tier__from__jsonN6constrS4492;
+      return _M0FP26biruni4core23trust__tier__from__jsonN6constrS4499;
     }
     case "ZkAttested": {
-      return _M0FP26biruni4core23trust__tier__from__jsonN6constrS4493;
+      return _M0FP26biruni4core23trust__tier__from__jsonN6constrS4500;
     }
     default: {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -12510,16 +12533,16 @@ function _M0FP26biruni4core18domain__from__json(json, path) {
   }
   switch (s) {
     case "QualityOfLife": {
-      return _M0FP26biruni4core18domain__from__jsonN6constrS4502;
+      return _M0FP26biruni4core18domain__from__jsonN6constrS4509;
     }
     case "Economy": {
-      return _M0FP26biruni4core18domain__from__jsonN6constrS4503;
+      return _M0FP26biruni4core18domain__from__jsonN6constrS4510;
     }
     case "Ecology": {
-      return _M0FP26biruni4core18domain__from__jsonN6constrS4504;
+      return _M0FP26biruni4core18domain__from__jsonN6constrS4511;
     }
     case "RuleOfLawAndMedia": {
-      return _M0FP26biruni4core18domain__from__jsonN6constrS4505;
+      return _M0FP26biruni4core18domain__from__jsonN6constrS4512;
     }
     default: {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -12543,10 +12566,10 @@ function _M0FP26biruni4core28scale__transform__from__json(json, path) {
   }
   switch (s) {
     case "Linear": {
-      return _M0FP26biruni4core28scale__transform__from__jsonN6constrS4514;
+      return _M0FP26biruni4core28scale__transform__from__jsonN6constrS4521;
     }
     case "Log10": {
-      return _M0FP26biruni4core28scale__transform__from__jsonN6constrS4515;
+      return _M0FP26biruni4core28scale__transform__from__jsonN6constrS4522;
     }
     default: {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -12570,16 +12593,16 @@ function _M0FP26biruni4core23unit__scope__from__json(json, path) {
   }
   switch (s) {
     case "PerCapita": {
-      return _M0FP26biruni4core23unit__scope__from__jsonN6constrS4524;
+      return _M0FP26biruni4core23unit__scope__from__jsonN6constrS4531;
     }
     case "Aggregate": {
-      return _M0FP26biruni4core23unit__scope__from__jsonN6constrS4525;
+      return _M0FP26biruni4core23unit__scope__from__jsonN6constrS4532;
     }
     case "Ratio": {
-      return _M0FP26biruni4core23unit__scope__from__jsonN6constrS4526;
+      return _M0FP26biruni4core23unit__scope__from__jsonN6constrS4533;
     }
     case "Index": {
-      return _M0FP26biruni4core23unit__scope__from__jsonN6constrS4527;
+      return _M0FP26biruni4core23unit__scope__from__jsonN6constrS4534;
     }
     default: {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -12603,13 +12626,13 @@ function _M0FP26biruni4core31method__reliability__from__json(json, path) {
   }
   switch (s) {
     case "High": {
-      return _M0FP26biruni4core31method__reliability__from__jsonN6constrS4536;
+      return _M0FP26biruni4core31method__reliability__from__jsonN6constrS4543;
     }
     case "Medium": {
-      return _M0FP26biruni4core31method__reliability__from__jsonN6constrS4537;
+      return _M0FP26biruni4core31method__reliability__from__jsonN6constrS4544;
     }
     case "Experimental": {
-      return _M0FP26biruni4core31method__reliability__from__jsonN6constrS4538;
+      return _M0FP26biruni4core31method__reliability__from__jsonN6constrS4545;
     }
     default: {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -12633,16 +12656,16 @@ function _M0FP26biruni4core24entity__kind__from__json(json, path) {
   }
   switch (s) {
     case "Country": {
-      return _M0FP26biruni4core24entity__kind__from__jsonN6constrS4547;
+      return _M0FP26biruni4core24entity__kind__from__jsonN6constrS4554;
     }
     case "Organization": {
-      return _M0FP26biruni4core24entity__kind__from__jsonN6constrS4548;
+      return _M0FP26biruni4core24entity__kind__from__jsonN6constrS4555;
     }
     case "MediaOutlet": {
-      return _M0FP26biruni4core24entity__kind__from__jsonN6constrS4549;
+      return _M0FP26biruni4core24entity__kind__from__jsonN6constrS4556;
     }
     case "Event": {
-      return _M0FP26biruni4core24entity__kind__from__jsonN6constrS4550;
+      return _M0FP26biruni4core24entity__kind__from__jsonN6constrS4557;
     }
     default: {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -12675,10 +12698,10 @@ function _M0FP26biruni4core31normalization__mode__from__json(json, path) {
   }
   switch (s) {
     case "AnchoredPercent": {
-      return _M0FP26biruni4core31normalization__mode__from__jsonN6constrS4560;
+      return _M0FP26biruni4core31normalization__mode__from__jsonN6constrS4567;
     }
     case "ZScore": {
-      return _M0FP26biruni4core31normalization__mode__from__jsonN6constrS4561;
+      return _M0FP26biruni4core31normalization__mode__from__jsonN6constrS4568;
     }
     default: {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -12711,10 +12734,10 @@ function _M0FP26biruni4core29aggregation__mode__from__json(json, path) {
   }
   switch (s) {
     case "Arithmetic": {
-      return _M0FP26biruni4core29aggregation__mode__from__jsonN6constrS4571;
+      return _M0FP26biruni4core29aggregation__mode__from__jsonN6constrS4578;
     }
     case "Geometric": {
-      return _M0FP26biruni4core29aggregation__mode__from__jsonN6constrS4572;
+      return _M0FP26biruni4core29aggregation__mode__from__jsonN6constrS4579;
     }
     default: {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -15133,12 +15156,14 @@ function _M0FP26biruni4core22build__snapshot__index(snapshot) {
                 }
                 const spec = sorted_indicators.buf[_idx];
                 const anchored_score = _M0FP26biruni4core20normalize__indicator(spec, claim.value, 0);
+                const floored = anchored_score < 1 ? 1 : anchored_score;
+                const ln_anchored_score = _M0FPC14math2ln(floored);
                 const zscore_value = _M0FP26biruni4core20normalize__indicator(spec, claim.value, 1);
                 const freshness = _M0FP26biruni4core26compute__freshness__factor(snapshot.reference_year, claim.observed_year);
                 const _bind$12 = _M0FP26biruni4core21compute__claim__trend(spec, claim);
                 const _norm_delta = _bind$12._3;
                 _M0MPB3Map3setGsbE(seen_indicators, claim.indicator_id, true);
-                _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(cached_claims, new _M0TP26biruni4core18CachedClaimMetrics(_idx, spec.domain, anchored_score, zscore_value, freshness, _norm_delta, _tier));
+                _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(cached_claims, new _M0TP26biruni4core18CachedClaimMetrics(_idx, spec.domain, anchored_score, ln_anchored_score, zscore_value, freshness, _norm_delta, _tier));
               }
             }
             break _L;
@@ -15157,6 +15182,126 @@ function _M0FP26biruni4core22build__snapshot__index(snapshot) {
     }
   }
   return new _M0TP26biruni4core19CachedSnapshotIndex(indicator_ids, entities);
+}
+function _M0FP26biruni4core25finalize__fast__aggregate(weighted_sum, total_weight, mode, normalization) {
+  if (total_weight <= 0 || !(total_weight >= _M0FPB18double__min__value && total_weight <= _M0FPB18double__max__value)) {
+    return 0;
+  }
+  if (mode === 0) {
+    const result = weighted_sum / total_weight;
+    if (!(result >= _M0FPB18double__min__value && result <= _M0FPB18double__max__value)) {
+      return 0;
+    } else {
+      if (normalization === 0) {
+        return _M0FP26biruni4core13clamp__double(result, 0, 100);
+      } else {
+        return result === 0 ? 0 : result;
+      }
+    }
+  } else {
+    const result = _M0FPC14math3exp(weighted_sum / total_weight);
+    return !(result >= _M0FPB18double__min__value && result <= _M0FPB18double__max__value) ? 0 : _M0FP26biruni4core13clamp__double(result, 0, 100);
+  }
+}
+function _M0FP26biruni4core27eval__indexed__entity__fast(entity, active_weights, total_active_weight, min_tier_rank, min_required_coverage, is_geometric, is_zscore, aggregation, normalization) {
+  let covered_weight = 0;
+  let active_eligible_count = 0;
+  let freshness_weighted_sum = 0;
+  let trend_weighted_sum = 0;
+  let trend_weight_sum = 0;
+  let overall_w = 0;
+  let overall_sum = 0;
+  let qol_w = 0;
+  let qol_sum = 0;
+  let econ_w = 0;
+  let econ_sum = 0;
+  let eco_w = 0;
+  let eco_sum = 0;
+  let law_w = 0;
+  let law_sum = 0;
+  const _bind$2 = entity.claims;
+  const _bind$3 = _bind$2.len;
+  const _bind$4 = _bind$2.buf;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind$3) {
+      const claim = _bind$4[_];
+      _L: {
+        if (_M0FP26biruni4core17trust__tier__rank(claim.highest_tier) < min_tier_rank) {
+          break _L;
+        }
+        const _bind$5 = claim.indicator_idx;
+        if (_bind$5 < 0 || _bind$5 >= active_weights.len) {
+          $panic();
+        }
+        const w = active_weights.buf[_bind$5];
+        if (w <= 0) {
+          break _L;
+        }
+        covered_weight = covered_weight + w;
+        active_eligible_count = active_eligible_count + 1 | 0;
+        const term = is_geometric ? claim.ln_anchored_score : is_zscore ? claim.zscore_value : claim.anchored_score;
+        if (term >= _M0FPB18double__min__value && term <= _M0FPB18double__max__value) {
+          const wt = w * term;
+          overall_w = overall_w + w;
+          overall_sum = overall_sum + wt;
+          const _bind$6 = claim.domain;
+          switch (_bind$6) {
+            case 0: {
+              qol_w = qol_w + w;
+              qol_sum = qol_sum + wt;
+              break;
+            }
+            case 1: {
+              econ_w = econ_w + w;
+              econ_sum = econ_sum + wt;
+              break;
+            }
+            case 2: {
+              eco_w = eco_w + w;
+              eco_sum = eco_sum + wt;
+              break;
+            }
+            default: {
+              law_w = law_w + w;
+              law_sum = law_sum + wt;
+            }
+          }
+        }
+        freshness_weighted_sum = freshness_weighted_sum + w * claim.freshness;
+        const _bind$6 = claim.norm_delta;
+        if (_bind$6.$tag === 1) {
+          const _Some = _bind$6;
+          const _nd = _Some._0;
+          trend_weighted_sum = trend_weighted_sum + w * _nd;
+          trend_weight_sum = trend_weight_sum + w;
+        }
+        break _L;
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  if (active_eligible_count === 0 || covered_weight <= 0) {
+    return new _M0DTP26biruni4core14FastEntityEval16FastInsufficient(_M0DTP26biruni4core18InsufficientReason13NoValidClaims__);
+  }
+  const raw_cov = covered_weight / total_active_weight;
+  const coverage_ratio = raw_cov < 0 ? 0 : raw_cov > 1 ? 1 : raw_cov;
+  if (coverage_ratio < min_required_coverage) {
+    return new _M0DTP26biruni4core14FastEntityEval16FastInsufficient(new _M0DTP26biruni4core18InsufficientReason22CoverageBelowThreshold(coverage_ratio, min_required_coverage));
+  }
+  const overall_score = _M0FP26biruni4core25finalize__fast__aggregate(overall_sum, overall_w, aggregation, normalization);
+  const eco_score = eco_w > 0 ? new _M0DTPC16option6OptionGdE4Some(_M0FP26biruni4core25finalize__fast__aggregate(eco_sum, eco_w, aggregation, normalization)) : _M0DTPC16option6OptionGdE4None__;
+  const econ_score = econ_w > 0 ? new _M0DTPC16option6OptionGdE4Some(_M0FP26biruni4core25finalize__fast__aggregate(econ_sum, econ_w, aggregation, normalization)) : _M0DTPC16option6OptionGdE4None__;
+  const qol_score = qol_w > 0 ? new _M0DTPC16option6OptionGdE4Some(_M0FP26biruni4core25finalize__fast__aggregate(qol_sum, qol_w, aggregation, normalization)) : _M0DTPC16option6OptionGdE4None__;
+  const law_score = law_w > 0 ? new _M0DTPC16option6OptionGdE4Some(_M0FP26biruni4core25finalize__fast__aggregate(law_sum, law_w, aggregation, normalization)) : _M0DTPC16option6OptionGdE4None__;
+  const raw_fresh = freshness_weighted_sum / covered_weight;
+  const freshness_score = raw_fresh < 0 ? 0 : raw_fresh > 1 ? 1 : raw_fresh;
+  const overall_trend = trend_weight_sum > 0 ? _M0FP26biruni4core22classify__trend__delta(trend_weighted_sum / trend_weight_sum) : 3;
+  return new _M0DTP26biruni4core14FastEntityEval12FastComputed(overall_score, eco_score, econ_score, qol_score, law_score, coverage_ratio, freshness_score, overall_trend);
 }
 function _M0FP26biruni4core34score__indexed__entities__for__map(index, profile) {
   const n_ind = index.indicator_ids.len;
@@ -15216,119 +15361,70 @@ function _M0FP26biruni4core34score__indexed__entities__for__map(index, profile) 
   }
   const min_tier_rank = _M0FP26biruni4core17trust__tier__rank(profile.min_trust_tier);
   const min_required_coverage = profile.min_coverage_ratio < 0 ? 0 : profile.min_coverage_ratio > 1 ? 1 : profile.min_coverage_ratio;
-  const _bind$2 = index.entities;
-  const _bind$3 = _bind$2.len;
-  const _bind$4 = _bind$2.buf;
+  const _bind$2 = profile.aggregation;
+  let is_geometric;
+  if (_bind$2 === 1) {
+    is_geometric = true;
+  } else {
+    is_geometric = false;
+  }
+  const _bind$3 = profile.normalization;
+  let is_zscore;
+  if (_bind$3 === 1) {
+    is_zscore = true;
+  } else {
+    is_zscore = false;
+  }
+  const key_eco = _M0FP26biruni4core11domain__key(2);
+  const key_econ = _M0FP26biruni4core11domain__key(1);
+  const key_qol = _M0FP26biruni4core11domain__key(0);
+  const key_law = _M0FP26biruni4core11domain__key(3);
+  const _bind$4 = index.entities;
+  const _bind$5 = _bind$4.len;
+  const _bind$6 = _bind$4.buf;
   let _tmp$3 = 0;
   while (true) {
     const _ = _tmp$3;
-    if (_ < _bind$3) {
-      const entity = _bind$4[_];
-      _L: {
-        let covered_weight = 0;
-        let active_eligible_count = 0;
-        let freshness_weighted_sum = 0;
-        let trend_weighted_sum = 0;
-        let trend_weight_sum = 0;
-        const overall_pairs = new _M0TPB5ArrayGUddEE([], 0);
-        const qol_pairs = new _M0TPB5ArrayGUddEE([], 0);
-        const econ_pairs = new _M0TPB5ArrayGUddEE([], 0);
-        const eco_pairs = new _M0TPB5ArrayGUddEE([], 0);
-        const law_pairs = new _M0TPB5ArrayGUddEE([], 0);
-        const _bind$5 = entity.claims;
-        const _bind$6 = _bind$5.len;
-        const _bind$7 = _bind$5.buf;
-        let _tmp$4 = 0;
-        while (true) {
-          const _$2 = _tmp$4;
-          if (_$2 < _bind$6) {
-            const claim = _bind$7[_$2];
-            _L$2: {
-              if (_M0FP26biruni4core17trust__tier__rank(claim.highest_tier) < min_tier_rank) {
-                break _L$2;
-              }
-              const _bind$8 = claim.indicator_idx;
-              if (_bind$8 < 0 || _bind$8 >= active_weights.len) {
-                $panic();
-              }
-              const w = active_weights.buf[_bind$8];
-              if (w <= 0) {
-                break _L$2;
-              }
-              covered_weight = covered_weight + w;
-              active_eligible_count = active_eligible_count + 1 | 0;
-              const _bind$9 = profile.normalization;
-              let norm_score;
-              if (_bind$9 === 0) {
-                norm_score = claim.anchored_score;
-              } else {
-                norm_score = claim.zscore_value;
-              }
-              _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(overall_pairs, { _0: w, _1: norm_score });
-              const _bind$10 = claim.domain;
-              switch (_bind$10) {
-                case 0: {
-                  _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(qol_pairs, { _0: w, _1: norm_score });
-                  break;
-                }
-                case 1: {
-                  _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(econ_pairs, { _0: w, _1: norm_score });
-                  break;
-                }
-                case 2: {
-                  _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(eco_pairs, { _0: w, _1: norm_score });
-                  break;
-                }
-                default: {
-                  _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(law_pairs, { _0: w, _1: norm_score });
-                }
-              }
-              freshness_weighted_sum = freshness_weighted_sum + w * claim.freshness;
-              const _bind$11 = claim.norm_delta;
-              if (_bind$11.$tag === 1) {
-                const _Some = _bind$11;
-                const _nd = _Some._0;
-                trend_weighted_sum = trend_weighted_sum + w * _nd;
-                trend_weight_sum = trend_weight_sum + w;
-              }
-              break _L$2;
-            }
-            _tmp$4 = _$2 + 1 | 0;
-            continue;
-          } else {
-            break;
-          }
-        }
-        if (active_eligible_count === 0 || covered_weight <= 0) {
-          _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(outcomes, new _M0DTP26biruni4core12ScoreOutcome16InsufficientData(entity.id, _M0DTP26biruni4core18InsufficientReason13NoValidClaims__));
-          break _L;
-        }
-        const raw_cov = covered_weight / total_active_weight;
-        const coverage_ratio = raw_cov < 0 ? 0 : raw_cov > 1 ? 1 : raw_cov;
-        if (coverage_ratio < min_required_coverage) {
-          _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(outcomes, new _M0DTP26biruni4core12ScoreOutcome16InsufficientData(entity.id, new _M0DTP26biruni4core18InsufficientReason22CoverageBelowThreshold(coverage_ratio, min_required_coverage)));
-          break _L;
-        }
-        const overall_score = _M0FP26biruni4core17aggregate__scores(overall_pairs, profile.aggregation, profile.normalization);
+    if (_ < _bind$5) {
+      const entity = _bind$6[_];
+      const _bind$7 = _M0FP26biruni4core27eval__indexed__entity__fast(entity, active_weights, total_active_weight, min_tier_rank, min_required_coverage, is_geometric, is_zscore, profile.aggregation, profile.normalization);
+      if (_bind$7.$tag === 1) {
+        const _FastInsufficient = _bind$7;
+        const _reason = _FastInsufficient._0;
+        _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(outcomes, new _M0DTP26biruni4core12ScoreOutcome16InsufficientData(entity.id, _reason));
+      } else {
+        const _FastComputed = _bind$7;
+        const _overall_score = _FastComputed._0;
+        const _eco_score = _FastComputed._1;
+        const _econ_score = _FastComputed._2;
+        const _qol_score = _FastComputed._3;
+        const _law_score = _FastComputed._4;
+        const _coverage_ratio = _FastComputed._5;
+        const _freshness_score = _FastComputed._6;
+        const _overall_trend = _FastComputed._7;
         const _bind$8 = [];
         const domain_scores = _M0MPB3Map3MapGsdE(new _M0TPB9ArrayViewGUsdEE(_bind$8, 0, 0), undefined);
-        if (!(eco_pairs.len === 0)) {
-          _M0MPB3Map3setGsdE(domain_scores, _M0FP26biruni4core11domain__key(2), _M0FP26biruni4core17aggregate__scores(eco_pairs, profile.aggregation, profile.normalization));
+        if (_eco_score.$tag === 1) {
+          const _Some = _eco_score;
+          const _v = _Some._0;
+          _M0MPB3Map3setGsdE(domain_scores, key_eco, _v);
         }
-        if (!(econ_pairs.len === 0)) {
-          _M0MPB3Map3setGsdE(domain_scores, _M0FP26biruni4core11domain__key(1), _M0FP26biruni4core17aggregate__scores(econ_pairs, profile.aggregation, profile.normalization));
+        if (_econ_score.$tag === 1) {
+          const _Some = _econ_score;
+          const _v = _Some._0;
+          _M0MPB3Map3setGsdE(domain_scores, key_econ, _v);
         }
-        if (!(qol_pairs.len === 0)) {
-          _M0MPB3Map3setGsdE(domain_scores, _M0FP26biruni4core11domain__key(0), _M0FP26biruni4core17aggregate__scores(qol_pairs, profile.aggregation, profile.normalization));
+        if (_qol_score.$tag === 1) {
+          const _Some = _qol_score;
+          const _v = _Some._0;
+          _M0MPB3Map3setGsdE(domain_scores, key_qol, _v);
         }
-        if (!(law_pairs.len === 0)) {
-          _M0MPB3Map3setGsdE(domain_scores, _M0FP26biruni4core11domain__key(3), _M0FP26biruni4core17aggregate__scores(law_pairs, profile.aggregation, profile.normalization));
+        if (_law_score.$tag === 1) {
+          const _Some = _law_score;
+          const _v = _Some._0;
+          _M0MPB3Map3setGsdE(domain_scores, key_law, _v);
         }
-        const raw_fresh = freshness_weighted_sum / covered_weight;
-        const freshness_score = raw_fresh < 0 ? 0 : raw_fresh > 1 ? 1 : raw_fresh;
-        const overall_trend = trend_weight_sum > 0 ? _M0FP26biruni4core22classify__trend__delta(trend_weighted_sum / trend_weight_sum) : 3;
-        _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(outcomes, new _M0DTP26biruni4core12ScoreOutcome8Computed(new _M0TP26biruni4core11EntityScore(entity.id, overall_score, domain_scores, coverage_ratio, freshness_score, overall_trend, new _M0TPB5ArrayGRP26biruni4core18IndicatorBreakdownE([], 0))));
-        break _L;
+        _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(outcomes, new _M0DTP26biruni4core12ScoreOutcome8Computed(new _M0TP26biruni4core11EntityScore(entity.id, _overall_score, domain_scores, _coverage_ratio, _freshness_score, _overall_trend, new _M0TPB5ArrayGRP26biruni4core18IndicatorBreakdownE([], 0))));
       }
       _tmp$3 = _ + 1 | 0;
       continue;
@@ -15467,7 +15563,7 @@ function _M0FP26biruni4core14load__snapshot(snapshot_json, manifest_json) {
     _M0MPB13StringBuilder13write__objectGsE(_string_builder, valid_manifest.schema_version);
     const _p$5 = ")";
     _string_builder.val = `${_string_builder.val}${_p$5}`;
-    return _M0FP26biruni4core27format__load__snapshot__err(_M0FP26biruni4core17make__core__error("SCHEMA_VERSION_MISMATCH", _string_builder.val, _M0FP26biruni4core14load__snapshotN6constrS5733));
+    return _M0FP26biruni4core27format__load__snapshot__err(_M0FP26biruni4core17make__core__error("SCHEMA_VERSION_MISMATCH", _string_builder.val, _M0FP26biruni4core14load__snapshotN6constrS5793));
   }
   const _p$3 = canonical_snapshot.snapshot_id;
   const _p$4 = valid_manifest.snapshot_id;
@@ -15481,7 +15577,7 @@ function _M0FP26biruni4core14load__snapshot(snapshot_json, manifest_json) {
     _M0MPB13StringBuilder13write__objectGsE(_string_builder, valid_manifest.snapshot_id);
     const _p$7 = ")";
     _string_builder.val = `${_string_builder.val}${_p$7}`;
-    return _M0FP26biruni4core27format__load__snapshot__err(_M0FP26biruni4core17make__core__error("SNAPSHOT_ID_MISMATCH", _string_builder.val, _M0FP26biruni4core14load__snapshotN6constrS5734));
+    return _M0FP26biruni4core27format__load__snapshot__err(_M0FP26biruni4core17make__core__error("SNAPSHOT_ID_MISMATCH", _string_builder.val, _M0FP26biruni4core14load__snapshotN6constrS5794));
   }
   let claim_count = 0;
   const _bind$6 = canonical_snapshot.entities;
@@ -15604,7 +15700,7 @@ function _M0FP26biruni4core23compute__entity__detail(entity_id, profile_json) {
     snapshot = _Some;
   }
   if (_M0MPC16string6String9is__blank(entity_id)) {
-    return _M0FP26biruni4core25format__core__error__json(_M0FP26biruni4core17make__core__error("INVALID_ENTITY_ID", "entity_id must not be empty", _M0FP26biruni4core23compute__entity__detailN6constrS5809));
+    return _M0FP26biruni4core25format__core__error__json(_M0FP26biruni4core17make__core__error("INVALID_ENTITY_ID", "entity_id must not be empty", _M0FP26biruni4core23compute__entity__detailN6constrS5869));
   }
   const _bind$3 = _M0FP26biruni4core23decode__weight__profile(profile_json);
   let raw_profile;
@@ -15664,7 +15760,7 @@ function _M0FP26biruni4core22validate__as__of__year(as_of_year) {
     _M0MPB13StringBuilder13write__objectGiE(_string_builder, as_of_year);
     const _p$2 = ") must lie within [1900, 2200]";
     _string_builder.val = `${_string_builder.val}${_p$2}`;
-    return new _M0DTPB6ResultGiRP26biruni4core9CoreErrorE3Err(_M0FP26biruni4core17make__core__error("INVALID_YEAR", _string_builder.val, _M0FP26biruni4core22validate__as__of__yearN6constrS5837));
+    return new _M0DTPB6ResultGiRP26biruni4core9CoreErrorE3Err(_M0FP26biruni4core17make__core__error("INVALID_YEAR", _string_builder.val, _M0FP26biruni4core22validate__as__of__yearN6constrS5897));
   }
   return new _M0DTPB6ResultGiRP26biruni4core9CoreErrorE2Ok(as_of_year);
 }
@@ -15770,7 +15866,7 @@ function _M0FP26biruni4core34compute__entity__detail__for__year(entity_id, profi
     snapshot = _Some;
   }
   if (_M0MPC16string6String9is__blank(entity_id)) {
-    return _M0FP26biruni4core25format__core__error__json(_M0FP26biruni4core17make__core__error("INVALID_ENTITY_ID", "entity_id must not be empty", _M0FP26biruni4core34compute__entity__detail__for__yearN6constrS5882));
+    return _M0FP26biruni4core25format__core__error__json(_M0FP26biruni4core17make__core__error("INVALID_ENTITY_ID", "entity_id must not be empty", _M0FP26biruni4core34compute__entity__detail__for__yearN6constrS5942));
   }
   const _bind$3 = _M0FP26biruni4core22validate__as__of__year(as_of_year);
   let valid_year;
@@ -15821,69 +15917,165 @@ function _M0FP26biruni4core34compute__entity__detail__for__year(entity_id, profi
     return _M0FP26biruni4core25format__core__error__json(_e);
   }
 }
-function _M0FP26biruni4core24compute__delta__outcomes(from_outcomes, to_outcomes, from_year, to_year) {
-  const deltas = new _M0TPB5ArrayGRP26biruni4core17ScoreDeltaOutcomeE([], 0);
-  const len = from_outcomes.len < to_outcomes.len ? from_outcomes.len : to_outcomes.len;
+function _M0FP26biruni4core31compute__indexed__deltas__fused(idx_from, idx_to, profile, from_year, to_year) {
+  const n_ind = idx_from.indicator_ids.len;
+  const active_weights = new _M0TPB5ArrayGdE([], 0);
+  let total_active_weight = 0;
   let _tmp = 0;
   while (true) {
     const i = _tmp;
+    if (i < n_ind) {
+      const _bind$2 = idx_from.indicator_ids;
+      if (i < 0 || i >= _bind$2.len) {
+        $panic();
+      }
+      const id = _bind$2.buf[i];
+      const _bind$3 = _M0MPB3Map3getGsdE(profile.indicator_weights, id);
+      let w;
+      if (_bind$3.$tag === 1) {
+        const _Some = _bind$3;
+        const _v = _Some._0;
+        w = _v >= _M0FPB18double__min__value && _v <= _M0FPB18double__max__value && _v > 0 ? _v : 0;
+      } else {
+        w = 0;
+      }
+      _M0MPC15array5Array4pushGdE(active_weights, w);
+      total_active_weight = total_active_weight + w;
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const len = idx_from.entities.len < idx_to.entities.len ? idx_from.entities.len : idx_to.entities.len;
+  const deltas = new _M0TPB5ArrayGRP26biruni4core17ScoreDeltaOutcomeE([], 0);
+  let _tmp$2;
+  if (total_active_weight <= 0) {
+    _tmp$2 = true;
+  } else {
+    const _p = total_active_weight;
+    _tmp$2 = !(_p >= _M0FPB18double__min__value && _p <= _M0FPB18double__max__value);
+  }
+  if (_tmp$2) {
+    let _tmp$3 = 0;
+    while (true) {
+      const i = _tmp$3;
+      if (i < len) {
+        const _bind$2 = idx_from.entities;
+        if (i < 0 || i >= _bind$2.len) {
+          $panic();
+        }
+        _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(deltas, new _M0DTP26biruni4core17ScoreDeltaOutcome16InsufficientData(_bind$2.buf[i].id, from_year, to_year, _M0DTP26biruni4core18InsufficientReason14AllWeightsZero__));
+        _tmp$3 = i + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    return deltas;
+  }
+  const min_tier_rank = _M0FP26biruni4core17trust__tier__rank(profile.min_trust_tier);
+  const min_required_coverage = profile.min_coverage_ratio < 0 ? 0 : profile.min_coverage_ratio > 1 ? 1 : profile.min_coverage_ratio;
+  const _bind$2 = profile.aggregation;
+  let is_geometric;
+  if (_bind$2 === 1) {
+    is_geometric = true;
+  } else {
+    is_geometric = false;
+  }
+  const _bind$3 = profile.normalization;
+  let is_zscore;
+  if (_bind$3 === 1) {
+    is_zscore = true;
+  } else {
+    is_zscore = false;
+  }
+  const key_eco = _M0FP26biruni4core11domain__key(2);
+  const key_econ = _M0FP26biruni4core11domain__key(1);
+  const key_qol = _M0FP26biruni4core11domain__key(0);
+  const key_law = _M0FP26biruni4core11domain__key(3);
+  let _tmp$3 = 0;
+  while (true) {
+    const i = _tmp$3;
     if (i < len) {
-      if (i < 0 || i >= from_outcomes.len) {
+      const _bind$4 = idx_from.entities;
+      if (i < 0 || i >= _bind$4.len) {
         $panic();
       }
-      const _bind$2 = from_outcomes.buf[i];
-      if (i < 0 || i >= to_outcomes.len) {
+      const ent_from = _bind$4.buf[i];
+      const _bind$5 = idx_to.entities;
+      if (i < 0 || i >= _bind$5.len) {
         $panic();
       }
-      const _bind$3 = to_outcomes.buf[i];
-      if (_bind$2.$tag === 0) {
-        const _Computed = _bind$2;
-        const _s_from = _Computed._0;
-        if (_bind$3.$tag === 0) {
-          const _Computed$2 = _bind$3;
-          const _s_to = _Computed$2._0;
-          const _bind$4 = [];
-          const domain_deltas = _M0MPB3Map3MapGsdE(new _M0TPB9ArrayViewGUsdEE(_bind$4, 0, 0), undefined);
-          let _bind_buf = [_M0FP26biruni4core11domain__key(2), _M0FP26biruni4core11domain__key(1), _M0FP26biruni4core11domain__key(0), _M0FP26biruni4core11domain__key(3)];
-          let _bind_len = 4;
-          const _bind$5 = _bind_len;
-          const _bind$6 = _bind_buf;
-          let _tmp$2 = 0;
-          while (true) {
-            const _ = _tmp$2;
-            if (_ < _bind$5) {
-              const dom_key = _bind$6[_];
-              const _bind$7 = _M0MPB3Map3getGsdE(_s_from.domain_scores, dom_key);
-              const _bind$8 = _M0MPB3Map3getGsdE(_s_to.domain_scores, dom_key);
-              if (_bind$7.$tag === 1) {
-                const _Some = _bind$7;
-                const _v_from = _Some._0;
-                if (_bind$8.$tag === 1) {
-                  const _Some$2 = _bind$8;
-                  const _v_to = _Some$2._0;
-                  _M0MPB3Map3setGsdE(domain_deltas, dom_key, _v_to - _v_from);
-                }
-              }
-              _tmp$2 = _ + 1 | 0;
-              continue;
-            } else {
-              break;
+      const ent_to = _bind$5.buf[i];
+      const _bind$6 = _M0FP26biruni4core27eval__indexed__entity__fast(ent_from, active_weights, total_active_weight, min_tier_rank, min_required_coverage, is_geometric, is_zscore, profile.aggregation, profile.normalization);
+      if (_bind$6.$tag === 1) {
+        const _FastInsufficient = _bind$6;
+        const _reason = _FastInsufficient._0;
+        _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(deltas, new _M0DTP26biruni4core17ScoreDeltaOutcome16InsufficientData(ent_from.id, from_year, to_year, _reason));
+      } else {
+        const _FastComputed = _bind$6;
+        const _f_all = _FastComputed._0;
+        const _f_eco = _FastComputed._1;
+        const _f_econ = _FastComputed._2;
+        const _f_qol = _FastComputed._3;
+        const _f_law = _FastComputed._4;
+        const _f_cov = _FastComputed._5;
+        const _bind$7 = _M0FP26biruni4core27eval__indexed__entity__fast(ent_to, active_weights, total_active_weight, min_tier_rank, min_required_coverage, is_geometric, is_zscore, profile.aggregation, profile.normalization);
+        if (_bind$7.$tag === 1) {
+          const _FastInsufficient = _bind$7;
+          const _reason = _FastInsufficient._0;
+          _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(deltas, new _M0DTP26biruni4core17ScoreDeltaOutcome16InsufficientData(ent_to.id, from_year, to_year, _reason));
+        } else {
+          const _FastComputed$2 = _bind$7;
+          const _t_all = _FastComputed$2._0;
+          const _t_eco = _FastComputed$2._1;
+          const _t_econ = _FastComputed$2._2;
+          const _t_qol = _FastComputed$2._3;
+          const _t_law = _FastComputed$2._4;
+          const _t_cov = _FastComputed$2._5;
+          const _bind$8 = [];
+          const domain_deltas = _M0MPB3Map3MapGsdE(new _M0TPB9ArrayViewGUsdEE(_bind$8, 0, 0), undefined);
+          if (_f_eco.$tag === 1) {
+            const _Some = _f_eco;
+            const _vf = _Some._0;
+            if (_t_eco.$tag === 1) {
+              const _Some$2 = _t_eco;
+              const _vt = _Some$2._0;
+              _M0MPB3Map3setGsdE(domain_deltas, key_eco, _vt - _vf);
             }
           }
-          _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(deltas, new _M0DTP26biruni4core17ScoreDeltaOutcome8Computed(new _M0TP26biruni4core16EntityScoreDelta(_s_to.entity_id, from_year, to_year, _s_from.overall_score, _s_to.overall_score, _s_to.overall_score - _s_from.overall_score, _s_from.coverage_ratio, _s_to.coverage_ratio, domain_deltas)));
-        } else {
-          const _InsufficientData = _bind$3;
-          const _eid = _InsufficientData._0;
-          const _reason = _InsufficientData._1;
-          _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(deltas, new _M0DTP26biruni4core17ScoreDeltaOutcome16InsufficientData(_eid, from_year, to_year, _reason));
+          if (_f_econ.$tag === 1) {
+            const _Some = _f_econ;
+            const _vf = _Some._0;
+            if (_t_econ.$tag === 1) {
+              const _Some$2 = _t_econ;
+              const _vt = _Some$2._0;
+              _M0MPB3Map3setGsdE(domain_deltas, key_econ, _vt - _vf);
+            }
+          }
+          if (_f_qol.$tag === 1) {
+            const _Some = _f_qol;
+            const _vf = _Some._0;
+            if (_t_qol.$tag === 1) {
+              const _Some$2 = _t_qol;
+              const _vt = _Some$2._0;
+              _M0MPB3Map3setGsdE(domain_deltas, key_qol, _vt - _vf);
+            }
+          }
+          if (_f_law.$tag === 1) {
+            const _Some = _f_law;
+            const _vf = _Some._0;
+            if (_t_law.$tag === 1) {
+              const _Some$2 = _t_law;
+              const _vt = _Some$2._0;
+              _M0MPB3Map3setGsdE(domain_deltas, key_law, _vt - _vf);
+            }
+          }
+          _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(deltas, new _M0DTP26biruni4core17ScoreDeltaOutcome8Computed(new _M0TP26biruni4core16EntityScoreDelta(ent_to.id, from_year, to_year, _f_all, _t_all, _t_all - _f_all, _f_cov, _t_cov, domain_deltas)));
         }
-      } else {
-        const _InsufficientData = _bind$2;
-        const _eid = _InsufficientData._0;
-        const _reason = _InsufficientData._1;
-        _M0MPC15array5Array4pushGRP26biruni4core12ScoreOutcomeE(deltas, new _M0DTP26biruni4core17ScoreDeltaOutcome16InsufficientData(_eid, from_year, to_year, _reason));
       }
-      _tmp = i + 1 | 0;
+      _tmp$3 = i + 1 | 0;
       continue;
     } else {
       break;
@@ -15930,7 +16122,7 @@ function _M0FP26biruni4core20compute__map__deltas(profile_json, from_year, to_ye
     _M0MPB13StringBuilder13write__objectGiE(_string_builder, valid_to);
     const _p$3 = ")";
     _string_builder.val = `${_string_builder.val}${_p$3}`;
-    return _M0FP26biruni4core25format__core__error__json(_M0FP26biruni4core17make__core__error("INVALID_YEAR_RANGE", _string_builder.val, _M0FP26biruni4core20compute__map__deltasN6constrS5947));
+    return _M0FP26biruni4core25format__core__error__json(_M0FP26biruni4core17make__core__error("INVALID_YEAR_RANGE", _string_builder.val, _M0FP26biruni4core20compute__map__deltasN6constrS6047));
   }
   const _bind$5 = _M0FP26biruni4core23decode__weight__profile(profile_json);
   let raw_profile;
@@ -15954,9 +16146,7 @@ function _M0FP26biruni4core20compute__map__deltas(profile_json, from_year, to_ye
   }
   const idx_from = _M0FP26biruni4core27get__or__build__year__index(snapshot, valid_from);
   const idx_to = _M0FP26biruni4core27get__or__build__year__index(snapshot, valid_to);
-  const outcomes_from = _M0FP26biruni4core34score__indexed__entities__for__map(idx_from, valid_profile);
-  const outcomes_to = _M0FP26biruni4core34score__indexed__entities__for__map(idx_to, valid_profile);
-  const deltas = _M0FP26biruni4core24compute__delta__outcomes(outcomes_from, outcomes_to, valid_from, valid_to);
+  const deltas = _M0FP26biruni4core31compute__indexed__deltas__fused(idx_from, idx_to, valid_profile, valid_from, valid_to);
   const _bind$7 = _M0FP26biruni4core30encode__score__delta__outcomes(deltas);
   if (_bind$7.$tag === 1) {
     const _Ok = _bind$7;

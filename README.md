@@ -20,7 +20,7 @@ Every score in Biruni is a **Glass Box**: transparent raw values, documented nor
 - **Interactive Glass-Box Frontend (`web/` — Svelte 5 + MapLibre GL JS PWA):**
   - **218 countries** searchable and inspectable (171 Natural Earth polygons on the choropleth map + 47 small states such as Singapore `SGP` reachable via search, comparison, rankings, and deep links).
   - **Historical Time-Machine (`2016–2025`), Delta Map Mode & Biggest Movers:** Scrub historical years (`?year=2020`), view diverging year-over-year score deltas (`?delta=2019-2024`), and rank top risers/decliners deterministically via MoonBit (`< 16 ms`).
-  - **10-Year Historical Sparklines & Side-by-Side Comparison (`?compare=DEU,AUT,SGP`):** Compare up to 3 countries across overall scores, 4 domains, all 10 indicators with sparklines, and non-scored policy/media context.
+  - **10-Year Historical Sparklines & Side-by-Side Comparison (`?compare=DEU,AUT,SGP`):** Compare up to 3 countries across overall scores, 4 domains, all 17 indicators with sparklines, and non-scored policy/media context.
   - **Global Rankings, Newsroom Embed & Reproducible Export:** Sortable/filterable Rankings + Biggest Movers modal with **CSV/JSON** export (`WeightProfile`, `snapshot_id`, `world_data_sha256`) and chromeless newsroom embeds (`?embed=1`).
   - **7 Languages with Full RTL & Accessibility:** English (`EN`), German (`DE`), French (`FR`), Spanish (`ES`), Arabic (`AR`, full RTL layout), Portuguese (`PT`), and Turkish (`TR`), toggleable colorblind-safe Cividis/Blue–Gold palette (`?palette=cb`), `prefers-reduced-motion` support, and Service Worker update banner.
   - **Zero-Backend Static PWA:** Offline-capable service worker (`sw.js`), instant URL-shareable perspectives (`?preset=ecology&mode=zscore&focus=DEU&lang=de`), €0/month static hosting.
@@ -34,20 +34,27 @@ Every score in Biruni is a **Glass Box**: transparent raw values, documented nor
 
 ---
 
-## Approved Primary Data Sources (v1 Core Indicators)
+## Approved Primary Data Sources (v2 Core Indicators — 17 across 4 Domains)
 
 | Domain | Indicator | Publisher | License |
 | :--- | :--- | :--- | :--- |
 | **Quality of Life** | Life Expectancy at Birth | WHO GHO | WHO Open Public Data (attribution required) |
 | **Quality of Life** | PM2.5 Air Pollution (µg/m³) | World Bank WDI | CC-BY-4.0 |
+| **Quality of Life** | Under-5 Mortality Rate (per 1,000 live births) | UN IGME via World Bank WDI | CC-BY-4.0 |
+| **Quality of Life** | Basic Drinking Water Access (% pop.) | WHO/UNICEF JMP via World Bank WDI | CC-BY-4.0 |
+| **Quality of Life** | Internet Users (% pop.) | ITU via World Bank WDI | CC-BY-4.0 |
 | **Economy** | GDP per Capita, PPP (Intl. $) | World Bank WDI | CC-BY-4.0 |
 | **Economy** | Income Inequality (Gini Index) | World Bank WDI | CC-BY-4.0 |
 | **Economy** | Consumer Price Inflation (Target Band 1–3%) | World Bank WDI | CC-BY-4.0 |
+| **Economy** | Unemployment Rate (% labor force, ILO) | ILO via World Bank WDI | CC-BY-4.0 |
 | **Ecology** | CO₂ Emissions per Capita (t) | Our World in Data | CC-BY-4.0 |
 | **Ecology** | Renewable Energy Share (%) | World Bank WDI | CC-BY-4.0 |
+| **Ecology** | Terrestrial & Marine Protected Areas (% total) | UNEP-WCMC via World Bank WDI | CC-BY-4.0 |
+| **Ecology** | Forest Area (% of land area) | FAO via World Bank WDI | CC-BY-4.0 |
 | **Rule of Law & Media** | World Press Freedom Index (+ 5 Context Sub-Indices) | Reporters Without Borders (via Data360) | External license (RSF; Data360 wrapper CC-BY 4.0) |
 | **Rule of Law & Media** | Access to Justice | V-Dem Institute (via Data360) | External license (V-Dem; Data360 wrapper CC-BY 4.0) |
 | **Rule of Law & Media** | Institutional Accountability | V-Dem Institute (via Data360) | External license (V-Dem; Data360 wrapper CC-BY 4.0) |
+| **Rule of Law & Media** | Political Corruption Index | V-Dem Institute (via Data360) | External license (V-Dem; Data360 wrapper CC-BY 4.0) |
 
 *Cartographic boundaries use Natural Earth `1:110m` Admin 0 (Public Domain, de facto boundaries) with explicit ISO-3 normalization.*
 

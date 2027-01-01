@@ -24,28 +24,35 @@ import { SOURCES, SOURCES_BY_ID, type UpstreamSource } from "../src/sources.js";
 const enc = (text: string): Uint8Array => new TextEncoder().encode(text);
 
 describe("SOURCES registry", () => {
-  it("contains all 13 approved v1 sources with 10 indicators across 4 domains", () => {
-    assert.equal(SOURCES.length, 13);
-    assert.equal(SOURCES_BY_ID.size, 13);
+  it("contains all 20 approved v2 sources with 17 indicators across 4 domains", () => {
+    assert.equal(SOURCES.length, 20);
+    assert.equal(SOURCES_BY_ID.size, 20);
 
     const ids = new Set(SOURCES.map((s) => s.id));
     const filenames = new Set(SOURCES.map((s) => s.filename));
-    assert.equal(ids.size, 13, "Source IDs must be unique");
-    assert.equal(filenames.size, 13, "Fixture filenames must be unique");
+    assert.equal(ids.size, 20, "Source IDs must be unique");
+    assert.equal(filenames.size, 20, "Fixture filenames must be unique");
 
     const indicatorSources = SOURCES.filter((s) => s.indicator_id !== null);
-    assert.equal(indicatorSources.length, 10);
+    assert.equal(indicatorSources.length, 17);
 
     const expectedIndicatorIds = [
       "owid_co2_per_capita",
       "rsf_press_freedom",
       "vdem_access_to_justice",
       "vdem_accountability",
+      "vdem_political_corruption",
+      "wdi_basic_water",
       "wdi_cpi_inflation",
+      "wdi_forest_area",
       "wdi_gdp_pcap_ppp",
       "wdi_gini_index",
+      "wdi_internet_users",
       "wdi_pm25_air_pollution",
+      "wdi_protected_areas",
       "wdi_renewable_energy_share",
+      "wdi_under5_mortality",
+      "wdi_unemployment_ilo",
       "who_life_expectancy",
     ];
     const actualIndicatorIds = indicatorSources
@@ -71,10 +78,10 @@ describe("SOURCES registry", () => {
       );
     }
     assert.deepEqual(Object.fromEntries(domainCounts), {
-      QualityOfLife: 2,
-      Economy: 3,
-      Ecology: 2,
-      RuleOfLawAndMedia: 3,
+      QualityOfLife: 5,
+      Economy: 4,
+      Ecology: 4,
+      RuleOfLawAndMedia: 4,
     });
 
     for (const source of SOURCES) {

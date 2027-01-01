@@ -163,7 +163,7 @@ describe("Parsers, rolling window & anchor validation", () => {
   });
 
   it("enforces OBL-06 anchor invariants including Log10 positive anchor_min guard", () => {
-    assert.equal(INDICATOR_DEFINITIONS.length, 10);
+    assert.equal(INDICATOR_DEFINITIONS.length, 17);
 
     const co2Def = INDICATOR_DEFINITIONS_BY_ID.get("owid_co2_per_capita");
     assert.ok(co2Def);
@@ -223,7 +223,7 @@ describe("buildOffline end-to-end determinism & schema validation", () => {
       assert.equal(parsedManifest.artifacts.world_data.byte_size, wd1.byteLength);
       assert.equal(parsedManifest.artifacts.world_data.entity_count, parsedSnapshot.entities.length);
       assert.equal(parsedManifest.artifacts.countries_geojson.sha256, sha256Hex(geo1));
-      assert.equal(parsedManifest.upstream_sources.length, 13);
+      assert.equal(parsedManifest.upstream_sources.length, 20);
       assert.equal(parsedManifest.pipeline_commit_sha, fixedCommit);
 
       // Verify canonical entity sorting & critical edge cases in output snapshot

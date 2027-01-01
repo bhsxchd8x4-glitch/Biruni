@@ -7,6 +7,7 @@ priv struct CachedClaimMetrics {
   indicator_idx : Int
   domain : Domain
   anchored_score : Double
+  ln_anchored_score : Double
   zscore_value : Double
   freshness : Double
   norm_delta : Double?
@@ -92,6 +93,12 @@ fn build_snapshot_index(snapshot : WorldSnapshot) -> CachedSnapshotIndex {
                 claim.value,
                 AnchoredPercent,
               )
+              let floored = if anchored_score < 1.0 {
+                1.0
+              } else {
+                anchored_score
+              }
+              let ln_anchored_score = @math.ln(floored)
               let zscore_value = normalize_indicator(spec, claim.value, ZScore)
               let freshness = compute_freshness_factor(
                 snapshot.reference_year,
@@ -103,6 +110,7 @@ fn build_snapshot_index(snapshot : WorldSnapshot) -> CachedSnapshotIndex {
                 indicator_idx: idx,
                 domain: spec.domain,
                 anchored_score,
+                ln_anchored_score,
                 zscore_value,
                 freshness,
                 norm_delta,
@@ -115,6 +123,210 @@ fn build_snapshot_index(snapshot : WorldSnapshot) -> CachedSnapshotIndex {
     entities.push({ id: entity.id, claims: cached_claims })
   }
   { indicator_ids, entities }
+}
+
+///|
+fn finalize_fast_aggregate(
+  weighted_sum : Double,
+  total_weight : Double,
+  mode : AggregationMode,
+  normalization : NormalizationMode,
+) -> Double {
+  if total_weight <= 0.0 || !total_weight.is_finite() {
+    return 0.0
+  }
+  match mode {
+    Arithmetic => {
+      let result = weighted_sum / total_weight
+      if !result.is_finite() {
+        0.0
+      } else {
+        match normalization {
+          AnchoredPercent => clamp_double(result, 0.0, 100.0)
+          ZScore => normalize_zero(result)
+        }
+      }
+    }
+    Geometric => {
+      let result = @math.exp(weighted_sum / total_weight)
+      if !result.is_finite() {
+        0.0
+      } else {
+        clamp_double(result, 0.0, 100.0)
+      }
+    }
+  }
+}
+
+///|
+priv enum FastEntityEval {
+  FastComputed(
+    Double, // overall_score
+    Double?, // Ecology
+    Double?, // Economy
+    Double?, // QualityOfLife
+    Double?, // RuleOfLawAndMedia
+    Double, // coverage_ratio
+    Double, // freshness_score
+    TrendDirection // overall_trend
+  )
+  FastInsufficient(InsufficientReason)
+}
+
+///|
+fn eval_indexed_entity_fast(
+  entity : CachedEntityMetrics,
+  active_weights : Array[Double],
+  total_active_weight : Double,
+  min_tier_rank : Int,
+  min_required_coverage : Double,
+  is_geometric : Bool,
+  is_zscore : Bool,
+  aggregation : AggregationMode,
+  normalization : NormalizationMode,
+) -> FastEntityEval {
+  let mut covered_weight = 0.0
+  let mut active_eligible_count = 0
+  let mut freshness_weighted_sum = 0.0
+  let mut trend_weighted_sum = 0.0
+  let mut trend_weight_sum = 0.0
+  let mut overall_w = 0.0
+  let mut overall_sum = 0.0
+  let mut qol_w = 0.0
+  let mut qol_sum = 0.0
+  let mut econ_w = 0.0
+  let mut econ_sum = 0.0
+  let mut eco_w = 0.0
+  let mut eco_sum = 0.0
+  let mut law_w = 0.0
+  let mut law_sum = 0.0
+
+  for claim in entity.claims {
+    if trust_tier_rank(claim.highest_tier) < min_tier_rank {
+      continue
+    }
+    let w = active_weights[claim.indicator_idx]
+    if w <= 0.0 {
+      continue
+    }
+    covered_weight = covered_weight + w
+    active_eligible_count = active_eligible_count + 1
+    let term = if is_geometric {
+      claim.ln_anchored_score
+    } else if is_zscore {
+      claim.zscore_value
+    } else {
+      claim.anchored_score
+    }
+    if term.is_finite() {
+      let wt = w * term
+      overall_w = overall_w + w
+      overall_sum = overall_sum + wt
+      match claim.domain {
+        QualityOfLife => {
+          qol_w = qol_w + w
+          qol_sum = qol_sum + wt
+        }
+        Economy => {
+          econ_w = econ_w + w
+          econ_sum = econ_sum + wt
+        }
+        Ecology => {
+          eco_w = eco_w + w
+          eco_sum = eco_sum + wt
+        }
+        RuleOfLawAndMedia => {
+          law_w = law_w + w
+          law_sum = law_sum + wt
+        }
+      }
+    }
+    freshness_weighted_sum = freshness_weighted_sum + w * claim.freshness
+    match claim.norm_delta {
+      Some(nd) => {
+        trend_weighted_sum = trend_weighted_sum + w * nd
+        trend_weight_sum = trend_weight_sum + w
+      }
+      None => ()
+    }
+  }
+
+  if active_eligible_count == 0 || covered_weight <= 0.0 {
+    return FastInsufficient(NoValidClaims)
+  }
+
+  let raw_cov = covered_weight / total_active_weight
+  let coverage_ratio = if raw_cov < 0.0 {
+    0.0
+  } else if raw_cov > 1.0 {
+    1.0
+  } else {
+    raw_cov
+  }
+  if coverage_ratio < min_required_coverage {
+    return FastInsufficient(
+      CoverageBelowThreshold(coverage_ratio, min_required_coverage),
+    )
+  }
+
+  let overall_score = finalize_fast_aggregate(
+    overall_sum,
+    overall_w,
+    aggregation,
+    normalization,
+  )
+  let eco_score = if eco_w > 0.0 {
+    Some(
+      finalize_fast_aggregate(eco_sum, eco_w, aggregation, normalization),
+    )
+  } else {
+    None
+  }
+  let econ_score = if econ_w > 0.0 {
+    Some(
+      finalize_fast_aggregate(econ_sum, econ_w, aggregation, normalization),
+    )
+  } else {
+    None
+  }
+  let qol_score = if qol_w > 0.0 {
+    Some(
+      finalize_fast_aggregate(qol_sum, qol_w, aggregation, normalization),
+    )
+  } else {
+    None
+  }
+  let law_score = if law_w > 0.0 {
+    Some(
+      finalize_fast_aggregate(law_sum, law_w, aggregation, normalization),
+    )
+  } else {
+    None
+  }
+  let raw_fresh = freshness_weighted_sum / covered_weight
+  let freshness_score = if raw_fresh < 0.0 {
+    0.0
+  } else if raw_fresh > 1.0 {
+    1.0
+  } else {
+    raw_fresh
+  }
+  let overall_trend = if trend_weight_sum > 0.0 {
+    classify_trend_delta(trend_weighted_sum / trend_weight_sum)
+  } else {
+    Unknown
+  }
+
+  FastComputed(
+    overall_score,
+    eco_score,
+    econ_score,
+    qol_score,
+    law_score,
+    coverage_ratio,
+    freshness_score,
+    overall_trend,
+  )
 }
 
 ///|
@@ -151,128 +363,74 @@ fn score_indexed_entities_for_map(
   } else {
     profile.min_coverage_ratio
   }
+  let is_geometric = match profile.aggregation {
+    Geometric => true
+    Arithmetic => false
+  }
+  let is_zscore = match profile.normalization {
+    ZScore => true
+    AnchoredPercent => false
+  }
+  let key_eco = domain_key(Ecology)
+  let key_econ = domain_key(Economy)
+  let key_qol = domain_key(QualityOfLife)
+  let key_law = domain_key(RuleOfLawAndMedia)
 
   for entity in index.entities {
-    let mut covered_weight = 0.0
-    let mut active_eligible_count = 0
-    let mut freshness_weighted_sum = 0.0
-    let mut trend_weighted_sum = 0.0
-    let mut trend_weight_sum = 0.0
-    let overall_pairs : Array[(Double, Double)] = []
-    let qol_pairs : Array[(Double, Double)] = []
-    let econ_pairs : Array[(Double, Double)] = []
-    let eco_pairs : Array[(Double, Double)] = []
-    let law_pairs : Array[(Double, Double)] = []
-
-    for claim in entity.claims {
-      if trust_tier_rank(claim.highest_tier) < min_tier_rank {
-        continue
-      }
-      let w = active_weights[claim.indicator_idx]
-      if w <= 0.0 {
-        continue
-      }
-      covered_weight = covered_weight + w
-      active_eligible_count = active_eligible_count + 1
-      let norm_score = match profile.normalization {
-        AnchoredPercent => claim.anchored_score
-        ZScore => claim.zscore_value
-      }
-      overall_pairs.push((w, norm_score))
-      match claim.domain {
-        QualityOfLife => qol_pairs.push((w, norm_score))
-        Economy => econ_pairs.push((w, norm_score))
-        Ecology => eco_pairs.push((w, norm_score))
-        RuleOfLawAndMedia => law_pairs.push((w, norm_score))
-      }
-      freshness_weighted_sum = freshness_weighted_sum + w * claim.freshness
-      match claim.norm_delta {
-        Some(nd) => {
-          trend_weighted_sum = trend_weighted_sum + w * nd
-          trend_weight_sum = trend_weight_sum + w
-        }
-        None => ()
-      }
-    }
-
-    if active_eligible_count == 0 || covered_weight <= 0.0 {
-      outcomes.push(InsufficientData(entity.id, NoValidClaims))
-      continue
-    }
-
-    let raw_cov = covered_weight / total_active_weight
-    let coverage_ratio = if raw_cov < 0.0 {
-      0.0
-    } else if raw_cov > 1.0 {
-      1.0
-    } else {
-      raw_cov
-    }
-    if coverage_ratio < min_required_coverage {
-      outcomes.push(
-        InsufficientData(
-          entity.id,
-          CoverageBelowThreshold(coverage_ratio, min_required_coverage),
-        ),
-      )
-      continue
-    }
-
-    let overall_score = aggregate_scores(
-      overall_pairs,
-      profile.aggregation,
-      profile.normalization,
-    )
-    let domain_scores : Map[String, Double] = Map([])
-    if !eco_pairs.is_empty() {
-      domain_scores.set(
-        domain_key(Ecology),
-        aggregate_scores(eco_pairs, profile.aggregation, profile.normalization),
-      )
-    }
-    if !econ_pairs.is_empty() {
-      domain_scores.set(
-        domain_key(Economy),
-        aggregate_scores(econ_pairs, profile.aggregation, profile.normalization),
-      )
-    }
-    if !qol_pairs.is_empty() {
-      domain_scores.set(
-        domain_key(QualityOfLife),
-        aggregate_scores(qol_pairs, profile.aggregation, profile.normalization),
-      )
-    }
-    if !law_pairs.is_empty() {
-      domain_scores.set(
-        domain_key(RuleOfLawAndMedia),
-        aggregate_scores(law_pairs, profile.aggregation, profile.normalization),
-      )
-    }
-    let raw_fresh = freshness_weighted_sum / covered_weight
-    let freshness_score = if raw_fresh < 0.0 {
-      0.0
-    } else if raw_fresh > 1.0 {
-      1.0
-    } else {
-      raw_fresh
-    }
-    let overall_trend = if trend_weight_sum > 0.0 {
-      classify_trend_delta(trend_weighted_sum / trend_weight_sum)
-    } else {
-      Unknown
-    }
-
-    outcomes.push(
-      Computed({
-        entity_id: entity.id,
+    match
+      eval_indexed_entity_fast(
+        entity,
+        active_weights,
+        total_active_weight,
+        min_tier_rank,
+        min_required_coverage,
+        is_geometric,
+        is_zscore,
+        profile.aggregation,
+        profile.normalization,
+      ) {
+      FastInsufficient(reason) =>
+        outcomes.push(InsufficientData(entity.id, reason))
+      FastComputed(
         overall_score,
-        domain_scores,
+        eco_score,
+        econ_score,
+        qol_score,
+        law_score,
         coverage_ratio,
         freshness_score,
-        overall_trend,
-        breakdowns: [],
-      }),
-    )
+        overall_trend
+      ) => {
+        let domain_scores : Map[String, Double] = Map([])
+        match eco_score {
+          Some(v) => domain_scores.set(key_eco, v)
+          None => ()
+        }
+        match econ_score {
+          Some(v) => domain_scores.set(key_econ, v)
+          None => ()
+        }
+        match qol_score {
+          Some(v) => domain_scores.set(key_qol, v)
+          None => ()
+        }
+        match law_score {
+          Some(v) => domain_scores.set(key_law, v)
+          None => ()
+        }
+        outcomes.push(
+          Computed({
+            entity_id: entity.id,
+            overall_score,
+            domain_scores,
+            coverage_ratio,
+            freshness_score,
+            overall_trend,
+            breakdowns: [],
+          }),
+        )
+      }
+    }
   }
   outcomes
 }
@@ -686,52 +844,129 @@ pub fn compute_entity_detail_for_year(
 }
 
 ///|
-fn compute_delta_outcomes(
-  from_outcomes : Array[ScoreOutcome],
-  to_outcomes : Array[ScoreOutcome],
+/// Fused delta evaluation directly across `(idx_from, idx_to)` without intermediate
+/// `ScoreOutcome` arrays or per-year `domain_scores` maps (halves GC pressure).
+fn compute_indexed_deltas_fused(
+  idx_from : CachedSnapshotIndex,
+  idx_to : CachedSnapshotIndex,
+  profile : WeightProfile,
   from_year : Int,
   to_year : Int,
 ) -> Array[ScoreDeltaOutcome] {
-  let deltas : Array[ScoreDeltaOutcome] = []
-  let len = if from_outcomes.length() < to_outcomes.length() {
-    from_outcomes.length()
-  } else {
-    to_outcomes.length()
+  let n_ind = idx_from.indicator_ids.length()
+  let active_weights : Array[Double] = []
+  let mut total_active_weight = 0.0
+  for i = 0; i < n_ind; i = i + 1 {
+    let id = idx_from.indicator_ids[i]
+    let w = match profile.indicator_weights.get(id) {
+      Some(v) => if v.is_finite() && v > 0.0 { v } else { 0.0 }
+      None => 0.0
+    }
+    active_weights.push(w)
+    total_active_weight = total_active_weight + w
   }
+
+  let len = if idx_from.entities.length() < idx_to.entities.length() {
+    idx_from.entities.length()
+  } else {
+    idx_to.entities.length()
+  }
+  let deltas : Array[ScoreDeltaOutcome] = []
+  if total_active_weight <= 0.0 || !total_active_weight.is_finite() {
+    for i = 0; i < len; i = i + 1 {
+      deltas.push(
+        InsufficientData(idx_from.entities[i].id, from_year, to_year, AllWeightsZero),
+      )
+    }
+    return deltas
+  }
+
+  let min_tier_rank = trust_tier_rank(profile.min_trust_tier)
+  let min_required_coverage = if profile.min_coverage_ratio < 0.0 {
+    0.0
+  } else if profile.min_coverage_ratio > 1.0 {
+    1.0
+  } else {
+    profile.min_coverage_ratio
+  }
+  let is_geometric = match profile.aggregation {
+    Geometric => true
+    Arithmetic => false
+  }
+  let is_zscore = match profile.normalization {
+    ZScore => true
+    AnchoredPercent => false
+  }
+  let key_eco = domain_key(Ecology)
+  let key_econ = domain_key(Economy)
+  let key_qol = domain_key(QualityOfLife)
+  let key_law = domain_key(RuleOfLawAndMedia)
+
   for i = 0; i < len; i = i + 1 {
-    match (from_outcomes[i], to_outcomes[i]) {
-      (Computed(s_from), Computed(s_to)) => {
-        let domain_deltas : Map[String, Double] = Map([])
-        for dom_key in [
-          domain_key(Ecology),
-          domain_key(Economy),
-          domain_key(QualityOfLife),
-          domain_key(RuleOfLawAndMedia),
-        ] {
-          match (s_from.domain_scores.get(dom_key), s_to.domain_scores.get(dom_key)) {
-            (Some(v_from), Some(v_to)) =>
-              domain_deltas.set(dom_key, v_to - v_from)
-            _ => ()
+    let ent_from = idx_from.entities[i]
+    let ent_to = idx_to.entities[i]
+    match
+      eval_indexed_entity_fast(
+        ent_from,
+        active_weights,
+        total_active_weight,
+        min_tier_rank,
+        min_required_coverage,
+        is_geometric,
+        is_zscore,
+        profile.aggregation,
+        profile.normalization,
+      ) {
+      FastInsufficient(reason) =>
+        deltas.push(InsufficientData(ent_from.id, from_year, to_year, reason))
+      FastComputed(f_all, f_eco, f_econ, f_qol, f_law, f_cov, _, _) =>
+        match
+          eval_indexed_entity_fast(
+            ent_to,
+            active_weights,
+            total_active_weight,
+            min_tier_rank,
+            min_required_coverage,
+            is_geometric,
+            is_zscore,
+            profile.aggregation,
+            profile.normalization,
+          ) {
+          FastInsufficient(reason) =>
+            deltas.push(InsufficientData(ent_to.id, from_year, to_year, reason))
+          FastComputed(t_all, t_eco, t_econ, t_qol, t_law, t_cov, _, _) => {
+            let domain_deltas : Map[String, Double] = Map([])
+            match (f_eco, t_eco) {
+              (Some(vf), Some(vt)) => domain_deltas.set(key_eco, vt - vf)
+              _ => ()
+            }
+            match (f_econ, t_econ) {
+              (Some(vf), Some(vt)) => domain_deltas.set(key_econ, vt - vf)
+              _ => ()
+            }
+            match (f_qol, t_qol) {
+              (Some(vf), Some(vt)) => domain_deltas.set(key_qol, vt - vf)
+              _ => ()
+            }
+            match (f_law, t_law) {
+              (Some(vf), Some(vt)) => domain_deltas.set(key_law, vt - vf)
+              _ => ()
+            }
+            deltas.push(
+              Computed({
+                entity_id: ent_to.id,
+                from_year,
+                to_year,
+                from_score: f_all,
+                to_score: t_all,
+                delta: t_all - f_all,
+                from_coverage: f_cov,
+                to_coverage: t_cov,
+                domain_deltas,
+              }),
+            )
           }
         }
-        deltas.push(
-          Computed({
-            entity_id: s_to.entity_id,
-            from_year,
-            to_year,
-            from_score: s_from.overall_score,
-            to_score: s_to.overall_score,
-            delta: s_to.overall_score - s_from.overall_score,
-            from_coverage: s_from.coverage_ratio,
-            to_coverage: s_to.coverage_ratio,
-            domain_deltas,
-          }),
-        )
-      }
-      (InsufficientData(eid, reason), _) =>
-        deltas.push(InsufficientData(eid, from_year, to_year, reason))
-      (_, InsufficientData(eid, reason)) =>
-        deltas.push(InsufficientData(eid, from_year, to_year, reason))
     }
   }
   deltas
@@ -786,11 +1021,10 @@ pub fn compute_map_deltas(
   }
   let idx_from = get_or_build_year_index(snapshot, valid_from)
   let idx_to = get_or_build_year_index(snapshot, valid_to)
-  let outcomes_from = score_indexed_entities_for_map(idx_from, valid_profile)
-  let outcomes_to = score_indexed_entities_for_map(idx_to, valid_profile)
-  let deltas = compute_delta_outcomes(
-    outcomes_from,
-    outcomes_to,
+  let deltas = compute_indexed_deltas_fused(
+    idx_from,
+    idx_to,
+    valid_profile,
     valid_from,
     valid_to,
   )

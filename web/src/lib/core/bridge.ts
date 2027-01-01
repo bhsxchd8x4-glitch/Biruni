@@ -39,6 +39,9 @@ function parseJsonOrThrow(raw: string, operation: string): unknown {
 }
 
 function throwIfCoreError(parsed: unknown): void {
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return;
+  }
   const maybeErr = CoreErrorSchema.safeParse(parsed);
   if (maybeErr.success) {
     throw new CoreBridgeError(

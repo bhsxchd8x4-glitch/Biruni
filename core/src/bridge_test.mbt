@@ -193,12 +193,14 @@ fn bridge_near(a : Double, b : Double, eps : Double) -> Bool {
 }
 
 ///|
-test "default_presets and get_presets cover all 10 v1 indicators and pass validation" {
+test "default_presets and get_presets cover all 17 v2 indicators and pass validation" {
   let expected_ids = [
-    "who_life_expectancy", "wdi_pm25_air_pollution", "wdi_gdp_pcap_ppp",
-    "wdi_gini_index", "wdi_cpi_inflation", "owid_co2_per_capita",
-    "wdi_renewable_energy_share", "rsf_press_freedom", "vdem_accountability",
-    "vdem_access_to_justice",
+    "who_life_expectancy", "wdi_pm25_air_pollution", "wdi_under5_mortality",
+    "wdi_basic_water", "wdi_internet_users", "wdi_gdp_pcap_ppp",
+    "wdi_gini_index", "wdi_cpi_inflation", "wdi_unemployment_ilo",
+    "owid_co2_per_capita", "wdi_renewable_energy_share", "wdi_protected_areas",
+    "wdi_forest_area", "rsf_press_freedom", "vdem_accountability",
+    "vdem_access_to_justice", "vdem_political_corruption",
   ]
   let presets = @core.default_presets()
   assert_eq(presets.length(), 4)
@@ -212,7 +214,7 @@ test "default_presets and get_presets cover all 10 v1 indicators and pass valida
     assert_eq(preset.aggregation, @core.AggregationMode::Arithmetic)
     assert_true(bridge_near(preset.min_coverage_ratio, 0.60, 1.0e-12))
     assert_eq(preset.min_trust_tier, @core.TrustTier::AnchoredSnapshot)
-    assert_eq(preset.indicator_weights.length(), 10)
+    assert_eq(preset.indicator_weights.length(), 17)
     for id in expected_ids {
       match preset.indicator_weights.get(id) {
         Some(w) => assert_true(w > 0.0)
@@ -226,22 +228,29 @@ test "default_presets and get_presets cover all 10 v1 indicators and pass valida
     }
   }
 
-  // Verify Balanced equal-domain sums (each domain = 3.0)
+  // Verify Balanced equal-domain sums (each domain = 10.0, 25% share)
   let bal = presets[0].indicator_weights
   let qol_sum = bal.get("who_life_expectancy").unwrap() +
-    bal.get("wdi_pm25_air_pollution").unwrap()
+    bal.get("wdi_pm25_air_pollution").unwrap() +
+    bal.get("wdi_under5_mortality").unwrap() +
+    bal.get("wdi_basic_water").unwrap() +
+    bal.get("wdi_internet_users").unwrap()
   let econ_sum = bal.get("wdi_gdp_pcap_ppp").unwrap() +
     bal.get("wdi_gini_index").unwrap() +
-    bal.get("wdi_cpi_inflation").unwrap()
+    bal.get("wdi_cpi_inflation").unwrap() +
+    bal.get("wdi_unemployment_ilo").unwrap()
   let eco_sum = bal.get("owid_co2_per_capita").unwrap() +
-    bal.get("wdi_renewable_energy_share").unwrap()
+    bal.get("wdi_renewable_energy_share").unwrap() +
+    bal.get("wdi_protected_areas").unwrap() +
+    bal.get("wdi_forest_area").unwrap()
   let rol_sum = bal.get("rsf_press_freedom").unwrap() +
     bal.get("vdem_accountability").unwrap() +
-    bal.get("vdem_access_to_justice").unwrap()
-  assert_true(bridge_near(qol_sum, 3.0, 1.0e-12))
-  assert_true(bridge_near(econ_sum, 3.0, 1.0e-12))
-  assert_true(bridge_near(eco_sum, 3.0, 1.0e-12))
-  assert_true(bridge_near(rol_sum, 3.0, 1.0e-12))
+    bal.get("vdem_access_to_justice").unwrap() +
+    bal.get("vdem_political_corruption").unwrap()
+  assert_true(bridge_near(qol_sum, 10.0, 1.0e-12))
+  assert_true(bridge_near(econ_sum, 10.0, 1.0e-12))
+  assert_true(bridge_near(eco_sum, 10.0, 1.0e-12))
+  assert_true(bridge_near(rol_sum, 10.0, 1.0e-12))
 
   // Verify get_presets() JSON round-trip matches default_presets()
   let presets_json = @core.get_presets()

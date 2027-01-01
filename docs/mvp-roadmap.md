@@ -121,8 +121,10 @@
   - *Gate:* `@biruni/web check`, `test` (100% completeness test across 7 locales), `build`, `arch_guard.mjs`, browser visual QA (DE & AR RTL), and `@verifier` **ACCEPT**.
 
 ### Build 3 — Data & Indicator Depth v2
-- **WP-4.3a `[User-Gated]` — Indicator Expansion v2 (`10 → 12–14` Primary Indicators) (`core/`, `packages/schema/`, `pipeline/`, `web/`):**
-  - Select 2–4 additional key-free primary indicators with the user (e.g., education, child mortality, unemployment, forest cover) while preserving balanced 4-domain weights and formal `OBL-01`–`OBL-06` invariants.
+- **WP-4.3a `[User-Gated]` ✅ DONE — Indicator Expansion v2 (`10 → 17` Primary Indicators) (`core/`, `pipeline/`, `data/`, `web/`, `docs/`):**
+  - Expanded from 10 to **17 key-free primary indicators across 4 domains** (`5` Quality of Life, `4` Economy, `4` Ecology, `4` Rule of Law & Media): added `wdi_under5_mortality` (UN IGME), `wdi_basic_water` (WHO/UNICEF JMP), `wdi_internet_users` (ITU), `wdi_unemployment_ilo` (ILO), `wdi_protected_areas` (UNEP-WCMC), `wdi_forest_area` (FAO), and `vdem_political_corruption` (V-Dem).
+  - Updated MoonBit `core/src/presets.mbt` (exact 25 % equal-domain weight in `Balanced` on the `0.5` slider grid) and added fused zero-allocation scalar scoring in `core/src/bridge.mbt` (`compute_map_scores` & `compute_map_deltas` strictly `< 16 ms`).
+  - Rebuilt canonical `data/world_data.json` (**218 entities, 3,192 claims**), `data/manifest.json` (20 sources), `data/attestations.json`, `data/zk_attestations.json`, localized all 17 indicators + units across all 7 languages (incl. Arabic RTL), bumped `sw.js` to `v10`, and updated `docs/data-sources.md` & `docs/METHODOLOGY.md`.
 - **WP-4.3b `[Autonomous]` ✅ DONE — Community Data PR Validator (`pipeline/`, `.github/workflows/`):**
   - Added offline validator `pipeline/src/validate-community-data.ts` (`pnpm --filter @biruni/pipeline validate:community`), wired into `.github/workflows/ci.yml` and dedicated path-filtered `.github/workflows/validate-community-data.yml`, enforcing Zod schemas, unique IDs, valid ISO-3 codes, strict public HTTPS URLs, known linked indicators, and balanced supporting/critical citations for `pipeline/data/policy_goals.json` (36 goals) & `pipeline/data/media_outlets.json` (35 outlets).
   - *Gate:* `@biruni/pipeline typecheck` + `validate:community` + `test:offline` (34/34) + `arch_guard.mjs`, and `@verifier` **ACCEPT**.

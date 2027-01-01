@@ -151,7 +151,7 @@ function deriveReferenceYear(fetchedAtUtc: string): number {
  * 1. Verifies `fixtures-meta.json` and SHA-256 of every frozen fixture on disk.
  * 2. Builds authoritative ISO-3 country universe (`wb_countries` + `TWN`/`XKX`).
  * 3. Cleans Natural Earth Admin 0 GeoJSON (fixing `-99` for `FRA`, `NOR`, `XKX`).
- * 4. Parses all 10 indicators, applies rolling 6-year window & 10-year history (zero imputation).
+ * 4. Parses all 17 indicators, applies rolling 6-year window & 10-year history (zero imputation).
  * 5. Computes deterministic reference anchors (`anchor_min`, `anchor_max`, `reference_mean`, `reference_stddev`).
  * 6. Validates canonical `WorldSnapshot` and `Manifest` with `@biruni/schema` before writing `data/`.
  *
@@ -201,7 +201,7 @@ export async function buildOffline(
     `[build:offline] GeoJSON cleaned: ${geoReport.output_feature_count}/${geoReport.input_feature_count} features (dropped unresolved: ${geoReport.dropped_unresolved.length}, dropped non-country: ${geoReport.dropped_non_country.length}, merged duplicates: ${geoReport.merged_duplicate_ids.length}).`,
   );
 
-  // 3. Parse all 10 indicators & extract Claims + deterministic reference anchors
+  // 3. Parse all 17 indicators & extract Claims + deterministic reference anchors
   const claimsByEntity = new Map<string, Claim[]>();
   for (const entityId of countryTable.keys()) {
     claimsByEntity.set(entityId, []);

@@ -8,17 +8,18 @@ const REPO_ROOT = path.resolve(process.cwd(), "..");
 const DATA_DIR = path.join(REPO_ROOT, "data");
 
 describe("MoonBit Core ESM Bridge integration", () => {
-  it("loads canonical world_data.json + manifest.json and computes map scores & small-state details (AUT, SGP)", () => {
-    const bridge = createCoreBridge();
-    const snapshotText = readFileSync(path.join(DATA_DIR, "world_data.json"), "utf8");
-    const manifestText = readFileSync(path.join(DATA_DIR, "manifest.json"), "utf8");
+  // Load canonical snapshot once per suite (mirroring browser runtime lifecycle)
+  const bridge = createCoreBridge();
+  const snapshotText = readFileSync(path.join(DATA_DIR, "world_data.json"), "utf8");
+  const manifestText = readFileSync(path.join(DATA_DIR, "manifest.json"), "utf8");
+  const loadRes = bridge.load_snapshot(snapshotText, manifestText);
 
-    const loadRes = bridge.load_snapshot(snapshotText, manifestText);
+  it("loads canonical world_data.json + manifest.json and computes map scores & small-state details (AUT, SGP)", () => {
     assert.equal(loadRes.ok, true);
     if (!loadRes.ok) return;
 
     assert.equal(loadRes.value.entity_count, 218);
-    assert.equal(loadRes.value.indicator_count, 10);
+    assert.equal(loadRes.value.indicator_count, 17);
 
     const presets = bridge.get_presets();
     assert.equal(presets.length, 4);
@@ -39,7 +40,7 @@ describe("MoonBit Core ESM Bridge integration", () => {
       if (detail.type === "Computed") {
         assert.equal(detail.score.entity_id, iso3);
         assert.ok(detail.score.overall_score >= 0 && detail.score.overall_score <= 100);
-        assert.equal(detail.score.breakdowns.length, 10);
+        assert.equal(detail.score.breakdowns.length, 17);
       }
     }
 
@@ -67,21 +68,31 @@ describe("MoonBit Core ESM Bridge integration", () => {
     }
   });
 
-  it("evaluates Historical Map Time-Machine (2016–2025) deterministically with < 16 ms warm recomputation", () => {
-    const bridge = createCoreBridge();
-    const snapshotText = readFileSync(path.join(DATA_DIR, "world_data.json"), "utf8");
-    const manifestText = readFileSync(path.join(DATA_DIR, "manifest.json"), "utf8");
-
-    const loadRes = bridge.load_snapshot(snapshotText, manifestText);
+  it("evaluates Historical Map Time-Machine deterministically with < 16 ms warm recomputation", () => {
     assert.equal(loadRes.ok, true);
+    if (!loadRes.ok) return;
 
+    const refYear = loadRes.value.reference_year;
     const years = bridge.get_available_years();
-    assert.deepEqual(years, [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]);
+    assert.ok(years.length >= 9, `Expected >= 9 historical years, got ${years.length}`);
+    for (let i = 0; i < years.length; i++) {
+      const y = years[i]!;
+      assert.ok(
+        y >= refYear - 10 && y <= refYear,
+        `Year ${y} outside rolling 10y window [${refYear - 10}, ${refYear}]`,
+      );
+      if (i > 0) {
+        assert.ok(y > years[i - 1]!, "Available years must be strictly ascending");
+      }
+    }
+    for (const requiredYear of [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]) {
+      assert.ok(years.includes(requiredYear), `Missing expected year ${requiredYear}`);
+    }
 
     const balanced = bridge.get_presets().find((p) => p.profile_id === "balanced")!;
     const profileJson = JSON.stringify(balanced);
 
-    // Warm up per-year indexes + verify coverage and anti-future-leakage across 2016–2025
+    // Warm up per-year indexes + verify coverage and anti-future-leakage across the window
     const deuScoresByYear = new Map<number, number>();
     for (const year of years) {
       const outcomes = bridge.compute_map_scores_for_year(profileJson, year);
@@ -105,7 +116,7 @@ describe("MoonBit Core ESM Bridge integration", () => {
     }
 
     // Scores must genuinely evolve across the decade
-    assert.notEqual(deuScoresByYear.get(2016), deuScoresByYear.get(2025));
+    assert.notEqual(deuScoresByYear.get(years[0]!), deuScoresByYear.get(years[years.length - 1]!));
 
     // Measure warm recomputation latency across all 10 years (must stay strictly < 16 ms avg/max)
     const timings: number[] = [];
@@ -126,11 +137,6 @@ describe("MoonBit Core ESM Bridge integration", () => {
   });
 
   it("computes deterministic 2019→2024 score deltas in MoonBit core with < 16 ms warm recomputation", () => {
-    const bridge = createCoreBridge();
-    const snapshotText = readFileSync(path.join(DATA_DIR, "world_data.json"), "utf8");
-    const manifestText = readFileSync(path.join(DATA_DIR, "manifest.json"), "utf8");
-
-    const loadRes = bridge.load_snapshot(snapshotText, manifestText);
     assert.equal(loadRes.ok, true);
 
     const balanced = bridge.get_presets().find((p) => p.profile_id === "balanced")!;
@@ -156,6 +162,11 @@ describe("MoonBit Core ESM Bridge integration", () => {
         deuDelta.delta.delta - (deu2024.score.overall_score - deu2019.score.overall_score),
       ) < 1e-9,
     );
+
+    // Warm up JIT/Zod path before measuring steady-state latency (analogous to the 9-year Time-Machine warmup)
+    for (let i = 0; i < 3; i++) {
+      bridge.compute_map_deltas(profileJson, 2019, 2024);
+    }
 
     // Warm latency benchmark across 10 runs (must stay strictly < 16 ms avg & max)
     const timings: number[] = [];

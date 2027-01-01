@@ -39,8 +39,8 @@ function data360Url(databaseId: string, indicatorCode: string): string {
 }
 
 /**
- * Approved v1 upstream data sources strictly matching `docs/data-sources.md`.
- * Contains 10 indicator payloads across 4 domains plus 3 reference/geometry fixtures (13 total).
+ * Approved v2 upstream data sources strictly matching `docs/data-sources.md`.
+ * Contains 17 indicator payloads across 4 domains plus 3 reference/geometry fixtures (20 total).
  */
 export const SOURCES: readonly UpstreamSource[] = [
   // World Bank Country Metadata
@@ -59,7 +59,7 @@ export const SOURCES: readonly UpstreamSource[] = [
       "https://datahelpdesk.worldbank.org/knowledgebase/articles/898590-country-api-queries",
   },
 
-  // World Bank Indicators API v2 (5 indicators)
+  // World Bank Indicators API v2 (11 indicators)
   {
     id: "wdi_pm25_air_pollution",
     indicator_id: "wdi_pm25_air_pollution",
@@ -72,6 +72,48 @@ export const SOURCES: readonly UpstreamSource[] = [
     attribution: "World Bank World Development Indicators (EN.ATM.PM25.MC.M3)",
     license: "CC-BY 4.0",
     methodology_url: wbMethodologyUrl("EN.ATM.PM25.MC.M3"),
+  },
+  {
+    id: "wdi_under5_mortality",
+    indicator_id: "wdi_under5_mortality",
+    domain: "QualityOfLife",
+    filename: "wdi_under5_mortality.json",
+    url: wbIndicatorUrl("SH.DYN.MORT"),
+    format: "json",
+    fetch_strategy: "worldbank_v2",
+    publisher: "UN IGME via World Bank (WDI)",
+    attribution:
+      "UN Inter-agency Group for Child Mortality Estimation via World Bank WDI (SH.DYN.MORT)",
+    license: "CC-BY 4.0",
+    methodology_url: wbMethodologyUrl("SH.DYN.MORT"),
+  },
+  {
+    id: "wdi_basic_water",
+    indicator_id: "wdi_basic_water",
+    domain: "QualityOfLife",
+    filename: "wdi_basic_water.json",
+    url: wbIndicatorUrl("SH.H2O.BASW.ZS"),
+    format: "json",
+    fetch_strategy: "worldbank_v2",
+    publisher: "WHO/UNICEF JMP via World Bank (WDI)",
+    attribution:
+      "WHO/UNICEF Joint Monitoring Programme via World Bank WDI (SH.H2O.BASW.ZS)",
+    license: "CC-BY 4.0",
+    methodology_url: wbMethodologyUrl("SH.H2O.BASW.ZS"),
+  },
+  {
+    id: "wdi_internet_users",
+    indicator_id: "wdi_internet_users",
+    domain: "QualityOfLife",
+    filename: "wdi_internet_users.json",
+    url: wbIndicatorUrl("IT.NET.USER.ZS"),
+    format: "json",
+    fetch_strategy: "worldbank_v2",
+    publisher: "ITU via World Bank (WDI)",
+    attribution:
+      "International Telecommunication Union (ITU) via World Bank WDI (IT.NET.USER.ZS)",
+    license: "CC-BY 4.0",
+    methodology_url: wbMethodologyUrl("IT.NET.USER.ZS"),
   },
   {
     id: "wdi_gdp_pcap_ppp",
@@ -113,6 +155,20 @@ export const SOURCES: readonly UpstreamSource[] = [
     methodology_url: wbMethodologyUrl("FP.CPI.TOTL.ZG"),
   },
   {
+    id: "wdi_unemployment_ilo",
+    indicator_id: "wdi_unemployment_ilo",
+    domain: "Economy",
+    filename: "wdi_unemployment_ilo.json",
+    url: wbIndicatorUrl("SL.UEM.TOTL.ZS"),
+    format: "json",
+    fetch_strategy: "worldbank_v2",
+    publisher: "ILO via World Bank (WDI)",
+    attribution:
+      "International Labour Organization (ILOSTAT modeled estimate) via World Bank WDI (SL.UEM.TOTL.ZS)",
+    license: "CC-BY 4.0",
+    methodology_url: wbMethodologyUrl("SL.UEM.TOTL.ZS"),
+  },
+  {
     id: "wdi_renewable_energy_share",
     indicator_id: "wdi_renewable_energy_share",
     domain: "Ecology",
@@ -125,8 +181,36 @@ export const SOURCES: readonly UpstreamSource[] = [
     license: "CC-BY 4.0",
     methodology_url: wbMethodologyUrl("EG.FEC.RNEW.ZS"),
   },
+  {
+    id: "wdi_protected_areas",
+    indicator_id: "wdi_protected_areas",
+    domain: "Ecology",
+    filename: "wdi_protected_areas.json",
+    url: wbIndicatorUrl("ER.PTD.TOTL.ZS"),
+    format: "json",
+    fetch_strategy: "worldbank_v2",
+    publisher: "UNEP-WCMC via World Bank (WDI)",
+    attribution:
+      "UNEP-WCMC & IUCN World Database on Protected Areas via World Bank WDI (ER.PTD.TOTL.ZS)",
+    license: "CC-BY 4.0",
+    methodology_url: wbMethodologyUrl("ER.PTD.TOTL.ZS"),
+  },
+  {
+    id: "wdi_forest_area",
+    indicator_id: "wdi_forest_area",
+    domain: "Ecology",
+    filename: "wdi_forest_area.json",
+    url: wbIndicatorUrl("AG.LND.FRST.ZS"),
+    format: "json",
+    fetch_strategy: "worldbank_v2",
+    publisher: "FAO via World Bank (WDI)",
+    attribution:
+      "Food and Agriculture Organization (FAO) via World Bank WDI (AG.LND.FRST.ZS)",
+    license: "CC-BY 4.0",
+    methodology_url: wbMethodologyUrl("AG.LND.FRST.ZS"),
+  },
 
-  // World Bank Data360 API v1 (3 indicators: RSF + V-Dem)
+  // World Bank Data360 API v1 (4 indicators: RSF + V-Dem)
   {
     id: "rsf_press_freedom",
     indicator_id: "rsf_press_freedom",
@@ -166,6 +250,20 @@ export const SOURCES: readonly UpstreamSource[] = [
     publisher: "V-Dem Institute",
     attribution:
       "V-Dem Institute Access to Justice Index via World Bank Data360",
+    license: "License Specified Externally (V-Dem; Data360 API wrapper CC-BY 4.0)",
+    methodology_url: "https://www.v-dem.net/about/v-dem-project/methodology/",
+  },
+  {
+    id: "vdem_political_corruption",
+    indicator_id: "vdem_political_corruption",
+    domain: "RuleOfLawAndMedia",
+    filename: "vdem_political_corruption.json",
+    url: data360Url("VDEM_CORE", "VDEM_CORE_V2X_CORR"),
+    format: "json",
+    fetch_strategy: "data360_paginated",
+    publisher: "V-Dem Institute",
+    attribution:
+      "V-Dem Institute Political Corruption Index via World Bank Data360",
     license: "License Specified Externally (V-Dem; Data360 API wrapper CC-BY 4.0)",
     methodology_url: "https://www.v-dem.net/about/v-dem-project/methodology/",
   },

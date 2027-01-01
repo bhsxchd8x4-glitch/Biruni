@@ -35,8 +35,9 @@ describe("i18n completeness (7 languages + RTL) and ISO-3 -> ISO-2 coverage", ()
     }
   });
 
-  it("translates all 10 snapshot indicators, 4 domains, 4 presets, and compare/rankings strings in every locale", () => {
+  it("translates all 17 snapshot indicators, 4 domains, 4 presets, and compare/rankings strings in every locale", () => {
     const indicatorIds = worldData.indicators.map((i) => i.id);
+    assert.equal(indicatorIds.length, 17);
     const requiredPresets = createCoreBridge()
       .get_presets()
       .map((p) => p.profile_id);

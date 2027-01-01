@@ -73,6 +73,20 @@
       "record_count": 6
     },
     {
+      "id": "vdem_political_corruption",
+      "indicator_id": "vdem_political_corruption",
+      "filename": "vdem_political_corruption.json",
+      "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=VDEM_CORE&INDICATOR=VDEM_CORE_V2X_CORR",
+      "fetched_at_utc": "2026-12-06T12:00:00.000Z",
+      "sha256": "0db1c90c3e18b2194704a7195212cf160bb010b5c58a6a94a14b937982ea7e6d",
+      "byte_size": 778,
+      "format": "json",
+      "publisher": "V-Dem Institute",
+      "license": "License Specified Externally (V-Dem; Data360 API wrapper CC-BY 4.0)",
+      "methodology_url": "https://www.v-dem.net/about/v-dem-project/methodology/",
+      "record_count": 6
+    },
+    {
       "id": "wb_countries",
       "indicator_id": null,
       "filename": "wb_countries.json",
@@ -87,6 +101,20 @@
       "record_count": 7
     },
     {
+      "id": "wdi_basic_water",
+      "indicator_id": "wdi_basic_water",
+      "filename": "wdi_basic_water.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SH.H2O.BASW.ZS?format=json&per_page=20000&date=2016:2026",
+      "fetched_at_utc": "2026-12-06T12:00:00.000Z",
+      "sha256": "61e22f74b7b319ff568f02400a670d14c04e82badafcb10edecde37f57b1cacd",
+      "byte_size": 519,
+      "format": "json",
+      "publisher": "WHO/UNICEF JMP via World Bank (WDI)",
+      "license": "CC-BY 4.0",
+      "methodology_url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS",
+      "record_count": 5
+    },
+    {
       "id": "wdi_cpi_inflation",
       "indicator_id": "wdi_cpi_inflation",
       "filename": "wdi_cpi_inflation.json",
@@ -98,6 +126,20 @@
       "publisher": "World Bank (WDI)",
       "license": "CC-BY 4.0",
       "methodology_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+      "record_count": 5
+    },
+    {
+      "id": "wdi_forest_area",
+      "indicator_id": "wdi_forest_area",
+      "filename": "wdi_forest_area.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?format=json&per_page=20000&date=2016:2026",
+      "fetched_at_utc": "2026-12-06T12:00:00.000Z",
+      "sha256": "caa5fe126ed274c645f3b36e743ff6578e195ce2a8f473bee32a351f52c677d5",
+      "byte_size": 522,
+      "format": "json",
+      "publisher": "FAO via World Bank (WDI)",
+      "license": "CC-BY 4.0",
+      "methodology_url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS",
       "record_count": 5
     },
     {
@@ -129,6 +171,20 @@
       "record_count": 5
     },
     {
+      "id": "wdi_internet_users",
+      "indicator_id": "wdi_internet_users",
+      "filename": "wdi_internet_users.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?format=json&per_page=20000&date=2016:2026",
+      "fetched_at_utc": "2026-12-06T12:00:00.000Z",
+      "sha256": "c1320b987b7483b3f6e8698289568253ead2200f8eddeaf2fa3a5eea6f657739",
+      "byte_size": 522,
+      "format": "json",
+      "publisher": "ITU via World Bank (WDI)",
+      "license": "CC-BY 4.0",
+      "methodology_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+      "record_count": 5
+    },
+    {
       "id": "wdi_pm25_air_pollution",
       "indicator_id": "wdi_pm25_air_pollution",
       "filename": "wdi_pm25_air_pollution.json",
@@ -143,6 +199,20 @@
       "record_count": 5
     },
     {
+      "id": "wdi_protected_areas",
+      "indicator_id": "wdi_protected_areas",
+      "filename": "wdi_protected_areas.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/ER.PTD.TOTL.ZS?format=json&per_page=20000&date=2016:2026",
+      "fetched_at_utc": "2026-12-06T12:00:00.000Z",
+      "sha256": "6a3d116266cbe06d24b560b34efa9e675f905b20307965b4df98fea920d7c610",
+      "byte_size": 521,
+      "format": "json",
+      "publisher": "UNEP-WCMC via World Bank (WDI)",
+      "license": "CC-BY 4.0",
+      "methodology_url": "https://data.worldbank.org/indicator/ER.PTD.TOTL.ZS",
+      "record_count": 5
+    },
+    {
       "id": "wdi_renewable_energy_share",
       "indicator_id": "wdi_renewable_energy_share",
       "filename": "wdi_renewable_energy_share.json",
@@ -154,6 +224,34 @@
       "publisher": "World Bank (WDI)",
       "license": "CC-BY 4.0",
       "methodology_url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS",
+      "record_count": 5
+    },
+    {
+      "id": "wdi_under5_mortality",
+      "indicator_id": "wdi_under5_mortality",
+      "filename": "wdi_under5_mortality.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SH.DYN.MORT?format=json&per_page=20000&date=2016:2026",
+      "fetched_at_utc": "2026-12-06T12:00:00.000Z",
+      "sha256": "06c7971e134d8aa7f6e9958b891407072300dbeba5a37e467c63a5f378cb1cb7",
+      "byte_size": 518,
+      "format": "json",
+      "publisher": "UN IGME via World Bank (WDI)",
+      "license": "CC-BY 4.0",
+      "methodology_url": "https://data.worldbank.org/indicator/SH.DYN.MORT",
+      "record_count": 5
+    },
+    {
+      "id": "wdi_unemployment_ilo",
+      "indicator_id": "wdi_unemployment_ilo",
+      "filename": "wdi_unemployment_ilo.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=2016:2026",
+      "fetched_at_utc": "2026-12-06T12:00:00.000Z",
+      "sha256": "04ab1a9240a8ddb441331e9b3bb0af121e9f68d5d42af2572486e24ff2088548",
+      "byte_size": 517,
+      "format": "json",
+      "publisher": "ILO via World Bank (WDI)",
+      "license": "CC-BY 4.0",
+      "methodology_url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
       "record_count": 5
     },
     {
