@@ -59,7 +59,8 @@ export type BrowserZkAttestationStatus =
   | "verified_tier3_onchain"
   | "verified_tier3_simulation"
   | "manifest_mismatch"
-  | "duplicate_nullifier";
+  | "duplicate_nullifier"
+  | "invalid_onchain_claim";
 
 export interface BrowserVerifiedZkAttestation {
   attestationId: string;
@@ -214,8 +215,12 @@ function verifyTier3Bundle(
     } else {
       seenRuleNullifiers.add(key);
       if (att.verification_mode === "onchain_indexer") {
-        status = "verified_tier3_onchain";
-        countsForTier3 = true;
+        if (!bundle.indexer_endpoint) {
+          status = "invalid_onchain_claim";
+        } else {
+          status = "verified_tier3_onchain";
+          countsForTier3 = true;
+        }
       } else {
         status = "verified_tier3_simulation";
       }
@@ -245,7 +250,10 @@ function verifyTier3Bundle(
     (d) => d.status === "verified_tier3_simulation",
   ).length;
   const invalidCount = details.filter(
-    (d) => d.status === "manifest_mismatch" || d.status === "duplicate_nullifier",
+    (d) =>
+      d.status === "manifest_mismatch" ||
+      d.status === "duplicate_nullifier" ||
+      d.status === "invalid_onchain_claim",
   ).length;
 
   return {
@@ -627,7 +635,10 @@ export class BrowserVerifierPort implements VerifierPort {
       tier3.onchainVerifiedCount > 0 &&
       tier3.invalidCount === 0
         ? "ZkAttested"
-        : tier1.status === "verified" && manifestMatchesBundle && tier2VerifiedCount > 0
+        : tier1.status === "verified" &&
+            manifestMatchesBundle &&
+            tier2VerifiedCount > 0 &&
+            invalidCount === 0
           ? "SignedMultiSource"
           : "AnchoredSnapshot";
 

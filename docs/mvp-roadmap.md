@@ -130,12 +130,12 @@
   - *Gate:* `@biruni/pipeline typecheck` + `validate:community` + `test:offline` (34/34) + `arch_guard.mjs`, and `@verifier` **ACCEPT**.
 
 ### Build 4 — Midnight Preprod Live Pilot
-- **WP-4.4a `[User-Gated]` — Preprod Contract Deployment (`contracts/`):**
-  - Deploy `bridging_vote.compact` and `threshold_attestation.compact` (Ledger 9 / `Compact 0.37.0`) to Midnight Preprod using a testnet wallet.
-- **WP-4.4b `[User-Gated]` — Live Ledger-9 Indexer v4 Integration (`contracts/`, `web/`):**
-  - Connect a live Preprod Indexer v4 endpoint (Demeter or `dust.pub`) and wire the generated Compact `ledger()` decoder into `MidnightIndexerClient` so the PWA displays its first real `onchain_indexer` Tier-3 badge.
+- **WP-4.4a `[User-Gated]` 🟡 INFRA READY — Preprod Contract Deployment (`contracts/`, `.github/workflows/`):**
+  - Added provider-agnostic Preprod config (`contracts/src/preprod-config.ts`, supporting `dust.pub` and `Demeter` while failing closed on decommissioned legacy & Blockfrost endpoints), zero-VPS `.github/workflows/midnight-preprod.yml` (ephemeral `midnightntwrk/proof-server:9.0.2` + `compact 0.37.0` on free `ubuntu-latest`), and `docs/midnight-preprod-pilot.md`. Remaining user step: supply free `dust.pub`/`Demeter` Preprod endpoint + faucet-funded Preprod testnet seed to deploy & anchor.
+- **WP-4.4b `[User-Gated]` 🟡 INFRA READY — Live Ledger-9 Indexer v4 Integration (`contracts/`, `web/`):**
+  - Added `createBridgingVoteLedgerDecoder` (`contracts/src/ledger9-decoder.ts`), fail-closed `syncOnchainZkBundle` (`contracts/src/sync-onchain-zk.ts`, `pnpm --filter @biruni/contracts sync:preprod`), and browser fail-closed `invalid_onchain_claim` enforcement in `web/src/lib/core/verifier-port.ts`. Ready to flip `data/zk_attestations.json` to live `onchain_indexer` Tier 3 as soon as contract addresses are deployed.
 - **WP-4.4c `[User-Gated]` — Gasless DUST Sponsor Relay & Proof Server Pilot (`contracts/`):**
-  - Host `midnightntwrk/proof-server:9.0.2` and a compact `DustSponsorRelay` service on a small VPS for the first real gasless citizen bridging vote.
+  - Host `midnightntwrk/proof-server:9.0.2` and a compact `DustSponsorRelay` service on a small VPS (or Cloud Run) for the first real gasless citizen bridging vote. *(Deferred per user choice — pilot runs zero-VPS first.)*
 
 ### Build 5 — Ecosystem & Grants
 - **WP-4.5a `[Autonomous]` ✅ DONE — Local Verification CLI (`@biruni/cli`):**

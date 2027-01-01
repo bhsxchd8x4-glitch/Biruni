@@ -64,6 +64,7 @@
       case "verified_tier3_simulation":
         return i18n.m.attribution.zkStatusSim;
       case "manifest_mismatch":
+      case "invalid_onchain_claim":
         return i18n.m.attribution.zkStatusMismatch;
       case "duplicate_nullifier":
         return i18n.m.attribution.zkStatusDupNullifier;

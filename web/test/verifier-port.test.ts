@@ -190,4 +190,54 @@ describe("Browser VerifierPort (Tier 1 SHA-256, Tier 2 Web Crypto, Tier 3 Midnig
     assert.ok(report.tier3.invalidCount >= 1);
     assert.ok(report.tier3.details.every((d) => d.status === "manifest_mismatch"));
   });
+
+  it("fails closed when onchain_indexer lacks indexer_endpoint and elevates to ZkAttested only with valid endpoint", async () => {
+    const parsedZk = JSON.parse(zkAttestationsText) as {
+      indexer_endpoint: string | null;
+      attestations: Array<Record<string, unknown>>;
+    };
+
+    // Claiming onchain_indexer with indexer_endpoint: null must be rejected fail-closed
+    const forgedNoEndpoint = JSON.stringify({
+      ...parsedZk,
+      indexer_endpoint: null,
+      attestations: parsedZk.attestations.map((att, idx) =>
+        idx === 0 ? { ...att, verification_mode: "onchain_indexer" } : att,
+      ),
+    });
+
+    const rejected = await defaultVerifierPort.verifySnapshot({
+      manifest,
+      snapshotText,
+      geoJsonText,
+      attestersText,
+      attestationsText,
+      zkAttestationsText: forgedNoEndpoint,
+    });
+    assert.equal(rejected.tier3.onchainVerifiedCount, 0);
+    assert.equal(rejected.tier3.invalidCount, 1);
+    assert.equal(rejected.tier3.details[0]?.status, "invalid_onchain_claim");
+    assert.notEqual(rejected.effectiveTrustTier, "ZkAttested");
+
+    // With a valid public indexer endpoint and matching snapshot digest, Tier 3 activates cleanly
+    const validOnchain = JSON.stringify({
+      ...parsedZk,
+      indexer_endpoint: "https://preprod.dust.pub/api/v4/graphql",
+      attestations: parsedZk.attestations.map((att, idx) =>
+        idx === 0 ? { ...att, verification_mode: "onchain_indexer" } : att,
+      ),
+    });
+
+    const promoted = await defaultVerifierPort.verifySnapshot({
+      manifest,
+      snapshotText,
+      geoJsonText,
+      attestersText,
+      attestationsText,
+      zkAttestationsText: validOnchain,
+    });
+    assert.equal(promoted.tier3.invalidCount, 0);
+    assert.equal(promoted.tier3.onchainVerifiedCount, 1);
+    assert.equal(promoted.effectiveTrustTier, "ZkAttested");
+  });
 });

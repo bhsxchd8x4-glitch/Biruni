@@ -1,0 +1,133 @@
+name: Midnight Preprod Pilot (Compile, Sync & Proof-Server)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Pilot action to run on free ubuntu-latest runner (no VPS required)"
+        required: true
+        default: "compile_and_verify"
+        type: choice
+        options:
+          - compile_and_verify
+          - sync_onchain_attestations
+          - smoke_proof_server
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: midnight-preprod-pilot
+  cancel-in-progress: false
+
+jobs:
+  midnight-preprod:
+    name: Midnight Preprod (${{ inputs.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build @biruni/schema and @biruni/contracts
+        run: |
+          pnpm --filter @biruni/schema build
+          pnpm --filter @biruni/contracts build
+          pnpm --filter @biruni/contracts test
+
+      - name: Install Midnight Compact CLI 0.37.0 (Ledger 9)
+        run: |
+          curl --proto '=https' --tlsv1.2 -LsSf https://github.com/midnightntwrk/compact/releases/latest/download/compact-installer.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          compact update 0.37.0
+          compact compile --version
+
+      - name: Compile Biruni Compact contracts
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          if [ "${{ inputs.mode }}" = "smoke_proof_server" ]; then
+            compact compile contracts/src/compact/bridging_vote.compact /tmp/biruni-compact-vote
+            compact compile contracts/src/compact/threshold_attestation.compact /tmp/biruni-compact-threshold
+          else
+            compact compile --skip-zk contracts/src/compact/bridging_vote.compact /tmp/biruni-compact-vote
+            compact compile --skip-zk contracts/src/compact/threshold_attestation.compact /tmp/biruni-compact-threshold
+          fi
+          test -f /tmp/biruni-compact-vote/contract/index.cjs || test -f /tmp/biruni-compact-vote/contract/index.js
+          ls -la /tmp/biruni-compact-vote/contract /tmp/biruni-compact-threshold/contract
+
+      - name: Smoke-test Midnight Proof Server 9.0.2 in ephemeral Docker container
+        if: inputs.mode == 'smoke_proof_server'
+        run: |
+          docker run -d --name biruni-proof-server -p 127.0.0.1:6300:6300 midnightntwrk/proof-server:9.0.2
+          trap "docker rm -f biruni-proof-server || true" EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:6300/version >/dev/null 2>&1 || curl -fsS http://127.0.0.1:6300/health >/dev/null 2>&1; then
+              echo "Midnight Proof Server 9.0.2 is healthy on 127.0.0.1:6300"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs biruni-proof-server || true
+          echo "Proof server did not respond on 127.0.0.1:6300 in time"
+          exit 1
+
+      - name: Sync verified Ledger 9 Indexer v4 state into data/zk_attestations.json
+        if: inputs.mode == 'sync_onchain_attestations'
+        env:
+          MIDNIGHT_PROVIDER: ${{ vars.MIDNIGHT_PROVIDER }}
+          MIDNIGHT_INDEXER_HTTP_URL: ${{ secrets.MIDNIGHT_INDEXER_HTTP_URL }}
+          MIDNIGHT_INDEXER_WS_URL: ${{ secrets.MIDNIGHT_INDEXER_WS_URL }}
+          MIDNIGHT_NODE_RPC_URL: ${{ secrets.MIDNIGHT_NODE_RPC_URL }}
+          MIDNIGHT_INDEXER_AUTH_HEADER: ${{ vars.MIDNIGHT_INDEXER_AUTH_HEADER }}
+          MIDNIGHT_INDEXER_API_KEY: ${{ secrets.MIDNIGHT_INDEXER_API_KEY }}
+          MIDNIGHT_BRIDGING_CONTRACT_ADDRESS: ${{ vars.MIDNIGHT_BRIDGING_CONTRACT_ADDRESS }}
+          MIDNIGHT_THRESHOLD_CONTRACT_ADDRESS: ${{ vars.MIDNIGHT_THRESHOLD_CONTRACT_ADDRESS }}
+        run: |
+          if [ -f /tmp/biruni-compact-vote/contract/index.cjs ]; then
+            export MIDNIGHT_BRIDGING_COMPILED_JS="/tmp/biruni-compact-vote/contract/index.cjs"
+          else
+            export MIDNIGHT_BRIDGING_COMPILED_JS="/tmp/biruni-compact-vote/contract/index.js"
+          fi
+          pnpm --filter @biruni/contracts sync:preprod
+          pnpm --filter @biruni/cli build
+          pnpm --filter @biruni/cli test
+          pnpm --filter @biruni/web test
+
+      - name: Check if data/zk_attestations.json changed
+        id: zk-diff
+        if: inputs.mode == 'sync_onchain_attestations'
+        run: |
+          if git diff --quiet -- data/zk_attestations.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open PR with verified Midnight Preprod on-chain attestation
+        if: inputs.mode == 'sync_onchain_attestations' && steps.zk-diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: chore/midnight-preprod-zk-sync
+          delete-branch: true
+          commit-message: "data(zk): sync live Midnight Preprod Ledger 9 snapshotRoot attestation"
+          title: "data(zk): sync live Midnight Preprod Ledger 9 snapshotRoot attestation"
+          body: |
+            Automated on-chain Midnight Preprod sync produced by `.github/workflows/midnight-preprod.yml`.
+            Verified `snapshotRoot === manifest.artifacts.world_data.sha256` against Ledger 9 Indexer v4.
+          add-paths: |
+            data/zk_attestations.json

@@ -11,9 +11,13 @@ import {
   MIDNIGHT_JS_TARGET_VERSION,
   MIDNIGHT_LEDGER_TARGET,
   MidnightIndexerClient,
+  createBridgingVoteLedgerDecoder,
   deriveLocalNullifier,
+  resolveMidnightPreprodConfig,
+  sanitizePublicIndexerUrl,
   simulateBridgingVoteProof,
   simulateThresholdLteProof,
+  syncOnchainZkBundle,
 } from "../src/index.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -330,4 +334,172 @@ test("MidnightIndexerClient queries Ledger 9 Indexer v4 contractAction state and
   const missingAddrRes = await missingAddrClient.fetchAttestations();
   assert.equal(missingAddrRes.reachable, false);
   assert.match(missingAddrRes.error ?? "", /missing or mismatched contract address/i);
+});
+
+test("resolveMidnightPreprodConfig supports dust.pub & Demeter and rejects decommissioned Blockfrost/legacy hosts", () => {
+  // dust.pub with Bearer token
+  const dust = resolveMidnightPreprodConfig({
+    MIDNIGHT_INDEXER_HTTP_URL: "https://preprod.dust.pub/api/v4/graphql",
+    MIDNIGHT_NODE_RPC_URL: "https://rpc.preprod.dust.pub",
+    MIDNIGHT_INDEXER_API_KEY: "test-token-123",
+    MIDNIGHT_BRIDGING_CONTRACT_ADDRESS:
+      "0200a1b2c3d4e5f60708090a0b0c0d0e0f101112131415161718191a1b1c1d1e",
+  });
+  assert.equal(dust.ok, true);
+  if (dust.ok) {
+    assert.equal(dust.config.provider, "dust_pub");
+    assert.equal(dust.config.network, "preprod");
+    assert.equal(dust.config.indexerWsUrl, "wss://preprod.dust.pub/api/v4/graphql/ws");
+    assert.equal(dust.config.headers.Authorization, "Bearer test-token-123");
+  }
+
+  // Demeter with custom dmtr-api-key header
+  const demeter = resolveMidnightPreprodConfig({
+    MIDNIGHT_INDEXER_HTTP_URL: "https://midnight-preprod.demeter.run/api/v4/graphql",
+    MIDNIGHT_INDEXER_AUTH_HEADER: "dmtr-api-key",
+    MIDNIGHT_INDEXER_API_KEY: "dmtr_midnight_preprod_test",
+  });
+  assert.equal(demeter.ok, true);
+  if (demeter.ok) {
+    assert.equal(demeter.config.provider, "demeter");
+    assert.equal(demeter.config.headers["dmtr-api-key"], "dmtr_midnight_preprod_test");
+  }
+
+  // Rejects decommissioned Blockfrost and legacy Midnight-hosted endpoints
+  const blockfrost = resolveMidnightPreprodConfig({
+    MIDNIGHT_INDEXER_HTTP_URL: "https://midnight-preprod.blockfrost.io/api/v0",
+  });
+  assert.equal(blockfrost.ok, false);
+  if (!blockfrost.ok) {
+    assert.equal(blockfrost.code, "DECOMMISSIONED_PROVIDER");
+  }
+
+  const legacy = resolveMidnightPreprodConfig({
+    MIDNIGHT_INDEXER_HTTP_URL: "https://indexer.preprod.midnight.network/api/v4/graphql",
+  });
+  assert.equal(legacy.ok, false);
+  if (!legacy.ok) {
+    assert.equal(legacy.code, "DECOMMISSIONED_PROVIDER");
+  }
+
+  // Sanitizer strips credentials and query parameters
+  assert.equal(
+    sanitizePublicIndexerUrl("https://user:secret@preprod.dust.pub/api/v4/graphql?api_key=leak#frag"),
+    "https://preprod.dust.pub/api/v4/graphql",
+  );
+});
+
+test("createBridgingVoteLedgerDecoder & syncOnchainZkBundle verify snapshotRoot match and fail closed on root mismatch", async () => {
+  const worldSha = "5f1fd4ca51e3e6e5908df60c45a16169c809e5f4a3d931b8257f77702b1a664f";
+  const geoSha = "07a5cb0d4da3074898044fc908b33b4f97c7d74910c24199cb5e5b7b2fef2590";
+  const contractAddr = "0200a1b2c3d4e5f60708090a0b0c0d0e0f101112131415161718191a1b1c1d1e";
+
+  const cfgRes = resolveMidnightPreprodConfig({
+    MIDNIGHT_INDEXER_HTTP_URL: "https://preprod.dust.pub/api/v4/graphql?token=should-be-stripped",
+    MIDNIGHT_BRIDGING_CONTRACT_ADDRESS: contractAddr,
+  });
+  assert.equal(cfgRes.ok, true);
+  if (!cfgRes.ok) return;
+
+  const mockManifest = {
+    schema_version: "1.0.0" as const,
+    snapshot_id: "2027-01-01T18:49:50.182Z",
+    pipeline_commit_sha: "0".repeat(40),
+    artifacts: {
+      world_data: {
+        path: "data/world_data.json",
+        sha256: worldSha,
+        byte_size: 1000,
+        entity_count: 218,
+        claim_count: 3192,
+      },
+      countries_geojson: {
+        path: "data/countries.geojson",
+        sha256: geoSha,
+        source: "Natural Earth",
+      },
+    },
+    upstream_sources: [],
+    anchors: [],
+  };
+
+  const existingBundle = {
+    schema_version: "1.0.0" as const,
+    generated_at_utc: "2027-01-01T18:49:50.182Z",
+    snapshot_id: mockManifest.snapshot_id,
+    world_data_sha256: worldSha,
+    indexer_endpoint: null,
+    sponsor_policy: {
+      sponsorship_enabled: false,
+      mode: "simulation_only" as const,
+      max_proofs_per_nullifier_per_claim: 1 as const,
+      max_sponsored_tx_per_epoch: 500,
+      epoch_duration_seconds: 86400,
+      payer_is_not_authorizer: true as const,
+    },
+    attestations: [],
+  };
+
+  const mockFetch = (async () =>
+    new Response(
+      JSON.stringify({
+        data: {
+          contractAction: {
+            address: contractAddr,
+            state: "aabbccdd",
+            transaction: { hash: "0xpreprodtx0123456789" },
+            unshieldedBalances: [],
+          },
+        },
+      }),
+      { status: 200, headers: { "content-type": "application/json" } },
+    )) as unknown as typeof fetch;
+
+  // Matching snapshotRoot -> succeeds and strips query token from saved indexer_endpoint
+  const okSync = await syncOnchainZkBundle({
+    config: cfgRes.config,
+    manifest: mockManifest,
+    existingBundle,
+    decodeBridgingLedger: () => ({
+      snapshotRoot: Uint8Array.from(Buffer.from(worldSha, "hex")),
+      spentNullifiers: [],
+      totalHelpfulVotes: 3n,
+      totalDisputedVotes: 1n,
+    }),
+    nowUtc: "2027-01-01T19:45:00Z",
+    fetchFn: mockFetch,
+  });
+
+  assert.equal(okSync.synced, true);
+  assert.equal(okSync.onchainCount, 1);
+  assert.equal(okSync.latestTxHash, "0xpreprodtx0123456789");
+  assert.equal(
+    okSync.updatedBundle.indexer_endpoint,
+    "https://preprod.dust.pub/api/v4/graphql",
+  );
+  assert.equal(okSync.updatedBundle.attestations[0]?.verification_mode, "onchain_indexer");
+  assert.equal(okSync.updatedBundle.attestations[0]?.public_commitment_sha256, worldSha);
+
+  // Mismatched on-chain snapshotRoot -> fails closed
+  const badDecoder = createBridgingVoteLedgerDecoder(
+    () => ({
+      snapshotRoot: "f".repeat(64),
+      totalHelpfulVotes: 0n,
+      totalDisputedVotes: 0n,
+    }),
+    {
+      network: "preprod",
+      expectedWorldDataSha256: worldSha,
+      snapshotId: mockManifest.snapshot_id,
+      attestedAtUtc: "2027-01-01T19:45:00Z",
+    },
+  );
+  assert.deepEqual(
+    badDecoder("aabbccdd", {
+      address: contractAddr,
+      txHash: "0xpreprodtx0123456789",
+      unshieldedBalances: [],
+    }),
+    [],
+  );
 });
